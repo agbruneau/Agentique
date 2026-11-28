@@ -70,7 +70,7 @@
         "tome_id": "P05",
         "section_id": "P05",
         "file": "Compendium/Compendium.md",
-        "title": "Partie V — D05 : Automatisation agentique sobre (OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
+        "title": "Partie V — D05 : Automatisation agentique sobre (L0–L4 et autorité OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
         "role_default": "patron"
       },
       {
@@ -185,7 +185,7 @@
       "domain_id": "D02",
       "order": 2,
       "title": "Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation (L0–L4) et noyau possédé",
-      "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation TOGAF/ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
+      "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
       "color": "#0284c7",
       "subdomains_canonical": [
         "Partition hybride 80/20 et harnais déterministe",
@@ -395,7 +395,7 @@
       "domain_id": "D12",
       "order": 12,
       "title": "Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
-      "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
+      "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 287 + 4 = 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
       "color": "#64748b",
       "subdomains_canonical": [
         "Exigences CRE-IA-2026-01, PRR-75 et 24 portes bloquantes",

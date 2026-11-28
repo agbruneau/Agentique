@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-28T15:20:45.745882+00:00",
+  "generated_at": "2026-11-28T15:34:09.208748+00:00",
   "lang": "fr-CA",
   "schema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -74,7 +74,7 @@
           "tome_id": "P05",
           "section_id": "P05",
           "file": "Compendium/Compendium.md",
-          "title": "Partie V — D05 : Automatisation agentique sobre (OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
+          "title": "Partie V — D05 : Automatisation agentique sobre (L0–L4 et autorité OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
           "role_default": "patron"
         },
         {
@@ -245,7 +245,7 @@
         "domain_id": "D02",
         "order": 2,
         "title": "Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation (L0–L4) et noyau possédé",
-        "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation TOGAF/ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
+        "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
         "color": "#0284c7",
         "subdomains_canonical": [
           "Partition hybride 80/20 et harnais déterministe",
@@ -545,7 +545,7 @@
         "domain_id": "D12",
         "order": 12,
         "title": "Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
-        "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
+        "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 287 + 4 = 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
         "color": "#64748b",
         "subdomains_canonical": [
           "Exigences CRE-IA-2026-01, PRR-75 et 24 portes bloquantes",
@@ -1241,7 +1241,7 @@
       "domain_id": "D02",
       "order": 2,
       "title": "Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation (L0–L4) et noyau possédé",
-      "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation TOGAF/ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
+      "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
       "color": "#0284c7",
       "subdomains_canonical": [
         "Partition hybride 80/20 et harnais déterministe",
@@ -1541,7 +1541,7 @@
       "domain_id": "D12",
       "order": 12,
       "title": "Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
-      "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
+      "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 287 + 4 = 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
       "color": "#64748b",
       "subdomains_canonical": [
         "Exigences CRE-IA-2026-01, PRR-75 et 24 portes bloquantes",
@@ -1647,7 +1647,7 @@
   "totals": {
     "files": 15,
     "lines": 8746,
-    "words": 251497,
+    "words": 251648,
     "headings": 414,
     "nodes": 380,
     "theme_nodes": 260,
@@ -7363,12 +7363,14 @@
         "p08-u0018",
         "p09-u0019",
         "p10-u0027",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 40,
       "relation_degree": 0,
       "chapter_id": "ch22",
       "parts_present": [
+        "R",
         "P02",
         "P03",
         "P04",
@@ -7492,14 +7494,12 @@
         "p08-u0013",
         "p08-u0018",
         "p11-u0006",
-        "p12-u0013",
-        "r-u0004"
+        "p12-u0013"
       ],
       "occurrence_count": 35,
       "relation_degree": 0,
       "chapter_id": "ch23",
       "parts_present": [
-        "R",
         "LIM",
         "P01",
         "P04",
@@ -7886,12 +7886,14 @@
         "p09-u0013",
         "p09-u0018",
         "p11-u0006",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 40,
       "relation_degree": 0,
       "chapter_id": "ch26",
       "parts_present": [
+        "R",
         "P02",
         "P04",
         "P06",
@@ -15373,11 +15375,13 @@
         "p08-u0006",
         "p08-u0018",
         "p09-u0019",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 30,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P02",
         "P03",
         "P04",
@@ -15526,13 +15530,11 @@
         "p08-u0012",
         "p08-u0018",
         "p11-u0006",
-        "p12-u0013",
-        "r-u0004"
+        "p12-u0013"
       ],
       "occurrence_count": 15,
       "relation_degree": 0,
       "parts_present": [
-        "R",
         "LIM",
         "P01",
         "P04",
@@ -16511,11 +16513,13 @@
         "p09-u0011",
         "p09-u0013",
         "p09-u0018",
-        "p11-u0006"
+        "p11-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 25,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P02",
         "P04",
         "P06",
@@ -47253,12 +47257,14 @@
         "ann-u0076",
         "p02-u0019",
         "p08-u0004",
-        "p08-u0006"
+        "p08-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 14,
       "owner_chapter": "ch22",
       "parts_present": [
+        "R",
         "P02",
         "P08",
         "ANN"
@@ -48167,14 +48173,12 @@
         "ann-u0076",
         "p08-u0011",
         "p08-u0012",
-        "p08-u0018",
-        "r-u0004"
+        "p08-u0018"
       ],
       "occurrence_count": 5,
       "relation_degree": 15,
       "owner_chapter": "ch23",
       "parts_present": [
-        "R",
         "P08",
         "ANN"
       ],
@@ -50343,14 +50347,12 @@
         "p02-u0012",
         "p08-u0004",
         "p09-u0004",
-        "p09-u0005",
-        "r-u0004"
+        "p09-u0005"
       ],
       "occurrence_count": 5,
       "relation_degree": 11,
       "owner_chapter": "ch25",
       "parts_present": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -52895,12 +52897,14 @@
         "ann-u0076",
         "p09-u0011",
         "p09-u0013",
-        "p11-u0006"
+        "p11-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 11,
       "owner_chapter": "ch26",
       "parts_present": [
+        "R",
         "P09",
         "P11",
         "ANN"
@@ -58968,14 +58972,12 @@
         "ann-u0059",
         "ann-u0076",
         "p11-u0006",
-        "p11-u0007",
-        "r-u0004"
+        "p11-u0007"
       ],
       "occurrence_count": 5,
       "relation_degree": 13,
       "owner_chapter": "ch31",
       "parts_present": [
-        "R",
         "P11",
         "ANN"
       ],
@@ -60005,12 +60007,14 @@
         "p02-u0019",
         "p08-u0004",
         "p11-u0006",
-        "p11-u0007"
+        "p11-u0007",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 3,
       "owner_chapter": "ch31",
       "parts_present": [
+        "R",
         "P02",
         "P08",
         "P11",
@@ -67947,6 +67951,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P06",
@@ -67972,6 +67977,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P06",
@@ -68361,7 +68367,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P11",
         "ANN"
@@ -68529,7 +68534,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P09",
         "P10",
         "P11",
@@ -68554,7 +68558,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P02",
         "P08",
@@ -68578,7 +68581,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P02",
         "P05",
@@ -68607,7 +68609,6 @@
       ],
       "weight": 2,
       "parts": [
-        "R",
         "P01",
         "P05",
         "P07",
@@ -68679,7 +68680,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P11",
@@ -68703,7 +68703,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P08",
         "P11",
@@ -68947,7 +68946,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P09",
         "P11",
@@ -69202,6 +69200,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -69424,7 +69423,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P09",
         "P11",
@@ -69691,6 +69689,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P06",
         "P09",
         "P11",
@@ -69738,7 +69737,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P11",
         "P12",
@@ -69788,7 +69786,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "P12",
         "ANN"
@@ -69861,6 +69858,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P05",
@@ -70005,7 +70003,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -70220,6 +70217,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -70958,6 +70956,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P12",
@@ -71984,7 +71983,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -72009,7 +72007,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -72061,6 +72058,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -72084,6 +72082,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -72134,7 +72133,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -73166,6 +73164,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -73244,7 +73243,6 @@
       ],
       "weight": 2,
       "parts": [
-        "R",
         "P09",
         "P11",
         "ANN"
@@ -73484,7 +73482,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P12",
         "ANN"
@@ -74345,7 +74342,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P07",
@@ -75056,6 +75052,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P09",
@@ -75108,6 +75105,7 @@
       ],
       "weight": 2,
       "parts": [
+        "R",
         "P09",
         "P11",
         "P12",
@@ -75131,6 +75129,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P09",
         "P11",
         "P12",
@@ -75154,6 +75153,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P09",
         "P11",
@@ -75178,6 +75178,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P07",
         "P09",
         "P11",
@@ -75224,6 +75225,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -75248,6 +75250,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "LIM",
         "P09",
         "P11",
@@ -75614,7 +75617,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -75639,7 +75641,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -75688,7 +75689,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -75714,7 +75714,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P05",
         "P08",
@@ -75775,7 +75774,6 @@
       ],
       "weight": 6,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -76501,7 +76499,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "ANN"
       ]
@@ -77188,6 +77185,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P08",
@@ -77817,6 +77815,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P06",
         "P08",
@@ -77841,6 +77840,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P06",
         "P08",
@@ -77888,7 +77888,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -77912,6 +77911,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P10",
@@ -77936,6 +77936,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P10",
@@ -79001,7 +79002,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -80088,6 +80088,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -80111,6 +80112,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "ANN"
@@ -80134,6 +80136,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P11",
@@ -80999,7 +81002,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -81298,7 +81300,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P07",
         "P08",
         "ANN"
@@ -81513,7 +81514,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -81559,7 +81559,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P11",
         "ANN"
@@ -81583,7 +81582,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -81605,7 +81603,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -81937,7 +81934,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P09",
         "P11",
         "ANN"
@@ -87847,18 +87843,18 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_banc-evalops-hermetique",
+        "THM_scellage-jcs-scitt",
         "THM_finops-focus-cpo"
       ],
       "sample_identifiers": [
         "15× vs 4×",
         "ADR-008",
         "ADR-015",
-        "ADR-022",
         "ADR-023",
         "AP-03",
-        "AP-12",
-        "Borealis-Bench"
+        "Borealis-Bench",
+        "C38",
+        "C39"
       ]
     },
     {
@@ -88253,8 +88249,8 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_loi-25-article-12-1",
-        "THM_ligne-directrice-amf"
+        "THM_ligne-directrice-amf",
+        "THM_iso-iec-42001-nist"
       ],
       "sample_identifiers": [
         "2026-PDG-0016",
@@ -88264,7 +88260,7 @@
         "ANC-113",
         "ANC-120",
         "AO-01",
-        "C37"
+        "CRE-IA-2026-01-QC"
       ]
     },
     {
@@ -89038,18 +89034,18 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_trajectoires-adaptatives-dapp",
-        "THM_feuille-de-route-phases-90-jours-indicateurs"
+        "THM_feuille-de-route-phases-90-jours-indicateurs",
+        "THM_priorites-90-jours-gouvernance"
       ],
       "sample_identifiers": [
-        "DAPP",
-        "DOI:10.1007/978-3-030-05252-2_4",
-        "H1",
-        "H4",
-        "H5",
-        "H6",
-        "INI-001",
-        "INI-002"
+        "BSIF E-23",
+        "J1",
+        "J2",
+        "J2a",
+        "J3",
+        "J4",
+        "J5",
+        "Loi 25 art. 12.1"
       ]
     },
     {
@@ -103607,7 +103603,7 @@
   },
   "structure": {
     "schema_version": "2.0.0",
-    "generated_at": "2026-11-28T15:20:23.950241+00:00",
+    "generated_at": "2026-11-28T15:33:53.147166+00:00",
     "generator": "Sources/Cartographie/outils/extraire_structure.py",
     "totals": {
       "files": 15,
@@ -103616,7 +103612,7 @@
       "compendium_lines": 8689,
       "compendium_headings": 409,
       "lines": 8746,
-      "words": 251497,
+      "words": 251648,
       "headings": 414,
       "headings_by_level": {
         "H1": 15,
@@ -103639,8 +103635,8 @@
         "line_start": 1,
         "line_end": 57,
         "line_count": 57,
-        "word_count": 932,
-        "reading_minutes": 4,
+        "word_count": 1083,
+        "reading_minutes": 5,
         "pdf_page_start": null,
         "pdf_page_end": null,
         "heading_count": 5,
@@ -103687,9 +103683,9 @@
             "title": "Interopérabilité et automatisation agentique des systèmes d'entreprise",
             "line_start": 1,
             "line_end": 57,
-            "word_count": 932,
+            "word_count": 1083,
             "own_word_count": 188,
-            "reading_minutes": 4,
+            "reading_minutes": 5,
             "pdf_page_start": null,
             "pdf_page_end": null,
             "guiding_question": null,
@@ -103729,8 +103725,8 @@
                 "title": "Éditions publiées",
                 "line_start": 11,
                 "line_end": 19,
-                "word_count": 116,
-                "own_word_count": 116,
+                "word_count": 139,
+                "own_word_count": 139,
                 "reading_minutes": 1,
                 "pdf_page_start": null,
                 "pdf_page_end": null,
@@ -103753,13 +103749,13 @@
                 "title": "Architecture et périmètre de l'ouvrage",
                 "line_start": 20,
                 "line_end": 28,
-                "word_count": 205,
-                "own_word_count": 205,
+                "word_count": 312,
+                "own_word_count": 312,
                 "reading_minutes": 1,
                 "pdf_page_start": null,
                 "pdf_page_end": null,
                 "guiding_question": null,
-                "excerpt": "**Liminaire et `12` parties (`D01`–`D12`)** : `36` chapitres (`ch01`–`ch36`) sans chevauchement conceptuel, couvrant `71` familles et `260` thèmes structurés dans la MindMap HTML. **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des systèmes d'entreprise et le socle probatoire (`Annexe A`), cartographie des `616` interrelations d'interopérabilité et d'automatisation (`Annexe B`), réconciliations inter-tomes (`DIV-02`…",
+                "excerpt": "**Liminaire et `12` parties (`D01`–`D12`)** : `36` chapitres (`ch01`–`ch36`) sans chevauchement conceptuel, couvrant `71` familles et `260` thèmes structurés dans la MindMap HTML. **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des systèmes d'entreprise, socle probatoire et propriété terminologique des `79` vedettes du glossaire couvrant `37/37` unités narratives (`Annexe A`), cartographie des `616` interrelations…",
                 "part_title": null,
                 "compendium_unit_id": null,
                 "source_file": null,
@@ -103790,8 +103786,8 @@
                 "title": "Sommaire des douze parties",
                 "line_start": 29,
                 "line_end": 48,
-                "word_count": 309,
-                "own_word_count": 309,
+                "word_count": 312,
+                "own_word_count": 312,
                 "reading_minutes": 1,
                 "pdf_page_start": null,
                 "pdf_page_end": null,
@@ -103822,8 +103818,8 @@
                 "title": "Navigation et ressources associées",
                 "line_start": 49,
                 "line_end": 57,
-                "word_count": 114,
-                "own_word_count": 114,
+                "word_count": 132,
+                "own_word_count": 132,
                 "reading_minutes": 1,
                 "pdf_page_start": null,
                 "pdf_page_end": null,

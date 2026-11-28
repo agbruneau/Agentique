@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-11-28T15:20:43Z",
+  "generated_at": "2026-11-28T15:34:06Z",
   "lang": "fr-CA",
   "generator": "Sources/Cartographie/outils/synthetiser_graphe.py",
   "totals": {
@@ -5771,12 +5771,14 @@
         "p08-u0018",
         "p09-u0019",
         "p10-u0027",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 40,
       "relation_degree": 0,
       "chapter_id": "ch22",
       "parts_present": [
+        "R",
         "P02",
         "P03",
         "P04",
@@ -5900,14 +5902,12 @@
         "p08-u0013",
         "p08-u0018",
         "p11-u0006",
-        "p12-u0013",
-        "r-u0004"
+        "p12-u0013"
       ],
       "occurrence_count": 35,
       "relation_degree": 0,
       "chapter_id": "ch23",
       "parts_present": [
-        "R",
         "LIM",
         "P01",
         "P04",
@@ -6294,12 +6294,14 @@
         "p09-u0013",
         "p09-u0018",
         "p11-u0006",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 40,
       "relation_degree": 0,
       "chapter_id": "ch26",
       "parts_present": [
+        "R",
         "P02",
         "P04",
         "P06",
@@ -13781,11 +13783,13 @@
         "p08-u0006",
         "p08-u0018",
         "p09-u0019",
-        "p12-u0003"
+        "p12-u0003",
+        "r-u0004"
       ],
       "occurrence_count": 30,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P02",
         "P03",
         "P04",
@@ -13934,13 +13938,11 @@
         "p08-u0012",
         "p08-u0018",
         "p11-u0006",
-        "p12-u0013",
-        "r-u0004"
+        "p12-u0013"
       ],
       "occurrence_count": 15,
       "relation_degree": 0,
       "parts_present": [
-        "R",
         "LIM",
         "P01",
         "P04",
@@ -14919,11 +14921,13 @@
         "p09-u0011",
         "p09-u0013",
         "p09-u0018",
-        "p11-u0006"
+        "p11-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 25,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P02",
         "P04",
         "P06",
@@ -45661,12 +45665,14 @@
         "ann-u0076",
         "p02-u0019",
         "p08-u0004",
-        "p08-u0006"
+        "p08-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 14,
       "owner_chapter": "ch22",
       "parts_present": [
+        "R",
         "P02",
         "P08",
         "ANN"
@@ -46575,14 +46581,12 @@
         "ann-u0076",
         "p08-u0011",
         "p08-u0012",
-        "p08-u0018",
-        "r-u0004"
+        "p08-u0018"
       ],
       "occurrence_count": 5,
       "relation_degree": 15,
       "owner_chapter": "ch23",
       "parts_present": [
-        "R",
         "P08",
         "ANN"
       ],
@@ -48751,14 +48755,12 @@
         "p02-u0012",
         "p08-u0004",
         "p09-u0004",
-        "p09-u0005",
-        "r-u0004"
+        "p09-u0005"
       ],
       "occurrence_count": 5,
       "relation_degree": 11,
       "owner_chapter": "ch25",
       "parts_present": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -51303,12 +51305,14 @@
         "ann-u0076",
         "p09-u0011",
         "p09-u0013",
-        "p11-u0006"
+        "p11-u0006",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 11,
       "owner_chapter": "ch26",
       "parts_present": [
+        "R",
         "P09",
         "P11",
         "ANN"
@@ -57376,14 +57380,12 @@
         "ann-u0059",
         "ann-u0076",
         "p11-u0006",
-        "p11-u0007",
-        "r-u0004"
+        "p11-u0007"
       ],
       "occurrence_count": 5,
       "relation_degree": 13,
       "owner_chapter": "ch31",
       "parts_present": [
-        "R",
         "P11",
         "ANN"
       ],
@@ -58413,12 +58415,14 @@
         "p02-u0019",
         "p08-u0004",
         "p11-u0006",
-        "p11-u0007"
+        "p11-u0007",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 3,
       "owner_chapter": "ch31",
       "parts_present": [
+        "R",
         "P02",
         "P08",
         "P11",
@@ -66355,6 +66359,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P06",
@@ -66380,6 +66385,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P06",
@@ -66769,7 +66775,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P11",
         "ANN"
@@ -66937,7 +66942,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P09",
         "P10",
         "P11",
@@ -66962,7 +66966,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P02",
         "P08",
@@ -66986,7 +66989,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P02",
         "P05",
@@ -67015,7 +67017,6 @@
       ],
       "weight": 2,
       "parts": [
-        "R",
         "P01",
         "P05",
         "P07",
@@ -67087,7 +67088,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P11",
@@ -67111,7 +67111,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P08",
         "P11",
@@ -67355,7 +67354,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P09",
         "P11",
@@ -67610,6 +67608,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -67832,7 +67831,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P09",
         "P11",
@@ -68099,6 +68097,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P06",
         "P09",
         "P11",
@@ -68146,7 +68145,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P11",
         "P12",
@@ -68196,7 +68194,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "P12",
         "ANN"
@@ -68269,6 +68266,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P05",
@@ -68413,7 +68411,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -68628,6 +68625,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -69366,6 +69364,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P12",
@@ -70392,7 +70391,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -70417,7 +70415,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -70469,6 +70466,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -70492,6 +70490,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -70542,7 +70541,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -71574,6 +71572,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -71652,7 +71651,6 @@
       ],
       "weight": 2,
       "parts": [
-        "R",
         "P09",
         "P11",
         "ANN"
@@ -71892,7 +71890,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P12",
         "ANN"
@@ -72753,7 +72750,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P07",
@@ -73464,6 +73460,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P09",
@@ -73516,6 +73513,7 @@
       ],
       "weight": 2,
       "parts": [
+        "R",
         "P09",
         "P11",
         "P12",
@@ -73539,6 +73537,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P09",
         "P11",
         "P12",
@@ -73562,6 +73561,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P09",
         "P11",
@@ -73586,6 +73586,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P07",
         "P09",
         "P11",
@@ -73632,6 +73633,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -73656,6 +73658,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "LIM",
         "P09",
         "P11",
@@ -74022,7 +74025,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -74047,7 +74049,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -74096,7 +74097,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P04",
         "P08",
@@ -74122,7 +74122,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P05",
         "P08",
@@ -74183,7 +74182,6 @@
       ],
       "weight": 6,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -74909,7 +74907,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "ANN"
       ]
@@ -75596,6 +75593,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P03",
         "P08",
@@ -76225,6 +76223,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P06",
         "P08",
@@ -76249,6 +76248,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P06",
         "P08",
@@ -76296,7 +76296,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -76320,6 +76319,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P10",
@@ -76344,6 +76344,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P10",
@@ -77409,7 +77410,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -78496,6 +78496,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P04",
         "P08",
@@ -78519,6 +78520,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "ANN"
@@ -78542,6 +78544,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P11",
@@ -79407,7 +79410,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -79706,7 +79708,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P07",
         "P08",
         "ANN"
@@ -79921,7 +79922,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -79967,7 +79967,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P01",
         "P11",
         "ANN"
@@ -79991,7 +79990,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P11",
         "ANN"
       ]
@@ -80013,7 +80011,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -80345,7 +80342,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P09",
         "P11",
         "ANN"
@@ -86255,18 +86251,18 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_banc-evalops-hermetique",
+        "THM_scellage-jcs-scitt",
         "THM_finops-focus-cpo"
       ],
       "sample_identifiers": [
         "15× vs 4×",
         "ADR-008",
         "ADR-015",
-        "ADR-022",
         "ADR-023",
         "AP-03",
-        "AP-12",
-        "Borealis-Bench"
+        "Borealis-Bench",
+        "C38",
+        "C39"
       ]
     },
     {
@@ -86661,8 +86657,8 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_loi-25-article-12-1",
-        "THM_ligne-directrice-amf"
+        "THM_ligne-directrice-amf",
+        "THM_iso-iec-42001-nist"
       ],
       "sample_identifiers": [
         "2026-PDG-0016",
@@ -86672,7 +86668,7 @@
         "ANC-113",
         "ANC-120",
         "AO-01",
-        "C37"
+        "CRE-IA-2026-01-QC"
       ]
     },
     {
@@ -87446,18 +87442,18 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_trajectoires-adaptatives-dapp",
-        "THM_feuille-de-route-phases-90-jours-indicateurs"
+        "THM_feuille-de-route-phases-90-jours-indicateurs",
+        "THM_priorites-90-jours-gouvernance"
       ],
       "sample_identifiers": [
-        "DAPP",
-        "DOI:10.1007/978-3-030-05252-2_4",
-        "H1",
-        "H4",
-        "H5",
-        "H6",
-        "INI-001",
-        "INI-002"
+        "BSIF E-23",
+        "J1",
+        "J2",
+        "J2a",
+        "J3",
+        "J4",
+        "J5",
+        "Loi 25 art. 12.1"
       ]
     },
     {
