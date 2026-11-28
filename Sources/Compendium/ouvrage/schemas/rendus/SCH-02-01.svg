@@ -10,7 +10,7 @@
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
   <rect x="28" y="122" width="8" height="136" rx="4" fill="#B91C1C"/>
-  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#B91C1C">Z1 — Panne franche classique (HTTP 500) par rapport à l'erreur sémantique silencieuse (OWASP ASI08)</text>
+  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#B91C1C">Z1 — Panne franche classique (HTTP 500) face à l'erreur sémantique silencieuse (OWASP ASI08)</text>
   <g id="node-1" class="node" data-node="true">
     <rect x="42.0" y="160" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
     <text x="53.0" y="182" font-size="13" font-weight="bold" fill="#0F2942">Panne franche HTTP 500</text>
@@ -22,8 +22,8 @@
     <rect x="607.0" y="160" width="551.0" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
     <text x="618.0" y="182" font-size="13" font-weight="bold" fill="#7F1D1D">Piège HTTP 200 OK (ASI08)</text>
     <line x1="618.0" y1="194" x2="1147.0" y2="194" stroke="#B91C1C" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="208" font-size="11.8" fill="#1E293B">JSON valide mais sens erroné (HT par rapport à TTC)</text>
-    <text x="618.0" y="224" font-size="11.8" fill="#1E293B">Non-compositionnalité H-24 invisible en syntaxe</text>
+    <text x="618.0" y="208" font-size="11.8" fill="#1E293B">JSON valide mais sens erroné (HT au lieu de TTC)</text>
+    <text x="618.0" y="224" font-size="11.8" fill="#1E293B">Non-compositionnalité de sûreté invisible en syntaxe</text>
   </g>
 </g>
 <g id="zone-Z2" class="zone">
@@ -58,10 +58,10 @@
   </g>
   <g id="node-6" class="node" data-node="true">
     <rect x="607.0" y="460" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
-    <text x="618.0" y="482" font-size="13" font-weight="bold" fill="#0F2942">Compteurs de sauts &amp; disjoncteur</text>
+    <text x="618.0" y="482" font-size="13" font-weight="bold" fill="#0F2942">Compteurs de sauts &amp; vérification centralisée</text>
     <line x1="618.0" y1="494" x2="1147.0" y2="494" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="508" font-size="11.8" fill="#1E293B">xagenthopcount / xagentmaxhops (EXIG-EVT-06)</text>
-    <text x="618.0" y="524" font-size="11.8" fill="#1E293B">Amplification ramenée de 17,2× à ≤ 4,4×</text>
+    <text x="618.0" y="508" font-size="11.6" fill="#1E293B">xagenthopcount / xagentmaxhops (EXIG-EVT-06)</text>
+    <text x="618.0" y="524" font-size="11.6" fill="#1E293B">Coordination centralisée (Kim et coll.) : 17,2× → ≤ 4,4×</text>
   </g>
 </g>
 <g id="flows-box">
@@ -70,19 +70,19 @@
   <text x="42.0" y="612" font-size="11.5" fill="#334155">① Une étape probabiliste émet une erreur plausible (JSON valide, HTTP 200 OK)</text>
   <text x="42.0" y="627" font-size="11.5" fill="#334155">invisible au contrôle syntaxique.</text>
   <text x="609.0" y="612" font-size="11.5" fill="#334155">② Sans vérification intermédiaire, les étapes aval amplifient l'écart jusqu'à 17,2×</text>
-  <text x="609.0" y="627" font-size="11.5" fill="#334155">(tempêtes 429, livelocks).</text>
+  <text x="609.0" y="627" font-size="11.5" fill="#334155">(tempêtes 429, interblocages actifs).</text>
   <text x="42.0" y="650" font-size="11.5" fill="#334155">③ L'enveloppe déterministe (ADR-002 / CAP-007) segmente la chaîne et applique une</text>
   <text x="42.0" y="665" font-size="11.5" fill="#334155">assertion après chaque étape.</text>
-  <text x="609.0" y="650" font-size="11.5" fill="#334155">④ Le compteur de sauts et le disjoncteur interrompent la propagation avant</text>
-  <text x="609.0" y="665" font-size="11.5" fill="#334155">d'atteindre un System of Record.</text>
+  <text x="609.0" y="650" font-size="11.5" fill="#334155">④ Le compteur de sauts et le vérificateur centralisé stoppent la propagation avant</text>
+  <text x="609.0" y="665" font-size="11.5" fill="#334155">d'atteindre un système d'enregistrement (SoR).</text>
 </g>
 <g id="legend-box">
   <rect x="28" y="704" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="42.0" y="715" width="14" height="14" rx="3" fill="#DC2626"/>
   <text x="62.0" y="726" font-size="11" fill="#1E293B">Cascade silencieuse sous HTTP 200 OK (ASI08) et R = p^n</text>
   <rect x="418.7" y="715" width="14" height="14" rx="3" fill="#D97706"/>
-  <text x="438.7" y="726" font-size="11" fill="#1E293B">Cellule probabiliste isolée soumise à tolérance et</text>
-  <text x="438.7" y="741" font-size="11" fill="#1E293B">constance</text>
+  <text x="438.7" y="726" font-size="11" fill="#1E293B">Falaise d'horizon temporel METR (v4 · veille v1.1,</text>
+  <text x="438.7" y="741" font-size="11" fill="#1E293B">chute 4–6× entre 50 % et 80 %)</text>
   <rect x="795.3" y="715" width="14" height="14" rx="3" fill="#1B4F72"/>
   <text x="815.3" y="726" font-size="11" fill="#1E293B">Assertion déterministe d'étape et compteur de sauts</text>
 </g>

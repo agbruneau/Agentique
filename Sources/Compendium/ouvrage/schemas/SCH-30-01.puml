@@ -62,23 +62,23 @@ title Chaîne d'industrialisation IAP, fabrique GitOps cognitif et asymétrie de
 package "Z1 : Centre d'excellence CoE et Golden Paths IAP" {
   rectangle "CoE Hub-and-Spoke (LCIM, 3 plans)\nGabarits pré-câblés (NHI, OTel, PEP)\nVoie conforme > voie ad hoc" as IAP <<det>>
 }
-package "Z2 : GitOps cognitif, certification et réémission (§41)" {
-  rectangle "OpenGitOps v1.0.0 co-versionné\nCode + prompts + MCP + OPA + EvalOps\nAttestation SLSA v1.2 & Sigstore" as GIT <<det>>
-  rectangle "Barrière d'admission (PC1–PC5)\n& livraison Shadow/Canary Temporal" as CERT <<ok>>
-  rectangle "Boucle de réémission sur dérive\nSurveillance risque SPOF (§41.6)" as REEM <<prob>>
+package "Z2 : GitOps cognitif, certification et réémission (Tome 1, § 41)" {
+  rectangle "OpenGitOps v1.0.0 coversionné\nCode + invites + MCP + OPA + EvalOps\nAttestation SLSA v1.2 et Sigstore" as GIT <<det>>
+  rectangle "Barrière d'admission (PC1–PC5)\net livraison Shadow/Canary Temporal" as CERT <<ok>>
+  rectangle "Boucle de réémission sur dérive\nSurveillance risque SPOF (Tome 1, § 41.6)" as REEM <<prob>>
 }
-package "Z3 : Asymétrie des 10 suites SaaS tierces (ch. 26)" {
+package "Z3 : Asymétrie des 10 suites SaaS tierces (Tome 3, ch. 26)" {
   rectangle "Suites SaaS tierces\nOuvertes sur fil (MCP/A2A)\nFermées sur plan de contrôle" as SAAS <<prob>>
-  rectangle "Noyau possédé souverain\nRegistre, politiques & FinOps\n(4 statuts, jamais plein droit)" as NOYAU <<ok>>
+  rectangle "Noyau possédé souverain\nRegistre, politiques et FinOps\n(4 statuts, jamais plein droit)" as NOYAU <<ok>>
 }
 IAP --> GIT : ① amorce gabarit IAP
-GIT --> CERT : ② preuve SLSA & E1–E2
+GIT --> CERT : ② preuve SLSA et E1–E2
 CERT --> REEM : ③ dérive détectée
 REEM .[#B45309].> IAP : corrige gabarit
 SAAS .[#B45309].> NOYAU : ④ encadrées par PEP
 NOYAU --> CERT : gouvernance unique
 legend bottom
-  **Bleu plateforme** : Golden Paths IAP, GitOps cognitif co-versionné et Worker Versioning Temporal
+  **Bleu plateforme** : Golden Paths IAP, GitOps cognitif coversionné et Worker Versioning Temporal
   **Vert certification** : barrière d'admission au maillage, SLSA/Sigstore et noyau possédé souverain
   **Ambre asymétrie** : risque SPOF de la fabrique et plan de contrôle fermé des 10 suites SaaS
 end legend

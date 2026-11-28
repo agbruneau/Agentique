@@ -7,10 +7,10 @@ flowchart TD
   end
   subgraph Z2["Z2 : Analyse systémique STAMP/STPA"]
     STPA["① Recensement STPA des actions<br/>de contrôle dangereuses"]:::det
-    BANC["② Épreuve sur bancs adversariaux<br/>AgentDojo, InjecAgent, AgentHarm"]:::det
+    BANC["② Épreuve sur bancs adversariaux<br/>AgentDojo, MultiAgentDojo (L+) ;<br/>InjecAgent, AgentHarm (hors L+)"]:::det
   end
   subgraph Z3["Z3 : Sortie normative déterministe"]
-    CONV["③–④ Conversion en verrous<br/>hors modèle OPA / Cedar"]:::ok
+    CONV["③–④ Conversion en verrous hors modèle<br/>OPA (G0) / Cedar (cible hors G0)"]:::ok
     DISJ["Disjoncteurs & retrait<br/>non dérogeable d'outils"]:::ok
   end
   PROB -.-> ADAPT

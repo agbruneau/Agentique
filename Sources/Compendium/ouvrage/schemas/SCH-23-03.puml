@@ -58,7 +58,7 @@ skinparam nodesep 22
 skinparam ranksep 26
 skinparam padding 7
 
-title Le volant de distillation DSPy → Multi-LoRA : petits modèles 10× plus sobres
+title Le volant de distillation DSPy → Multi-LoRA : petits modèles 10× plus sobres (objectif illustratif ADR-031 à valider)
 package "Z1 : Collecte qualifiée et sas Loi 25" {
   rectangle "Sagas réussies & arbitrages HOTL\nTraces validées en production" as COLL <<prob>>
   rectangle "Sas Loi 25 & canaris Carlini\nPurge irréversible RP + anti-mémorisation" as SAS <<det>>
@@ -67,21 +67,21 @@ package "Z2 : Compilation DSPy et affinage Multi-LoRA" {
   rectangle "Compilateur DSPy / MIPROv2\nSignatures typées optimisées" as DSPY <<det>>
   rectangle "Affinage SFT + DPO Multi-LoRA\nSLM 3B–8B si volume ≥ seuil V_min" as LORA <<prob>>
 }
-package "Z3 : Porte pass^5 ≥ 99 % et sentinelle ombre 2 %" {
-  rectangle "Banc scellé E2 : porte pass^5 ≥ 99 %\nÉcart ≤ 1 % vs enseignant (zéro canari)" as GATE <<ok>>
+package "Z3 : Porte parité relative pass^5 (F-15) et sentinelle ombre 2 %" {
+  rectangle "Banc scellé E2 : parité relative F-15\npass^5_SLM ≥ 0,99 × pass^5_enseignant\n(écart ≤ 1 % contre enseignant, zéro canari)" as GATE <<ok>>
   rectangle "Palier 1 du routeur frugal\nSLM promu + sentinelle ombre 2 % trafic" as PROD <<ok>>
-  rectangle "Rejet / repli modèle maître\nÉchec pass^5, canari ou dérive > 1,5 pt" as REJ <<danger>>
+  rectangle "Rejet / repli modèle maître\nÉchec pass^5, canari, entropie > seuil calibré\nou péremption 90–180 j" as REJ <<danger>>
 }
 COLL .[#B45309].> SAS : ① traces & corrections
 SAS --> DSPY : ② jeu assaini vérifié
 DSPY --> LORA : ③ volume ≥ V_min
 LORA .[#B45309].> GATE : ④ examen probatoire
-GATE --> PROD : pass^5 ≥ 99 % (écart ≤ 1 %)
+GATE --> PROD : pass^5_SLM ≥ 0,99 × pass^5_enseignant
 GATE --> REJ : échec porte / canari
-PROD --> REJ : ombre 2 % : dérive > 1,5 pt
+PROD --> REJ : ombre 2 % : entropie > seuil calibré\nou péremption 90–180 j
 legend bottom
   **Bleu collecte** : traces validées assainies Loi 25 et contrôlées par canaris Carlini
   **Ambre distillation** : compilation DSPy/MIPROv2 et adaptateurs SLM Multi-LoRA (volume ≥ V_min)
-  **Vert qualification** : porte E2 pass^5 ≥ 99 % (écart ≤ 1 %) et sentinelle ombre 2 % (alerte > 1,5 pt)
+  **Vert qualification** : porte E2 parité relative F-15 (pass^5_SLM ≥ 0,99 × pass^5_enseignant) et sentinelle ombre 2 % (entropie > seuil calibré / 90–180 j)
 end legend
 @enduml

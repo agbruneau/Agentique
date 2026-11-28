@@ -142,26 +142,77 @@ def _anchor_sort_key(anchor: dict, freeze_iso: str) -> tuple[int, str, int, str]
     return (2, f"2:{d}", 0, k)
 
 
+# Marqueur interne temporaire pour préserver la ponctuation anglaise des titres originaux en anglais
+_EN_TITLE_OPEN = "\x02"
+_EN_TITLE_CLOSE = "\x03"
+_FR_DIACRITIC_RE = re.compile(r"[éèêëàâäîïôöùûüçÉÈÊËÀÂÄÎÏÔÖÙÛÜÇœŒ«»]")
+_FR_LEAD_WORDS_RE = re.compile(
+    r"^(?:Règlement|Loi|Ligne|Décision|Rapport|Directive|Guide|Avis|Note|Plan|Système|Cadre|BSIF|OSFI|AMF|ACVM|Statistique)\b",
+    re.IGNORECASE,
+)
+_MONETARY_DOLLAR_RE = re.compile(
+    r"~?\d[\d ]*(?:,\d+)?(?:\s*(?:\([^)\n]+\)\s*)?(?:à|–|-|ou)\s*~?\d[\d ]*(?:,\d+)?(?:\s*\([^)\n]+\))?)*\s*[GMk]?\$(?:\s*(?:US|CA|CAD))?"
+)
+
+
+def _protect_en_title(raw_title: object) -> str:
+    """Enveloppe un titre intégralement anglais pour empêcher l'insertion d'espaces fr-CA avant ':' et '?'."""
+    t = str(raw_title or "").strip()
+    if not t:
+        return t
+    if _FR_DIACRITIC_RE.search(t) or _FR_LEAD_WORDS_RE.search(t):
+        return t
+    return f"{_EN_TITLE_OPEN}{t}{_EN_TITLE_CLOSE}"
+
+
+def _wrap_monetary_dollars_outside_code(text: str) -> str:
+    """Encadre les montants monétaires contenant `$` hors code inline en backticks pour respecter CA-06 sans `\\$`."""
+    parts = re.split(r"(`[^`\n]+`)", text)
+    out_parts: list[str] = []
+    for idx, p in enumerate(parts):
+        if idx % 2 == 1:
+            out_parts.append(p)
+        else:
+            p_clean = p.replace(r"\$", "$")
+            out_parts.append(_MONETARY_DOLLAR_RE.sub(lambda m: f"`{m.group(0).strip()}`", p_clean))
+    return "".join(out_parts)
+
+
 def _fix_fr_ca_punctuation_outside_code(seg: str) -> str:
-    """Normalise la ponctuation fr-CA hors code inline, URLs et séparateurs Markdown."""
-    s = seg.replace("<->", "↔")
-    s = re.sub(r"(?<![<=-])->(?![>=])", "→", s)
-    s = re.sub(r"(?<![<>=])<=(?!=)", "≤", s)
-    s = re.sub(r"(?<![<>=])>=(?!=)", "≥", s)
-    s = re.sub(r"\bOn-Behalf-Of\b", "`On-Behalf-Of`", s)
-    s = _LINE_RANGE_RE.sub(r"\1–\2", s)
-    s = re.sub(r" +([,.])", r"\1", s)
-    s = re.sub(r"[ \t]+\)", ")", s)
-    s = re.sub(r"(?<![\w.])\.\.(?!\.)", ".", s)
-    s = re.sub(r"(?<=[a-zàâäéèêëîïôöùûüç»\)])\.\.(?!\.)", ".", s)
-    s = re.sub(r"\bantipatrons\b", "anti-patrons", s)
-    s = re.sub(r"\bantipatron\b", "anti-patron", s)
-    s = re.sub(r"\b1er\b", "1ᵉʳ", s)
+    """Normalise la ponctuation fr-CA hors code inline, URLs, cibles Markdown, gloses anglaises et séparateurs."""
+    # Protéger les cibles Markdown `](...)`, les gloses italiques `(*...*)` et les titres anglais balisés
+    protected_re = re.compile(r"(\]\([^)\n]+\)|\(\*[^*\n]+\*\)|\x02[^\x03\n]+\x03)")
+    chunks = protected_re.split(seg)
+    processed: list[str] = []
+    for cidx, chunk in enumerate(chunks):
+        if cidx % 2 == 1:
+            processed.append(chunk)
+            continue
+        s = chunk.replace("<->", "↔").replace("↔︎", "↔")
+        s = re.sub(r"(?<![<=-])->(?![>=])", "→", s)
+        s = re.sub(r"(?<![<>=])<=(?!=)", "≤", s)
+        s = re.sub(r"(?<![<>=])>=(?!=)", "≥", s)
+        s = re.sub(r"\bOn-Behalf-Of\b", "`On-Behalf-Of`", s)
+        s = _LINE_RANGE_RE.sub(r"\1–\2", s)
+        s = re.sub(r" +([,.])", r"\1", s)
+        s = re.sub(r"[ \t]+\)", ")", s)
+        s = re.sub(r"(?<![\w./])\.\.(?![./])", ".", s)
+        s = re.sub(r"(?<=[a-zàâäéèêëîïôöùûüç»\)])\.\.(?![./])", ".", s)
+        s = re.sub(r"…\.", "…", s)
+        s = re.sub(r"\bantipatrons\b", "anti-patrons", s)
+        s = re.sub(r"\bantipatron\b", "anti-patron", s)
+        s = re.sub(r"\b1er\b", "1ᵉʳ", s)
+        processed.append(s)
+
+    joined = "".join(processed)
 
     def _fix_line(line: str) -> str:
         if re.match(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$", line):
             return line
-        tokens = re.split(r"(https?://\S+|mailto:\S+|&[A-Za-z0-9#]+;)", line)
+        tokens = re.split(
+            r"(https?://\S+|mailto:\S+|&[A-Za-z0-9#]+;|\]\([^)\n]+\)|\(\*[^*\n]+\*\)|\x02[^\x03\n]+\x03)",
+            line,
+        )
         out_toks: list[str] = []
         for idx, tok in enumerate(tokens):
             if idx % 2 == 1:
@@ -171,17 +222,31 @@ def _fix_fr_ca_punctuation_outside_code(seg: str) -> str:
             t = re.sub(r"([^\s:|\\/-]):(?=\s|$|\*\*)", r"\1 :", t)
             t = re.sub(r"\*\*([^\n*]+?)\*\*:", r"**\1** :", t)
             t = re.sub(r"([^\s!?])([!?])(?=\s|$|\))", r"\1 \2", t)
+            # Micro-typographie fr-CA (OQLF) : espaces insécables avant ponctuation double, %, guillemets
+            t = re.sub(r" +(:)(?=\s|$|\*\*)", "\u00a0:", t)
+            t = re.sub(r" +([;!?])(?=\s|$|\))", "\u202f\\1", t)
+            t = re.sub(r"(?<=\d) +%", "\u00a0%", t)
+            t = re.sub(r"« +", "«\u00a0", t)
+            t = re.sub(r" +»", "\u00a0»", t)
             out_toks.append(t)
         return "".join(out_toks)
 
-    return "\n".join(_fix_line(ln) for ln in s.split("\n"))
+    return "\n".join(_fix_line(ln) for ln in joined.split("\n"))
 
 
 def _sanitize_fr_ca(text: str) -> str:
-    """Assure la conformité fr-CA, CA-06 et l'absence de marqueurs bruts hors code/quadruple preuve."""
-    out = _SYSTEMS_OF_AGENCY_RE.sub(
-        lambda m: "Système d'agentivité" if m.group(0).lower().startswith("system ") else "Systèmes d'agentivité",
-        text,
+    """Assure la conformité fr-CA, CA-06 et l'absence de marqueurs bruts hors code/gloses anglaises."""
+    # Appliquer _SYSTEMS_OF_AGENCY_RE uniquement hors code inline, gloses italiques `(*...*)` et titres anglais balisés
+    soa_protect_re = re.compile(r"(`[^`\n]+`|\(\*[^*\n]+\*\)|\x02[^\x03\n]+\x03)")
+    soa_chunks = soa_protect_re.split(text)
+    out = "".join(
+        ch
+        if (i % 2 == 1)
+        else _SYSTEMS_OF_AGENCY_RE.sub(
+            lambda m: "Système d'agentivité" if m.group(0).lower().startswith("system ") else "Systèmes d'agentivité",
+            ch,
+        )
+        for i, ch in enumerate(soa_chunks)
     )
     out = out.replace("\u2019", "'").replace("\u2018", "'")
     out = out.replace("policies_opa/opa_runner.py", "policy_saga/opa_runner.py")
@@ -190,13 +255,15 @@ def _sanitize_fr_ca(text: str) -> str:
     out = out.replace("quatre compartiments mémoriels isolés", "quatre compartiments isolés")
     out = out.replace("exécutablement", "de façon exécutable")
     out = out.replace("reproductiblement", "de manière reproductible")
+    out = re.sub(r"\bstatut F\b", "Statut F", out)
     out = _RAW_MARKER_RE.sub("", out)
     out = _EN_PCT_RE.sub(r"\1,\2 %", out)
 
     parts = re.split(r"(`[^`\n]+`)", out)
     rebuilt = [p if (i % 2 == 1) else _fix_fr_ca_punctuation_outside_code(p) for i, p in enumerate(parts)]
-    cleaned = "".join(rebuilt)
+    cleaned = "".join(rebuilt).replace(_EN_TITLE_OPEN, "").replace(_EN_TITLE_CLOSE, "")
     cleaned = "\n".join(re.sub(r"[ \t]{2,}", " ", ln).rstrip() for ln in cleaned.split("\n"))
+    cleaned = _wrap_monetary_dollars_outside_code(cleaned)
     return _escape_dollars(cleaned)
 
 
@@ -375,11 +442,57 @@ def _collect_metrics(root: Path, manifest: dict) -> dict:
     }
 
 
+_CATEGORY_FR: dict[str, str] = {
+    "preprint": "prépublication",
+    "standard_spec": "spécification normative",
+    "standard_rfc": "norme RFC",
+    "legislation": "législation",
+    "regulatory_filing": "dépôt réglementaire",
+    "standard_draft": "brouillon normatif",
+    "standard_gov": "norme gouvernementale",
+    "official_report": "rapport officiel",
+    "journal_article": "article de revue",
+    "regulatory_guideline": "ligne directrice réglementaire",
+    "industry_report": "rapport sectoriel",
+    "conference_paper": "communication de conférence",
+    "official_statistics": "statistiques officielles",
+    "standard_reference": "référence normative",
+    "industry_standard": "norme industrielle",
+    "working_paper": "document de travail",
+    "report": "rapport",
+    "technical_spec": "spécification technique",
+    "third_party_aggregator": "agrégateur tiers",
+    "regulatory_notice": "avis réglementaire",
+    "book_chapter": "chapitre d'ouvrage",
+}
+
+_JSON_LABEL_FR: dict[str, str] = {
+    "sans_regret": "sans regret",
+    "reglementation": "réglementation",
+    "capacites": "capacités",
+    "marche": "marché",
+    "acces": "accès",
+    "modeles": "modèles",
+    "controle-identite-securite": "contrôle-identité-sécurité",
+    "controle-observabilite-finops": "contrôle-observabilité-finops",
+    "controle-gouvernance-registre": "contrôle-gouvernance-registre",
+    "RECOMMANDE": "RECOMMANDÉ",
+    "adaptation_vulgarisee": "adaptation vulgarisée",
+    "reemploi_direct": "réemploi direct",
+    "creation_originale": "création originale",
+}
+
+
+def _fr_label(raw: object) -> str:
+    s = str(raw or "").strip()
+    return _JSON_LABEL_FR.get(s, s)
+
+
 def _md_table(headers: list[str], aligns: list[str], body_rows: list[list[str]]) -> str:
-    """Formate un tableau Markdown compact (GFM/Pandoc/Typst valide) limitant les séparateurs isolés."""
-    head = "|" + "|".join(headers) + "|"
-    sep = "|" + "|".join(aligns) + "|"
-    rows = ["|" + "|".join(r) + "|" for r in body_rows]
+    """Formate un tableau Markdown aéré (GFM/Pandoc/Typst valide) aligné sur le corps du traité."""
+    head = "| " + " | ".join(headers) + " |"
+    sep = "| " + " | ".join(aligns) + " |"
+    rows = ["| " + " | ".join(r) + " |" for r in body_rows]
     return "\n".join([head, sep, *rows])
 
 
@@ -433,36 +546,54 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         )
     total_occ = sum(int(r[4]) for r in t_rows)
     ch_figs_cnt = sum(1 for f in manifest.get("figures", []) if str(f.get("unit", "")).startswith("ch"))
+    t1_t8_occ_a = sum(
+        int(cell.get("occurrence_count", 0))
+        for cell in mm.get("concordance_matrix", [])
+        if str(cell.get("tome_id", "")).startswith("T") and cell.get("granularity") == "domain"
+    )
+    r_occ_a = sum(
+        int(cell.get("occurrence_count", 0))
+        for cell in mm.get("concordance_matrix", [])
+        if cell.get("tome_id") == "R" and cell.get("granularity") == "domain"
+    )
+    occ_detail = (
+        f"{_fmt_int(total_occ)} au total, soit {_fmt_int(t1_t8_occ_a)} occurrences sur `T1`–`T8` présentées en Annexe B et {r_occ_a} occurrences sur `R` `Tomes/README.md`"
+        if t1_t8_occ_a and r_occ_a
+        else f"{_fmt_int(total_occ)} au total sur l'ensemble des sous-domaines"
+    )
     table_trace = (
-        _md_table(
+        "Le *Tableau A.1* dresse la correspondance complète entre les 36 chapitres, leurs sous-domaines MindMap, "
+        "leurs familles, leurs thèmes, leurs occurrences et leurs schémas.\n\n"
+        + _md_table(
             ["Ch.", "Domaine", "Sous-domaine (`node_id`)", "Fam./Thm.", "Occ.", "Tomes", "Schémas"],
             ["---", "---", "---", "---:", "---:", "---", "---"],
             t_rows,
         )
-        + "\n\n*Tableau A.1 — Table maîtresse de traçabilité des trente-six chapitres, sous-domaines `SUB_Dxx_yy`, "
-        f"soixante et onze familles, deux cent soixante thèmes et {ch_figs_cnt} schémas de chapitres.*\n\n"
-        f"Dans ce tableau, `R` désigne le fichier sommaire `Tomes/README.md` (rattaché aux chapitres `ch35` et `ch36`), "
-        f"et la colonne `Occ.` mesure le total des occurrences thématiques par sous-domaine dans le graphe MindMap "
-        f"({_fmt_int(total_occ)} au total, distinct du cumul des cellules par tome `D01`–`D12` × `T1`–`T8` présenté en Annexe B)."
+        + "\n\n*Tableau A.1 — Table maîtresse de traçabilité des 36 chapitres, sous-domaines `SUB_Dxx_yy`, "
+        f"71 familles, 260 thèmes et {ch_figs_cnt} schémas de chapitres.*\n\n"
+        f"Dans le Tableau A.1, `R` désigne le fichier sommaire `Tomes/README.md` (rattaché aux chapitres `ch35` et `ch36`), "
+        f"et la colonne `Occ.` mesure le total des occurrences thématiques par sous-domaine dans le graphe MindMap ({occ_detail})."
     )
 
     anc_summary = (
         f"La barrière `G2` totalise **{len(metrics['ancrage_files'])}/37 journaux d'ancrage Wyvern**, "
         f"passant de **{metrics['ancrage_init']}** assertions initialement validées à "
-        f"**{_fmt_int(metrics['ancrage_fin'])}** assertions `supportées` (`100,0 %` après rectifications)."
+        f"**{_fmt_int(metrics['ancrage_fin'])}** assertions étayées (`100,0 %` après rectifications)."
         if metrics["ancrage_files"]
-        else "Les trente-sept bases fermées encadrent la vérification atomique `G2` sur l'ensemble des chapitres."
+        else "Les 37 bases fermées encadrent la vérification atomique `G2` sur l'ensemble des chapitres."
     )
 
-    cat_parts = [f"`{k}` ({v})" for k, v in sorted(cat_counts.items(), key=lambda x: (-x[1], x[0]))]
+    cat_parts = [f"{_CATEGORY_FR.get(k, k)} ({v})" for k, v in sorted(cat_counts.items(), key=lambda x: (-x[1], x[0]))]
 
     # §3 — Synthèse complète des 12 domaines D01..D12 en prose continue (zéro éviction)
     total_dom_studies = sum(dom_sources.get(did, 0) for did in chapters_by_dom)
     dom_blocks = [
-        "## 3. Ventilation analytique des douze domaines (`D01`–`D12`) et de leurs soixante et onze familles",
+        "## 3. Ventilation analytique des 12 domaines (`D01`–`D12`) et de leurs 71 familles",
         (
-            f"Note méthodologique : les comptes d'études `L+` indexées par domaine totalisent **{total_dom_studies} rattachements** "
-            f"non disjoints, une même pièce parmi les **{len(sources)} sources uniques `L+`** pouvant alimenter plusieurs domaines."
+            f"Note méthodologique : les comptes d'études `L+` par domaine totalisent **{total_dom_studies} rattachements** "
+            f"non disjoints issus des axes thématiques (`research_axes` / `domains`) du manifeste "
+            f"`manifeste-sources-sha256.json` parmi les **{len(sources)} sources uniques `L+`** — ventilation distincte "
+            "du cumul des citations des bibliographies fermées par chapitre (`sources/ch01–ch36-sources.md`)."
         ),
     ]
     for did in sorted(chapters_by_dom.keys()):
@@ -482,21 +613,19 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         ]
         dom_blocks.append(
             f"### {did} — {dtitle}\n\n"
-            f"Le domaine `{did}` couvre les chapitres {ch_span} ({len(dchs)} chapitres, **{len(d_fams)} familles**, "
-            f"**{d_thms} thèmes**, **{d_figs} schémas**, **{d_src_cnt} études `L+`** indexées). "
+            f"Couvre {ch_span} ({len(dchs)} ch., **{len(d_fams)} fam.**, "
+            f"**{d_thms} thm.**, **{d_figs} schémas**, **{d_src_cnt} `L+`**). "
             + (f"{_end_period(dsumm)} " if dsumm else "")
-            + f"Ses familles affectées en propriété exclusive regroupent {', '.join(fam_labels)}."
+            + f"Familles : {', '.join(fam_labels)}."
         )
 
-    # §4 — Partition bijective complète des 36 chapitres en prose structurée par domaine (sans puces excessives)
+    # §4 — Partition bijective complète des 36 chapitres en prose structurée par domaine
     part_paras = [
-        "## 4. Partition bijective des trente-six chapitres et socle probatoire (`CA-21`, quadruple preuve `[N]/[M]/[É]/[S]`)",
+        "## 4. Partition bijective des 36 chapitres et socle probatoire (`CA-21`, quadruple preuve `N/M/É/S`)",
         (
-            "Chaque thème du graphe MindMap relève d'un unique chapitre propriétaire (`CA-21`), éliminant tout "
-            "chevauchement éditorial entre les douze domaines. La notation de quadruple preuve (`[N]/[M]/[É]/[S]`) "
-            "distingue le socle normatif (`[N]`), la mesure empirique (`[M]`), l'état de l'art évalué (`[É]`) et "
-            "la synthèse architecturale (`[S]`). Les paragraphes ci-dessous synthétisent la partition des trente-six "
-            "chapitres par domaine avant le dépliage intégral des deux cent soixante slugs canoniques en section 6."
+            "Chaque thème relève d'un unique chapitre propriétaire (`CA-21`). La quadruple preuve `N/M/É/S` "
+            "distingue socle normatif (`N`), mesure empirique (`M`), état de l'art (`É`) et synthèse architecturale (`S`). "
+            "Les couples `fam./thm.` renvoient au Tableau A.1."
         ),
     ]
     for did in sorted(chapters_by_dom.keys()):
@@ -504,32 +633,30 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         for ch in chapters_by_dom[did]:
             uid = ch["id"]
             sub_id = ch.get("subdomain_id", "")
-            fams = ", ".join(f"`{fid}`" for fid in ch.get("families", []))
+            nfam = len(ch.get("families", []))
             thms = len(ch.get("themes", []))
             anc_info = anc_by_unit.get(uid)
-            anc_note = f", ancrage `G2` {anc_info['init']}→{anc_info['final']}/{anc_info['final']}" if anc_info else ""
-            segs.append(f"`{uid}` (`{sub_id}`, familles {fams}, {thms} thèmes{anc_note})")
-        part_paras.append(f"**Domaine `{did}` :** " + " ; ".join(segs) + ".")
+            anc_note = f", `G2` {anc_info['init']}→{anc_info['final']}/{anc_info['final']}" if anc_info else ""
+            segs.append(f"`{uid}` (`{sub_id}`, {nfam}/{thms}{anc_note})")
+        part_paras.append(f"**Domaine `{did}` :** " + ", ".join(segs) + ".")
 
-    # §5 — Exclusions statut F et propriété terminologique (TOUJOURS présente)
+    # §5 — Exclusions Statut F et propriété terminologique (TOUJOURS présente)
     reason_counts = Counter(str(b.get("reason") or b.get("block_reason") or "contrôle d'accès") for b in blocked)
     terms_by_ch: dict[str, list[dict]] = defaultdict(list)
     for t in terms:
         terms_by_ch[str(t.get("chapitre_proprietaire", ""))].append(t)
     statut_f_sec = (
-        "## 5. Exclusions `statut F` (`AO-01`) et propriété terminologique\n\n"
+        "## 5. Exclusions `Statut F` (`AO-01`) et propriété terminologique\n\n"
         + (
-            f"Les **{len(blocked)} ressources exclues en `statut F`** se répartissent par motif documenté : "
+            f"Les **{len(blocked)} ressources exclues en `Statut F`** se répartissent par motif documenté : "
             + ", ".join(f"{r} ({c})" for r, c in reason_counts.most_common())
-            + ". Aucune ressource exclue n'entre dans l'inventaire probatoire `L+`, conformément à la règle stricte "
-            "de non-contournement des contrôles d'accès (`AO-01`) et de conservation d'empreinte sur sources primaires "
-            "ouvertes. Chaque exclusion est consignée avec son URL exacte et son motif dans la section 7 afin que tout "
-            "auditeur puisse vérifier l'absence de contournement et les sources primaires ouvertes de substitution. "
+            + ". Aucune ressource exclue n'entre dans l'inventaire probatoire `L+` (`AO-01`), et chaque URL "
+            "bloquée est consignée en section 7 avec son motif et ses sources ouvertes de substitution. "
             if blocked
-            else "Aucune ressource en `statut F` n'est consignée dans cette instance ; la politique `AO-01` demeure active sans contournement. "
+            else "Aucune ressource en `Statut F` n'est consignée dans cette instance ; la politique `AO-01` demeure active sans contournement. "
         )
         + f"Par ailleurs, les **{len(terms)} vedettes** du glossaire bilingue `fr-CA / en` (`registre/glossaire-termes.json`) "
-        f"sont réparties sans chevauchement sur **{len(terms_by_ch)} chapitres propriétaires** vérifiés sous `CA-07` "
+        f"sont réparties sans chevauchement sur **{len(terms_by_ch)} unités narratives propriétaires** vérifiées sous `CA-07` "
         "(inventaire complet en section 7)."
     )
 
@@ -538,13 +665,13 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         (
             f"Cette annexe consolidée est générée mécaniquement à la date de gel du {metrics['freeze_date']} (`CA-17`) "
             "à partir du manifeste du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise*, "
-            "du registre MindMap, du glossaire bilingue, du manifeste `SHA-256` des sources ouvertes `L+`, "
-            "du registre des exclusions `statut F` et des journaux d'ancrage `G2`."
+            "du registre MindMap, du glossaire bilingue (déplié en section 7 pour l'ensemble des sigles techniques et "
+            "réglementaires), du manifeste `SHA-256` des sources ouvertes `L+`, du registre `Statut F` et des journaux `G2`."
         ),
         (
             f"Le socle documentaire fermé recense **{len(sources)} sources primaires ouvertes `L+`** hachées `SHA-256` "
-            f"(`0,0 %` `METADATA_ONLY`), **{len(blocked)} exclusions `statut F`** (`AO-01`) et **{len(terms)} vedettes** "
-            f"assignées à un chapitre propriétaire unique. {anc_summary}"
+            f"(`0,0 %` `METADATA_ONLY`), **{len(blocked)} exclusions `Statut F`** (`AO-01`) et **{len(terms)} vedettes** "
+            f"assignées à une unité propriétaire unique. {anc_summary}"
         ),
         (
             "## 1. Ventilation du corpus primaire ouvert `L+` par catégorie documentaire\n\n"
@@ -598,29 +725,29 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     bib_lines.extend(
         [
             "",
-            f"## 7. Registre intégral des {len(sources)} sources `L+`, {len(blocked)} exclusions `statut F` et {len(anc_details)} journaux `G2`",
+            f"## 7. Registre intégral des {len(sources)} sources `L+`, {len(blocked)} exclusions `Statut F` et {len(anc_details)} journaux `G2`",
             "",
         ]
     )
     for src in sorted(sources, key=lambda s: str(s.get("source_id", ""))):
         bib_lines.append(
-            f"- **`{src.get('source_id')}`** — {src.get('title')} ({src.get('publication_date', '')}, `SHA-256` `{str(src.get('sha256', ''))[:12]}`)."
+            f"- **`{src.get('source_id')}`** — {_protect_en_title(src.get('title'))} ({src.get('publication_date', '')}, `SHA-256` `{str(src.get('sha256', ''))[:12]}`)."
         )
     if blocked:
-        bib_lines.extend(["", "### Ressources exclues en `statut F` (`AO-01`)", ""])
+        bib_lines.extend(["", "### Ressources exclues en `Statut F` (`AO-01`)", ""])
         for b in blocked:
             bib_lines.append(
-                f"- `statut F` : `{b.get('url', '')}` ({b.get('reason') or b.get('block_reason') or 'bloqué'})."
+                f"- `Statut F` : `{b.get('url', '')}` ({b.get('reason') or b.get('block_reason') or 'bloqué'})."
             )
     if terms_by_ch:
-        bib_lines.extend(["", f"### Propriété terminologique : {len(terms)} vedettes sur {len(terms_by_ch)} chapitres (`CA-07`)", ""])
+        bib_lines.extend(["", f"### Propriété terminologique : {len(terms)} vedettes sur {len(terms_by_ch)} unités narratives (`CA-07`)", ""])
         for owner_ch in sorted(terms_by_ch.keys()):
             t_labels = ", ".join(f"« {t.get('fr', '')} » (*{t.get('en', '')}*)" for t in terms_by_ch[owner_ch])
             bib_lines.append(f"- **`{owner_ch}`** : {t_labels}.")
     if anc_details:
         bib_lines.extend(["", "### Bilan des journaux d'ancrage `G2` par unité", ""])
         for d in anc_details:
-            bib_lines.append(f"- **`{d['unit']}`** : {d['init']} initial → {d['final']} final (`100,0 %` supporté).")
+            bib_lines.append(f"- **`{d['unit']}`** : {d['init']} initial → {d['final']} final (`100,0 %` étayé).")
     bib_lines.append("<!-- BIBLIOGRAPHIE_BRUTE_FIN -->")
     return f"{prose.rstrip()}\n\n{_sanitize_fr_ca(chr(10).join(bib_lines))}\n"
 
@@ -683,8 +810,10 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         pct = f"{(cnt / total_rel) * 100.0:.1f} %".replace(".", ",")
         t_rows.append([f"`{tname}`", str(cnt), pct, rule])
     type_table = (
-        _md_table(["Type d'interrelation", "Effectif", "Part", "Règle sémantique"], ["---", "---:", "---:", "---"], t_rows)
-        + "\n\n*Tableau B.1 — Distribution et sémantique des huit types canoniques d'interrelations sur les six cent seize liaisons du graphe.*"
+        "Le *Tableau B.1* présente la distribution et la règle sémantique des huit types canoniques d'interrelations "
+        "qui structurent les 616 liaisons du graphe.\n\n"
+        + _md_table(["Type d'interrelation", "Effectif", "Part", "Règle sémantique"], ["---", "---:", "---:", "---"], t_rows)
+        + "\n\n*Tableau B.1 — Distribution et sémantique des huit types canoniques d'interrelations sur les 616 liaisons du graphe.*"
     )
 
     top_hubs = mm.get("top_hubs") or [
@@ -720,7 +849,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     r_occ = 0
     for cell in mm.get("concordance_matrix", []):
         tid = str(cell.get("tome_id", ""))
-        if tid.startswith("T"):
+        if tid.startswith("T") and cell.get("granularity") == "domain":
             tome_occ[tid] += int(cell.get("occurrence_count", 0))
             tome_nodes[tid] += int(cell.get("node_count", 0))
         elif tid == "R" and cell.get("granularity") == "domain":
@@ -733,7 +862,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     )
     r_note = (
         f" (totalisant **{_fmt_int(total_t_occ)} occurrences** sur `T1`–`T8`, plus `{r_occ}` occurrences sur `R` `Tomes/README.md`, "
-        "dont les comptes bruts par tome se distinguent des `1 931` occurrences agrégées par sous-domaine au Tableau A.1)"
+        f"soit exactement les `{_fmt_int(total_t_occ + r_occ)}` occurrences agrégées par sous-domaine au Tableau A.1)"
         if tome_occ and r_occ
         else ""
     )
@@ -741,7 +870,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     cutoff_pair = sorted_pairs[14][1] if len(sorted_pairs) >= 15 else (sorted_pairs[-1][1] if sorted_pairs else 0)
     top_pairs = [p for p in sorted_pairs if p[1] >= cutoff_pair]
     pair_segs = [
-        f"`{sd}`→`{td}` ({_plural(cnt, 'liaison')}, {dom_meta_by_id.get(sd, {}).get('title', sd)} vers {dom_meta_by_id.get(td, {}).get('title', td)})"
+        f"`{sd}`→`{td}` ({_plural(cnt, 'liaison')})"
         for (sd, td), cnt in top_pairs
     ]
     fig_num_by_id_b = {f["id"]: idx for idx, f in enumerate(manifest.get("figures", []), start=1)}
@@ -759,8 +888,8 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     corridors_sec = (
         "## 3. Corridors inter-domaines dominants et densité sur les huit tomes (`T1`–`T8`)\n\n"
         f"L'empreinte transversale sur les huit tomes antérieurs totalise {tome_summary}{r_note}. "
-        f"Les {len(top_pairs)} corridors inter-domaines les plus denses (seuil ≥ {cutoff_pair} liaisons, ex-æquo inclus) "
-        "relient les couples suivants : "
+        f"Les {len(top_pairs)} corridors inter-domaines les plus denses (seuil ≥ {cutoff_pair} liaisons, *ex æquo* inclus ; "
+        "intitulés complets des domaines en Annexe A, § 3) relient : "
         + " ; ".join(pair_segs)
         + f". La Figure {ab_num} visualise cette matrice `12×12` croisée aux huit types d'interrelations et aux quinze nœuds carrefours dominants.\n\n"
         + ab_fig_block
@@ -821,7 +950,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             for r in subset[:5]
         )
         causal_paras.append(
-            f"**{tlabel} (`{tid}`, {len(subset)} arêtes) :** domaines moteurs (ex-æquo inclus) {top_doms}. "
+            f"**{tlabel} (`{tid}`, {len(subset)} arêtes) :** domaines moteurs (*ex æquo* inclus) {top_doms}. "
             f"Liaisons représentatives : {sample_edges}."
         )
 
@@ -846,7 +975,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             f"Cette annexe compile mécaniquement la topologie complète des "
             f"**{len(relations)} interrelations typées** d'interopérabilité, d'automatisation et de gouvernance reliant "
             f"les **{len(mm.get('themes', []))} thèmes** du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise* "
-            f"répartis sur douze domaines (`D01`–`D12`). Le degré moyen s'établit à "
+            f"répartis sur douze domaines (`D01`–`D12` ; les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7). Le degré moyen s'établit à "
             f"**{f'{avg_deg:.2f}'.replace('.', ',')}** arêtes par thème ; **{inter_dom} liaisons "
             f"({f'{inter_pct:.1f}'.replace('.', ',')} %)** franchissent une frontière de domaine tandis que "
             f"**{intra_dom} liaisons ({f'{intra_pct:.1f}'.replace('.', ',')} %)** consolident la cohérence interne d'un même domaine."
@@ -870,6 +999,12 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         + " ; ".join(
             f"rang {idx} `{slug}` (`{thm_by_slug.get(slug, {}).get('domain_id', 'D00')}`, degré {dval}, {out_deg.get(slug, 0)} sortantes et {in_deg.get(slug, 0)} entrantes)"
             for idx, (slug, dval) in enumerate(deg.most_common(50)[25:], start=26)
+        )
+        + ".",
+        "Les nœuds relais de troisième rang (rangs 51 à 80) prolongent la continuité relationnelle entre domaines : "
+        + ", ".join(
+            f"rang {idx} `{slug}` (`{thm_by_slug.get(slug, {}).get('domain_id', 'D00')}`, degré {dval})"
+            for idx, (slug, dval) in enumerate(deg.most_common(80)[50:], start=51)
         )
         + ".",
     ]
@@ -945,7 +1080,9 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         sec_lbl = _format_compendium_section(c.get("liminaire_section", "0.2"))
         c_rows.append([f"`{c.get('discordance_id')}`", _clean_tome_refs(c.get("topic")), choice, sec_lbl])
     conc_table = (
-        _md_table(["ID", "Sujet", "Décision canonique du traité", "Emplacement Compendium"], ["---", "---", "---", "---"], c_rows)
+        "Le *Tableau C.1* synthétise les cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) et leurs emplacements "
+        "normatifs dans le traité.\n\n"
+        + _md_table(["ID", "Sujet", "Décision canonique du traité", "Emplacement Compendium"], ["---", "---", "---", "---"], c_rows)
         + "\n\n*Tableau C.1 — Synthèse des cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) appliquées aux systèmes d'entreprise dans le présent traité unifié.*"
     )
 
@@ -1034,11 +1171,27 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             bucket = "Trajectoire adaptative DAPP (J1–J3, P1–P3)"
         future_by_horizon[bucket].append(a)
 
+    _STOP_TAIL = {
+        "à", "au", "aux", "de", "du", "des", "d", "la", "le", "les", "l", "en", "pour", "par",
+        "sur", "dans", "avec", "sans", "et", "ou", "vers", "entre", "sous", "un", "une", "qui",
+        "que", "dont", "son", "sa", "ses", "leur", "leurs", "ce", "cet", "cette", "ces",
+    }
+
     def _short_label(raw: object, max_words: int = 18) -> str:
-        words = str(raw or "").strip().split()
+        s = str(raw or "").strip()
+        # Si le libellé comporte une parenthèse explicative longue, retenir la tête de phrase si déjà informative
+        head_only = re.sub(r"\s*\([^)]*\)", "", s).strip()
+        words = (head_only if len(head_only.split()) >= 6 else s).split()
         if len(words) <= max_words:
-            return " ".join(words).rstrip(".")
-        cut = " ".join(words[:max_words]).rstrip(".,;:")
+            return " ".join(words).rstrip(".,;:")
+        kept = words[:max_words]
+        while len(kept) > 4:
+            last = kept[-1].rstrip(".,;:—–-").lower()
+            if last in _STOP_TAIL or last.endswith(("'", "’")) or kept[-1].endswith(("(", "—", "–", "-")):
+                kept.pop()
+            else:
+                break
+        cut = " ".join(kept).rstrip(".,;:—–- ")
         while cut.count("(") > cut.count(")"):
             pos = cut.rfind("(")
             if pos > 20:
@@ -1048,47 +1201,53 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         return cut + "…"
 
     pre_prose = (
-        " ; ".join(
-            f"`{a.get('date')}` **`{a.get('key')}`** ({_normalize_jurisdiction(a.get('jurisdiction', ''))}) — {_short_label(a.get('label', ''), 11)}"
+        " ".join(
+            f"`{a.get('date')}` **`{a.get('key')}`** ({_normalize_jurisdiction(a.get('jurisdiction', ''))}) — {_end_period(_short_label(a.get('label', ''), 14))}"
             for a in past_or_freeze
         )
-        + "."
         if past_or_freeze
         else "Aucun jalon antérieur au gel indexé dans cette instance."
     )
-    fut_prose = (
-        " ".join(
+    fut_segs = []
+    for hor, items in sorted(future_by_horizon.items()):
+        rem = len(items) - 8
+        rem_txt = (
+            " et 1 autre jalon détaillé en section 7."
+            if rem == 1
+            else (f" et {rem} autres jalons détaillés en section 7." if rem > 1 else ".")
+        )
+        fut_segs.append(
             f"**Horizon {hor}** ({_plural(len(items), 'jalon')}) : "
             + ", ".join(f"`{x.get('key')}` ({x.get('date')})" for x in items[:8])
-            + (f" et {len(items) - 8} autres jalons détaillés en section 7." if len(items) > 8 else ".")
-            for hor, items in sorted(future_by_horizon.items())
+            + rem_txt
         )
-        if future_by_horizon
-        else "Aucune échéance future indexée dans cette instance."
-    )
+    fut_prose = " ".join(fut_segs) if fut_segs else "Aucune échéance future indexée dans cette instance."
     fig_num_by_id_c = {f["id"]: idx for idx, f in enumerate(manifest.get("figures", []), start=1)}
     ac_num = fig_num_by_id_c.get("SCH-AC-01", "AC-01")
+    dapp_anchors = [a for a in future_anchors if str(a.get("key", "")).startswith("DAPP-")]
+    dated_future_anchors = [a for a in future_anchors if not str(a.get("key", "")).startswith("DAPP-")]
     ac_fig_block = _format_annex_figure(
         manifest,
         "SCH-AC-01",
         (
-            f"Frise comparée des {len(anchors)} jalons (`2018–2035`) répartis en cinq couloirs juridictionnels, "
+            f"Frise comparée des {len(anchors)} entrées de jalons (`2018–2035`) réparties en cinq couloirs juridictionnels, "
             f"avec ligne de gel au {metrics['freeze_date']} séparant les {len(past_or_freeze)} jalons acquis des "
-            f"{len(future_anchors)} échéances futures (`ancres-chronologiques.json`)."
+            f"{len(dated_future_anchors)} échéances datées post-gel et {len(dapp_anchors)} jalons relatifs `DAPP` (`ancres-chronologiques.json`)."
         ),
         "Frise chronologique des 77 jalons 2018–2035 en cinq couloirs juridictionnels",
     )
     sec5 = (
         f"## 5. Calendrier vérifié (`2018–2035`) : acquis au gel ({len(past_or_freeze)}) contre échéances futures ({len(future_anchors)})\n\n"
         f"Tout jalon daté de manière ISO antérieure ou égale au {metrics['freeze_date']} est traité comme fait établi "
-        "sur source primaire ouverte `L+`, tandis que chaque échéance postérieure au gel (`2027–2035`) ou horizon "
-        "relatif `DAPP` demeure formulé au conditionnel ou comme obligation attendue. "
+        "sur source primaire ouverte `L+`, tandis que chaque échéance postérieure au gel (`décembre 2026–2035`, "
+        f"soit {len(dated_future_anchors)} échéances datées) ou jalon relatif de trajectoire `DAPP` ({len(dapp_anchors)} jalons "
+        "sans date calendaire absolue) demeure formulé au conditionnel ou comme obligation attendue. "
         "Ventilation par juridiction normalisée : "
         + ", ".join(f"{j} ({cnt})" for j, cnt in jur_counts.most_common())
         + ".\n\n"
         f"### Jalons établis jusqu'au gel du {metrics['freeze_date']} ({len(past_or_freeze)} jalons)\n\n"
         f"{pre_prose}\n\n"
-        f"### Synthèse des échéances post-gel et trajectoire `DAPP` ({len(future_anchors)} jalons, dépliés en section 7)\n\n"
+        f"### Synthèse des échéances post-gel ({len(dated_future_anchors)}) et trajectoire `DAPP` ({len(dapp_anchors)} jalons relatifs, dépliés en section 7)\n\n"
         f"{fut_prose}\n\n"
         f"La Figure {ac_num} réunit ces cinq couloirs juridictionnels de part et d'autre de la date de gel.\n\n"
         + ac_fig_block
@@ -1099,11 +1258,10 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     conc_rels = [r for r in mm.get("relations", []) if r.get("type") == "concordance_inter_tomes"]
     facts_by_ch = Counter(str(f.get("owner_chapter", "")) for f in facts)
     fact_summary = (
-        " ; ".join(
-            f"`{f.get('id')}` (`{f.get('owner_chapter')}`, `{f.get('source_l_plus_id')}`) : **{str(f.get('value', '')).rstrip('.')}**"
+        " ".join(
+            f"`{f.get('id')}` (`{f.get('owner_chapter')}`, `{f.get('source_l_plus_id')}`) : **{_short_label(f.get('value', ''), 16)}**."
             for f in facts
         )
-        + "."
         if facts
         else "Les grandeurs empiriques sont consolidées par chapitre propriétaire."
     )
@@ -1126,14 +1284,14 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
                     key=lambda x: (1 if x.get("tome_id") == "R" else 0, str(x.get("tome_id", ""))),
                 )
                 parts_txt = ", ".join(
-                    f"`{c['tome_id']}` ({c.get('node_count', 0)} nœuds, {c.get('occurrence_count', 0)} occ.)"
+                    f"`{c['tome_id']}` ({_plural(int(c.get('node_count', 0)), 'nœud')}, {c.get('occurrence_count', 0)} occ.)"
                     for c in cells
                 )
                 tot_dom_occ = sum(int(c.get("occurrence_count", 0)) for c in cells)
                 has_r = any(c.get("tome_id") == "R" for c in cells)
                 tot_suffix = f" (total {tot_dom_occ} occ., incluant `R` `Tomes/README.md`)" if has_r else ""
-                dom_bits.append(f"le domaine `{did}` s'ancre sur {parts_txt}{tot_suffix}")
-            cm_prose = "\n\n### Ventilation inter-tomes par domaine (`D01`–`D12` × `T1`–`T8` et `R`)\n\n" + " ; ".join(dom_bits) + "."
+                dom_bits.append(f"Le domaine `{did}` s'ancre sur {parts_txt}{tot_suffix}.")
+            cm_prose = "\n\n### Ventilation inter-tomes par domaine (`D01`–`D12` × `T1`–`T8` et `R`)\n\n" + " ".join(dom_bits)
 
     sec6 = (
         f"## 6. Grandeurs empiriques ancrées ({len(facts)}), projections temporelles ({len(proj_rels)}) et matrice inter-tomes\n\n"
@@ -1144,14 +1302,18 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         f"assurent la traçabilité continue entre les huit tomes antérieurs et les chapitres du Compendium (section 10).{cm_prose}"
     )
 
+    ancres_meta = _load_json(root / "registre" / "ancres-chronologiques.json", {})
+    distinct_jalons = ancres_meta.get("total_jalons_distincts", len(anchors)) if isinstance(ancres_meta, dict) else len(anchors)
     required = [
         f"# {unit_meta['title']}",
         (
             f"Cette annexe consolide mécaniquement la soudure architecturale et terminologique entre les huit tomes "
-            f"historiques du Corpus et le traité unifié *Interopérabilité et automatisation agentique des systèmes d'entreprise* : "
+            f"historiques du Corpus et le traité unifié *Interopérabilité et automatisation agentique des systèmes d'entreprise* "
+            f"(les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7) : "
             f"fermeture `DIV-02` (`52 CAP + 24 PEX → 305 EXIG-*`), **{len(concs)} réconciliations `DISC-01`–`DISC-05`**, "
-            f"**{len(facts)} grandeurs empiriques ancrées** et calendrier des **{len(anchors)} jalons vérifiés** "
-            f"({len(past_or_freeze)} acquis au gel du {metrics['freeze_date']} et {len(future_anchors)} échéances post-gel ou paliers `DAPP`)."
+            f"**{len(facts)} grandeurs empiriques ancrées** et calendrier des **{len(anchors)} entrées de jalons vérifiés** "
+            f"(**{distinct_jalons} jalons calendaires distincts** : {len(past_or_freeze)} acquis au gel du {metrics['freeze_date']}, "
+            f"{len(dated_future_anchors)} échéances datées post-gel et {len(dapp_anchors)} jalons relatifs de trajectoire `DAPP`)."
         ),
         div02_sec,
         "## 2. Table synoptique des cinq discordances inter-tomes (`DISC-01` à `DISC-05`)\n\n" + conc_table,
@@ -1209,9 +1371,14 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
 
     extra.extend(["", f"## 8. Inventaire intégral des {len(facts)} grandeurs empiriques ancrées", ""])
     for f in facts:
+        note_src102 = (
+            " *(Réserve AO-01 sur `SRC-102` : texte intégral archivé et haché `SHA-256` antérieurement au filtrage `HTTP 403` observé le 25 novembre 2026 ; utilisé uniquement comme fourchette de dispersion hors preuve décisionnelle.)*"
+            if f.get("id") == "FACT-MARKET-ENVELOPE-2027-2030"
+            else ""
+        )
         extra.append(
             f"- **`{f.get('id')}`** (`{f.get('owner_chapter')}`, `{f.get('source_l_plus_id')}`) : "
-            f"{str(f.get('value', '')).rstrip('.')} — {_end_period(f.get('metric', ''))}"
+            f"{str(f.get('value', '')).rstrip('.')} — {_end_period(f.get('metric', ''))}{note_src102}"
         )
 
     if dec or mat_t5 or aut_t5:
@@ -1247,16 +1414,24 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     mm = metrics["mindmap"]
 
     cov_str = f"{opa.get('coverage_pct', 0.0):.1f}".replace(".", ",")
+    lock_status_txt = "empreintes épinglées vérifiées" if lock.get("all_hashes_pinned") else "empreintes épinglées en attente"
+    sch_cnt = int(sch_val.get("schemas_checked", 0))
+    sch_detail = (
+        f"`13` schémas JSON Schema Draft 2020-12 et `{sch_cnt - 13}` contrôles de registres (`{sch_cnt}` validations), {lock_status_txt}"
+        if sch_cnt >= 13
+        else f"`{sch_cnt}` validations de schémas, {lock_status_txt}"
+    )
     g0_table = (
-        _md_table(
+        "Le *Tableau D.1* consigne le bilan exécutable des six contrôles automatisés de la barrière logicielle `G0`.\n\n"
+        + _md_table(
             ["Contrôle G0", "Mesure vérifiée", "Statut"],
             ["---", "---", "---"],
             [
                 ["Verdict `execute_g0.py`", f"Code `{g0.get('exit_code', 'n.d.')}` (`{g0.get('overall_status', 'En attente')}`)", "Conforme" if g0.get("exit_code") == 0 else "En attente"],
-                ["Suite `pytest`", f"`{pyt.get('passed', 0)}` passés, `{pyt.get('failed', 0)}` échecs, `{pyt.get('skipped', 0)}` ignorés", "Conforme" if pyt.get("failed", 1) == 0 and pyt.get("passed", 0) > 0 else "En attente"],
-                ["Politiques `OPA/Rego` (`policy_saga/opa_runner.py`)", f"Couverture `{cov_str}\u00a0%`, `{opa.get('tests_passed', 0)}` tests", "Conforme" if opa.get("coverage_pct") == 100.0 else "En attente"],
+                ["Suite `pytest`", f"`{pyt.get('passed', 0)}` réussis, `{pyt.get('failed', 0)}` échecs, `{pyt.get('skipped', 0)}` ignorés", "Conforme" if pyt.get("failed", 1) == 0 and pyt.get("passed", 0) > 0 else "En attente"],
+                ["Politiques `OPA/Rego` (`policy_saga/opa_runner.py`)", f"Couverture `{cov_str} %`, `{opa.get('tests_passed', 0)}` tests", "Conforme" if opa.get("coverage_pct") == 100.0 else "En attente"],
                 ["Audit `SPDX MIT`", f"`{spdx.get('checked_files', 0)}` fichiers, `{spdx.get('checked_packages', 0)}` paquets vérifiés (`17` épinglés dans `requirements.lock`)", "Conforme" if spdx.get("passed") else "En attente"],
-                ["Schémas JSON et Lockfile", f"`{sch_val.get('schemas_checked', 0)}` schémas, empreintes épinglées `{bool(lock.get('all_hashes_pinned'))}`", "Conforme" if sch_val.get("passed") and lock.get("passed") else "En attente"],
+                ["Schémas JSON et fichier de verrouillage", sch_detail, "Conforme" if sch_val.get("passed") and lock.get("passed") else "En attente"],
                 ["Quatre vecteurs tiers", f"`{len(vecs)}` suites, `{len(synced_rep)}` extraits `CA-G0-SYNC`", "Conforme" if vecs else "En attente"],
             ],
         )
@@ -1282,7 +1457,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         eid = item.get("id", "")
         rep = synced_rep.get(eid, {})
         sha = str(rep.get("sha256", ""))[:12] or "vérifié"
-        lines_rng = rep.get("lines", "complet" if item.get("is_full_file") else "n.d.")
+        lines_rng = str(rep.get("lines", "complet" if item.get("is_full_file") else "n.d.")).replace("-", "–")
         sync_segs.append(f"`{eid}` (`{item.get('unit')}`, `{item.get('source_path')}`, lignes `{lines_rng}`, `SHA-256` `{sha}`)")
     sec3 = (
         f"## 3. Inventaire des {len(synced_cat)} extraits scellés `CA-G0-SYNC` (`CA-20`)\n\n"
@@ -1332,7 +1507,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     )
     sbb_prose = (
         "Cinq blocs logiciels (`SBB`) matérialisent les emplacements critiques : "
-        + " ; ".join(f"`{s.get('sbb_id')}` (`{s.get('plan')}`, slot `{s.get('slot')}`, module `{s.get('module_t8')}`)" for s in sbbs)
+        + " ; ".join(f"`{s.get('sbb_id')}` (`{s.get('plan')}`, emplacement `{s.get('slot')}`, module `{s.get('module_t8')}`)" for s in sbbs)
         + "."
         if sbbs
         else "Cinq emplacements `SBB` vérifiés (`SBB-SECRETS-VAULT`, `SBB-SIGNED-HUMAN-APPROVAL`, `SBB-GUARDRAILS-ENGINE`, `SBB-IMMUTABLE-AUDIT-LEDGER`, `SBB-FINOPS-BUDGET-QUOTA`)."
@@ -1376,8 +1551,9 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             f"et par palier ({', '.join(f'`{k}` : {v}' for k, v in sorted(cap_pal.items()))}) : le tronc multisectoriel "
             "invariant de quarante-deux capacités possédées encadre tout système d'entreprise (`ERP`, `CRM`, `SIRH`, "
             "`ITSM`, `SCM`, portes bloquantes `R-01` sur l'inviolabilité des systèmes d'enregistrement et `F-14` sur le "
-            "sas `IT/OT`), tandis que dix capacités conditionnelles (`CAP-026` à `CAP-028`, fédération `B2B`, post-quantique "
-            "avancé) s'activent par profil d'exposition. "
+            "confinement du SRE autonome), tandis que dix capacités conditionnelles (`CAP-004`, `CAP-006`, `CAP-013`, "
+            "`CAP-014`, `CAP-025`, `CAP-027`, `CAP-028`, `CAP-033`, `CAP-034` et `CAP-041` : fédération `B2B`, "
+            "post-quantique avancé et profils exposés ; `CAP-026` et `CAP-040` demeurant invariantes) s'activent par profil d'exposition. "
             f"À l'étage de haute régulation prudentielle, les **{len(pex24)} propositions d'exigence `PEX`** ({pex_span}, "
             "numérotées par dizaines de profil : `001–005`, `011–015`, `021–025`, `031–035`, `041–044`) et les douze "
             "`EXIG-AMF` constituent l'étalon sectoriel couvrant les cinq profils réglementés ("
@@ -1500,8 +1676,10 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         f"# {unit_meta['title']}",
         (
             f"Cette annexe publie le bilan exécutable des barrières `G0`–`G5` appliquées à l'homologation des systèmes "
-            f"d'entreprise, la matrice unifiée de traçabilité (**{len(mappings)} liaisons exécutables `G0`** reliant "
-            f"`305 EXIG-*` — dont un tronc multisectoriel universel de `291` exigences incluant `87` exigences "
+            f"d'entreprise (les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7), "
+            f"la matrice unifiée de traçabilité (**{len(mappings)} liaisons exécutables `G0`** reliant "
+            f"`305 EXIG-*` — dont un tronc multisectoriel universel de `291` exigences [`287` du socle `v1.1` + `4` ajouts "
+            f"transversaux `v1.2`, avec réserve sectorielle sur `EXIG-CON-27` ACVM], incluant `87` exigences "
             f"d'interopérabilité et `84` exigences d'encadrement d'automatisation — `52 CAP`, `24 PEX`, "
             "`PRR-75` dont `24` bloquantes, `C01–C40` et `5 SBB`), les extraits scellés `CA-G0-SYNC`, le catalogue des "
             f"**{len(specs)} spécifications ouvertes `L+`** et la clause `non-avis` (`AO-05`)."
@@ -1510,7 +1688,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             f"## 1. Bilan exécutable de la barrière logicielle `G0`\n\n{g0_table}\n\n"
             f"Répartition `pytest` par module : {mod_summary}. "
             "Note de concordance `requirements.lock` et `SPDX` : le fichier verrouillé `requirements.lock` épingle "
-            "dix-sept paquets tiers avec empreintes `SHA-256` (vérifiés en Chapitre 35), tandis que le contrôle "
+            "dix-sept paquets tiers avec empreintes `SHA-256` (vérifiés au Chapitre 35), tandis que le contrôle "
             f"`SPDX MIT` couvre `{spdx.get('checked_packages', 18)}` paquets incluant le métapaquet de la trousse exécutable. "
             f"{vec_prose}"
         ),
@@ -1531,19 +1709,27 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         sec8,
     ]
 
-    # Expansions analytiques en prose fluide (opérations du graphe par type et domaine)
+    # Expansions analytiques en prose fluide : un paragraphe complet par catégorie (D01–D12 sans troncature à D08)
     thm_by_slug = {t["canonical_slug"]: t for t in mm.get("themes", []) if "canonical_slug" in t}
-    by_type_dom: dict[str, list[dict]] = defaultdict(list)
+    by_type_dom: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for r in op_rels:
         sd = thm_by_slug.get(r.get("source_slug", ""), {}).get("domain_id", "D00")
-        by_type_dom[f"{r.get('type')}:{sd}"].append(r)
+        by_type_dom[str(r.get("type", ""))][sd].append(r)
 
     expansions: list[str] = []
-    for key, items in sorted(by_type_dom.items()):
-        rtype, did = key.split(":", 1)
-        ex_list = ", ".join(f"`{r.get('relation_id')}` (`{r.get('source_slug')}` vers `{r.get('target_slug')}`)" for r in items[:6])
+    for rtype in ("attenuation_risque", "encadrement_normatif", "operationnalisation"):
+        dom_map = by_type_dom.get(rtype, {})
+        if not dom_map:
+            continue
+        dom_bits = []
+        for did in sorted(dom_map.keys()):
+            items = dom_map[did]
+            ex_list = ", ".join(f"`{r.get('relation_id')}`" for r in items[:4])
+            dom_bits.append(f"`{did}` ({_plural(len(items), 'liaison')} : {ex_list})")
         expansions.append(
-            f"Sur l'axe `{did}`, la catégorie `{rtype}` rassemble {_plural(len(items), 'liaison')}, notamment {ex_list}."
+            f"Sur l'ensemble des axes `D01`–`D12`, la catégorie `{rtype}` se répartit ainsi : "
+            + " ; ".join(dom_bits)
+            + "."
         )
     for r in op_rels:
         sd = thm_by_slug.get(r.get("source_slug", ""), {}).get("domain_id", "D00")
@@ -1568,7 +1754,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         for c in cap52:
             ex_list = ", ".join(f"`{x}`" for x in c.get("exigences_cad26", [])) or "complémentaire"
             extra.append(
-                f"- **`{c.get('cap_id')}`** (`{c.get('statut')}`, `{c.get('palier')}`, `{c.get('emplacement')}`) — "
+                f"- **`{c.get('cap_id')}`** ({_fr_label(c.get('statut'))}, `{c.get('palier')}`, {_fr_label(c.get('emplacement'))}) — "
                 f"{c.get('nom', '')} ; exigences : {ex_list}."
             )
         extra.append("")
@@ -1587,7 +1773,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     for sp in specs:
         extra.append(
             f"- **`{sp.get('spec_id')}`** (`{sp.get('version_or_tag')}`, `{sp.get('maturity_status')}`, "
-            f"`{sp.get('license_spdx')}`, `{sp.get('source_l_plus_id')}`) : {_end_period(sp.get('title', ''))}"
+            f"`{sp.get('license_spdx')}`, `{sp.get('source_l_plus_id')}`) : {_protect_en_title(_end_period(sp.get('title', '')))}"
         )
     extra.append("")
 
@@ -1596,7 +1782,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     extra.append("")
     for m in mappings:
         extra.append(
-            f"- **`{m.get('id')}`** (`{m.get('family')}`, `{m.get('criticality')}`, `{m.get('owner_chapter')}`) → "
+            f"- **`{m.get('id')}`** (`{m.get('family')}`, `{_fr_label(m.get('criticality'))}`, `{m.get('owner_chapter')}`) → "
             f"`{m.get('trousse_module')}.{m.get('implementation_symbol')}` (`{m.get('pytest_nodeid')}`)."
         )
     blocking_ids = {str(b.get("prr_id", "")).strip() for b in blocking}
@@ -1632,12 +1818,12 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             "",
             f"### Portefeuille prospectif déplié : {len(ini43)} initiatives `INI-*`, {len(por15)} portes `POR-*` et {len(sig27)} signaux `SIG-*`",
             "",
-            "*Conventions de plages : `INI-001`–`029` initiatives sans regret et `INI-041`–`054` conditionnelles (`030`–`040` réservés) ; `POR-001`–`016` sans `POR-010` (`15` portes actives) ; `SIG-001`–`017` technologiques et `SIG-101`–`110` réglementaires/sectorielles.*",
+            "*Conventions de plages : 43 initiatives (29 sans regret et 14 conditionnelles) réparties sur `INI-001`–`029` (dont 6 conditionnelles : `INI-015`, `INI-025`–`029`) et `INI-041`–`054` (dont 6 sans regret : `INI-041`–`044`, `INI-051`–`052` ; `030`–`040` réservés) ; `POR-001`–`016` sans `POR-010` (`15` portes actives) ; `SIG-001`–`017` technologiques et `SIG-101`–`110` réglementaires/sectorielles.*",
             "",
         ])
         for ini in ini43:
             extra.append(
-                f"- **`{ini.get('ini_id')}`** (`{ini.get('palier')}`, `{ini.get('nature')}`, signal `{ini.get('signal')}`) : {_end_period(ini.get('titre', ''))}"
+                f"- **`{ini.get('ini_id')}`** (`{ini.get('palier')}`, {_fr_label(ini.get('nature'))}, signal `{ini.get('signal')}`) : {_end_period(ini.get('titre', ''))}"
             )
         for por in por15:
             extra.append(
@@ -1645,13 +1831,14 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             )
         for sig in sig27:
             extra.append(
-                f"- **`{sig.get('sig_id')}`** (`{sig.get('domaine')}`, cadence `{sig.get('cadence')}`) : {_end_period(sig.get('intitule', ''))}"
+                f"- **`{sig.get('sig_id')}`** ({_fr_label(sig.get('domaine'))}, cadence {sig.get('cadence')}) : {_end_period(sig.get('intitule', ''))}"
             )
     if synced_rep:
         extra.extend(["", f"### Empreintes `SHA-256` intégrales des {len(synced_rep)} extraits `CA-G0-SYNC`", ""])
         for eid, meta in sorted(synced_rep.items()):
+            lines_fmt = str(meta.get("lines", "")).replace("-", "–")
             extra.append(
-                f"- **`{eid}`** (`{meta.get('unit')}`) : `{meta.get('source_path')}` lignes `{meta.get('lines')}` (`{meta.get('sha256')}`)."
+                f"- **`{eid}`** (`{meta.get('unit')}`) : `{meta.get('source_path')}` lignes `{lines_fmt}` (`{meta.get('sha256')}`)."
             )
     extra.append("<!-- BIBLIOGRAPHIE_BRUTE_FIN -->")
     return f"{prose.rstrip()}\n\n{_sanitize_fr_ca(chr(10).join(extra))}\n"
@@ -1705,18 +1892,18 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             )
         cov_pct_global = f"{float(cov.get('coverage_percent', 88.4)):.2f} %".replace(".", ",")
         tome_sec = (
-            f"## 1. Concordance avec les {tot_inv.get('total_figures', 319)} figures des Tomes `1` à `8` "
-            f"(couverture `{cov.get('unique_linked_figures_count', 282)}/{tot_inv.get('total_figures', 319)}` = `{cov_pct_global}`)\n\n"
-            f"L'inventaire du Corpus recense **{tot_inv.get('total_figures', 319)} figures** "
-            f"(`{tot_inv.get('plantuml_svg', 253)}` `PlantUML` et `{tot_inv.get('mermaid_png', 66)}` `Mermaid`, zéro fichier manquant), "
-            f"dont **{cov.get('unique_linked_figures_count', 282)} figures liées** ({cov.get('total_figure_links_count', 374)} rattachements) "
-            f"et **{cov.get('unlinked_figures_count', 37)} figures consolidées** par synthèse thématique.\n\n"
+            f"## 1. Concordance avec les {tot_inv.get('total_figures', 319)} figures des Tomes `1`–`8` "
+            f"(`{cov.get('unique_linked_figures_count', 282)}/{tot_inv.get('total_figures', 319)}` = `{cov_pct_global}`)\n\n"
+            f"Le *Tableau E.1* ventile les **{tot_inv.get('total_figures', 319)} figures** du Corpus "
+            f"(`{tot_inv.get('plantuml_svg', 253)}` `PlantUML`, `{tot_inv.get('mermaid_png', 66)}` `Mermaid`), "
+            f"dont **{cov.get('unique_linked_figures_count', 282)} liées** ({cov.get('total_figure_links_count', 374)} liens) "
+            f"et **{cov.get('unlinked_figures_count', 37)} consolidées**.\n\n"
             + _md_table(
                 ["Tome", "Total", "PlantUML (SVG)", "Mermaid (PNG)", "Liées", "Non liées", "Couverture"],
                 ["---", "---:", "---:", "---:", "---:", "---:", "---:"],
                 t_rows,
             )
-            + f"\n\n*Tableau E.1 — Répartition et couverture des `319` figures des Tomes `1` à `8` dans les `{len(figs)}` schémas d'architecture des systèmes d'entreprise du Compendium.*"
+            + f"\n\n*Tableau E.1 — Couverture des `319` figures des Tomes `1`–`8` dans les `{len(figs)}` schémas du Compendium.*"
         )
     else:
         tome_sec = (
@@ -1735,8 +1922,9 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             apct = f"{(acnt / max(1, len(figs))) * 100.0:.1f} %".replace(".", ",")
             a_rows.append([aname, str(acnt), apct])
         arch_table = (
-            _md_table(["Archétype visuel", "Schémas", "Part"], ["---", "---:", "---:"], a_rows)
-            + f"\n\n*Tableau E.2 — Répartition des `{len(figs)}` schémas selon les huit archétypes visuels canoniques.*"
+            "Le *Tableau E.2* classe les schémas par archétype visuel.\n\n"
+            + _md_table(["Archétype visuel", "Schémas", "Part"], ["---", "---:", "---:"], a_rows)
+            + f"\n\n*Tableau E.2 — Huit archétypes visuels (`{len(figs)}` schémas).*"
         )
     else:
         arch_table = (
@@ -1745,41 +1933,34 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
             "boucle de rétroaction, échelle de maturité et frise chronologique)."
         )
     aud_note = (
-        "Publics cibles : "
+        "Publics : "
         + ", ".join(f"{k} ({v})" for k, v in sorted(aud_map.items(), key=lambda x: (-x[1], x[0])))
         + "."
         if aud_map
         else "Les quatre publics cibles (`AE/AS`, `Direction/Métier`, `Ingénierie/RSSI/SRE`, `Juridique/Conformité`) sont couverts sur chaque partie."
     )
     reuse_note = (
-        " Modes : " + ", ".join(f"`{k}` ({v})" for k, v in reuse_counts.most_common()) + "."
+        " Modes : " + ", ".join(f"{_fr_label(k)} ({v})" for k, v in reuse_counts.most_common()) + "."
         if reuse_counts
         else ""
     )
     arch_sec = (
-        "## 2. Synthèse par huit archétypes visuels, publics cibles et moteurs iconographiques\n\n"
+        "## 2. Archétypes visuels, publics cibles et modes de production\n\n"
         f"{arch_table}\n\n{aud_note}{reuse_note}"
     )
 
-    # §3 — Schémas panoramiques du Liminaire
+    # §3 — Schémas panoramiques du Liminaire (gabarit aligné sur § 4, sans suffixes redondants)
     lim_figs = [f for f in figs if f.get("unit") == "00-liminaire"]
     lim_segs = []
     for f in lim_figs:
         fnum = fig_num_by_id[f["id"]]
-        linked = cat_by_id.get(f["id"], {}).get("linked_tome_figures", [])
-        linked_str = (
-            " (sources " + ", ".join(f"`{lf.get('tome_id')}:{lf.get('fig_id')}`" for lf in linked[:3]) + ")"
-            if linked
-            else ""
-        )
-        lim_segs.append(f"**Figure {fnum}** (`{f['id']}/{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}{linked_str}")
+        lim_segs.append(f"**Figure {fnum}** (`{f['id']}`/`{f['unit']}`/`{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}.")
     lim_first_id = min((f["id"] for f in lim_figs), default="SCH-00-01")
     lim_last_id = max((f["id"] for f in lim_figs), default="SCH-00-05")
     lim_last_num = fig_num_by_id[lim_figs[-1]["id"]] if lim_figs else 5
     lim_sec = (
-        f"## 3. Schémas panoramiques du Liminaire (`{len(lim_figs)}` figures, `Figure 1` à `Figure {lim_last_num}`, `{lim_first_id}` à `{lim_last_id}`)\n\n"
-        + " ; ".join(lim_segs)
-        + "."
+        f"## 3. Schémas panoramiques du Liminaire (`{len(lim_figs)}` figures, `Fig. 1–{lim_last_num}`, `{lim_first_id}`–`{lim_last_id}`)\n\n"
+        + " ".join(lim_segs)
     )
 
     # §4 — Catalogue analytique des schémas de chapitres (Parties I..XII) et des Annexes B..D
@@ -1800,9 +1981,9 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     roman_order = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
     ch_first_num = fig_num_by_id[ch_figs[0]["id"]] if ch_figs else 6
     ch_last_num = fig_num_by_id[ch_figs[-1]["id"]] if ch_figs else len(figs)
-    ann_note_hdr = f" et des Annexes (`{len(ann_figs)}` schémas)" if ann_figs else ""
+    ann_note_hdr = f" et Annexes (`{len(ann_figs)}`)" if ann_figs else ""
     cat_part_blocks = [
-        f"## 4. Catalogue analytique des `{len(ch_figs)}` schémas de chapitres (`Parties I` à `XII`, `Figure {ch_first_num}` à `Figure {ch_last_num}`){ann_note_hdr}"
+        f"## 4. Catalogue analytique des `{len(ch_figs)}` schémas de chapitres (`Parties I–XII`, `Fig. {ch_first_num}–{ch_last_num}`){ann_note_hdr}"
     ]
     for part in roman_order:
         pfigs = figs_by_part.get(part, [])
@@ -1811,30 +1992,30 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         ptitle = part_titles.get(part, f"Partie {part}")
         f_start = fig_num_by_id[pfigs[0]["id"]]
         f_end = fig_num_by_id[pfigs[-1]["id"]]
-        items_prose = " ; ".join(
-            f"**Figure {fig_num_by_id[f['id']]}** (`{f['id']}`/`{f['unit']}`/`{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}"
+        items_prose = " ".join(
+            f"**Figure {fig_num_by_id[f['id']]}** (`{f['id']}`/`{f['unit']}`/`{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}."
             for f in pfigs
         )
         cat_part_blocks.append(
-            f"### {ptitle} ({len(pfigs)} schémas, `Figure {f_start}` à `Figure {f_end}`)\n\n"
-            f"{items_prose}."
+            f"### {ptitle} ({len(pfigs)} schémas, `Fig. {f_start}–{f_end}`)\n\n"
+            f"{items_prose}"
         )
     if ann_figs:
         af_start = fig_num_by_id[ann_figs[0]["id"]]
         af_end = fig_num_by_id[ann_figs[-1]["id"]]
-        ann_items_prose = " ; ".join(
-            f"**Figure {fig_num_by_id[f['id']]}** (`{f['id']}`/`{f['unit']}`/`{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}"
+        ann_items_prose = " ".join(
+            f"**Figure {fig_num_by_id[f['id']]}** (`{f['id']}`/`{f['unit']}`/`{f.get('engine')}`), {str(f.get('title', '')).rstrip('.')}."
             for f in ann_figs
         )
         cat_part_blocks.append(
-            f"### Annexes B à D ({len(ann_figs)} schémas, `Figure {af_start}` à `Figure {af_end}`)\n\n"
-            f"{ann_items_prose}."
+            f"### Annexes B à D ({len(ann_figs)} schémas, `Fig. {af_start}–{af_end}`)\n\n"
+            f"{ann_items_prose}"
         )
 
-    # §5 — Règles d'homologation iconographique (condensées pour respecter CA-01) + ventilation par domaine
+    # §5 — Règles d'homologation iconographique + ventilation par domaine dans l'ordre logique
     guides_prose = (
-        "Chaque diagramme respecte `4` à `14` nœuds (`data-node` en `SVG`), les normes `fr-CA`, "
-        "l'exclusion des marqueurs entre crochets hors `CH-36`, le lien aux `319` figures sources "
+        "Chaque diagramme respecte `4`–`14` nœuds (`data-node` en `SVG`), les normes `fr-CA`, "
+        "l'exclusion des crochets hors `CH-36`, le lien aux `319` figures sources "
         "et la quadruple preuve `N/M/É/S` (`PlantUML -failfast2`, `Mermaid 300 DPI`, `SVG` XML strict)."
     )
     dom_figs: dict[str, list[dict]] = defaultdict(list)
@@ -1843,31 +2024,32 @@ def _render_annexe_e(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         uid_f = f.get("unit", "")
         did = u.get("domain_id") or ("Liminaire" if uid_f == "00-liminaire" else ("Annexes" if uid_f.startswith("annexe-") else "Autre"))
         dom_figs[did].append(f)
+    dom_order = ["Liminaire", *[f"D{i:02d}" for i in range(1, 13)], "Annexes"]
+    ordered_dom_keys = [d for d in dom_order if d in dom_figs] + [d for d in sorted(dom_figs.keys()) if d not in dom_order]
     dom_segs = []
-    for did in sorted(dom_figs.keys()):
+    for did in ordered_dom_keys:
         dlist = dom_figs[did]
         eng_cnt = Counter(str(x.get("engine", "")) for x in dlist)
         thm_set = sorted({t for x in dlist for t in x.get("themes_vulgarized", [])})
         dom_segs.append(
-            f"`{did}` ({len(dlist)} : `puml` {eng_cnt.get('puml', 0)}, `mmd` {eng_cnt.get('mmd', 0)}, "
-            f"`svg` {eng_cnt.get('svg', 0)}, {len(thm_set)} thèmes)"
+            f"`{did}` ({len(dlist)}, {eng_cnt.get('puml', 0)} `puml`, {eng_cnt.get('mmd', 0)} `mmd`, "
+            f"{eng_cnt.get('svg', 0)} `svg`, {len(thm_set)} thm.)"
         )
     sec5 = (
-        "## 5. Règles d'homologation iconographique (`CA-08`, `CA-22`) et ventilation par domaine\n\n"
+        "## 5. Homologation iconographique (`CA-08`, `CA-22`) et ventilation par domaine\n\n"
         f"{guides_prose}\n\n"
-        "### Ventilation par domaine (`Liminaire`, `D01`–`D12`, `Annexes`) et moteur\n\n"
-        + " ; ".join(dom_segs)
-        + f" (couvrant `260` thèmes distincts sur `D01`–`D12` ; les `{len(lim_figs)}` schémas du `Liminaire` et les `{len(ann_figs)}` schémas d'annexes offrent une synthèse transversale)."
+        "### Ventilation par domaine (`Liminaire`, `D01`–`D12`, `Annexes`)\n\n"
+        "La ventilation iconographique suit l'ordre structurel du traité : "
+        + ", ".join(dom_segs)
+        + f" (`260` thèmes sur `D01`–`D12` ; `{len(lim_figs)}` schémas au `Liminaire` et `{len(ann_figs)}` en annexes)."
     )
 
     required = [
         f"# {unit_meta['title']}",
         (
-            f"Cette annexe recense de manière déterministe les **{len(figs)} schémas d'architecture et de vulgarisation** "
-            f"du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise* "
-            f"(`Figure 1` à `Figure {len(figs)}` : `{n_puml}` `PlantUML`, `{n_mmd}` `Mermaid`, `{n_svg}` infographies `SVG`) "
-            "couvrant `100,0 %` des `71` familles et `260` thèmes des douze domaines, en concordance directe avec les `319` "
-            "figures historiques des Tomes `1` à `8`."
+            f"Cette annexe recense les **{len(figs)} schémas** du traité (`Fig. 1–{len(figs)}` : `{n_puml}` `PlantUML`, "
+            f"`{n_mmd}` `Mermaid`, `{n_svg}` `SVG` ; sigles `AE/AS`, `RSSI`, `SRE`, `CPO`, `FOCUS`, `CRE-IA`, `PRR` "
+            "définis en Annexe A, § 7), couvrant `100,0 %` des `71` familles et `260` thèmes en concordance avec les `319` figures des Tomes `1`–`8`."
         ),
         tome_sec,
         arch_sec,

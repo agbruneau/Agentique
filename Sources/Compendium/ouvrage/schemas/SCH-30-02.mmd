@@ -2,14 +2,14 @@
 flowchart TD
   subgraph Z1["Z1 : Filtre 1 — Exclusions amont"]
     REQ["Proposition d'architecture ARB"]:::prob
-    F1{"① Tâche déterministe,<br/>Swagger 1:1 ou super-agent ?"}:::det
+    F1{"① Exclusions amont :<br/>tâche déterministe, pré-entraînement,<br/>super-agent, essaim cyclique ou MCP substitut API ?"}:::det
   end
-  subgraph Z2["Z2 : Filtre 2 — 10 antipatrons EXIG-ORC-29"]
-    F2{"② Violation AP-01..AP-12<br/>(état mutable, Prompt-as-Policy,<br/>Tool Sprawl, 0 EvalOps) ?"}:::det
+  subgraph Z2["Z2 : Filtre 2 — 10 motifs EXIG-ORC-29 et 12 codes anti-patrons AP-01–AP-12"]
+    F2{"② Violation AP-01–AP-12<br/>(6 EXIG-ORC-29 : AP-01, 06–09, 12 ;<br/>6 complémentaires : AP-02–05, 10–11 : état mutable, Tool Sprawl) ?"}:::det
   end
   subgraph Z3["Z3 : Filtre 3 — 9 défauts ArchiMate"]
-    F3{"③ Agent = Business Actor<br/>(Tableau 44.2) ou homonymie ?"}:::det
-    REJ["④ Rejet ARB bloquant sans dérogation<br/>(OWASP ASI02/03/08/09)"]:::danger
+    F3{"③ Agent = Business Actor<br/>(Tableau 44.2, Tome 1) ou homonymie ?"}:::det
+    REJ["④ Rejet ARB bloquant par défaut<br/>(dérogation bornée EXIG-ORC-29 ; 0 dérogation GOV-17)<br/>OWASP ASI01–03, 06, 08–10"]:::danger
     PASS["Patron conforme validé<br/>(écrivain unique, Saga, 5–12 façades)"]:::ok
   end
   REQ -.-> F1

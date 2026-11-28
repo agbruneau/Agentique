@@ -165,7 +165,7 @@ def _render_unit_references(root: Path, unit_meta: dict) -> str:
 
     raw = spath.read_text(encoding="utf-8")
     # S'arrête avant la section éventuelle des exclusions en statut F
-    main_part = re.split(r"(?m)^##\s+Exclusions\s+en\s+statut\s+F\b", raw, maxsplit=1)[0]
+    main_part = re.split(r"(?im)^##\s+Exclusions\s+en\s+statut\s+F\b", raw, maxsplit=1)[0]
     matches = list(_SRC_HEAD_RE.finditer(main_part))
     if not matches:
         return ""
@@ -174,7 +174,7 @@ def _render_unit_references(root: Path, unit_meta: dict) -> str:
     lines = [heading, ""]
 
     def _extract_field(block: str, label: str) -> str:
-        m = re.search(rf"(?m)^-\s+\*\*{re.escape(label)}\s*:\*\*\s*(.+?)\s*$", block)
+        m = re.search(rf"(?m)^-\s+\*\*{re.escape(label)}(?:[\s\u00a0\u202f]*:\*\*|\*\*[\s\u00a0\u202f]*:)\s*(.+?)\s*$", block)
         if not m:
             return ""
         val = m.group(1).strip()
@@ -199,7 +199,10 @@ def _render_unit_references(root: Path, unit_meta: dict) -> str:
         parts: list[str] = [f"**[{num}]** `{src_id}` — "]
         meta_bits: list[str] = []
         if authors:
-            meta_bits.append(authors.rstrip("."))
+            if authors.endswith(("et coll.", "et al.", "Inc.", "Ltd.", "Corp.", "S.A.", "U.S.")):
+                meta_bits.append(authors)
+            else:
+                meta_bits.append(authors.rstrip("."))
         meta_bits.append(f"*{title}*")
         if venue and venue.lower() != authors.lower():
             meta_bits.append(venue.rstrip("."))

@@ -60,18 +60,18 @@ skinparam padding 7
 
 title Fermeture de DIV-02 et pont unifié : 52 CAP + 24 PEX → 305 EXIG-*, Tome 1 et glossaire
 package "Z1 : Fermeture de DIV-02 par liens typés DC-P07" {
-  rectangle "Plan Directeur & Tome 5\n52 CAP + 24 PEX (13 spéc. + 11 lacunes)" as CAP <<det>>
+  rectangle "Plan Directeur et Tome 5\n52 CAP (42 inv. + 10 cond.) + 24 PEX\n(v1.2 : 5 dir. + 12 ext. + 7 lacunes ; v1.1 : 13 + 11)" as CAP <<det>>
   rectangle "Pont typé DC-P07\ncouverture_directe / ancrage_extension /\ncomble_lacune_2026 (+ 3 rectif. E.1)" as PONT <<ok>>
-  rectangle "CAD26 v1.2 & Note AMF IA\n305 EXIG-* (+ 12 AMF) en 6 couches § 5.2" as CAD <<det>>
+  rectangle "CAD26 v1.2 et profil AMF IA (statut F)\n305 EXIG-* (+ 12 AMF + 6 ajouts v1.2) en 6 couches § 5.2" as CAD <<det>>
 }
 package "Z2 : Unification interne du Tome 1" {
   rectangle "Cinq Livres réconciliés\nFusion 4+3 → 6 couches (Tableau 43.1)\nAlignement 3 échelles (Tableau 43.3)" as T1 <<det>>
-  rectangle "Levée homonymies (§ 37.0)\n& registre de gel (§ 50.4)" as GEL <<ext>>
+  rectangle "Levée homonymies (§ 37.0)\net registre de gel (§ 50.4)" as GEL <<ext>>
 }
 package "Z3 : Glossaire normatif fr-CA/en" {
-  rectangle "Glossaire Tableau 65 (Tome 2)\nPréséance du corps normatif & Tableau 7" as GLOS <<prob>>
+  rectangle "Glossaire Tableau 65 (Tome 2)\nPréséance du corps normatif et Tableau 7" as GLOS <<prob>>
 }
-CAP --> PONT : ①–② raccorde CAP & PEX
+CAP --> PONT : ①–② raccorde CAP et PEX
 PONT --> CAD : ferme lacune DIV-02
 T1 --> PONT : ③ unifie strates Tome 1
 GEL --> T1

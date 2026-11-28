@@ -39,17 +39,17 @@
   </g>
   <g id="node-4" class="node" data-node="true">
     <rect x="418.7" y="310" width="362.7" height="86" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-    <text x="429.7" y="332" font-size="13" font-weight="bold" fill="#1E3A8A">Veille à CPU nul (awakeable)</text>
+    <text x="429.7" y="332" font-size="12.2" font-weight="bold" fill="#1E3A8A">Veille à CPU nul (mise en veille asynchrone)</text>
     <line x1="429.7" y1="344" x2="770.3" y2="344" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="429.7" y="358" font-size="11.8" fill="#1E293B">Suspension sans coût pendant CIBA</text>
+    <text x="429.7" y="358" font-size="11.0" fill="#1E293B">Suspension sans coût · attente humaine (ex. CIBA, ch. 17)</text>
     <text x="429.7" y="374" font-size="11.8" fill="#1E293B">Reprise déterministe exacte</text>
   </g>
   <g id="node-5" class="node" data-node="true">
     <rect x="795.3" y="310" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="806.3" y="332" font-size="13" font-weight="bold" fill="#064E3B">Garde TOCTOU au réveil (AUT-17)</text>
+    <text x="806.3" y="332" font-size="12.0" font-weight="bold" fill="#064E3B">Garde TOCTOU au réveil (PRR R-08 / ADR-012)</text>
     <line x1="806.3" y1="344" x2="1147.0" y2="344" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="806.3" y="358" font-size="11.8" fill="#1E293B">Revalidation mandat, rôles, stocks &amp; soldes</text>
-    <text x="806.3" y="374" font-size="11.8" fill="#1E293B">Blocage ou compensation Saga si expirés</text>
+    <text x="806.3" y="358" font-size="11.2" fill="#1E293B">Prolonge EXIG-AUT-17 : mandat, rôles, stocks &amp; soldes</text>
+    <text x="806.3" y="374" font-size="11.5" fill="#1E293B">Blocage ou compensation Saga si expirés</text>
   </g>
 </g>
 <g id="zone-Z3" class="zone">
@@ -76,12 +76,12 @@
   <text x="42" y="594" font-size="12.5" font-weight="bold" fill="#0F2942">Flux d'exécution et de contrôle</text>
   <text x="42.0" y="612" font-size="11.5" fill="#334155">① Consigner chaque transition inter-systèmes (ERP, WMS, CRM, grand livre) et</text>
   <text x="42.0" y="627" font-size="11.5" fill="#334155">résultat LLM dans le journal persistant chiffré.</text>
-  <text x="609.0" y="612" font-size="11.5" fill="#334155">② Suspendre la tâche à coût CPU nul (awakeable) lorsqu'une approbation humaine</text>
-  <text x="609.0" y="627" font-size="11.5" fill="#334155">prolongée est requise.</text>
-  <text x="42.0" y="650" font-size="11.5" fill="#334155">③ Exécuter au réveil la garde TOCTOU (EXIG-AUT-17) sur mandat, stocks WMS et</text>
-  <text x="42.0" y="665" font-size="11.5" fill="#334155">soldes ERP/GL avant le point pivot.</text>
-  <text x="609.0" y="650" font-size="11.5" fill="#334155">④ Décrémenter les cinq plafonds EXIG-ORC-26 à chaque appel et déclencher la</text>
-  <text x="609.0" y="665" font-size="11.5" fill="#334155">compensation Saga dès l'ouverture d'un seuil.</text>
+  <text x="609.0" y="612" font-size="11.3" fill="#334155">② Suspendre la tâche à coût CPU nul (mise en veille asynchrone) lors d'une</text>
+  <text x="609.0" y="627" font-size="11.3" fill="#334155">approbation humaine prolongée.</text>
+  <text x="42.0" y="650" font-size="11.0" fill="#334155">③ Exécuter au réveil la garde TOCTOU (PRR R-08 / ADR-012, prolongeant EXIG-AUT-17)</text>
+  <text x="42.0" y="665" font-size="11.0" fill="#334155">sur mandat, stocks WMS et soldes ERP/GL avant le point pivot.</text>
+  <text x="609.0" y="650" font-size="11.0" fill="#334155">④ Décrémenter les cinq plafonds EXIG-ORC-26 et interrompre avec escalade</text>
+  <text x="609.0" y="665" font-size="11.0" fill="#334155">(et compensation Saga pré-pivot sur réserve isolée) dès l'atteinte d'un plafond.</text>
 </g>
 <g id="legend-box">
   <rect x="28" y="704" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>

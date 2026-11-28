@@ -3,7 +3,7 @@ flowchart TB
   subgraph Z1["Z1 · Dérive probabiliste non bornée"]
     direction TB
     N1["Loi de Lusser (R = p^n)<br/>53,9 % à 10 étapes × 94 %"]:::warn
-    N2["Inflation multi-agents (15×)<br/>et 74 % d'évaluations manuelles"]:::warn
+    N2["Inflation multi-agents (15×)<br/>et surcoût de reprises sans harnais"]:::warn
     N1 -.->|"① Sans harnais"| N2
   end
 
@@ -11,12 +11,13 @@ flowchart TB
     direction TB
     N3["Harnais déterministe 80/20<br/>(priorité L0 API/BPMN/RPA · contrats)"]:::det
     N4["Bancs hermétiques E1–E3<br/>(pass^k et Wilson n ≥ ceil(3/p))"]:::teal
-    N5["Distillation SLM frugale<br/>(pass^5 ≥ 99 %)"]:::teal
+    N5["Distillation SLM frugale (option CAP-034)<br/>conditionnelle sur signal SIG-* · pass^5 ≥ 99 %"]:::teal
     N6["Compteur CPO FOCUS v1.4 ($ CA / résultat)<br/>comparé au coût L0 API / BPMN / RPA"]:::teal
     N7{"Disjoncteur FinOps & arbitrage L0<br/>80 % alerte · 100 % coupure"}:::det
     N3 -->|"② Contrôle"| N4
-    N4 --> N5
-    N5 -->|"③ CPO vs L0"| N6
+    N4 -->|"③ CPO face à L0"| N6
+    N4 -.->|"Branche conditionnelle SIG-*"| N5
+    N5 -.->|"Si distillée"| N6
     N6 --> N7
   end
 
@@ -28,15 +29,16 @@ flowchart TB
     N8 --> N9 -->|"④ Verdict"| N10
   end
 
-  N2 -.->|"Fragmente et borne"| N3
+  N2 -->|"Coupure et bornage déterministe"| N3
   N7 -->|"Budget conforme"| N8
-  N7 -.->|"Rétroaction seuils / repli L0"| N3
+  N7 -->|"Rétroaction seuils / repli L0"| N3
 
   subgraph LEG["Légende"]
     direction LR
-    L_DET["Trait plein : contrôle déterministe L0 / porte G0–G5"]:::det
-    L_PROB["Trait pointillé : dérive probabiliste non bornée"]:::warn
-    L_DET ~~~ L_PROB
+    L_DET["Trait plein : contrôle déterministe L0, rétroaction FinOps et G0–G5"]:::det
+    L_PROB["Trait pointillé rouge : dérive probabiliste non bornée"]:::warn
+    L_OPT["Trait pointillé turquoise : option conditionnelle CAP-034 (SIG-*)"]:::teal
+    L_DET ~~~ L_PROB ~~~ L_OPT
   end
 
   N10 ~~~ L_DET

@@ -5,7 +5,7 @@ Couvre :
 - l'extraction structurelle CommonMark stricte des 15 sections du Compendium (`R`, `LIM`, `P01`–`P12`, `ANN`, 42 unités, titres et lignes lus dynamiquement sur `Compendium/Compendium.md`) ;
 - l'absence de faux positifs dans les blocs de code clôturés et la couverture des identifiants `SCH-*`, `SRC-*`, `POR-*`, `SIG-*`, `INI-*` ;
 - la complétude des 139 schémas compilés du Compendium (`58` PlantUML, `23` Mermaid, `58` SVG) ;
-- l'intégrité du graphe transversal (`380` nœuds dont `260` thèmes, `616` relations, `180` cellules de matrice, `56` vedettes glossaire, `135` `L+`, `27` `Statut F`, `14` `CA-G0-SYNC`, `37/37` `G2`, pages PDF mesurées dynamiquement sur `Compendium/Compendium.pdf`) ;
+- l'intégrité du graphe transversal (`380` nœuds dont `260` thèmes, `616` relations, `180` cellules de matrice, `79` vedettes glossaire, `135` `L+`, `27` `Statut F`, `14` `CA-G0-SYNC`, `37/37` `G2`, pages PDF mesurées dynamiquement sur `Compendium/Compendium.pdf`) ;
 - la suppression définitive de l'ancienne carte `MindMap - Cartographie thématique du Corpus.html` et de `donnees/shards/` ;
 - l'échappement sûr du JSON embarqué dans `<script>` et l'autonomie `file://` stricte (`0` CDN / requête réseau) ;
 - la validation syntaxique et fonctionnelle DOM complète des `4` vues sous `Node.js`.
@@ -371,7 +371,7 @@ def test_bundle_graph_referential_and_coverage_integrity() -> None:
     }
 
     gloss = (pivots.get("glossaire_pivot") or {}).get("glossaire_compendium_56") or []
-    assert len(gloss) == 56
+    assert len(gloss) == 79
     assert any(
         str(g.get("fr", "")).lower() == "agentivité des systèmes"
         and str(g.get("en", "")).lower() == "system agency"
@@ -551,7 +551,7 @@ def test_nodejs_syntax_and_functional_smoke() -> None:
     if (idx.structFlat.length !== expectedHeadings || expectedHeadings < 350) {
       throw new Error("Titres H1-H6 != " + expectedHeadings + ": " + idx.structFlat.length);
     }
-    if (!idx.glossaryTerms || idx.glossaryTerms.length !== 56) throw new Error("Glossaire != 56");
+    if (!idx.glossaryTerms || idx.glossaryTerms.length !== 79) throw new Error("Glossaire != 79");
 
     const s1 = eng.searchCorpus(idx, "Lusser", 10);
     if (s1.length === 0) throw new Error("Recherche 'Lusser' vide");
@@ -857,13 +857,13 @@ def test_nodejs_all_four_views_dom_smoke() -> None:
     // 6 sous-onglets Vue 4 dont glossary_evidence + filtre #c4-gloss-search + schemas_gallery
     for (const ct of c4Tabs.slice(0, 5)) ct.click();
     const glossHtml = byId["c4-content"].innerHTML;
-    if (!glossHtml.includes("Agentivité des systèmes") || !glossHtml.includes("system agency") || !glossHtml.includes("135")) {
+    if (!glossHtml.includes("Agentivité des systèmes") || !glossHtml.toLowerCase().includes("system agency") || !glossHtml.includes("135")) {
       throw new Error("Sous-onglet glossary_evidence incomplet");
     }
     byId["c4-gloss-search"].value = "Agentivité des systèmes";
     byId["c4-gloss-search"].dispatch("input");
     if (!byId["c4-content"].innerHTML.includes("Agentivité des systèmes") ||
-        !byId["c4-content"].innerHTML.includes("<strong>1</strong> / 56 vedettes")) {
+        !byId["c4-content"].innerHTML.includes("<strong>1</strong> / 79 vedettes")) {
       throw new Error("Filtre #c4-gloss-search défaillant");
     }
     byId["c4-gloss-search"].value = "";

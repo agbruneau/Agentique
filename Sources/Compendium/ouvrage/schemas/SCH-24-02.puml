@@ -66,11 +66,11 @@ package "Z1 : Dépôt GitOps unifié (Triplet versionné)" {
 }
 package "Z2 : Portes CI/CD, SLSA et promotion progressive" {
   rectangle "Portes CI E1–E2 & Sigstore/SLSA\nArtefact composite SemVer+Intent (0 latest)" as CI <<ok>>
-  rectangle "Déploiement fantôme → canari\nÉpinglage workflows Temporal en vol" as CAN <<det>>
+  rectangle "Déploiement fantôme → canari\nÉpinglage tâches durables Temporal en vol" as CAN <<det>>
 }
 package "Z3 : Réévaluation complète et retour arrière" {
   rectangle "Détecteur d'évolution modèle\nSeuil d'impact invite/mémoire" as DRIFT <<prob>>
-  rectangle "Retour arrière atomique\n& ré-homologation complète" as ROLL <<danger>>
+  rectangle "Retour arrière atomique\n& réhomologation complète" as ROLL <<danger>>
 }
 OBJ1 --> CI : ① requête de fusion unique
 OBJ2 --> CI
@@ -81,7 +81,7 @@ DRIFT .[#B45309].> ROLL : ④ dérive > seuil
 ROLL --> CI : relance cycle E1–E2
 legend bottom
   **Bleu GitOps** : triplet indissociable (agent + outil + politique) et épinglage Temporal
-  **Vert promotion** : portes CI E1–E2, attestation SLSA/Sigstore et déploiement Shadow/Canary
-  **Ambre / Rouge** : retour arrière atomique et ré-homologation sur évolution du modèle
+  **Vert promotion** : portes CI E1–E2, attestation SLSA/Sigstore et déploiement fantôme → canari
+  **Ambre / Rouge** : retour arrière atomique et réhomologation sur évolution du modèle
 end legend
 @enduml

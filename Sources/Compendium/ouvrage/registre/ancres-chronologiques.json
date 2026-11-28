@@ -1,9 +1,9 @@
 {
   "registry_version": "1.0.0",
   "freeze_date": "2026-12-02",
-  "description": "77 jalons chronologiques uniques consolidés (2018–2035) après fusion des 9 groupes redondants DUP-01..DUP-09 (anciennes clés T7/T8 conservées dans aliases, chapitres et sources L+ fusionnés ; 75 jalons distincts en tenant compte des 2 groupes multi-lois/multi-régulateurs E-23/AMF et lois financières canadiennes).",
+  "description": "77 entrées de jalons chronologiques consolidées (2018–2035) après fusion des 9 groupes redondants DUP-01–DUP-09 (74 jalons calendaires distincts en tenant compte de DUP-03 [ANC-103/ANC-112, 1 doublon] et DUP-09 [ANC-109/ANC-110/ANC-111, 2 doublons] : 11 jalons acquis au gel du 2 décembre 2026, 60 échéances réglementaires/normatives/cryptographiques post-gel incluant l'enveloppe coordonnée 2030-2035-G7-PQC-FINANCE qui encadre ANC-040 et ANC-043, et 6 jalons relatifs de trajectoire DAPP).",
   "total_jalons": 77,
-  "total_jalons_distincts": 75,
+  "total_jalons_distincts": 74,
   "groupes_fusionnes": 9,
   "anchors": [
     {
@@ -71,7 +71,7 @@
       "date": "2024-09-22",
       "nature": "réglementation",
       "jurisdiction": "Québec (CAI)",
-      "label": "Entrée en vigueur au 22 septembre 2024 du droit à la portabilité des renseignements personnels informatisés (L.Q. 2021, c. 25, art. 27 RLRQ, c. P-39.1; page officielle de la Commission d’accès à l’information du Québec QC-CAI-LOI25.txt) imposant la communication dans un format technologique structuré et couramment utilisé.",
+      "label": "Entrée en vigueur au 22 septembre 2024 du droit à la portabilité des renseignements personnels informatisés (L.Q. 2021, c. 25, art. 27 RLRQ, c. P-39.1; page officielle de la Commission d'accès à l'information du Québec) imposant la communication dans un format technologique structuré et couramment utilisé.",
       "chapters": [
         "ch25",
         "ch26",
@@ -87,7 +87,7 @@
       "date": "2025-03-31",
       "nature": "réglementation",
       "jurisdiction": "Québec / Canada (ACVM — incl. AMF)",
-      "label": "Clôture au 31 mars 2025 de la consultation publique sur l’Avis 11-348 du personnel des ACVM (version française officielle publiée le 5 décembre 2024 par les ACVM incluant l’Autorité des marchés financiers du Québec, ACVM-11-348.txt) précisant l’applicabilité du droit canadien des valeurs mobilières aux systèmes d’IA.",
+      "label": "Clôture au 31 mars 2025 de la consultation publique sur l'Avis 11-348 du personnel des ACVM (publié le 5 décembre 2024 par les ACVM incluant l'Autorité des marchés financiers du Québec ; avis primaire non archivé localement, corroboré par SRC-071 et le cadre prudentiel SRC-065) précisant l'applicabilité du droit canadien des valeurs mobilières aux systèmes d'IA.",
       "chapters": [
         "ch25",
         "ch26",
@@ -135,7 +135,7 @@
       "date": "2026-05-01",
       "nature": "réglementation",
       "jurisdiction": "Québec (CAI)",
-      "label": "Publication en mai 2026 du Rapport quinquennal 2026 de la Commission d’accès à l’information du Québec (arrêté au 17 avril 2026, CAI_RQ_2026.pdf) recommandant notamment (Recommandation 45) que toute ÉFVP portant sur un système d’IA visant la prise de décision automatisée concernant des personnes s’accompagne d’une analyse d’impact algorithmique.",
+      "label": "Publication en mai 2026 du Rapport quinquennal 2026 de la Commission d’accès à l’information du Québec (arrêté au 17 avril 2026) recommandant notamment (Recommandation 45) que toute ÉFVP portant sur un système d’IA visant la prise de décision automatisée concernant des personnes s’accompagne d’une analyse d’impact algorithmique.",
       "chapters": [
         "ch25",
         "ch26",
@@ -149,7 +149,7 @@
     {
       "key": "2026-08-02-EU-AI-ACT-ART50",
       "date": "2026-08-02",
-      "nature": "Entrée en application réglementaire",
+      "nature": "réglementation",
       "jurisdiction": "Union européenne",
       "label": "Obligations de transparence de l'article 50 de l'EU AI Act applicables dès août 2026 (2 août 2026, avec régime transitoire au 2 décembre 2026 pour certains systèmes déjà sur le marché selon l'art. 111 modifié)",
       "chapters": [
@@ -221,7 +221,8 @@
       "chapters": [
         "ch25",
         "ch26",
-        "ch31"
+        "ch31",
+        "ch16"
       ],
       "statut_preuve": "l_plus",
       "source_l_plus_id": "SRC-133, SRC-041",
@@ -319,7 +320,7 @@
     {
       "key": "2027-03-30-MCP-SEP-3398",
       "date": "2027-03-30",
-      "nature": "Échéance de spécification",
+      "nature": "normalisation",
       "jurisdiction": "International (MCP)",
       "label": "Cadence semestrielle SEP-3398 décalant la prochaine révision MCP cible au 30 mars 2027 (post-gel)",
       "chapters": [
@@ -392,7 +393,7 @@
       "date": "2027-05-01",
       "nature": "réglementation",
       "jurisdiction": "Québec (AMF — Note CRE-IA-2026-01-QC)",
-      "label": "Prise d’effet au 1er mai 2027 (J-AMF) de la Ligne directrice sur l’utilisation de l’intelligence artificielle de l’Autorité des marchés financiers (mars/avril 2026, 17 p.), instruite attente par attente (41 attentes AMF-G/R/C/V/P et 10 exigences EXIG-AMF-01..08, 11..12 ainsi que la déclaration EXIG-AMF-10 exigibles au 1er mai 2027) dans le profil québécois décloisonné CRE-IA-2026-01-QC (2026/documents/Note AMF IA.pdf, 49 p.) visant les assureurs (RLRQ, c. A-32.1, art. 463), coopératives de services financiers (c. C-67.3, art. 565.1), sociétés de fiducie (c. S-29.02, art. 254) et institutions de dépôts (c. I-13.2.2, art. 42.2); le téléchargement HTTPS automatisé du PDF sur lautorite.qc.ca (T-01) demeure honnêtement classé au statut F (HTTP 403).",
+      "label": "Prise d'effet au 1ᵉʳ mai 2027 (J-AMF) de la Ligne directrice sur l'utilisation de l'intelligence artificielle de l'Autorité des marchés financiers (mars/avril 2026, 17 p.), instruite attente par attente (41 attentes AMF-G/R/C/V/P et exigences EXIG-AMF-01–08, 10–12 exigibles au 1ᵉʳ mai 2027) dans le profil québécois décloisonné CRE-IA-2026-01-QC visant les assureurs (RLRQ, c. A-32.1, art. 463), coopératives de services financiers (c. C-67.3, art. 565.1), sociétés de fiducie (c. S-29.02, art. 254) et institutions de dépôts (c. I-13.2.2, art. 42.2) ; le PDF primaire sur lautorite.qc.ca demeure classé en Statut F (HTTP 403), corroboré indirectement par SRC-071 et SRC-065.",
       "chapters": [
         "ch23",
         "ch25",
@@ -429,7 +430,7 @@
     {
       "key": "2027-07-28-MCP-MIGRATION",
       "date": "2027-07-28",
-      "nature": "Fenêtre minimale de migration",
+      "nature": "normalisation",
       "jurisdiction": "International (MCP)",
       "label": "Échéance minimale de douze mois (28 juillet 2027) suivant la révision MCP 2026-07-28 avant retrait d'une fonctionnalité dépréciée sous SEP-2596",
       "chapters": [
@@ -495,7 +496,7 @@
       "date": "2027-09-30",
       "nature": "réglementation",
       "jurisdiction": "Québec (AMF — Note CRE-IA-2026-01-QC)",
-      "label": "Jalon d’achèvement de la phase Plateforme du profil québécois CRE-IA-2026-01-QC (2026/documents/Note AMF IA.pdf, § 12.2 et annexe B) pour la validation fondée sur les neuf familles de risque de l’AMF (EXIG-AMF-09) et les normes de surveillance propres aux agents à calibrage dynamique (EXIG-AMF-10).",
+      "label": "Jalon d'achèvement de la phase Plateforme du profil québécois CRE-IA-2026-01-QC (§ 12.2 et annexe B) pour la validation fondée sur les neuf familles de risque de l'AMF (EXIG-AMF-09) et les normes de surveillance propres aux agents à calibrage dynamique (EXIG-AMF-10) ; réserve Statut F : la note primaire de l'AMF demeure exclue en Statut F (HTTP 403) et ce jalon interne est corroboré indirectement par SRC-071 et SRC-065.",
       "chapters": [
         "ch25",
         "ch26",
@@ -778,7 +779,7 @@
       "date": "2029-01-01",
       "nature": "réglementation",
       "jurisdiction": "Canada (ACVM — provincial et territorial)",
-      "label": "Expiration, le 1er janvier 2029, de la disposition transitoire prévue à l’article 3 de l’instrument modificatif du 11 juin 2026 du Règlement 31-103 sur la divulgation des paiements versés aux distributeurs principaux de fonds communs de placement.",
+      "label": "Expiration, le 1ᵉʳ janvier 2029, de la disposition transitoire prévue à l’article 3 de l’instrument modificatif du 11 juin 2026 du Règlement 31-103 sur la divulgation des paiements versés aux distributeurs principaux de fonds communs de placement.",
       "chapters": [
         "ch25",
         "ch26",
@@ -834,7 +835,7 @@
       "date": "2029-12-31",
       "nature": "réglementation",
       "jurisdiction": "Canada (CCRRA — provincial et territorial)",
-      "label": "Terme de l’horizon triennal 2026-2029 (borne conventionnelle fixée au 2029-12-31 pour la fin de la période 2026-2029) du Plan stratégique du CCRRA 2026-2029 et du Bulletin du printemps 2026 du CCRRA, structurés autour du repérage concerté des risques émergents, de la convergence pancanadienne des attentes relatives au traitement équitable des clients et du cadre actualisé de surveillance des services de conciliation (OAP et SCAD).",
+      "label": "Terme de l’horizon triennal 2026–2029 (borne conventionnelle fixée au 2029-12-31 pour la fin de la période 2026–2029) du Plan stratégique du CCRRA 2026–2029 et du Bulletin du printemps 2026 du CCRRA, structurés autour du repérage concerté des risques émergents, de la convergence pancanadienne des attentes relatives au traitement équitable des clients et du cadre actualisé de surveillance des services de conciliation (OAP et SCAD).",
       "chapters": [
         "ch25",
         "ch26",
@@ -1042,11 +1043,12 @@
       "date": "2032-12-31",
       "nature": "post-quantique",
       "jurisdiction": "International (G7)",
-      "label": "Déclaration du G7 Cyber Expert Group sur la feuille de route PQC du secteur financier : borne supérieure de la fenêtre cible recommandée et non contraignante (2030-2032) pour la transition prioritaire des systèmes et fonctions critiques des institutions financières et infrastructures de marchés vers la cryptographie post-quantique (p. 4; date conventionnelle de fin d’année traduisant la borne haute de « 2030-32 »).",
+      "label": "Déclaration du G7 Cyber Expert Group sur la feuille de route PQC du secteur financier : borne supérieure de la fenêtre cible recommandée et non contraignante (2030–2032) pour la transition prioritaire des systèmes et fonctions critiques des institutions financières et infrastructures de marchés vers la cryptographie post-quantique (p. 4; date conventionnelle de fin d’année traduisant la borne haute de « 2030–2032 »).",
       "chapters": [
         "ch25",
         "ch26",
-        "ch31"
+        "ch31",
+        "ch18"
       ],
       "statut_preuve": "l_plus",
       "source_l_plus_id": "SRC-052",
@@ -1192,7 +1194,8 @@
       "chapters": [
         "ch25",
         "ch26",
-        "ch31"
+        "ch31",
+        "ch18"
       ],
       "statut_preuve": "l_plus",
       "source_l_plus_id": "SRC-052",
@@ -1218,9 +1221,9 @@
     {
       "key": "2030-2035-G7-PQC-FINANCE",
       "date": "2030–2035",
-      "nature": "Feuille de route post-quantique",
+      "nature": "post-quantique",
       "jurisdiction": "International (G7 / NIST)",
-      "label": "Fenêtre coordonnée 2030–2035 de transition vers les standards post-quantiques NIST (FIPS 203, FIPS 204, FIPS 205, IR 8547)",
+      "label": "Enveloppe coordonnée 2030–2035 (recouvrant les bornes ANC-040 [2032] et ANC-043 [2035]) de transition vers les standards post-quantiques NIST (FIPS 203, FIPS 204, FIPS 205, IR 8547).",
       "chapters": [
         "ch17",
         "ch18",
@@ -1240,7 +1243,7 @@
     {
       "key": "DAPP-T5-01",
       "date": "90 jours — J1 : Fondations",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
       "label": "90 jours — J1 : Fondations (N0–N1 / Stade 1) : Inventaire en 5 jours ouvrables, zéro clé fixe, passerelle de modèles, ÉFVP et coupe-circuit.",
       "chapters": [
@@ -1256,9 +1259,9 @@
     {
       "key": "DAPP-T5-02",
       "date": "9 mois — J2 : Plateforme",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
-      "label": "9 mois — J2 : Plateforme (Stade 2 partiel) : Passerelle PEP, JCS/CIBA, certificats TLS 100 jours (15 mars 2027 D), BSIF E-23 et AMF IA (1er mai 2027 D), MCP 2026-07-28 (28 juillet 2027 D).",
+      "label": "9 mois — J2 : Plateforme (Stade 2 partiel) : Passerelle PEP, JCS/CIBA, certificats TLS 100 jours (15 mars 2027, échéance déterminée), BSIF E-23 et AMF IA (1ᵉʳ mai 2027, échéance déterminée), MCP 2026-07-28 (28 juillet 2027, échéance déterminée).",
       "chapters": [
         "00-liminaire",
         "ch31",
@@ -1272,9 +1275,9 @@
     {
       "key": "DAPP-T5-03",
       "date": "18 mois — J3 : Industrialisation",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
-      "label": "18 mois — J3 : Industrialisation (Niveau 3 Défini / Stade 2) : EU AI Act Annexe III (2 décembre 2027 D), sagas compensatoires et bancs d'évaluation E1–E3.",
+      "label": "18 mois — J3 : Industrialisation (Niveau 3 Défini / Stade 2) : EU AI Act Annexe III (2 décembre 2027, échéance déterminée), sagas compensables et bancs d'évaluation E1–E3.",
       "chapters": [
         "00-liminaire",
         "ch31",
@@ -1288,9 +1291,9 @@
     {
       "key": "DAPP-T5-04",
       "date": "Palier 1 : P1",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
-      "label": "Palier 1 : P1 (Stade 2 (14 initiatives sans regret et 1 conditionnelle, POR-001..004)) : 6 substrats, showback CPO, fin des rétrofacturations NI 31-103 (1er octobre 2028 D), BSIF B-15 portée 3 (fin 2028 D), TLS 1.3 hybride et TLS 47 jours (15 mars 2029 D).",
+      "label": "Palier 1 : P1 (Stade 2 : 14 initiatives sans regret et 1 conditionnelle, POR-001–004) : 6 substrats, affichage analytique CPO, fin des rétrofacturations NI 31-103 (1ᵉʳ octobre 2028, échéance déterminée), BSIF B-15 portée 3 (fin 2028, échéance déterminée), TLS 1.3 hybride et TLS 47 jours (15 mars 2029, échéance déterminée).",
       "chapters": [
         "00-liminaire",
         "ch31",
@@ -1304,9 +1307,9 @@
     {
       "key": "DAPP-T5-05",
       "date": "Palier 2 : P2",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
-      "label": "Palier 2 : P2 (Stade 3 (9 initiatives sans regret et 7 conditionnelles, POR-005..009)) : Sémantique, bi-temporalité, repli bimodèle, API ouvertes, chargeback CPO et porte POR-007 (ML-DSA kid, SCITT) sur la fenêtre G7 2030–2032 A.",
+      "label": "Palier 2 : P2 (Stade 3 : 9 initiatives sans regret et 7 conditionnelles, POR-005–009) : Sémantique, bi-temporalité, repli bimodèle, API ouvertes, refacturation CPO et porte POR-007 (ML-DSA kid, SCITT) sur la fenêtre G7 2030–2032 (horizon attendu).",
       "chapters": [
         "00-liminaire",
         "ch31",
@@ -1320,9 +1323,9 @@
     {
       "key": "DAPP-T5-06",
       "date": "Palier 3 : P3",
-      "nature": "Trajectoire adaptative DAPP",
+      "nature": "trajectoire adaptative DAPP",
       "jurisdiction": "Entreprise (AE / AS)",
-      "label": "Palier 3 : P3 (Stade 3 / Stade 4 sélectif (4 initiatives sans regret et 6 conditionnelles, POR-011..014)) : Post-temporisation des lois financières du Canada (30 juin 2033 D), mandats vLEI (POR-013), cryptographie post-quantique financière G7 2035 A sous POR-015 (< 60 s) et POR-016.",
+      "label": "Palier 3 : P3 (Stade 3 / Stade 4 sélectif : 4 initiatives sans regret et 6 conditionnelles, POR-011–014) : Post-temporisation des lois financières du Canada (30 juin 2033, échéance déterminée), mandats vLEI (POR-013), cryptographie post-quantique financière G7 2035 (horizon attendu) sous POR-015 (< 60 s) et POR-016.",
       "chapters": [
         "00-liminaire",
         "ch31",

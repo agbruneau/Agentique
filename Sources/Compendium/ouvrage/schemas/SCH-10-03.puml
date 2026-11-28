@@ -25,19 +25,21 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Compilateur déterministe du contexte (KV-cache en tête, ACL amont), RAG itératif et Skills signés
+title Compilateur déterministe du contexte (KV-cache en tête, ACL amont), RAG itératif et Agent Skills signés
 
-package "Z1 — Compilateur déterministe à strates fixes (ADR-008 / CAP-017)" {
-  rectangle "① Préfixe invariant en tête (KV-cache chaud)\nConsignes, schémas & Agent Skills signés SHA-256" as N1 <<det>>
-  rectangle "Assemblage borné & passage par référence\n(URI sous A2A · CAP-018)" as N2 <<det>>
-  N1 --> N2
+package "Z1 — Compilateur déterministe à strates fixes (ADR-008 / CAP-017)" as Z1 {
+  rectangle "① Préfixe invariant en tête (KV-cache chaud)\nConsignes, schémas & Agent Skills signés SHA-256 (CAP-018)" as N1 <<det>>
+  rectangle "Strate 2 : Référentiel sémantique (DEC-003 / SHACL)\n& vues préparées Text-to-SQL gouvernées (Spider 2.0)" as N7 <<det>>
+  rectangle "Assemblage borné & passage par référence\n(URI sous A2A · CAP-017 / EXIG-ORC-23)" as N2 <<det>>
+  N1 --> N7
+  N7 --> N2
 }
 
-package "Z2 — Boucle RAG agentique : planifier → récupérer → critiquer → itérer" {
+package "Z2 — Boucle RAG agentique : planifier → récupérer → critiquer → itérer" as Z2 {
   rectangle "② Filtrage ACL du mandant EN AMONT\n(avant toute similarité vectorielle)" as N3 <<green>>
   rectangle "Récupération hybride\nDense DPR + BM25 → RRF → ColBERT / GraphRAG" as N4 <<green>>
-  rectangle "③ Critique Self-RAG / Corrective RAG\n& Text-to-SQL gouverné (Spider 2.0)" as N5 <<prob>>
-  rectangle "④ Compaction réversible au plafond jetons\nou abstention si preuves insuffisantes" as N6 <<amber>>
+  rectangle "③ Critique Self-RAG / Corrective RAG (CRAG)\nVérifie pertinence et couverture des preuves" as N5 <<prob>>
+  rectangle "④ Compaction réversible au plafond de jetons\nou abstention si preuves insuffisantes" as N6 <<amber>>
   N2 --> N3
   N3 --> N4
   N4 .[#D97706].> N5 : Évalue pertinence
@@ -46,7 +48,7 @@ package "Z2 — Boucle RAG agentique : planifier → récupérer → critiquer �
 }
 
 legend bottom
-  **Bleu ardoise** : Strate fixe KV-cache et Agent Skills humains vérifiés en CI (CAP-018)
+  **Bleu ardoise** : Strate fixe KV-cache, Agent Skills signés (CAP-018), référentiel DEC-003 et passage par référence (CAP-017)
   **Vert émeraude** : Récupération hybride filtrée ACL en amont et validation
   **Ambre** : Boucle de rétroaction itérative et compaction au seuil budgétaire
 end legend

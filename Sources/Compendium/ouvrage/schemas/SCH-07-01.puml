@@ -27,31 +27,31 @@ skinparam padding 7
 top to bottom direction
 title MCP 2026-07-28 sans état, adaptateur SEP-3398 et confinement des surfaces Web
 
-package "Z1 — Client agentique et adaptateur McpTransportAdapter" {
+package "Z1 — Client agentique et adaptateur McpTransportAdapter" as Z1 {
   rectangle "Hôte agentique (1 client / serveur MCP)\nRequête JSON-RPC 2.0 sans session" as N1 <<det>>
-  rectangle "McpTransportAdapter neutre\nIsole SEP-3398 (mars 27) & SEP-2596 (juil. 27)" as N2 <<det>>
+  rectangle "McpTransportAdapter neutre\nIsole SEP-3398 (mars 2027) et SEP-2596 (juill. 2027)" as N2 <<det>>
   rectangle "Transports proscrits en production\n(HTTP+SSE DISC-05 et stdio à secrets)" as N3 <<red>>
   N1 --> N2 : ① Requête métier
   N2 .[#B91C1C].> N3 : ② Bloque repli obsolète
 }
 
-package "Z2 — Bus Streamable HTTP sans état et patron MRTR" {
-  rectangle "Passerelle PEP (Mcp-Method / Mcp-Name)\nTransport Streamable HTTP sans état" as N4 <<det>>
+package "Z2 — Bus Streamable HTTP sans état et patron MRTR" as Z2 {
+  rectangle "Passerelle PEP (MCP-Protocol-Version / Mcp-Method / Mcp-Name)\nTransport Streamable HTTP sans état" as N4 <<det>>
   rectangle "Patron MRTR (input_required)\nReprise multi-tours sans requête inversée" as N5 <<green>>
   N2 --> N4 : Achemine flux épinglé
   N4 --> N5 : ③ Donnée complémentaire
 }
 
-package "Z3 — Frontière Web ouverte confinée sans confiance implicite" {
+package "Z3 — Frontière Web ouverte confinée sans confiance implicite" as Z3 {
   rectangle "WebMCP (document.modelContext)\n& NLWeb (/ask) en périphérie" as N6 <<prob>>
   rectangle "Web Bot Auth (RFC 9421)\nPreuve d'origine HTTP uniquement" as N7 <<prob>>
-  N6 .[#D97706].> N4 : ④ Filtrée comme non fiable
+  N6 .[#D97706].> N4 : ④ Entrées filtrées comme non fiables
   N7 .[#D97706].> N4 : Zéro délégation interne
 }
 
 legend bottom
   **Bleu ardoise** : Transport épinglé MCP 2026-07-28 sans état (Streamable HTTP)
-  **Vert émeraude** : Échange structuré MRTR et reprise asynchrone encadrée
+  **Vert émeraude** : Échange structuré MRTR (reprise multi-tours sans tâche asynchrone SEP-2663)
   **Ambre pointillé** : Surfaces Web émergentes confinées sans confiance implicite
   **Rouge** : Transports proscrits en production (HTTP+SSE DISC-05, stdio à secrets)
 end legend

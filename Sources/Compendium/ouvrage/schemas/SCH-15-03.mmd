@@ -1,39 +1,39 @@
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'DejaVu Sans', 'fontSize': '13px', 'lineColor': '#334155', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F2942'}, 'flowchart': {'nodeSpacing': 20, 'rankSpacing': 26, 'padding': 12}}}%%
 flowchart TB
-  subgraph Z1["Z1 · Trois classes d'effet (Tome 1, chap. 48)"]
+  subgraph Z1["Z1 — Trois classes d'effet (EXIG-ORC-21..22)"]
     direction TB
     N1{"① Classification de l'outil"}:::det
     N2["Lecture (P0–P1)<br/>Répétable sans effet de bord"]:::gray
-    N3["Écriture compensable<br/>Clé idem-v1 (HTTP 409 / 422)"]:::det
-    N4["Engagement irréversible<br/>Tampon préalable et rapprochement"]:::purple
+    N3["Écriture compensable (P2)<br/>Clé idem-v1 (HTTP 409 / 422)"]:::det
+    N4["Engagement irréversible (P3)<br/>Tampon préalable et rapprochement"]:::purple
     N1 --> N2
     N1 --> N3
     N1 --> N4
   end
 
-  subgraph Z2["Z2 · Idempotence côté outil et UETR"]
+  subgraph Z2["Z2 — Idempotence côté outil et jointure UUIDv7 / UETR"]
     direction TB
     N5["② Calcul hors modèle :<br/>idem-v1 = SHA-256(JCS(...))"]:::det
-    N6["Déduplication côté adaptateur/outil<br/>+ jointure UETR ISO 20022 (RFC 9562)"]:::det
+    N6["Déduplication côté adaptateur/outil (idem-v1)<br/>+ jointure bout-en-bout UUIDv7 (RFC 9562)<br/>et patron UETR ISO 20022 (P3)"]:::det
     N5 --> N6
   end
 
-  subgraph Z3["Z3 · Patron LAP sur actifs exclusifs (LAP v0.1)"]
+  subgraph Z3["Z3 — Patron conceptuel LAP v0.1 (sans implémentation, hors L+)"]
     direction TB
     N7["③ Fiche signée InstrumentCard<br/>et bail exclusif à battement"]:::purple
     N8["Jeton humain lié aux paramètres<br/>+ retour métrologique typé"]:::purple
-    N9["④ Réconciliation trace d'intention<br/>↔ effet comptable UETR / LAP"]:::det
+    N9["④ Réconciliation trace d'intention<br/>↔ effet comptable UUIDv7 / UETR / LAP"]:::det
     N7 --> N8 --> N9
   end
 
-  N3 --> N5
-  N4 -->|"Transaction / bancaire"| N5
-  N4 -->|"Actif physique / exclusif"| N7
+  N3 -->|"P2 : idem-v1"| N5
+  N4 -->|"P3 : idem-v1 + jointure UETR"| N5
+  N4 -->|"P3 : actif physique / exclusif"| N7
   N6 --> N9
 
   subgraph LEG["Légende"]
     direction LR
-    L_DET["Trait plein : déduplication outil et réconciliation UETR"]:::det
+    L_DET["Trait plein : déduplication outil et réconciliation UUIDv7 / UETR"]:::det
     L_PROB["Violet : engagement irréversible et bail physique LAP"]:::purple
     L_DET ~~~ L_PROB
   end

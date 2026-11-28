@@ -4,18 +4,20 @@ flowchart TD
     ACTIF["Actif interne, acquis ou tiers"]:::prob
     DOUTE{"① Peut appeler un outil<br/>ou agir (règle du doute) ?"}:::det
     HORS["Hors périmètre CRE-IA"]:::ext
-    RFC["Tri RFC 2119 : DOIT · NE DOIT PAS · DEVRAIT<br/>Loi externe vs choix interne"]:::det
+    RFC["Tri RFC 2119 : DOIT · NE DOIT PAS · DEVRAIT<br/>Loi externe contre choix interne"]:::det
   end
   subgraph Z2["Z2 : Fiche d'agent et Grille A.1–A.8"]
-    FICHE["② Fiche JSON Tableau 63 (Annexe B)<br/>Proposition → Conception → Pilote"]:::ok
+    FICHE["② Fiche JSON Tableau 63 (Tome 2, Annexe B)<br/>Proposition → Conception → Pilote"]:::ok
     GRILLE["③ Grille d'applicabilité A.1–A.8<br/>Filtrage des 305 exigences"]:::ok
   end
-  subgraph Z3["Z3 : Boîte à outils 7 protocoles"]
-    PROTO["④ 7 fiches (MCP, A2A, AG-UI, ANP,<br/>AGNTCY, AP2, x402) & 27 standards"]:::det
+  subgraph Z3["Z3 : Boîte à outils transversale — 7 protocoles"]
+    PROTO["Appui transversal : 7 fiches (MCP, A2A, AG-UI,<br/>ANP, AGNTCY, AP2, x402) et 27 standards"]:::det
   end
   ACTIF -.-> DOUTE
   DOUTE -->|Non| HORS
-  DOUTE -->|Oui| RFC --> FICHE --> GRILLE --> PROTO
+  DOUTE -->|Oui| RFC --> FICHE --> GRILLE
+  PROTO -.->|Appui protocolaire| FICHE
+  PROTO -.->|Appui protocolaire| GRILLE
 
   classDef det fill:#EBF2F7,stroke:#1E4E79,stroke-width:2.5px,color:#0F2942
   classDef prob fill:#FFF5E0,stroke:#B45309,stroke-width:2px,stroke-dasharray:6 4,color:#451A03

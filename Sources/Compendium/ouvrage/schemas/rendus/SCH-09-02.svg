@@ -5,7 +5,7 @@
 <rect x="28" y="14" width="110" height="24" rx="5" fill="#1D4ED8"/><text x="83" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-09-02</text>
 <rect x="148" y="14" width="330" height="24" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/><text x="313" y="31" text-anchor="middle" font-size="12" fill="#E2E8F0">Échelle graduée de maturité / autonomie</text>
 <text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Systèmes d'entreprise · fr-CA</text>
-<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Découverte en quatre opérations (Agent Card JWS/JCS), catalogue unique à cinq</text>
+<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Découverte en quatre opérations (Carte d'agent JWS/JCS), catalogue unique à cinq</text>
 <text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">statuts et règle « soutien ≠ production »</text>
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
@@ -36,7 +36,7 @@
 <g id="zone-Z2" class="zone">
   <rect x="28" y="272" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <rect x="28" y="272" width="8" height="136" rx="4" fill="#047857"/>
-  <text x="46" y="294" font-size="13.5" font-weight="bold" fill="#047857">Z2 — Échelle des cinq statuts du catalogue d'entreprise (EXIG-INT-04..23)</text>
+  <text x="46" y="294" font-size="13.5" font-weight="bold" fill="#047857">Z2 — Échelle des cinq statuts du catalogue d'entreprise (EXIG-INT-14/17, EXIG-GOV-18..20)</text>
   <g id="node-4" class="node" data-node="true">
     <rect x="42.0" y="310" width="362.7" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
     <text x="53.0" y="332" font-size="13" font-weight="bold" fill="#7F1D1D">Suspendu &amp; Contenir</text>
@@ -74,15 +74,15 @@
     <rect x="607.0" y="460" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
     <text x="618.0" y="482" font-size="13" font-weight="bold" fill="#0F2942">Pyramide d'évaluation (3 étages)</text>
     <line x1="618.0" y1="494" x2="1147.0" y2="494" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="508" font-size="11.8" fill="#1E293B">1. Conformité schéma · 2. Contrats CDC</text>
+    <text x="618.0" y="508" font-size="11.6" fill="#1E293B">1. Conformité schéma · 2. Contrats consommateur (CDCT)</text>
     <text x="618.0" y="524" font-size="11.8" fill="#1E293B">3. Bancs non déterministes en CI</text>
   </g>
 </g>
 <g id="flows-box">
   <rect x="28" y="572" width="1144" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="42" y="594" font-size="12.5" font-weight="bold" fill="#0F2942">Flux d'exécution et de contrôle</text>
-  <text x="42.0" y="612" font-size="11.5" fill="#334155">① Un protocole ou une Agent Card est découvert et authentifié (JWS/JCS), mais reste</text>
-  <text x="42.0" y="627" font-size="11.5" fill="#334155">bloqué sans approbation.</text>
+  <text x="42.0" y="612" font-size="11.5" fill="#334155">① Protocoles et cartes d'agent découverts et authentifiés (JWS/JCS) restent</text>
+  <text x="42.0" y="627" font-size="11.5" fill="#334155">bloqués sans approbation au catalogue unique.</text>
   <text x="609.0" y="612" font-size="11.5" fill="#334155">② La diligence écarte les décomptes auto-déclarés (« soutien ≠ production ») au</text>
   <text x="609.0" y="627" font-size="11.5" fill="#334155">profit de preuves CI vérifiées.</text>
   <text x="42.0" y="650" font-size="11.5" fill="#334155">③ Le comité classe le composant dans l'un des cinq statuts et impose 60 jours de</text>

@@ -34,8 +34,8 @@ package "Z1 — Illusion du potentiel (pass@k) et palmarès biaisés" {
 }
 
 package "Z2 — Exigence de constance (pass^k = p^k) et courbe HAL" {
-  rectangle "Banc hermétique τ-bench\n(sans appel réel aux SoR)" as N3 <<teal>>
-  rectangle "Exécution répétée EXIG-EVA-02/03\n(50–100 scénarios CI × k = 3 à 5)" as N4 <<teal>>
+  rectangle "Banc hermétique interne\n(métrique pass^k de τ-bench · sans appel réel aux SoR)" as N3 <<teal>>
+  rectangle "Exécution répétée EXIG-EVA-02\n(50–100 scénarios CI × k = 3 à 5)" as N4 <<teal>>
   rectangle "Arbitrage coût / précision\nsur la frontière de Pareto HAL (ADR-022)" as N5 <<teal>>
   N2 --> N3 : ② Isoler scénarios
   N3 --> N4
@@ -43,7 +43,7 @@ package "Z2 — Exigence de constance (pass^k = p^k) et courbe HAL" {
 }
 
 package "Z3 — Porte statistique CI/CD et borne de Wilson à 95 %" {
-  rectangle "Wilson unilatérale (wilson_bounds.py)\nn ≥ ceil(3/p) : 300 scénarios distincts (p = 1 %)" as N6 <<indigo>>
+  rectangle "Wilson unilatérale (CH-35 : wilson_bounds.py · EXIG-EVA-03)\nn ≥ ceil(3/p) : 300 scénarios distincts (p = 1 %)" as N6 <<teal>>
   rectangle "Porte bloquante C31 / PRR F-15\n& veille de dérive METR" as N7 <<indigo>>
   N5 --> N6 : ③ Attester constance
   N6 --> N7 : ④ Bloquer si pass^5 < seuil

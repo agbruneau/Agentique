@@ -14,7 +14,7 @@
   <g id="zone-Z1">
     <rect x="20" y="104" width="571" height="446" rx="10" fill="#F8FAFC" stroke="#B91C1C" stroke-width="1.8"/>
     <rect x="20" y="104" width="571" height="38" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>
-    <text x="34" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#7F1D1D">Z1 · Session composée sous Règle de deux (rule_of_two.rego)</text>
+    <text x="34" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#7F1D1D">Z1 · Session sous Règle de deux (invariant · G0 : rule_of_two.rego)</text>
     <line x1="593" y1="327" x2="607" y2="327" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
     <g id="node-1" class="node" data-node="true">
       <rect x="34" y="152" width="543" height="117" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
@@ -30,9 +30,10 @@
     </g>
     <g id="node-3" class="node" data-node="true">
       <rect x="34" y="410" width="543" height="117" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
-      <text x="46" y="434" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#7F1D1D">Verrou (C) · Retrait automatique</text>
-      <text x="46" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">EXIG-SEC-04/06 : outils sortants &amp; P3</text>
-      <text x="46" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">retirés dès (A)+(B) (médiane PEP 52,85 µs)</text>
+      <text x="46" y="434" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#7F1D1D">Verrou (C) · Retrait automatique (Contrôle 8, Ch. 09)</text>
+      <text x="46" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.0" fill="#1E293B">Invariant EXIG-SEC-04/06 : (A)+(B) → retrait (C) (PEP 52,85 µs méd.)</text>
+      <text x="46" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">Approximation G0 (rule_of_two.rego) : refus autonome dès consumed_untrusted</text>
+      <text x="46" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">ou exfiltration_capable == true (garde conservatrice, sans modéliser (B))</text>
     </g>
   </g>
   <g id="zone-Z2">
@@ -41,9 +42,10 @@
     <text x="623" y="128" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#064E3B">Z2 · Séparation CaMeL &amp; étiquettes A2A (camel_taint.rego)</text>
     <g id="node-4" class="node" data-node="true">
       <rect x="623" y="152" width="543" height="117" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
-      <text x="635" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#134E4A">Flot de contrôle vs données (EXIG-SEC-07)</text>
-      <text x="635" y="198" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Graphe d'appels fiable isolé des données</text>
-      <text x="635" y="217" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">contaminées (contrôle C6 : 64,01 µs moy.)</text>
+      <text x="635" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#134E4A">Flot de contrôle contre données (EXIG-SEC-07)</text>
+      <text x="635" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#1E293B">Séparation structurelle du graphe d'appels et des données contaminées</text>
+      <text x="635" y="215" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">Filtre anti-injection C6_CAMEL_INJECTION_FILTER (Borealis-Bench : 64,01 µs moy.</text>
+      <text x="635" y="231" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">— Contrôle 4 PEP Ch. 09, distinct du Contrôle 6 Quotas)</text>
     </g>
     <g id="node-5" class="node" data-node="true">
       <rect x="623" y="281" width="543" height="117" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="6,4"/>
@@ -63,8 +65,8 @@
     <text x="34" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F2942">Flux numérotés :</text>
     <text x="34" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">① L'agent lit des données privées (B) puis une source non fiable (A) en</text>
     <text x="34" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">session.</text>
-    <text x="610" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">② La passerelle détecte (A)+(B) (rule_of_two.rego) et retire tous les</text>
-    <text x="610" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">outils (C).</text>
+    <text x="610" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" fill="#334155">② Invariant : dès (A)+(B), le PEP (Contrôle 8, Ch. 09) retire (C) ; en G0,</text>
+    <text x="610" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.6" fill="#334155">rule_of_two.rego bloque dès consumed_untrusted ou exfiltration_capable.</text>
     <text x="34" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">③ Tout relais A2A conserve son étiquette de contamination CaMeL</text>
     <text x="34" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">(camel_taint.rego).</text>
     <text x="610" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">④ L'action externe reste bloquée jusqu'au contexte vierge ou visa CIBA/JCS</text>
@@ -82,7 +84,7 @@
   <g id="takeaway-box">
     <rect x="20" y="734" width="1160" height="68" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="1.8"/>
     <text x="36" y="756" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F2942">Synthèse doctrinale</text>
-    <text x="36" y="776" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">La coexistence d'un secret client, d'un document externe et d'un canal sortant est proscrite : Règle de deux + CaMeL sectionnent</text>
-    <text x="36" y="792" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">la sortie dès (A)+(B).</text>
+    <text x="36" y="776" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#1E293B">La coexistence d'un secret client (B), d'un document externe (A) et d'un canal sortant (C) est proscrite : l'invariant Règle de deux</text>
+    <text x="36" y="792" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" fill="#1E293B">retire (C) dès (A)+(B) ; en G0, rule_of_two.rego bloque conservativement dès entrée non fiable ou capacité d'exfiltration.</text>
   </g>
 </svg>

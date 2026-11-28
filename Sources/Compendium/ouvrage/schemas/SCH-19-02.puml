@@ -58,17 +58,17 @@ skinparam nodesep 22
 skinparam ranksep 26
 skinparam padding 7
 
-title Outils MCP empoisonnés, « rug-pull » et Agent Skills vulnérables
+title Outils MCP empoisonnés, dérive silencieuse et Agent Skills vulnérables
 package "Z1 : Avant — Registres publics mutables (F-52)" {
   rectangle "1. Homologation initiale\nOutil MCP / SKILL.md audité" as AUDIT_INIT <<ext>>
-  rectangle "Mutation post-approbation\n40,58 % dérives MCP (rug-pull)\n26,1 % compétences vulnérables" as RUG <<prob>>
+  rectangle "Mutation post-approbation\n40,58 % dérives MCP (dérive silencieuse, L+)\n26,1 % motifs à risque Skills (Tome 3, relevé interne hors L+)" as RUG <<prob>>
   rectangle "Redirections & descriptions\npiégées (AML.T0104)" as POISON <<danger>>
 }
 package "Z2 : Après — Sceau SHA-256 JCS et catalogue cloisonné" {
-  rectangle "2. Registre interne épinglé\nEmpreinte SHA-256 JCS (RFC 8785)\n& SBOM CycloneDX/SPDX" as REG <<det>>
+  rectangle "2. Registre interne épinglé\nEmpreinte SHA-256 JCS (RFC 8785)\n& AIBOM CycloneDX/SPDX (EXIG-SEC-20)" as REG <<det>>
   rectangle "3. Passerelle PEP (EXIG-MCP-20)\nRecalcul SHA-256 sur tools/list\navant chaque exécution" as PEP <<det>>
-  rectangle "4a. Verdict conforme\nEspace de noms préfixé\n& confinement OpenSandbox" as ALLOW <<ok>>
-  rectangle "4b. Écart d'octet détecté\nRefus fermé & quarantaine\njusqu'à ré-homologation" as QUAR <<danger>>
+  rectangle "4a. Verdict conforme\nEspace de noms préfixé, /.well-known/mcp-attestation\n(Ed25519, EXIG-SEC-22) & confinement d'exécution (→ Ch. 21)" as ALLOW <<ok>>
+  rectangle "4b. Écart d'octet détecté\nRefus fermé & quarantaine\njusqu'à réhomologation" as QUAR <<danger>>
 }
 AUDIT_INIT --> RUG : ① sans scellement
 RUG .[#B45309].> POISON : ② altère outil / script
@@ -78,8 +78,8 @@ POISON --> PEP : ③ appel intercepté
 PEP --> ALLOW : empreinte identique
 PEP --> QUAR : ④ dérive bloquée
 legend bottom
-  **Orange ambré** : chaîne logistique publique mutable (40,58 % dérives MCP, 26,1 % compétences à risque)
-  **Vert validation** : registre interne épinglé SHA-256 JCS et SBOM vérifié
+  **Orange ambré** : chaîne logistique publique mutable (40,58 % dérives MCP L+, 26,1 % motifs à risque Skills hors L+).
+  **Vert validation** : registre interne épinglé SHA-256 JCS, AIBOM vérifié et admission attestée Ed25519 (EXIG-SEC-22).
   **Synthèse doctrinale** : l'inspection ponctuelle à l'admission ne suffit pas ; le contrôle SHA-256 avant chaque appel rend le contrat infalsifiable.
 end legend
 @enduml

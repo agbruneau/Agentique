@@ -2,15 +2,15 @@
 flowchart TD
   subgraph Z1["Z1 : Enregistrement C.8 et canonisation JCS"]
     PEP["① Passerelle hors agent<br/>(P2/P3 échec fermé EXIG-OBS-11)"]:::det
-    C8["Bloc C.8 à 5 éléments<br/>mandant, agent, outil, modèle, CIBA"]:::det
+    C8["Bloc C.8 à 5 éléments<br/>mandant, agent, action, modèle,<br/>autorité (C.6 / OPA / Cedar / CIBA)"]:::det
     JCS["② Canonisation JCS RFC 8785<br/>(UTF-16, condensat SHA-256 unique)"]:::det
   end
   subgraph Z2["Z2 : Chaînage et arbre Merkle SCITT"]
     CHAIN["③ Chaînage precedent_sha256<br/>Magasin WORM en ajout seul"]:::det
-    SCITT["Ancrage externe SCITT horaire<br/>(RFC 9943 · 0,786 octet/événement)"]:::ok
+    SCITT["Ancrage externe SCITT horaire<br/>(RFC 9943 · arbre Merkle vérifiable)"]:::ok
   end
   subgraph Z3["Z3 : Rescellement post-quantique"]
-    SLH["④ Rescellement SLH-DSA (FIPS 205)<br/>≤ 5 ans · rétention 24 mois à 40 ans"]:::ok
+    SLH["④ Rescellement SLH-DSA-SHA2-128s (FIPS 205)<br/>≤ 5 ans · amortissement théorique ≈ 0,786 o/év.<br/>(7 856 o / 10 000 év.) · rétention ≥ 24 mois"]:::ok
   end
   subgraph LEG["Légende"]
     direction LR

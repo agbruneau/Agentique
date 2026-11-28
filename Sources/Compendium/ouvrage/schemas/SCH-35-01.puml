@@ -60,17 +60,17 @@ skinparam padding 7
 
 title Architecture bicéphale du Tome 8 : manuel CC BY 4.0, 4 modules MIT et barrière G0
 package "Z1 : Tête éditoriale CC BY 4.0" {
-  rectangle "Manuel concis & table DISC-01..05\n14 extraits ≤ 40 L scellés CA-G0-SYNC" as MAN <<prob>>
+  rectangle "Manuel concis et table DISC-01–05\n14 extraits ≤ 40 lignes scellés CA-G0-SYNC" as MAN <<prob>>
 }
-package "Z2 : Quatre modules exécutables MIT (Python 3.12+ & OPA v1.22.4)" {
+package "Z2 : Quatre modules exécutables MIT (Python 3.12+ et OPA v1.22.4)" {
   rectangle "harness_proto/\nHarnais 80/20, MCP, A2A" as M1 <<det>>
   rectangle "authz_pqc_audit/\nOBO, ML-DSA, OTel/PII, SCITT, FOCUS" as M2 <<det>>
-  rectangle "policy_saga/ & policies_opa/\nRègle de deux, CaMeL, Sagas (10 fautes)" as M3 <<det>>
-  rectangle "evalops_prr/\nWilson, métamorphique, PRR-24" as M4 <<det>>
+  rectangle "policy_saga/ et policies_opa/\nRègle de deux, CaMeL, Sagas (10 fautes)" as M3 <<det>>
+  rectangle "evalops_prr/\nWilson, métamorphique, PRR-75 (24 bloquantes)" as M4 <<det>>
 }
 package "Z3 : Barrière G0 (exit 0) et vecteurs tiers" {
   rectangle "4 suites officielles tierces\nRFC 8785, NIST ACVP, a2a-tck, OWASP SRC-055" as VEC <<ext>>
-  rectangle "execute_g0.py → exit 0\n83 pytest, 45 OPA 100 %, 13 schémas, SPDX MIT" as G0 <<ok>>
+  rectangle "execute_g0.py → exit 0\n83 pytest, 45 OPA 100 %, 21 contrôles schémas\n(13 JSON + 8 registres), SPDX MIT" as G0 <<ok>>
   rectangle "Scellé SHA-256 → G1–G5\nrapport G0 scellé sans réseau" as G15 <<ok>>
 }
 VEC --> G0 : ① brise biais circulaire
@@ -82,7 +82,7 @@ G0 --> G15 : ③–④ scelle CA-G0-SYNC
 G15 .[#B45309].> MAN : vérifie octet par octet
 legend bottom
   **Bleu ardoise** : noyau exécutable MIT possédé (4 modules Python/OPA sans dépendance propriétaire)
-  **Vert tiers & G0** : 4 suites officielles de vecteurs tiers et scellé CA-G0-SYNC (exit 0)
+  **Vert tiers et G0** : 4 suites officielles de vecteurs tiers et scellé CA-G0-SYNC (exit 0)
   **Ambre édition** : manuel CC BY 4.0 vérifié par G1–G5 sans copie manuelle
 end legend
 @enduml

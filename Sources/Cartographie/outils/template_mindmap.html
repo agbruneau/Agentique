@@ -2096,7 +2096,7 @@
               <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="reconciliations">5 Discordances (§0.2) &amp; DIV-02</button>
               <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="timeline">Chronologie 2018–2035 (77 jalons)</button>
               <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="traceability">Matrice EXIG / CAP / PRR / C01–C40 / SBB (237)</button>
-              <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="glossary_evidence">Glossaire (56) &amp; Socle probatoire L+</button>
+              <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="glossary_evidence">Glossaire (79) &amp; Socle probatoire L+</button>
               <button class="btn" role="tab" aria-selected="false" tabindex="-1" data-c4-tab="schemas_gallery">Galerie 139 schémas</button>
             </div>
             <div id="c4-content"></div>
@@ -3618,7 +3618,7 @@
         var totalWords = Number(cmeta.words || cmeta.compendium_md_words || structTotals.words || 0);
         var totalUnits = Number(cmeta.editorial_units || cmeta.compendium_units || scopeFallback.compendium_units || 42);
         var totalSchemas = Number(cmeta.compiled_schemas || cmeta.compendium_schemas || scopeFallback.compendium_schemas || 139);
-        var totalTerms = Number(cmeta.glossary_terms_count || cmeta.glossary_terms || idx.glossaryTerms.length || 56);
+        var totalTerms = Number(cmeta.glossary_terms_count || cmeta.glossary_terms || idx.glossaryTerms.length || 79);
         var totalLplus = Number(cmeta.lplus_sources_count || cmeta.sources_l_plus || 135);
         strip.innerHTML = [
           '<span class="kpi-pill"><strong>' + totalPages.toLocaleString("fr-CA") + '</strong> p. PDF</span>',

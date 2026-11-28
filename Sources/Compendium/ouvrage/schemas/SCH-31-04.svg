@@ -18,12 +18,12 @@
   <g id="header-bar">
     <rect x="20" y="16" width="1160" height="72" rx="10" fill="#0F2942"/>
     <text x="38" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#FFFFFF">SCH-31-04 — Arbitrage minimax EMA (3 000 LHS) des scénarios A, B et C sous plafond DC-P12</text>
-    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Tableau 31.1 · Borealis-Bench/feds-ema (seed=20261119) · robustesse vs TCO minimal · Systèmes d'entreprise (fr-CA)</text>
+    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Tableau 31.1 · Borealis-Bench/feds-ema (seed=20261119) · robustesse contre TCO minimal · Systèmes d'entreprise (fr-CA)</text>
   </g>
   <g id="zone-Z1">
     <rect x="20" y="98" width="566" height="444" rx="10" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.8"/>
     <rect x="20" y="98" width="566" height="34" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-    <text x="34" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A">Z1 · Plan minimax TCO normalisé vs Regret p95 (EMA · 3 000 tirages LHS)</text>
+    <text x="34" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#1E3A8A">Z1 · Plan minimax TCO normalisé par rapport au Regret p95 (EMA · 3 000 LHS)</text>
     <g id="node-1" class="node" data-node="true">
       <rect x="34" y="142" width="538" height="384" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
       <line x1="90" y1="175" x2="90" y2="455" stroke="#475569" stroke-width="1.6"/>
@@ -38,26 +38,26 @@
       <text x="82" y="256.5" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">12</text>
       <line x1="90" y1="185.0" x2="544" y2="185.0" stroke="#E2E8F0" stroke-width="1"/>
       <text x="82" y="189.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">16</text>
-      <text x="137.8" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1.2</text>
-      <text x="233.4" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1.4</text>
-      <text x="328.9" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1.6</text>
-      <text x="424.5" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1.8</text>
-      <text x="520.1" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">2.0</text>
+      <text x="137.8" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1,2</text>
+      <text x="233.4" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1,4</text>
+      <text x="328.9" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1,6</text>
+      <text x="424.5" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">1,8</text>
+      <text x="520.1" y="473" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">2,0</text>
       <text x="317" y="494" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F2942">TCO normalisé (Tableau 31.1) →</text>
       <text x="102" y="168" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#0F2942">Regret p95</text>
-      <circle cx="153.6" cy="221.1" r="14" fill="#B91C1C" opacity="0.22" stroke="#B91C1C" stroke-width="2.4"/>
+      <circle cx="153.6" cy="221.1" r="12" fill="#B91C1C" opacity="0.22" stroke="#B91C1C" stroke-width="2.4"/>
       <circle cx="153.6" cy="221.1" r="5" fill="#B91C1C"/>
       <text x="165.6" y="225.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#B91C1C">A · Socle étendu</text>
       <text x="165.6" y="240.1" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B">Sat. 18,10 % · Regret 13,858</text>
-      <circle cx="261.1" cy="455.0" r="26" fill="#047857" opacity="0.22" stroke="#047857" stroke-width="2.4"/>
+      <circle cx="261.1" cy="455.0" r="27.1" fill="#047857" opacity="0.22" stroke="#047857" stroke-width="2.4"/>
       <circle cx="261.1" cy="455.0" r="5" fill="#047857"/>
       <text x="295.1" y="429.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">B · Archipel propriétaire</text>
       <text x="295.1" y="444.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B">Sat. 92,53 % · 95,70 % gagnés · Regret 0,000</text>
-      <circle cx="472.8" cy="339.7" r="14" fill="#4338CA" opacity="0.22" stroke="#4338CA" stroke-width="2.4"/>
+      <circle cx="472.8" cy="339.7" r="12.1" fill="#4338CA" opacity="0.22" stroke="#4338CA" stroke-width="2.4"/>
       <circle cx="472.8" cy="339.7" r="5" fill="#4338CA"/>
       <text x="324.8" y="327.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#4338CA">C · Blocs souverains</text>
       <text x="324.8" y="342.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B">Sat. 18,33 % · Regret 6,835</text>
-      <text x="317" y="514" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#047857">Taille de bulle proportionnelle au taux de satisfaction conjointe</text>
+      <text x="317" y="514" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#047857">Aire de bulle proportionnelle au taux de satisfaction conjointe</text>
     </g>
   </g>
   <g id="zone-Z2">

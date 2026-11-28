@@ -25,33 +25,33 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Passerelle IA physique MCP ↔ ROS 2/DDS : missions discrètes LOTO et arbitre matériel Simplex (≤ 1 ms)
+title Passerelle IA physique MCP ↔ ROS 2/DDS : missions discrètes LOTO et arbitre matériel Simplex (cible ADR-028 ≤ 1 ms)
 
 package "Z1 — Domaine entreprise IT (0,5–5 s) : Saga MCP/A2A et artefacts signés" {
   rectangle "① Orchestrateur métier MCP/A2A\n(soumet mission discrète typée, 0 ordre continu)" as N1 <<blue>>
-  rectangle "Déploiement hors ligne signé TUF / Sigstore\n(poids, politiques, Skills ADR-028)" as N2 <<blue>>
-  N1 --> N2
+  rectangle "Déploiement hors ligne signé OCI TUF / Sigstore\n(poids, politiques, Skills ADR-028 · TPM 2.0, partition A/B)" as N2 <<blue>>
 }
 
 package "Z2 — Sas industriel IDMZ et registre LOTO" {
-  rectangle "② Vérification signature TUF/Sigstore\n& statut consignation humaine LOTO" as N3 <<amber>>
+  rectangle "② Garde-fou IDMZ : carte homologuée, batterie,\nbattement ≤ 5 ms, verrou LOTO & DDS-Security Enforce" as N3 <<amber>>
   rectangle "Passerelle traductrice MCP ↔ ROS 2/DDS\n(proscrit commande continue de trajectoire LLM)" as N4 <<amber>>
-  N2 --> N3
+  N1 --> N3 : Mission discrète runtime
+  N2 -[#1D4ED8,dashed]-> N3 : Provisioning hors ligne\n(vérifié TPM 2.0)
   N3 --> N4
 }
 
-package "Z3 — Domaine temps réel OT (10–30 ms) : Arbitre matériel Simplex ≤ 1 ms" {
+package "Z3 — Domaine temps réel OT (10–30 ms) : Arbitre matériel Simplex (cible ADR-028 ≤ 1 ms)" {
   rectangle "③ Bus temps réel ROS 2 / DDS\n(cycle 10–30 ms)" as N5 <<det>>
-  rectangle "④ Arbitre matériel Simplex ≤ 1 ms\n(IEC 61508 / ISO 10218-1:2025 / ISO 3691-4)" as N6 <<red>>
+  rectangle "④ Arbitre matériel Simplex (cible ADR-028 ≤ 1 ms)\n(préparatoire hors certification : IEC 61508 / ISO 10218-1:2025 / ISO 3691-4, hors L+)" as N6 <<red>>
   rectangle "Actionneur physique / repli sûr matériel\n(indépendant du LLM)" as N7 <<red>>
   N4 --> N5
   N5 --> N6 : Surveille enveloppes cinématiques
-  N6 --> N7 : Reprise ≤ 1 ms si dépassement
+  N6 --> N7 : Repli sûr ≤ 1 ms si dépassement
 }
 
 legend bottom
-  **Bleu IT** : Plan entreprise asynchrone MCP/A2A et artefacts signés TUF/Sigstore
-  **Or sécurité** : Sas de consignation humaine LOTO et filtrage en missions discrètes
-  **Rouge sûreté** : Arbitre déterministe Simplex ≤ 1 ms préparatoire à IEC 61508 et ISO 10218-1
+  **Bleu IT** : Plan entreprise asynchrone MCP/A2A et déploiement hors ligne signé OCI TUF/Sigstore (TPM 2.0, partition A/B)
+  **Or sécurité** : Sas industriel IDMZ, consignation humaine LOTO et filtrage en missions discrètes
+  **Rouge sûreté** : Arbitre déterministe Simplex (cible ADR-028 ≤ 1 ms) préparatoire à IEC 61508 / ISO 10218-1 / ISO 3691-4 (normes payantes hors corpus ouvert — homologation externe requise)
 end legend
 @enduml

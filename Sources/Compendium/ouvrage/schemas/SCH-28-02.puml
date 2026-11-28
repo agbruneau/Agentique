@@ -60,28 +60,30 @@ skinparam padding 7
 
 title Sas déterministe pré-engagement (EXIG-CON-29) : étalon RTR (pacs.008) et SoR irréversibles
 package "Z1 : Zone amont — Agent cognitif (observation et préparation)" {
-  rectangle "Agent probabiliste amont\nAnalyse demande & prépare projet d'ordre\n(ISO 20022 pacs.008 · EDI ferme · consigne OT)" as AGT <<prob>>
+  rectangle "Agent probabiliste amont\nAnalyse demande et prépare projet d'ordre\n(ISO 20022 pacs.008 · EDI ferme · consigne OT)" as AGT <<prob>>
   rectangle "Interdiction de soumission directe\nAucune écriture vers RTR ou SoR irréversible" as STOP <<danger>>
 }
 package "Z2 : Tampon déterministe hors modèle (EXIG-CON-29)" {
-  rectangle "Validation ISO 20022 / contrat & Decimal\npacs.008 / camt.* sans virgule flottante" as DEC <<det>>
-  rectangle "Idempotence UETR & antifraude\nContrôles synchrones de seuils et liquidité" as UETR <<det>>
+  rectangle "Validation ISO 20022 / contrat et Decimal\npacs.008 / camt.* sans virgule flottante" as DEC <<det>>
+  rectangle "Idempotence UETR et antifraude\nContrôles synchrones de seuils et liquidité" as UETR <<det>>
 }
 package "Z3 : Sas humain P3 et exécution irrévocable (RTR / EDI / OT)" {
   actor "Approbateur habilité (P3)\nSignature cryptographique sur condensat\nJCS (rétention ≥ 30 s)" as P3 <<ok>>
-  rectangle "Adaptateur déterministe cible\nÉmission vers Paiements Canada RTR / SoR\n(irrévocable, 0 compensation Saga)" as RTR <<danger>>
+  rectangle "Adaptateur déterministe cible\nÉmission vers Paiements Canada RTR / SoR\n(irrévocable, sans compensation Saga)" as RTR <<danger>>
   rectangle "Rejet propre (0 sortie réseau)\nSi tampon ou approbateur refuse" as REJ <<det>>
 }
 AGT .[#B45309].> DEC : ① dépose proposition structurée
 AGT -[hidden]down-> STOP
-DEC --> UETR : ② vérifie Decimal & UETR
+DEC --> UETR : ② vérifie Decimal et UETR
 UETR --> P3 : ③ soumet au sas ≥ 30 s
 P3 --> RTR : ④ libère sur signature JCS
+DEC --> REJ : schéma / Decimal invalide
 UETR --> REJ : contrôle échoué
 P3 --> REJ : refus humain
 legend bottom
   **Ambre proposition** : agent cognitif amont sans pouvoir d'émission directe
   **Bleu tampon** : sas déterministe pré-engagement EXIG-CON-29 (Decimal exact, UETR, seuils)
-  **Rouge irréversibilité** : sas P3/JCS ≥ 30 s devant RTR pacs.008 et tout SoR sans compensation Saga
+  **Vert approbation P3** : approbateur humain habilité signant le condensat JCS (rétention ≥ 30 s)
+  **Rouge irréversibilité** : interdiction d'émission directe et RTR pacs.008 / SoR sans compensation Saga
 end legend
 @enduml

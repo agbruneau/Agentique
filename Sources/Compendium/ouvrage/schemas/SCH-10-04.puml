@@ -33,11 +33,11 @@ package "Z1 — Cinq vecteurs de fuite d'habilitation ACL" {
 package "Z2 — Verrous déterministes et sas WAP (EXIG-ARC-16)" {
   rectangle "Verrou OBO nominatif (RFC 8693)\nPropage sub/act + audience stricte\n(aucun compte technique partagé)" as G1 <<green>>
   rectangle "Sas Write-Audit-Publish (WAP)\nBranches Iceberg / Nessie isolées,\ncontrat ODCS v3.2.0 et OpenLineage" as G2 <<det>>
-  rectangle "Cloisonnement & caches tagués\nÉtiquettes entité juridique (Loi 25),\nclé locataire et indexation marquée" as G3 <<teal>>
+  rectangle "Cloisonnement et caches étiquetés\nÉtiquettes entité juridique (Loi 25),\nclé locataire et indexation marquée" as G3 <<teal>>
   rectangle "Entrepôt filtré RLS & éviction\nPolitiques ligne/colonne (RLS),\nsignal staleness et purge sur retrait" as G4 <<green>>
-  G1 -right-> G2 : Identité propagée
-  G2 --> G3 : Données prêtes
-  G3 -right-> G4 : Lecture filtrée
+  G2 --> G3 : Ingestion batch WAP certifiée & étiquetée
+  G3 -right-> G4 : Caches & index partitionnés
+  G1 --> G4 : Identité OBO propagée à la requête MCP
 }
 
 F1 .[#B91C1C].> G1 : Bloqué par

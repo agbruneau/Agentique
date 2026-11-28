@@ -30,23 +30,26 @@ package "Z1 — Découverte et validation cryptographique (G0)" {
   N1 -right-> N2 : Vérification bloquante
 }
 
-package "Z2 — Unité d'échange typée et modes de liaison" {
-  rectangle "② Tâche (Task) & contextId\nCorréle les échanges asynchrones\nsur JSON-RPC, gRPC ou HTTP+JSON" as N3 <<blue>>
+package "Z2 — Unité d'échange typée et modes de liaison" as Z2 {
+  rectangle "② Tâche (Task) & contextId\nCorrèle les échanges asynchrones\nsur JSON-RPC, gRPC ou HTTP+JSON" as N3 <<blue>>
   rectangle "③ Message & parties (Part)\nParties typées : text, raw,\ndata (JSON), url (URI vérifiée)" as N4 <<teal>>
-  rectangle "Modes d'interaction\nSynchrone · SSE continu\nou webhook push authentifié" as N5 <<indigo>>
+  rectangle "Modes d'interaction\nSynchrone · SSE continu\nou webhook de notification poussée authentifié" as N5 <<indigo>>
   N3 -right-> N4
   N4 -right-> N5
 }
 
-package "Z3 — Machine complète à 9 états TaskState et livrables" {
+package "Z3 — Machine complète à 9 états TaskState et livrables" as Z3 {
   rectangle "Entrée & exécution\nTASK_STATE_SUBMITTED →\nTASK_STATE_WORKING\n(+ TASK_STATE_UNSPECIFIED)" as N6 <<det>>
   rectangle "Suspensions bornées\nINPUT_REQUIRED ou\nAUTH_REQUIRED\n(reprise multi-tours)" as N7 <<amber>>
-  rectangle "Quatre états terminaux irrévocables\nCOMPLETED · FAILED · CANCELED ·\nREJECTED (zéro nouveau message)" as N8 <<red>>
+  rectangle "État terminal réussi\nTASK_STATE_COMPLETED\n(clôture irrévocable)" as N8 <<green>>
+  rectangle "États terminaux d'échec/refus\nFAILED · CANCELED · REJECTED\n(zéro nouveau message ni livrable)" as N10 <<red>>
   rectangle "④ Livrable (Artifact)\nObjet immuable produit en sortie\ncomposé de Part typées vérifiées" as N9 <<green>>
   N6 -right-> N7 : Précision / mandat
   N7 -left-> N6 : Reprise authentifiée
-  N6 --> N8 : Verdict irrévocable
-  N8 -right-> N9 : Production certifiée
+  N6 --> N8 : Succès irrévocable
+  N6 --> N10 : Échec / annulation / rejet
+  N6 --> N9 : Production incrémentielle (SSE)
+  N8 -right-> N9 : Production finale
 }
 
 N2 --> N3 : Admission vers pair opaque
@@ -54,7 +57,7 @@ N4 --> N6 : Soumission typée
 
 legend bottom
   **Bleu ardoise / Indigo** : Carte signée, contexte Task/contextId et profils de liaison JSON-RPC / gRPC / HTTP+JSON
-  **Vert émeraude / Turquoise** : Parties typées (Part) et livrables immuables (Artifact) produits en sortie
-  **Ambre / Rouge brique** : Suspensions INPUT/AUTH_REQUIRED, gardes anti-SSRF et états terminaux irrévocables
+  **Vert émeraude / Turquoise** : Parties typées (Part), achèvement COMPLETED et livrables immuables (Artifact)
+  **Ambre / Rouge brique** : Suspensions INPUT/AUTH_REQUIRED, gardes anti-SSRF et états terminaux d'échec/refus
 end legend
 @enduml

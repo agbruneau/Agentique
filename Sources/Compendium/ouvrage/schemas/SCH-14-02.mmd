@@ -4,9 +4,11 @@ flowchart TB
     direction TB
     N1["Événement entrant CloudEvents<br/>(chorégraphie multi-agents)"]:::prob
     N2["Effet flipper, tempêtes d'événements<br/>et boucles d'écho sémantiques"]:::warn
-    N3["Message poison bloquant partition<br/>ou saturation des quotas TPM"]:::warn
+    N3a["Message poison bloquant partition"]:::warn
+    N3b["Saturation des quotas TPM<br/>ou menace SLO"]:::warn
     N1 -.-> N2
-    N2 -.-> N3
+    N2 -.-> N3a
+    N2 -.-> N3b
   end
 
   subgraph Z2["Z2 · Régulateurs en ligne"]
@@ -14,7 +16,7 @@ flowchart TB
     N4{"① xagenthopcount ≥ 4<br/>ou ce_ttl expiré ?"}:::amber
     N5{"② Schéma invalide ou<br/>erreur sémantique ?"}:::amber
     N6["Déport DLQ non bloquante<br/>(max.poll.interval.ms préservé)"]:::amber
-    N7["③ Rétro-pression progressive<br/>selon latence LLM et quotas TPM"]:::amber
+    N7["③ Rétropression progressive<br/>selon latence LLM et quotas TPM"]:::amber
     N4 -->|"Non"| N5
     N5 -->|"Oui"| N6
     N5 -->|"Valide"| N7
@@ -27,8 +29,10 @@ flowchart TB
   end
 
   N1 --> N4
-  N4 -->|"Oui : couper"| N9
-  N3 -.->|"Déclenche seuil"| N8
+  N4 -->|"Oui : couper"| N6
+  N3a -.->|"Déclenche contrôle"| N5
+  N6 --> N9
+  N3b -.->|"Déclenche seuil"| N8
   N7 -->|"Sursaturation SLO"| N8
 
   subgraph LEG["Légende"]

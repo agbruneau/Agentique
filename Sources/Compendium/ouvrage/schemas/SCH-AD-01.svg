@@ -18,24 +18,24 @@
   <g id="header-bar">
     <rect x="20" y="16" width="1160" height="72" rx="10" fill="#0F2942"/>
     <text x="38" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#FFFFFF">SCH-AD-01 — Ventilation des 305 exigences CRE-IA, 24 portes bloquantes PRR et 95 liaisons G0</text>
-    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Extraction directe de matrice-exig-prr-c40.json · Interopérabilité &amp; automatisation agentique (fr-CA)</text>
+    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Extraction directe de matrice-exig-prr-c40.json · Interopérabilité et automatisation agentique (fr-CA)</text>
   </g>
   <g id="zone-Z1">
     <rect x="20" y="98" width="590" height="520" rx="10" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.8"/>
     <rect x="20" y="98" width="590" height="34" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
-    <text x="34" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A">Z1 · 305 exigences CRE-IA v1.2 (255 DOIT · 34 NE DOIT PAS · 16 DEV.)</text>
+    <text x="34" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#1E3A8A">Z1 · 305 exigences CRE-IA v1.2 (255 DOIT · 34 NE DOIT PAS · 16 DEVRAIT)</text>
     <g id="node-1" class="node" data-node="true">
       <rect x="34" y="142" width="562" height="464" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
       <text x="44" y="168" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-CON</text>
-      <text x="128" y="168" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Risques, conformité &amp; droit</text>
+      <text x="128" y="168" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Risques, conformité et droit</text>
       <rect x="315" y="156" width="235" height="15" rx="3" fill="#1B4F72"/>
       <text x="558" y="168" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1B4F72">30</text>
       <text x="44" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-ORC</text>
-      <text x="128" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Orchestration &amp; bornes</text>
+      <text x="128" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Orchestration et bornes</text>
       <rect x="315" y="184" width="235" height="15" rx="3" fill="#1B4F72"/>
       <text x="558" y="196" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1B4F72">30</text>
       <text x="44" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-SEC</text>
-      <text x="128" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Menaces agents &amp; défenses</text>
+      <text x="128" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Menaces agents et défenses</text>
       <rect x="315" y="212" width="219" height="15" rx="3" fill="#1B4F72"/>
       <text x="542" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1B4F72">28</text>
       <text x="44" y="252" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-ARC</text>
@@ -43,11 +43,11 @@
       <rect x="315" y="240" width="195" height="15" rx="3" fill="#1B4F72"/>
       <text x="518" y="252" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1B4F72">25</text>
       <text x="44" y="280" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-AUT</text>
-      <text x="128" y="280" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Autonomie &amp; supervision</text>
+      <text x="128" y="280" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Autonomie et supervision</text>
       <rect x="315" y="268" width="180" height="15" rx="3" fill="#1D4ED8"/>
       <text x="503" y="280" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">23</text>
       <text x="44" y="308" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-INT</text>
-      <text x="128" y="308" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Interopérabilité &amp; contrats</text>
+      <text x="128" y="308" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Interopérabilité et contrats</text>
       <rect x="315" y="296" width="180" height="15" rx="3" fill="#1D4ED8"/>
       <text x="503" y="308" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">23</text>
       <text x="44" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-MCP</text>
@@ -55,15 +55,15 @@
       <rect x="315" y="324" width="172" height="15" rx="3" fill="#1D4ED8"/>
       <text x="495" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">22</text>
       <text x="44" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-IAM</text>
-      <text x="128" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Zéro confiance, NHI &amp; OBO</text>
+      <text x="128" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Confiance zéro, NHI et OBO</text>
       <rect x="315" y="352" width="164" height="15" rx="3" fill="#1D4ED8"/>
       <text x="487" y="364" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">21</text>
       <text x="44" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-GOV</text>
-      <text x="128" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Gouvernance &amp; cycle de vie</text>
+      <text x="128" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Gouvernance et cycle de vie</text>
       <rect x="315" y="380" width="156" height="15" rx="3" fill="#1D4ED8"/>
       <text x="479" y="392" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">20</text>
       <text x="44" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-APP</text>
-      <text x="128" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Approvisionnement &amp; clauses</text>
+      <text x="128" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Approvisionnement et clauses</text>
       <rect x="315" y="408" width="133" height="15" rx="3" fill="#1D4ED8"/>
       <text x="456" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">17</text>
       <text x="44" y="448" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-A2A</text>
@@ -71,7 +71,7 @@
       <rect x="315" y="436" width="117" height="15" rx="3" fill="#1D4ED8"/>
       <text x="440" y="448" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">15</text>
       <text x="44" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-OBS</text>
-      <text x="128" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Traçage &amp; journal d'audit</text>
+      <text x="128" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">Traçage et journal d'audit</text>
       <rect x="315" y="464" width="101" height="15" rx="3" fill="#0F766E"/>
       <text x="424" y="476" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F766E">13</text>
       <text x="44" y="504" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-AMF</text>
@@ -83,7 +83,7 @@
       <rect x="315" y="520" width="78" height="15" rx="3" fill="#0F766E"/>
       <text x="401" y="532" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F766E">10</text>
       <text x="44" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-FIN</text>
-      <text x="128" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">FinOps &amp; coûts unitaires</text>
+      <text x="128" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#475569">FinOps et coûts unitaires</text>
       <rect x="315" y="548" width="78" height="15" rx="3" fill="#0F766E"/>
       <text x="401" y="560" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F766E">10</text>
       <text x="44" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F2942">EXIG-EVA</text>
@@ -110,11 +110,11 @@
       <rect x="795" y="225" width="260" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
       <rect x="795" y="225" width="86" height="18" rx="4" fill="#1D4ED8"/>
       <text x="1064" y="238" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8">5 BLOQ. / 15</text>
-      <text x="650" y="272" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F2942">O · Observabilité</text>
+      <text x="646" y="272" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.6" font-weight="bold" fill="#0F2942">O · Obs., EvalOps et FinOps</text>
       <rect x="795" y="259" width="260" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
       <rect x="795" y="259" width="34" height="18" rx="4" fill="#0F766E"/>
       <text x="1064" y="272" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#0F766E">2 BLOQ. / 15</text>
-      <text x="650" y="306" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F2942">F · FinOps</text>
+      <text x="646" y="306" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" font-weight="bold" fill="#0F2942">F · Frontières B2B/OT</text>
       <rect x="795" y="293" width="260" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
       <rect x="795" y="293" width="34" height="18" rx="4" fill="#4338CA"/>
       <text x="1064" y="306" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#4338CA">2 BLOQ. / 15</text>
@@ -126,13 +126,13 @@
     <text x="638" y="380" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#064E3B">Z3 · Anatomie des 95 liaisons exécutables à la barrière G0</text>
     <g id="node-3" class="node" data-node="true">
       <rect x="638" y="402" width="258" height="64" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
-      <text x="650" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#0F2942">C40 Blueprints (40)</text>
+      <text x="650" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#0F2942">Critères C01–C40 (40)</text>
       <text x="650" y="442" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">Critères C01–C40 vérifiés</text>
       <text x="650" y="458" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">sur bp1, bp2 et bp3 (DIV-02).</text>
     </g>
     <g id="node-4" class="node" data-node="true">
       <rect x="908" y="402" width="258" height="64" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
-      <text x="920" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#0F2942">PRR Bloquants (24)</text>
+      <text x="920" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#0F2942">PRR bloquants (24)</text>
       <text x="920" y="442" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">24/24 portes éliminatoires</text>
       <text x="920" y="458" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">traduites en tests bloquants.</text>
     </g>
@@ -145,7 +145,7 @@
     <g id="node-6" class="node" data-node="true">
       <rect x="908" y="476" width="258" height="64" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
       <text x="920" y="497" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.2" font-weight="bold" fill="#0F2942">5 SBB + CAP + ADR (7)</text>
-      <text x="920" y="516" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">5 SBB Tome 2, CAP-048,</text>
+      <text x="920" y="516" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">5 SBB Tome 2, CAP-046</text>
       <text x="920" y="532" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.3" fill="#1E293B">et gabarit ADR-2027-B001.</text>
     </g>
     <g id="node-7" class="node" data-node="true">

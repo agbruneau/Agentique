@@ -343,7 +343,7 @@
     <g id="node-2" class="node" data-node="true">
       <rect x="34" y="594" width="538" height="56" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="1.8"/>
       <text x="46" y="615" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F2942">Pôles émetteurs / récepteurs dominants</text>
-      <text x="46" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B">Diagonale intra-domaine + 15 corridors externes ≥ 7 (max cellule = 39 ; D10↔D02, D09→D10, D09→D11).</text>
+      <text x="46" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#1E293B">Diagonale intra-domaine + 15 corridors externes ≥ 7 (max. cellule = 39 ; D10 → D02, D09 → D10, D09 → D11).</text>
     </g>
   </g>
   <g id="zone-Z2">
@@ -367,7 +367,7 @@
       <text x="622" y="246" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1E293B">Tension d'arbitrage</text>
       <rect x="815" y="235" width="145" height="14" rx="3" fill="#D97706"/>
       <text x="967" y="246" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#D97706">67</text>
-      <text x="622" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1E293B">Amplification synergie</text>
+      <text x="622" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1E293B">Amplification de synergie</text>
       <rect x="815" y="256" width="128" height="14" rx="3" fill="#047857"/>
       <text x="950" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#047857">59</text>
       <text x="622" y="288" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1E293B">Projection temporelle</text>
@@ -396,7 +396,7 @@
       <rect x="868" y="427.0" width="61" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="929" y="427.0" width="86" height="10" rx="2" fill="#0F766E"/>
       <text x="1021" y="436.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">24 (10/14)</text>
-      <text x="620" y="452.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">04. [D08] FinOps FOCUS v1.4 &amp; CPO</text>
+      <text x="620" y="452.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">04. [D08] FinOps FOCUS v1.4 et CPO</text>
       <rect x="868" y="443.5" width="111" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="979" y="443.5" width="37" height="10" rx="2" fill="#0F766E"/>
       <text x="1022" y="452.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">24 (18/6)</text>
@@ -428,7 +428,7 @@
       <rect x="868" y="559.0" width="74" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="942" y="559.0" width="37" height="10" rx="2" fill="#0F766E"/>
       <text x="985" y="568.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">18 (12/6)</text>
-      <text x="620" y="584.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">12. [D09] Droit UE (AI Act &amp; DORA)</text>
+      <text x="620" y="584.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">12. [D09] Droit UE (AI Act et DORA)</text>
       <rect x="868" y="575.5" width="24" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="892" y="575.5" width="80" height="10" rx="2" fill="#0F766E"/>
       <text x="978" y="584.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">17 (4/13)</text>
@@ -436,7 +436,7 @@
       <rect x="868" y="592.0" width="67" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="935" y="592.0" width="37" height="10" rx="2" fill="#0F766E"/>
       <text x="978" y="601.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">17 (11/6)</text>
-      <text x="620" y="617.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">14. [D07] OWASP ASI01–10 &amp; CaMeL</text>
+      <text x="620" y="617.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">14. [D07] OWASP ASI01–10 et CaMeL</text>
       <rect x="868" y="608.5" width="92" height="10" rx="2" fill="#1D4ED8"/>
       <rect x="960" y="608.5" width="12" height="10" rx="2" fill="#0F766E"/>
       <text x="978" y="617.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F2942">17 (15/2)</text>
@@ -451,8 +451,8 @@
     <text x="34" y="692" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F2942">Flux numérotés :</text>
     <text x="34" y="712" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">① Les lignes exposent la projection normative et d'interopérabilité</text>
     <text x="34" y="728" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">(D09, D03, D02) sur l'ensemble du portefeuille.</text>
-    <text x="610" y="712" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">② Les colonnes montrent la convergence vers D02 (80/20), D05</text>
-    <text x="610" y="728" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">(automatisation/Sagas), D10 (systèmes d'entreprise) et D11.</text>
+    <text x="610" y="712" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">② Les colonnes montrent la convergence vers D03 (86 / 47 ext.), D06</text>
+    <text x="610" y="728" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">(71 / 40 ext.), D02 (57 / 46 ext.), D01 (50 / 45 ext.) et D08 (57 / 34 ext.).</text>
     <text x="34" y="754" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">③ L'opérationnalisation (129) et la dépendance technique (94)</text>
     <text x="34" y="770" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">dominent les 8 types d'interrelations.</text>
     <text x="610" y="754" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">④ Les cinq premiers carrefours (BSIF E-23, MCP, PEP, FinOps CPO et</text>
@@ -470,7 +470,7 @@
   <g id="takeaway-box">
     <rect x="20" y="852" width="1160" height="68" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="1.8"/>
     <text x="36" y="874" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F2942">Synthèse doctrinale</text>
-    <text x="36" y="894" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Quatre pôles concentrent le couplage de l'ouvrage : la conformité (D09), le contrôle 80/20 (D02), l'interopérabilité (D03) et</text>
-    <text x="36" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">les systèmes d'entreprise (D10), articulés à l'automatisation durable (D05).</text>
+    <text x="36" y="894" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Quatre pôles concentrent le couplage externe de l'ouvrage : la conformité (D09 : 96), le contrôle 80/20 (D02 : 87),</text>
+    <text x="36" y="911" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">l'interopérabilité (D03 : 85) et la sécurité IAM/PQC (D06 : 69), loin devant D10 (systèmes d'entreprise) et D05.</text>
   </g>
 </svg>

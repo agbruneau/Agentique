@@ -109,6 +109,7 @@
         "D08"
       ],
       "chapters": [
+        "ch09",
         "ch17"
       ],
       "local_txt_path": "recherche/corpus_l_plus/SRC-004.txt",
@@ -1171,7 +1172,7 @@
       "year": 2020,
       "publication_date": "2020-01",
       "venue_or_issuer": "IETF RFC Editor",
-      "identifier": "RFC8693",
+      "identifier": "RFC 8693",
       "url": "https://www.rfc-editor.org/rfc/rfc8693.txt",
       "status": "L+",
       "metadata_only": false,
@@ -1200,7 +1201,7 @@
       "year": 2023,
       "publication_date": "2023-05",
       "venue_or_issuer": "IETF RFC Editor",
-      "identifier": "RFC9396",
+      "identifier": "RFC 9396",
       "url": "https://www.rfc-editor.org/rfc/rfc9396.txt",
       "status": "L+",
       "metadata_only": false,
@@ -1229,7 +1230,7 @@
       "year": 2023,
       "publication_date": "2023-09",
       "venue_or_issuer": "IETF RFC Editor",
-      "identifier": "RFC9449",
+      "identifier": "RFC 9449",
       "url": "https://www.rfc-editor.org/rfc/rfc9449.txt",
       "status": "L+",
       "metadata_only": false,
@@ -1256,7 +1257,7 @@
       "year": 2026,
       "publication_date": "2026-06",
       "venue_or_issuer": "IETF RFC Editor",
-      "identifier": "RFC9943",
+      "identifier": "RFC 9943",
       "url": "https://www.rfc-editor.org/rfc/rfc9943.txt",
       "status": "L+",
       "metadata_only": false,
@@ -1757,6 +1758,7 @@
         "ch05",
         "ch26",
         "ch27",
+        "ch28",
         "ch31",
         "ch32",
         "ch33",
@@ -2027,6 +2029,7 @@
         "D10"
       ],
       "chapters": [
+        "ch03",
         "ch06",
         "ch09",
         "ch12",
@@ -2281,7 +2284,7 @@
       "year": 2017,
       "publication_date": "2017-01",
       "venue_or_issuer": "IRTF / IETF RFC Editor",
-      "identifier": "RFC8032",
+      "identifier": "RFC 8032",
       "url": "https://www.rfc-editor.org/rfc/rfc8032.txt",
       "status": "L+",
       "metadata_only": false,
@@ -2309,7 +2312,7 @@
       "year": 2020,
       "publication_date": "2020-06",
       "venue_or_issuer": "IETF RFC Editor (Independent Submission)",
-      "identifier": "RFC8785",
+      "identifier": "RFC 8785",
       "url": "https://www.rfc-editor.org/rfc/rfc8785.txt",
       "status": "L+",
       "metadata_only": false,
@@ -3376,7 +3379,8 @@
         "D10"
       ],
       "chapters": [
-        "ch24"
+        "ch24",
+        "ch28"
       ],
       "local_txt_path": "recherche/corpus_l_plus/SRC-110.txt",
       "sha256": "8136e1e002181ca17e41c4492105da441a3b316d8fccb6289665c35ed11d8946",
@@ -4091,7 +4095,7 @@
       "title": "RFC 9745: The Deprecation HTTP Response Header Field",
       "authors": "Sanjay Dalal, Erik Wilde",
       "year": 2025,
-      "publication_date": "2025-04",
+      "publication_date": "2025-03",
       "venue_or_issuer": "IETF RFC Editor",
       "identifier": "RFC 9745",
       "url": "https://www.rfc-editor.org/rfc/rfc9745.txt",

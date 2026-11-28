@@ -25,21 +25,21 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Traduction réglementaire (§ 29.4.1), contrôleur OO3/OO4 et choix de boucle mono-agent
+title Traduction réglementaire (Tome 1, § 29.4.1), contrôleur OO3/OO4 (grille CH-13) et choix de boucle mono-agent
 
-package "Z1 — Test cumulatif § 29.4.1 et Tableau 29.1" {
-  rectangle "11 entrées réglementaires\n(BSIF E-23, Loi 25 art. 12.1, ACVM 11-348)" as N1 <<blue>>
+package "Z1 — Test cumulatif Tome 1, § 29.4.1 et Tableau 29.1" {
+  rectangle "11 entrées réglementaires\n(BSIF E-23 (6), Loi 25 art. 12.1 (3), ACVM 11-348 (1), AMF (1 · statut F = 0))" as N1 <<blue>>
   rectangle "Test à 3 conditions : issue opposable +\ntrace tierce + dommage non réparable" as N2 <<blue>>
   rectangle "9 contraintes de cadre (OO3/OO4)\n(seul artefact démontrable)" as N3 <<blue>>
   N1 --> N2 : ① Qualifier contrainte
   N2 --> N3 : ② Commande en OO3/OO4
 }
 
-package "Z2 — Séparation contrôleur / exécuteur et 5 horloges" {
+package "Z2 — Séparation contrôleur / exécuteur et 5 horloges asynchrones" {
   rectangle "Contrôleur déterministe (code pur)\nÉvite « agentivité non justifiée » et « plan rigide »" as N4 <<det>>
-  rectangle "Synchronisation des 5 horloges\n(modèle, invites, outils, politiques, harnais)" as N5 <<det>>
+  rectangle "Découplage des 5 horloges asynchrones\n(modèle, invites, outils, politiques, harnais)" as N5 <<det>>
   N3 --> N4 : ③ Code pour étapes prévisibles
-  N4 --> N5 : ④ Verrouiller 5 horloges
+  N4 --> N5 : ④ Versionner 5 horloges séparément
 }
 
 package "Z3 — Sélection des boucles mono-agent bornées" {
@@ -52,8 +52,8 @@ package "Z3 — Sélection des boucles mono-agent bornées" {
 }
 
 legend bottom
-  **Bleu conformité** : Test § 29.4.1 et 9 contraintes (BSIF E-23, Loi 25, ACVM 11-348)
-  **Bleu ardoise** : Contrôleur déterministe OO3/OO4 et 5 horloges de versionnage
+  **Bleu conformité** : Test Tome 1, § 29.4.1 et 9 contraintes (BSIF E-23, Loi 25, ACVM 11-348 ; AMF statut F)
+  **Bleu ardoise** : Contrôleur déterministe (grille d'autorité OO3/OO4, CH-13) et 5 horloges asynchrones
   **Ambre pointillé** : Boucle mono-agent bornée (CodeAct isolé en microVM, ReWOO)
 end legend
 @enduml

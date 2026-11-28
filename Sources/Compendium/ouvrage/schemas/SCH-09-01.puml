@@ -28,22 +28,21 @@ top to bottom direction
 title Passerelle d'agents bidirectionnelle (PEP) à neuf contrôles articulée à l'API Gateway / iPaaS d'entreprise
 
 together {
-  rectangle "Cellule appelante\nSPIFFE SVID + sub/act\nModèle sans clés (IAM-06)" as N1 <<det>>
+  rectangle "Cellule appelante\nSPIFFE SVID + sub/act\nModèle sans clés (EXIG-IAM-06 / IAM-19)" as N1 <<det>>
   rectangle "Catalogue interne\n4e op. : approuver\nSHA-256 & paliers P0–P3" as N2 <<det>>
   rectangle "PDP & Approbation hors modèle\nh = SHA-256(JCS) · < 10 s" as N3 <<det>>
 }
 
-package "Passerelle d'agents — PEP bidirectionnel en échec fermé (EXIG-IAM-17)" {
-  rectangle "ALLER · Contrôles 1 à 7 :\n(1) SVID/mTLS · (2) SHA-256 · (3) PDP P0–P3\n(4) I-JSON/anti-inj. · (5) jti/h · (6) Quotas · (7) RFC 8693" as N4 <<det>>
-  rectangle "Pré-audit d'intention écrit AVANT relais P2/P3\n(EXIG-OBS-11 · Borealis-Bench 52,85 µs p50)" as N5 <<green>>
+package "Passerelle d'agents — PEP bidirectionnel en échec fermé (EXIG-IAM-17 · Borealis-Bench 52,85 µs p50 cumulé C1–C9)" as PEP {
+  rectangle "ALLER · Contrôles 1 à 7 :\n(1) SVID/mTLS · (2) SHA-256 · (3) PDP P0–P3 · (4) I-JSON / JSON Schema 2020-12\n(5) jti/h · (6) Quotas · (7) RFC 8693 / DPoP / RFC 9421" as N4 <<det>>
+  rectangle "Pré-audit d'intention écrit AVANT relais P2/P3\n(EXIG-OBS-11 · avant tout appel sortant)" as N5 <<green>>
   rectangle "RETOUR · Contrôles 8 et 9 :\n(8) Masquage PII & retrait EXIG-SEC-06\n(9) Span OTel GenAI & journal JCS" as N6 <<green>>
   N4 --> N5 : ①② Pré-audit P2/P3
-  N5 --> N6 : ③④ Retour filtré
 }
 
 together {
   rectangle "MCP 2026-07-28\nHTTP sans état · ≤ 15 outils" as N7 <<det>>
-  rectangle "A2A v1.0.1\nAgent Card JWS/JCS" as N8 <<det>>
+  rectangle "A2A v1.0.1\nCarte d'agent JWS/JCS" as N8 <<det>>
   rectangle "CloudEvents 1.0.2\nAsyncAPI · maxhops = 4" as N9 <<det>>
 }
 
@@ -51,12 +50,16 @@ rectangle "API Gateway Nord-Sud, iPaaS & Event Mesh d'entreprise existants\n(fa�
 rectangle "Règle de deux (EXIG-SEC-04) & retrait anti-exfiltration (EXIG-SEC-06)\nEntrée non fiable + Accès sensible → retrait immédiat outils d'envoi et P3" as N10 <<red>>
 rectangle "Désambiguïsation du maillage (3 acceptions)\nRéseau (Istio/agentgateway) · Dorsale (Solace) · Confiance (AgentMesh, alpha)" as N11 <<gray>>
 
-N1 --> N4
+N1 --> N4 : Requête aller
 N2 <--> N4
 N3 <--> N4
-N6 <--> N7
-N6 <--> N8
-N6 <--> N9
+N5 --> N7 : ③ Relais aller MCP
+N5 --> N8 : Relais aller A2A
+N5 --> N9 : Relais aller CloudEvents
+N7 --> N6 : Réponse MCP
+N8 --> N6 : Réponse A2A
+N9 --> N6 : Événement retour
+N6 --> N1 : ④ Retour filtré (C8–C9)
 N7 <--> N12
 N9 <--> N12
 N6 --> N10 : Marquage irréversible session

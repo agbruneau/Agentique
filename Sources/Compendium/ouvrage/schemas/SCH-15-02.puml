@@ -41,10 +41,10 @@ package "Z1/Z2 — Automate Saga et point pivot T3 (saga_orchestrator.py)" {
 package "Z3 — Canal de compensation isolé (EXIG-ORC-28)" {
   rectangle "CompensationChannel dédié\n(NHI & budget propres, immunisé SOC)" as N8 <<green>>
   rectangle "Compensations inverses (C1 ou C2 → C1)\n(idempotentes → COMPENSATED)" as N9 <<green>>
-  actor "File HUMAN_ESCALATION (ORC-18)\naprès 2 échecs C_k" as N10 <<gray>>
+  actor "File HUMAN_ESCALATION (EXIG-ORC-18)\naprès 2 échecs de C_k" as N10 <<gray>>
 }
 
-database "Transactional Outbox (ajout seul)\n① Persiste T1/C1, T2/C2 avant appel réseau" as N11 <<det>>
+database "Transactional Outbox (ajout seul)\n① Persiste T1/C1, T2/C2 avant appel réseau" as N11 <<blue>>
 
 N1 .[#D97706].> N4 : Proposition typée
 N2 --> N4 : ② Verrouille clé idem-v1
@@ -52,16 +52,18 @@ N4 --> N5
 N5 --> N6 : ④ Pré-pivot vérifié
 N6 --> N7 : Scellement pivot T3
 N5 --> N8 : ③ Faute pré-pivot
-N3 --> N5 : Fautes 1..9
+N3 --> N5 : Fautes 1..5, 7\n(pré-pivot & idempotence)
+N3 --> N7 : Faute 6\n(échec post-pivot T4)
+N3 --> N9 : Fautes 8–9\n(double échec / crash mi-compensation)
 N3 --> N8 : Faute 10 (agent révoqué)
-N8 --> N9 : Exécute C_k ordre inverse
-N9 --> N10 : 2 échecs C_k
+N8 --> N9 : Exécute C_k en ordre inverse
+N9 --> N10 : 2 échecs de C_k
 N4 --> N11
 N6 --> N11
-N9 --> N11
 
 legend bottom
   **Bleu** : Transitions pré-pivot T1–T2, post-pivot T4 et journal préalable Outbox
+  **Bleu ardoise** : Clé canonique idem-v1 et batterie de 10 fautes G0
   **Ambre** : Tampon d'irréversibilité et Point pivot T3 (P3) sans retour arrière possible
   **Vert émeraude** : Canal de compensation isolé EXIG-ORC-28 immunisé contre la coupure SOC
 end legend

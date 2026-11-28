@@ -18,13 +18,12 @@
   <g id="header-bar">
     <rect x="20" y="16" width="1160" height="72" rx="10" fill="#0F2942"/>
     <text x="38" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#FFFFFF">SCH-07-04 — Frise d'évolution MCP (2024–2027), cycle SEP-2596 et cadence SEP-3398</text>
-    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Échelonnement de HTTP+SSE à MCP 2026-07-28 sans état · DISC-05 · Adaptation T1 Figure 7.3 · Systèmes d'entreprise (fr-CA)</text>
+    <text x="38" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#CBD5E1">Échelonnement de HTTP+SSE à MCP 2026-07-28 sans état · DISC-05 · Concordance Tome 1 (Figure 7.3) et SEP-2596/3398 · fr-CA</text>
   </g>
   <g id="zone-Z1">
     <rect x="20" y="98" width="1160" height="268" rx="10" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.8"/>
     <rect x="20" y="98" width="1160" height="34" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
     <text x="34" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A">Z1 · Chronologie normative MCP (novembre 2024 → juillet 2027) et bascule DISC-05</text>
-    <line x1="65" y1="230" x2="1135" y2="230" stroke="#1B4F72" stroke-width="3.2"/>
     <g id="node-1" class="node" data-node="true">
       <rect x="34" y="142" width="1132" height="210" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
       <line x1="70" y1="246" x2="1130" y2="246" stroke="#1B4F72" stroke-width="3"/>
@@ -60,10 +59,10 @@
       <text x="685" y="200" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#475569">Sans état · EXIG-MCP-01</text>
       <circle cx="830" cy="246" r="8" fill="#4338CA" stroke="#FFFFFF" stroke-width="2"/>
       <line x1="830" y1="254" x2="830" y2="280" stroke="#4338CA" stroke-width="1.4"/>
-      <rect x="768" y="280" width="124" height="58" rx="6" fill="#F8FAFC" stroke="#4338CA" stroke-width="1.3"/>
+      <rect x="735" y="280" width="190" height="58" rx="6" fill="#F8FAFC" stroke="#4338CA" stroke-width="1.3"/>
       <text x="830" y="297" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#4338CA">2026-10 / 11</text>
       <text x="830" y="313" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#0F2942">SEP-3398 &amp; SEP-2596</text>
-      <text x="830" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#475569">Finalisation gouvernance</text>
+      <text x="830" y="328" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#475569">SEP-3398 Accepted · SEP-2596 Final</text>
       <circle cx="975" cy="246" r="8" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
       <line x1="975" y1="238" x2="975" y2="212" stroke="#D97706" stroke-width="1.4"/>
       <rect x="913" y="152" width="124" height="58" rx="6" fill="#F8FAFC" stroke="#D97706" stroke-width="1.3"/>
@@ -100,8 +99,9 @@
       <rect x="448" y="424" width="148" height="118" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
       <text x="460" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#7F1D1D">Removed</text>
       <text x="460" y="464" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">Retrait définitif.</text>
-      <text x="460" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">Rejet en passerelle</text>
-      <text x="460" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#1E293B">et erreur -32020.</text>
+      <text x="460" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.2" fill="#1E293B">Rejet en passerelle</text>
+      <text x="460" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#1E293B">transport obsolète</text>
+      <text x="460" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.0" fill="#7F1D1D">(DeprecatedTransportError).</text>
     </g>
     <line x1="186" y1="482" x2="216" y2="482" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
     <line x1="416" y1="482" x2="446" y2="482" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrow-red)"/>
@@ -117,7 +117,7 @@
       <text x="650" y="464" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Isole la logique métier (façades ≤ 15)</text>
       <text x="650" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">des révisions de transport semestrielles</text>
       <text x="650" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">(dernier mardi mars / septembre).</text>
-      <text x="650" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Chevauchement 2 mois jan.–mars.</text>
+      <text x="650" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Chevauchement 2 mois janv.–mars.</text>
     </g>
     <g id="node-6" class="node" data-node="true">
       <rect x="914" y="424" width="252" height="148" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
@@ -125,7 +125,7 @@
       <text x="926" y="464" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Streamable HTTP pur + JSON-RPC 2.0.</text>
       <text x="926" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">params._meta auto-descriptif ·</text>
       <text x="926" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Mcp-Method &amp; Mcp-Name vérifiés ·</text>
-      <text x="926" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.4" fill="#1E293B">Basculer hors 2025-11-25 ≤ 2027-07-28.</text>
+      <text x="926" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#1E293B">Fin de 2025-11-25 au plus tard le 2027-07-28.</text>
     </g>
     <line x1="888" y1="498" x2="912" y2="498" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-green)"/>
   </g>

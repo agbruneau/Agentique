@@ -27,29 +27,34 @@ skinparam padding 7
 top to bottom direction
 title Mémoire bi-temporelle (BSIF E-23), concurrence multi-agents et effacement crypto-sélectif (Loi 25 art. 23)
 
-package "Z1 — Contrôle d'écriture et signature HMAC (Letta / écrivain unique)" {
+package "Z1 — Contrôle d'écriture et signature HMAC (écrivain unique)" as Z1 {
   rectangle "① Point écrivain unique & verrou optimiste\n(résolution des conflits inter-agents)" as N1 <<det>>
   rectangle "Étiquette de provenance HMAC anti-ASI06\n& quarantaine des faits contestés" as N2 <<amber>>
   N1 --> N2
 }
 
-package "Z2 — Double ligne temporelle Graphiti (audit BSIF E-23 / Tome 1 § 39.5)" {
+package "Z2 — Double ligne temporelle (audit BSIF E-23 eff. 1er mai 2027)" as Z2 {
   database "Arêtes bi-temporelles\n(valid_from / valid_to + system_time)" as N3 <<det>>
   rectangle "② Supersession temporelle sans effacement\n(reconstitution exacte à toute date passée)" as N4 <<det>>
   N2 --> N3 : Ouvre arête datée
   N3 --> N4
 }
 
-package "Z3 — Purge sélective vérifiable (Loi 25 art. 23 et RGPD art. 17)" {
+package "Z3 — Purge sélective vérifiable (Loi 25 art. 23 et RGPD UE 2016/679)" as Z3 {
+  actor "Demande externe d'oubli /\nrectification (Loi 25 / RGPD)" as N0 <<purple>>
   rectangle "③ Révocation clé dédiée (Crypto-Shredding)\n& invalidation en cascade des faits dérivés" as N5 <<purple>>
+  rectangle "Purge physique asynchrone HNSW / IVFFlat\n(exclusion immédiate anti-inversion de plongement)" as N7 <<purple>>
   rectangle "④ Garde de lecture : vérification portée\n& validité temporelle (exclut souvenirs révoqués)" as N6 <<purple>>
-  N3 --> N5 : Demande d'oubli / rectification
+  N0 --> N5 : Requête légale externe
+  N5 --> N3 : Invalide arêtes & clés dérivées
+  N5 --> N7 : Exclusion & purge vecteurs
   N5 --> N6 : Préserve structure du graphe
+  N7 --> N6 : Index vectoriel assaini
 }
 
 legend bottom
-  **Bleu ardoise** : Double horodatage bi-temporel et écrivain unique (BSIF E-23)
-  **Violet** : Effacement crypto-sélectif vérifiable (Loi 25 art. 23, RGPD art. 17)
+  **Bleu ardoise** : Double horodatage bi-temporel et écrivain unique (BSIF E-23 ; exemples d'écosystème hors socle L+ en prose)
+  **Violet** : Effacement crypto-sélectif vérifiable (Loi 25 art. 23, RGPD UE 2016/679) et purge physique HNSW / IVFFlat
   **Ambre** : Quarantaine et signature HMAC contre l'empoisonnement mémoriel (ASI06)
 end legend
 @enduml

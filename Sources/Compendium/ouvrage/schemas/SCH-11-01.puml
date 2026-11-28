@@ -28,29 +28,33 @@ top to bottom direction
 title Architecture des quatre mémoires CoALA isolées (zéro écriture partagée) et échelle de risque
 
 rectangle "Agent lecteur / rédacteur\n(① Inter-sessions fermé par défaut PRIN-11)" as N1 <<prob>>
-rectangle "Filtre ACL amont & sas de validation\n(② Signature HMAC anti-ASI06 · zéro partage écriture)" as N2 <<det>>
+rectangle "Filtre de lecture ACL amont\n(périmètre d'habilitation du mandant)" as N2 <<det>>
+rectangle "Point écrivain unique & verrou optimiste\n(② Signature HMAC anti-ASI06 · EXIG-ARC-25)" as N9 <<det>>
 
-package "Quatre compartiments CoALA isolés" {
+package "Quatre compartiments CoALA isolés" as COALA {
   rectangle "Z1 · Mémoire de travail (risque minimal)\nSession éphémère chiffrée hors processus" as N3 <<det>>
   database "Z2 · Mémoire épisodique\nRésumés typés + TTL · marqués non fiables" as N4 <<amber>>
-  database "Z3 · Mémoire sémantique\nGraphes/index ACL · jamais source d'authZ P2/P3" as N5 <<amber>>
+  database "Z3 · Mémoire sémantique\nGraphes/index ACL · jamais source d'autorisation P2/P3" as N5 <<amber>>
   database "Z4 · Mémoire procédurale (risque maximal)\nInvites & Agent Skills signés · figés PC4" as N6 <<red>>
 }
 
 rectangle "Moteur d'indexation vectoriel\n& rappel filtré" as N7 <<det>>
-rectangle "Moteur de purge légale (Loi 25)\n& contrôle de changement logiciel" as N8 <<det>>
+rectangle "Moteur de purge légale (Loi 25)\nRévocation et effacement planifié" as N8 <<det>>
+rectangle "Pipeline CI/CD hors production\n(contrôle de changement logiciel PC4)" as N10 <<det>>
 
-N1 --> N2 : ③ Requête typée + mandat
+N1 --> N2 : ③ Requête de lecture + mandat
 N2 --> N3 : État tâche courante
 N2 --> N7 : Périmètre ACL permis
-N7 --> N4 : Rappel filtré non fiable
-N7 --> N5 : Lecture seule expirante
-N1 .[#D97706].> N2 : Écriture proposée
-N2 --> N4 : Schéma validé + HMAC
-N2 --> N5 : Schéma validé + HMAC
-N8 --> N4 : Purge planifiée
-N8 --> N5 : Purge planifiée
-N8 --> N6 : ④ Verrouillé hors prod. (PC4)
+N4 --> N7
+N5 --> N7
+N7 --> N1 : Rappel filtré non fiable
+N6 --> N1 : Lecture seule (consignes figées)
+N1 .[#D97706].> N9 : Écriture proposée
+N9 --> N4 : Schéma validé + HMAC
+N9 --> N5 : Schéma validé + HMAC
+N8 --> N4 : Purge légale Loi 25
+N8 --> N5 : Purge légale Loi 25
+N10 --> N6 : ④ Verrouillée en production, mise à jour hors production (PC4)
 
 legend bottom
   **Bleu ardoise** : Compartiment de travail hors processus chiffré et garde EXIG-ARC-25

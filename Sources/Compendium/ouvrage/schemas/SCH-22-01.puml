@@ -62,24 +62,24 @@ title Enregistreur de vol OpenTelemetry GenAI (v1.41.0), jointure trace ↔ mand
 package "Z1 : Émission OTLP et propagation W3C Trace Context" {
   rectangle "Agent & passerelle MCP/A2A\nSpans invoke_workflow → execute_tool" as AGT <<prob>>
   rectangle "Propagation _meta (SEP-414)\ntraceparent sans RP dans baggage" as META <<det>>
-  rectangle "5 SLI cognitifs\nTCR, TER, tours, amplification, HOTL" as SLI <<det>>
 }
 package "Z2 : Collecteur épinglé OTel v1.41.0 et jointure (lacune 21)" {
-  rectangle "Adaptateur bidirectionnel\nOTel v1.41.0 ↔ genai@244465e9\n(60 ↔ 85 attr. gen_ai.*)" as COL <<det>>
-  rectangle "Jointure trace ↔ mandat (4 clés)\ntask_id, niveau, approval.jti, cost_center" as JOIN <<ok>>
-  rectangle "Échantillonnage en queue\n100 % anomalies, budgets & désaveux" as TAIL <<det>>
+  rectangle "Adaptateur bidirectionnel\nOTel v1.41.0 ↔ genai@244465e9\n(60 ↔ 85 attr. gen_ai.* · statut Development, 0 Stable)" as COL <<det>>
+  rectangle "Jointure trace ↔ mandat (4 clés)\ntask_id, ca.entreprise.autonomy_level,\napproval.jti, cost_center" as JOIN <<ok>>
+  rectangle "Échantillonnage en queue\n100,0 % anomalies, budgets & désaveux" as TAIL <<det>>
 }
-package "Z3 : Provenance AIBOM (5+1 horloges)" {
+package "Z3 : Calcul SLI aval et provenance AIBOM (5+1 horloges)" {
+  rectangle "5 SLI cognitifs (calcul aval collecteur)\nTCR, TER, tours, amplification, HOTL" as SLI <<det>>
   database "Nomenclature AIBOM\nCycloneDX 1.7 / SPDX 3.0.1 / SLSA v1.2\n5 composants + horloge harnais" as AIBOM <<ext>>
 }
 AGT .[#B45309].> META : ① émet spans OTLP
 META --> COL : ② valide aux frontières
-COL --> SLI : métriques normalisées
+COL --> SLI : métriques normalisées aval
 COL --> JOIN : ③ lie trace au mandat NHI
 AIBOM --> JOIN : référence versions exactes
-JOIN --> TAIL : ④ rétention 100 % incidents
+JOIN --> TAIL : ④ rétention 100,0 % incidents
 legend bottom
-  **Trait plein ardoise** : collecteur épinglé v1.41.0 et propagation W3C sans PII
+  **Trait plein ardoise** : collecteur épinglé v1.41.0 (Development, 0 Stable) et propagation W3C sans RP
   **Vert jointure** : liaison trace ↔ mandat à 4 clés (lacune 21) et rétention anomalies
   **Gris provenance** : inventaire AIBOM sur les 5+1 horloges de changement
 end legend

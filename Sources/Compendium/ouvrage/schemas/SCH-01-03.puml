@@ -36,24 +36,25 @@ package "Z1 — Entonnoir scientifique PRISMA-ScR (W3.2 → base fermée L+ Comp
 }
 
 package "Z2 — Pyramide probante à six niveaux (études de cas)" {
-  rectangle "Niveau 1 : Production arbitrée (Nubank KDD 2026, veille)\nNiveau 2 : Enquête terrain MAP (306 rép., 20 cas)" as N4 <<green>>
+  rectangle "Niveau 1 : Production arbitrée (Nubank KDD 2026, veille)\nNiveau 2 : Enquête terrain MAP (306 rép., 20 cas)" as N4 <<det>>
   rectangle "Niveaux 3–4 : Études cabinets & bancs (PlanBench, SEC, ITBench, ORCA)\nNiveaux 5–6 : StatCan/BdC/MCN (432) & déclaratif exclu" as N5 <<det>>
   N3 --> N4 : ② Classement probatoire
   N4 --> N5
 }
 
 package "Z3 — Planification et vérificateur externe LLM-Modulo" {
-  rectangle "Calcul étendu à l'inférence\n(ToT, GoT, LATS, PlanBench)" as N6 <<prob>>
-  rectangle "Trace Chain-of-Thought\n(infidèle : non opposable)" as N7 <<amber>>
-  rectangle "Vérificateur formel externe\nLLM-Modulo / LLM+P (valide ou rejette)" as N8 <<green>>
-  N5 --> N6 : ③ Propose plans candidats
+  rectangle "Calcul étendu à l'inférence\n(Tree/Graph of Thoughts : ToT, GoT, LATS, PlanBench)" as N6 <<prob>>
+  rectangle "Trace Chain-of-Thought (CoT)\n(infidèle : non opposable)" as N7 <<amber>>
+  rectangle "Vérificateur formel externe\nLLM-Modulo (valide ou rejette ; hors LLM+P)" as N8 <<green>>
+  N3 --> N6 : ③ Propose plans candidats (bancs L+)
   N6 .[#D97706].> N7
   N6 .[#D97706].> N8 : ④ Vérification mécanique
+  N8 --> N6 : Contre-exemple structuré
 }
 
 legend bottom
-  **Bleu marine** : Corpus ouvert vérifié sur texte intégral SHA-256 (160 W3.2 → 135 L+ Compendium)
-  **Ambre pointillé** : Propositions de planification probabiliste et traces CoT non opposables
-  **Vert émeraude** : Vérificateur formel externe LLM-Modulo autorisant ou rejetant le plan
+  **Bleu marine / Ardoise** : Corpus ouvert SHA-256 (160 W3.2 → 135 L+) et pyramide probante à six niveaux
+  **Ambre pointillé** : Propositions de planification probabiliste et traces Chain-of-Thought (CoT) non opposables
+  **Vert émeraude** : Vérificateur formel externe LLM-Modulo (boucle de validation, hors LLM+P)
 end legend
 @enduml

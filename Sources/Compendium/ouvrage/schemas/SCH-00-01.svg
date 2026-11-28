@@ -10,7 +10,7 @@
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <rect x="28" y="122" width="8" height="136" rx="4" fill="#047857"/>
-  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#047857">Z1 — Strate supérieure — Systems of Engagement (SoE) et autorités humaines</text>
+  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#047857">Z1 — Strate supérieure — Systèmes d'engagement (SoE) et autorités humaines</text>
   <g id="node-1" class="node" data-node="true">
     <rect x="42.0" y="160" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
     <text x="53.0" y="182" font-size="13" font-weight="bold" fill="#0F2942">Portails métier &amp; canaux d'entreprise</text>
@@ -39,7 +39,7 @@
   </g>
   <g id="node-4" class="node" data-node="true">
     <rect x="418.7" y="310" width="362.7" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
-    <text x="429.7" y="332" font-size="13" font-weight="bold" fill="#0F2942">Caviardage PII &amp; contexte ACL</text>
+    <text x="429.7" y="332" font-size="12.2" font-weight="bold" fill="#0F2942">Caviardage PII et contexte filtré (ACL accès)</text>
     <line x1="429.7" y1="344" x2="770.3" y2="344" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
     <text x="429.7" y="358" font-size="11.8" fill="#1E293B">Masquage préalable des données sensibles</text>
     <text x="429.7" y="374" font-size="11.8" fill="#1E293B">Assemblage borné autorisé en amont</text>
@@ -74,10 +74,10 @@
 <g id="zone-Z4" class="zone">
   <rect x="28" y="572" width="1144" height="136" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
   <rect x="28" y="572" width="8" height="136" rx="4" fill="#1B4F72"/>
-  <text x="46" y="594" font-size="13.5" font-weight="bold" fill="#1B4F72">Z4 — Interopérabilité protocolaire (MCP/A2A/ACL) &amp; systèmes d'entreprise (SoR / OT)</text>
+  <text x="46" y="594" font-size="13.2" font-weight="bold" fill="#1B4F72">Z4 — Interopérabilité (MCP/A2A/couches anti-corruption ACL) et systèmes d'entreprise (SoE / SoR / OT)</text>
   <g id="node-8" class="node" data-node="true">
     <rect x="42.0" y="610" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
-    <text x="53.0" y="632" font-size="13" font-weight="bold" fill="#0F2942">ERP, CRM, SIRH, ITSM, SCM &amp; core métier</text>
+    <text x="53.0" y="632" font-size="12.8" font-weight="bold" fill="#0F2942">ERP, SIRH, ITSM, SCM et cœur métier (SoR) · CRM (SoE)</text>
     <line x1="53.0" y1="644" x2="582.0" y2="644" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
     <text x="53.0" y="658" font-size="11.8" fill="#1E293B">Accès exclusif par façades d'intention MCP</text>
     <text x="53.0" y="674" font-size="11.8" fill="#1E293B">Exécution idempotente via PEP &amp; A2A</text>
@@ -95,18 +95,18 @@
   <text x="42" y="744" font-size="12.5" font-weight="bold" fill="#0F2942">Flux d'exécution et de contrôle</text>
   <text x="42.0" y="762" font-size="11.5" fill="#334155">① L'usager ou un événement métier déclenche une requête normalisée vers le</text>
   <text x="42.0" y="777" font-size="11.5" fill="#334155">socle déterministe (SoE → continuum L0 &amp; noyau 80 %).</text>
-  <text x="609.0" y="762" font-size="11.5" fill="#334155">② Le noyau déterministe caviarde les PII, assemble le contexte autorisé (ACL en</text>
-  <text x="609.0" y="777" font-size="11.5" fill="#334155">amont) et sollicite le module cognitif (20 %) si requis.</text>
+  <text x="609.0" y="762" font-size="11.5" fill="#334155">② Le noyau déterministe caviarde les PII, assemble le contexte filtré (ACL accès</text>
+  <text x="609.0" y="777" font-size="11.5" fill="#334155">en amont) et sollicite le module cognitif (20 %) si requis.</text>
   <text x="42.0" y="800" font-size="11.5" fill="#334155">③ La proposition subit une vérification mécanique (règles L0, JSON Schema,</text>
   <text x="42.0" y="815" font-size="11.5" fill="#334155">Decimal) avec sortie typée AMBIGU_ESCALADE.</text>
-  <text x="609.0" y="800" font-size="11.5" fill="#334155">④ Toute mutation vers les systèmes d'entreprise (ERP, CRM, SIRH, ITSM, OT)</text>
-  <text x="609.0" y="815" font-size="11.5" fill="#334155">transite par PEP, MCP/A2A et ACL sous palier ≤ L2 ou visa humain.</text>
+  <text x="609.0" y="800" font-size="11.5" fill="#334155">④ Toute mutation vers les systèmes d'entreprise (SoE/SoR/OT)</text>
+  <text x="609.0" y="815" font-size="11.5" fill="#334155">transite par PEP, MCP/A2A et couches anti-corruption (ACL) sous ≤ L2 ou visa.</text>
 </g>
 <g id="legend-box">
   <rect x="28" y="854" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="42.0" y="865" width="14" height="14" rx="3" fill="#1B4F72"/>
   <text x="62.0" y="876" font-size="11" fill="#1E293B">Noyau déterministe possédé (80 % : L0, harnais, PEP,</text>
-  <text x="62.0" y="891" font-size="11" fill="#1E293B">systèmes d'entreprise SoR/OT)</text>
+  <text x="62.0" y="891" font-size="11" fill="#1E293B">systèmes d'entreprise SoE/SoR/OT)</text>
   <rect x="418.7" y="865" width="14" height="14" rx="3" fill="#D97706"/>
   <text x="438.7" y="876" font-size="11" fill="#1E293B">Module cognitif probabiliste substituable (20 % :</text>
   <text x="438.7" y="891" font-size="11" fill="#1E293B">LLM/SLM)</text>

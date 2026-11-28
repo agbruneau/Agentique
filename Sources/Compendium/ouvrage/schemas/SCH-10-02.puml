@@ -27,25 +27,25 @@ skinparam padding 7
 top to bottom direction
 title Données prêtes pour agents : sas Write-Audit-Publish (ODCS v3.2.0), référentiels sectoriels et ISO 20022 (Lynx/RTR)
 
-package "Z1 — Sas Write-Audit-Publish multi-systèmes (Iceberg/Nessie & ODCS v3.2.0)" {
-  rectangle "① Write : branche isolée de quarantaine\nFlux ERP/CRM · GS1/UBL · HL7 FHIR · ISA-95/OPC UA · FIBO" as N1 <<amber>>
+package "Z1 — Sas Write-Audit-Publish multi-systèmes (Iceberg/Nessie & ODCS v3.2.0)" as Z1 {
+  rectangle "① Write : branche isolée de quarantaine\nFlux ERP/CRM · GS1/UBL · HL7 FHIR · ISA-95/AAS/OPC UA · FIBO" as N1 <<amber>>
   rectangle "② Audit : contrôleur sémantique ODCS v3.2.0\n(unités, dérive PSI, fraîcheur, OpenLineage)" as N2 <<amber>>
   rectangle "Publish : données certifiées au catalogue d'entreprise" as N3 <<green>>
   N1 --> N2
   N2 --> N3 : Promotion validée
 }
 
-package "Z2 — Exposition gouvernée sous identité du mandant (EXIG-ARC-16)" {
+package "Z2 — Exposition gouvernée sous identité du mandant (EXIG-ARC-16)" as Z2 {
   rectangle "③ Accès MCP sous identité déléguée du mandant\n(zéro compte de service · étiquette juridique)" as N4 <<green>>
   N3 --> N4
 }
 
-package "Z3 — Barrière d'irréversibilité : étalon ISO 20022 (Lynx achevé, RTR reporté), ERP & OT" {
+package "Z3 — Barrière d'irréversibilité : étalon ISO 20022 (Lynx achevé, RTR reporté), ERP & OT" as Z3 {
   rectangle "Rail Lynx ISO 20022 (migration achevée nov. 2025)\n& grands livres ERP / consignes OT" as N5 <<green>>
   rectangle "Rail RTR (reporté après 4 cibles)\nRèglement n° 10 DORS/2026-133 (août 2026)" as N6 <<amber>>
-  rectangle "④ Barrière d'irréversibilité (Tome 1 § 45.12)\nObservation et préparation sans exécution autonome" as N7 <<red>>
-  N4 --> N7
-  N7 --> N5 : Lecture / dossier normalisé
+  rectangle "④ Barrière d'irréversibilité (sas d'irréversibilité, → ch. 28)\nObservation et préparation sans exécution autonome" as N7 <<red>>
+  N5 --> N1 : Capture réplica ODCS (quarantaine WAP)
+  N4 --> N7 : Dossier préparé (zéro écriture directe vers N5)
   N7 ..> N6 : Veille RTR
 }
 

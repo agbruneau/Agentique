@@ -60,11 +60,12 @@ skinparam padding 7
 
 title Porte unique d'homologation : 305 exigences CRE-IA v1.2, 16 préfixes et 10 lignes rouges
 package "Z1 : Source unique exigences.json v1.2 (305 règles)" {
-  rectangle "305 EXIG-* sous 16 préfixes\n255 DOIT · 34 NE DOIT PAS · 16 DEVRAIT\n(+ 12 EXIG-AMF & 6 ajouts v1.2)" as EXIG <<det>>
+  rectangle "305 EXIG-* sous 16 préfixes\n255 DOIT · 34 NE DOIT PAS · 16 DEVRAIT\n(+ 12 EXIG-AMF et 6 ajouts v1.2)" as EXIG <<det>>
 }
 package "Z2 : Socle multi-régulateurs unifié" {
   rectangle "Table de correspondance unifiée\n305 EXIG-* × 75 PRR × 15 POR\nen 43 rubriques d'homologation" as MAP <<det>>
-  rectangle "Dossier probatoire unique\nAMF + BSIF E-23 + Loi 25 + EU AI Act" as DOSS <<ok>>
+  rectangle "Dossier probatoire unique\nLoi 25 + BSIF E-23 + EU AI Act\n+ repère AMF (source secondaire ; portail statut F)" as DOSS <<ok>>
+  rectangle "Homologation / Passeport\nDélivré si 0 violation EXIG-GOV-17" as HOMOL <<ok>>
 }
 package "Z3 : Noyau dur non dérogeable — 10 interdits EXIG-GOV-17" {
   rectangle "10 interdictions absolues (46 ND)\nNX proscrit, P3 sans CIBA, usurpation,\nRègle de deux, journal manquant, loi" as GOV17 <<danger>>
@@ -73,11 +74,12 @@ package "Z3 : Noyau dur non dérogeable — 10 interdits EXIG-GOV-17" {
 EXIG --> MAP : ① extrait sous-ensemble
 MAP --> DOSS : ③ archive unique
 EXIG --> GOV17 : ② filtre prioritaire
+DOSS --> HOMOL : ④ conforme (0 violation GOV-17)
+DOSS .[#B91C1C].> GOV17 : contrôle lignes rouges
 GOV17 --> VETO : tout manquement bloque
-DOSS --> VETO : vérifie conformité
 legend bottom
   **Bleu socle** : référentiel CRE-IA v1.2 (305 exigences, 16 préfixes) et matrice 43 rubriques
-  **Vert preuve** : dossier probatoire unique couvrant Loi 25, BSIF E-23, AMF et EU AI Act
+  **Vert preuve** : dossier probatoire unique (Loi 25, BSIF E-23, EU AI Act ; AMF sous réserve statut F) et homologation
   **Rouge veto** : dix lignes rouges absolues d'EXIG-GOV-17 (zéro dérogation tolérée)
 end legend
 @enduml

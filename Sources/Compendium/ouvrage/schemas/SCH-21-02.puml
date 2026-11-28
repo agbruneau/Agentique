@@ -61,13 +61,13 @@ skinparam padding 7
 title Enclaves TEE, clés HYOK et continuité bimodèle malgré TEE.fail
 package "Z1 : Souveraineté des clés HYOK (entreprise)" {
   actor "Organisation mandante\nContrôle exclusif & révocation" as ORG <<ext>>
-  rectangle "HSM HYOK hors nuage\nRTT ≤ 35 ms & déchiquetage" as HYOK <<det>>
+  rectangle "HSM HYOK hors nuage\nRTT ≤ 35 ms (repérage hors L+) & déchiquetage" as HYOK <<det>>
   rectangle "Routeur géofencé\nVérification d'attestation" as GEO <<det>>
 }
 package "Z2 : Enclave matérielle GPU/CPU partagée" {
   rectangle "Enclave CPU/GPU TEE\nIntel TDX / AMD SEV-SNP / NVIDIA CC\n(CAP-033 sous signal SIG-016)" as TEE <<det>>
   rectangle "Inférence confidentielle\nDonnées chiffrées en mémoire" as INF <<prob>>
-  rectangle "Risque physique DDR5\nLimite TEE.fail (< 1 000 $ US)\nSecrets ultimes exclus" as FAIL <<danger>>
+  rectangle "Risque physique DDR5\nLimite TEE.fail (< 1 000 $ US, repérage hors L+)\nSecrets ultimes exclus" as FAIL <<danger>>
 }
 package "Z3 : Continuité cognitive bimodèle (POR-006)" {
   rectangle "Grappe souveraine de repli\nModèles à poids ouverts (CAP-031)" as DR <<ok>>
@@ -82,8 +82,8 @@ FAIL .[#B45309].> TEE : ③ menace sonde hôte
 GEO --> DR : ④ bascule souveraine
 TEST --> DR : valide trimestriellement
 legend bottom
-  **Bleu acier / Gris** : contrôle mandant, clés HYOK (RTT ≤ 35 ms) et enclaves TEE attestées
-  **Ambre / Rouge** : inférence en enclave et vigilance physique DDR5 TEE.fail (< 1 000 $ US)
+  **Bleu acier / Gris** : contrôle mandant, clés HYOK (RTT ≤ 35 ms, repérage hors L+) et enclaves TEE attestées
+  **Ambre / Rouge** : inférence en enclave et vigilance physique DDR5 TEE.fail (< 1 000 $ US, repérage hors L+)
   **Vert continuité** : grappe de secours bimodèle à poids ouverts exercée chaque trimestre
 end legend
 @enduml

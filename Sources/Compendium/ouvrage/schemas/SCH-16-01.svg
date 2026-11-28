@@ -5,8 +5,8 @@
 <rect x="28" y="14" width="110" height="24" rx="5" fill="#1D4ED8"/><text x="83" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-16-01</text>
 <rect x="148" y="14" width="330" height="24" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/><text x="313" y="31" text-anchor="middle" font-size="12" fill="#E2E8F0">Comparatif Avant / Après</text>
 <text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Systèmes d'entreprise · fr-CA</text>
-<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Fin des secrets fixes (ratio 82:1) : identité NHI parrainée au SIRH et audit</text>
-<text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">par les cinq questions (Q-A à Q-E)</text>
+<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Fin des secrets fixes (ratio illustratif ~82:1) : identité NHI parrainée au SIRH</text>
+<text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">et audit par les cinq questions (Q-A à Q-E)</text>
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
   <rect x="28" y="122" width="8" height="136" rx="4" fill="#B91C1C"/>
@@ -20,10 +20,10 @@
   </g>
   <g id="node-2" class="node" data-node="true">
     <rect x="607.0" y="160" width="551.0" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
-    <text x="618.0" y="182" font-size="13" font-weight="bold" fill="#7F1D1D">Score 0/15 aux questions Q-A..Q-E</text>
+    <text x="618.0" y="182" font-size="12.6" font-weight="bold" fill="#7F1D1D">Matrice 3 × 5 (registres 2026) : score 0/15 Q-A..Q-E</text>
     <line x1="618.0" y1="194" x2="1147.0" y2="194" stroke="#B91C1C" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="208" font-size="11.8" fill="#1E293B">Exposition OWASP NHI1–NHI10</text>
-    <text x="618.0" y="224" font-size="11.8" fill="#1E293B">Ratio 82:1 NHI sans parrain actif</text>
+    <text x="618.0" y="208" font-size="11.5" fill="#1E293B">A2A, annuaire commercial, registre seul · OWASP NHI1–NHI10</text>
+    <text x="618.0" y="224" font-size="11.5" fill="#1E293B">Ratio illustratif ~82:1 NHI (enquêtes éditeurs, hors L+)</text>
   </g>
 </g>
 <g id="zone-Z2" class="zone">
@@ -42,7 +42,7 @@
     <text x="429.7" y="332" font-size="13" font-weight="bold" fill="#1E3A8A">Parrainage SIRH &amp; transfert &lt; 72 h</text>
     <line x1="429.7" y1="344" x2="770.3" y2="344" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1"/>
     <text x="429.7" y="358" font-size="11.8" fill="#1E293B">Double parrain métier et technique</text>
-    <text x="429.7" y="374" font-size="11.8" fill="#1E293B">Suspension auto si départ du parrain</text>
+    <text x="429.7" y="374" font-size="11.8" fill="#1E293B">Suspension automatique si départ du parrain</text>
   </g>
   <g id="node-5" class="node" data-node="true">
     <rect x="795.3" y="310" width="362.7" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
@@ -75,7 +75,7 @@
   <rect x="28" y="572" width="1144" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="42" y="594" font-size="12.5" font-weight="bold" fill="#0F2942">Flux d'exécution et de contrôle</text>
   <text x="42.0" y="612" font-size="11.5" fill="#334155">① Proscrire tout compte humain partagé et toute clé statique dans le code ou le</text>
-  <text x="42.0" y="627" font-size="11.5" fill="#334155">contexte LLM (EXIG-IAM-03..07).</text>
+  <text x="42.0" y="627" font-size="11.5" fill="#334155">contexte LLM (EXIG-IAM-01..07).</text>
   <text x="609.0" y="612" font-size="11.5" fill="#334155">② Créer un Agent Identity Blueprint puis instancier une identité NHI distincte par</text>
   <text x="609.0" y="627" font-size="11.5" fill="#334155">environnement.</text>
   <text x="42.0" y="650" font-size="11.5" fill="#334155">③ Rattacher l'instance au double parrainage SIRH avec transfert ou suspension en</text>

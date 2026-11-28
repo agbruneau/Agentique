@@ -33,7 +33,7 @@
     "II": "Partie II — D02 : Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
     "III": "Partie III — D03 : Interopérabilité protocolaire verticale et horizontale (MCP, A2A), passerelles d'entreprise PEP et anti-verrouillage SaaS",
     "IV": "Partie IV — D04 : Interopérabilité sémantique canonique, mémoire CoALA à quatre tiroirs et intégration patrimoniale (SoR, ERP, ACL, OT)",
-    "V": "Partie V — D05 : Automatisation agentique sobre (OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
+    "V": "Partie V — D05 : Automatisation agentique sobre (L0–L4 et autorité OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
     "VI": "Partie VI — D06 : Identités non humaines (NHI) fédérées aux IdP/SIRH, délégation OBO inter-systèmes, automatisation PKI 47 jours et post-quantique",
     "VII": "Partie VII — D07 : Sécurité hors modèle des connecteurs d'entreprise, politiques interopérables OPA/Cedar, Règle de deux et coupe-circuit SOAR",
     "VIII": "Partie VIII — D08 : Interopérabilité télémétrique OpenTelemetry/SCITT, qualification EvalOps CI/CD et pilotage SRE/FinOps au résultat conforme",
@@ -1578,7 +1578,7 @@
       "kind": "annex",
       "generated_from_registry": true,
       "file": "manuscrit/13 - Annexes/Annexe C - Reconciliations inter-tomes et calendrier 2023-2035.md",
-      "title": "Annexe C — Réconciliations inter-tomes (DIV-02, DISC-01 à DISC-05), concordance des systèmes d'entreprise et calendrier vérifié 2023–2035",
+      "title": "Annexe C — Réconciliations inter-tomes (DIV-02, DISC-01 à DISC-05), concordance des systèmes d'entreprise et calendrier vérifié 2018–2035",
       "target_words": 3000,
       "min_words": 2760,
       "max_words": 3240,
@@ -1824,7 +1824,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Carte maîtresse des douze Parties, quinze corridors dominants et quatre parcours",
+      "title": "Carte maîtresse des douze Parties (D01–D12), quinze corridors dominants et quatre parcours par rôle",
       "families_covered": [],
       "themes_vulgarized": [
         "architecture-collection-tome-1-preambule",
@@ -1859,7 +1859,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Trajectoire adaptative 2026–2035 et paliers d'autonomie L0–L4 sous gouvernance duale AE ↔ AS",
+      "title": "Trajectoire adaptative et jalons réglementaires 2023–2035 (paliers d'autonomie L0–L4 sous gouvernance duale AE ↔ AS)",
       "families_covered": [],
       "themes_vulgarized": [
         "echelle-autonomie-l0-l4",
@@ -1896,7 +1896,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Du copilote passif à la boucle System of Action : cinq paliers d'autonomie de trajectoire et cinq archétypes sans super-agent",
+      "title": "Du copilote passif à la boucle Système d'agentivité : cinq paliers d'autonomie de trajectoire et cinq archétypes sans super-agent",
       "families_covered": [
         "FAM_D01_01_01"
       ],
@@ -1928,7 +1928,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Effondrement des planificateurs sous obfuscation (Mystery BW) et boucle LLM-Modulo",
+      "title": "Effondrement sur PlanBench Mystery BW et boucle bidirectionnelle LLM-Modulo avec critiques externes",
       "families_covered": [
         "FAM_D01_01_01"
       ],
@@ -1989,7 +1989,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "De l'essai ponctuel (`pass@1`) à la constance industrielle (`pass^k` ≥ 0,95 et borne de Wilson à 95 %)",
+      "title": "De l'essai ponctuel (pass@1) à la constance industrielle (pass^k ≥ 0,95 et borne de Wilson à 95 %)",
       "families_covered": [
         "FAM_D01_02_02"
       ],
@@ -2003,7 +2003,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Courbes pass@k vs pass^k, frontière de Pareto HAL et dimensionnement Wilson",
+      "title": "Courbes pass@k contre pass^k, frontière de Pareto HAL et dimensionnement unilatéral de Wilson à 95 %",
       "families_covered": [
         "FAM_D01_02_02"
       ],
@@ -2018,7 +2018,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Matrice coasienne 2×2 et dispersion marché vs CapEx 2026 et maturité réelle",
+      "title": "Matrice coasienne 2×2 et choc d'échelle entre six périmètres de marché, CapEx 2026 et adoption réelle",
       "families_covered": [
         "FAM_D01_03_01"
       ],
@@ -2050,7 +2050,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Engrenage de la quadruple dette agentique, preuve `[N]/[M]/[É]/[S]` et économie des jetons SLM/LLM",
+      "title": "Engrenage de la quadruple dette agentique, quadruple preuve N/M/É/S et économie des jetons SLM/LLM",
       "families_covered": [
         "FAM_D01_03_01",
         "FAM_D01_03_02"
@@ -2067,7 +2067,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "De vingt connecteurs fragiles (`N×M`) à neuf contrats ouverts (`N+M`) : vingt ans d'intégration et l'invariant à quatre termes",
+      "title": "De vingt connecteurs fragiles (N×M) à neuf contrats ouverts (N+M) : vingt ans d'intégration et l'invariant à quatre termes",
       "families_covered": [
         "FAM_D01_03_02"
       ],
@@ -2082,7 +2082,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Anatomie du harnais 80/20 à huit étapes : l'enveloppe déterministe et la porte `AMBIGU_ESCALADE`",
+      "title": "Anatomie du harnais 80/20 à huit étapes : l'enveloppe déterministe et la porte AMBIGU_ESCALADE",
       "families_covered": [
         "FAM_D02_01_01",
         "FAM_D02_01_02"
@@ -2099,7 +2099,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Topologie comparée des quatre patrons mono-agents (ReAct, ReWOO, Reflexion, CodeAct)",
+      "title": "Topologie comparée des quatre patrons mono-agents ReAct, ReWOO, Reflexion et CodeAct sous harnais",
       "families_covered": [
         "FAM_D02_01_01"
       ],
@@ -2114,7 +2114,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Traduction réglementaire (Tableau 29.1), test à trois conditions et choix de boucle ReAct / ReWOO / CodeAct",
+      "title": "Traduction réglementaire (Tome 1, Tableau 29.1), test à trois conditions et choix de boucle ReAct / ReWOO / CodeAct",
       "families_covered": [
         "FAM_D02_01_01",
         "FAM_D02_01_02"
@@ -2131,7 +2131,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Usine logicielle agentique (AST/SCIP), muraille Oracle–Bâtisseur et bascule RPG/COBOL en Shadow Mirroring",
+      "title": "Usine logicielle agentique (AST/SCIP), muraille Oracle–Bâtisseur et bascule RPG/COBOL en exécution en miroir (*Shadow Mirroring*)",
       "families_covered": [
         "FAM_D02_01_01"
       ],
@@ -2145,7 +2145,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Carte de désambiguïsation des sept familles de préfixes et échelles homonymes",
+      "title": "Carte de désambiguïsation des sept familles de préfixes homonymes N, L, P, D, E, M et C",
       "families_covered": [
         "FAM_D02_02_01"
       ],
@@ -2160,7 +2160,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "L'escalier d'autonomie unifié `N0–N4` / `L0–L4`, l'interdit `NX` et la matrice `D1–D8` × `Classes 1–6`",
+      "title": "L'escalier d'autonomie unifié N0–N4 / L0–L4, l'interdit NX et la matrice D1–D8 × Classes 1–6",
       "families_covered": [
         "FAM_D02_02_01"
       ],
@@ -2174,7 +2174,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Règle du maillon le plus élevé (`High-Water Mark`) et règle d'or `≤ N2` dans un graphe multi-agents",
+      "title": "Règle du maillon le plus élevé (High-Water Mark) et règle d'or ≤ N2 dans un graphe multi-agents",
       "families_covered": [
         "FAM_D02_02_01"
       ],
@@ -2188,7 +2188,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Prévenir la validation réflexe à 93 % (ASI09) : circuit `CIBA`/`JCS`, vue différentielle et distinction `PC3` / Loi 25",
+      "title": "Prévenir l'approbation réflexe (ASI09) : circuit CIBA/JCS, vue différentielle et distinction PC3 / Loi 25",
       "families_covered": [
         "FAM_D02_02_02"
       ],
@@ -2203,7 +2203,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Fermeture `DIV-02` : le modèle unifié à cinq couches et trois volets, `ArchiMate 4.0` et points de contrôle `PC1–PC5`",
+      "title": "Fermeture DIV-02 : le modèle unifié à cinq couches et trois volets, ArchiMate 4.0 et points de contrôle PC1–PC5",
       "families_covered": [
         "FAM_D02_03_01",
         "FAM_D02_03_02"
@@ -2220,7 +2220,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Posséder son noyau (42 capacités invariantes par rapport à 10 sur signal), gravité des données et neuf clauses de sortie",
+      "title": "Posséder son noyau (42 capacités invariantes par rapport à 10 sur signal), gravité des données et dix clauses de sortie (EXIG-APP-07–16 ; neuf clauses du Tome 3)",
       "families_covered": [
         "FAM_D02_03_01"
       ],
@@ -2235,7 +2235,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Pyramide d'arbitrage (`12 PRIN` / `15 PRI`) et conversion des `31 ADR` de 2027 en `12 DEC` sans nom de produit",
+      "title": "Pyramide d'arbitrage (12 PRIN / 15 PRI) et conversion des 31 ADR de 2027 en 12 DEC sans nom de produit",
       "families_covered": [
         "FAM_D02_03_01",
         "FAM_D02_03_02"
@@ -2253,7 +2253,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Maturité `N1–N5`, diagnostic patrimonial `S_ready` (`c_sec ≥ 60`), ergonomie d'outils et budgets `QoS`",
+      "title": "Maturité N1–N5, diagnostic patrimonial S_ready (c_sec ≥ 60), ergonomie d'outils et budgets QoS",
       "families_covered": [
         "FAM_D02_03_02"
       ],
@@ -2269,7 +2269,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Frise d'évolution MCP (2024–2027), cycle SEP-2596 et cadence SEP-3398",
+      "title": "Frise MCP 2024–2027, automate SEP-2596 à trois états et cadence semestrielle SEP-3398",
       "families_covered": [
         "FAM_D03_01_01"
       ],
@@ -2331,7 +2331,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Loi de non-substituabilité (MCP, A2A v1.0.1 et ANP) et désambiguïsation ACP à quatre branches documentaires et ACP commercial (cinq acceptions)",
+      "title": "Loi de non-substituabilité (MCP, A2A v1.0.1 et ANP) et désambiguïsation ACP en quatre branches documentaires et ACP commercial (cinq acceptions)",
       "families_covered": [
         "FAM_D03_02_01"
       ],
@@ -2347,7 +2347,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Primitives A2A v1.0.1 (AgentCard, Task, Part, Artifact) et machine à 9 états",
+      "title": "Primitives A2A v1.0.1 (Carte d'agent *AgentCard*, Task, Part, Artifact) et machine à neuf états TaskState",
       "families_covered": [
         "FAM_D03_02_01"
       ],
@@ -2409,7 +2409,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Découverte en quatre opérations (Agent Card JWS/JCS), catalogue unique à cinq statuts et règle « soutien ≠ production »",
+      "title": "Découverte en quatre opérations (Carte d'agent JWS/JCS), catalogue unique à cinq statuts et règle « soutien ≠ production »",
       "families_covered": [
         "FAM_D03_03_01",
         "FAM_D03_03_02"
@@ -2443,7 +2443,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Aiguillage cognitif à trois paliers (SLM 70–78 %) et ordonnancement KV-cache Endpoint Picker",
+      "title": "Aiguillage cognitif à trois paliers (cible interne SLM 70–78 % ; plage empirique L+ 40–70 %) et ordonnancement KV-cache Endpoint Picker",
       "families_covered": [
         "FAM_D03_03_01"
       ],
@@ -2490,7 +2490,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Cinq points de rupture ACL sur entrepôt de données et verrous OBO / RLS / WAP",
+      "title": "Cinq vecteurs de fuite d'habilitation ACL entre agent et entrepôt et contre-mesures OBO, RLS et WAP",
       "families_covered": [
         "FAM_D04_01_01"
       ],
@@ -2566,7 +2566,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Couche anticorruption MCP (EBCDIC/COMP-3 Decimal exact), médiation B2B/EDI et Strangler Fig en quatre stades",
+      "title": "Couche anti-corruption MCP (EBCDIC/COMP-3 Decimal exact), médiation B2B/EDI et Strangler Fig en quatre stades",
       "families_covered": [
         "FAM_D04_03_01"
       ],
@@ -2613,7 +2613,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "L'échelle de sobriété OO1–OO4 et l'encapsulation BPMN/APM : conditionner le multi-agents au gain démontré",
+      "title": "Arbre de sobriété (N0/L0 → multi-agents), autorité OO1–OO4 et capsules BPMN/APM : conditionner le multi-agents au gain démontré",
       "families_covered": [
         "FAM_D05_01_01"
       ],
@@ -2645,7 +2645,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Parades aux 14 modes d'échec MAST : enveloppe de délégation minimale (EXIG-ORC-23..25) et scission B2B DMZ/TEE",
+      "title": "Parades aux 14 modes d'échec MAST : enveloppe de délégation minimale (EXIG-ORC-23–25) et scission B2B DMZ/TEE",
       "families_covered": [
         "FAM_D05_01_02"
       ],
@@ -2818,7 +2818,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Rupture au deuxième saut RFC 8693, intersection RAR et Txn-Token O(1)",
+      "title": "Rupture au deuxième saut RFC 8693, intersection monotone RAR et Jeton de transaction O(1)",
       "families_covered": [
         "FAM_D06_02_01"
       ],
@@ -2892,7 +2892,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Choc d'en-têtes HTTP 431 sous ML-DSA (50–72×) : passer des chaînes O(sauts) aux Transaction Tokens O(1) et `kid`/JWKS",
+      "title": "Choc d'en-têtes HTTP 431 sous ML-DSA (50–72×) : passer des chaînes O(sauts) aux jetons de transaction O(1) et kid/JWKS",
       "families_covered": [
         "FAM_D06_03_02"
       ],
@@ -3032,7 +3032,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Coupe-circuits hiérarchisés (< 10 s / 0,050 ms), révocation SSF/CAEP et repli < 60 s : stopper l'emballement sans briser les sagas",
+      "title": "Coupe-circuit hiérarchisés (< 10 s / 0,050 ms), révocation SSF/CAEP et repli < 60 s : stopper l'emballement sans briser les sagas",
       "families_covered": [
         "FAM_D07_03_02"
       ],
@@ -3046,7 +3046,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Quatre paliers de rayon d'impact du coupe-circuit et automate à cinq états",
+      "title": "Quatre anneaux de rayon d'impact du coupe-circuit et automate à cinq états préservant Saga EXIG-ORC-28",
       "families_covered": [
         "FAM_D07_03_02"
       ],
@@ -3108,7 +3108,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Banc EvalOps hermétique E1–E3, constance pass^k et borne de Wilson (≥ 300 essais) : prouver la régularité plutôt qu'une réussite fortuite",
+      "title": "Banc EvalOps hermétique E1–E3, constance pass^k et borne de Wilson (≥ 300 essais)",
       "families_covered": [
         "FAM_D08_02_01"
       ],
@@ -3140,7 +3140,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Le volant de distillation DSPy → Multi-LoRA : transformer les dossiers validés en petits modèles spécialisés 10× plus sobres",
+      "title": "Le volant de distillation DSPy → Multi-LoRA : transformer les dossiers validés en petits modèles spécialisés (objectif illustratif 10× plus sobre à valider)",
       "families_covered": [
         "FAM_D08_02_02"
       ],
@@ -3154,7 +3154,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Du prix trompeur du jeton au Cost-per-Outcome (CPO FOCUS v1.4) : cascade frugale, disjoncteur 80 % / 100 % et carbone BSIF B-15",
+      "title": "Du prix trompeur du jeton au coût par résultat conforme (CPO, FOCUS v1.4) : cascade frugale, disjoncteurs 70 % / 80 % / 100 % et carbone BSIF B-15",
       "families_covered": [
         "FAM_D08_03_01"
       ],
@@ -3200,7 +3200,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Échelle logarithmique des horloges SRE, coupe-circuits, rétentions et échéances",
+      "title": "Échelle logarithmique unifiée des horloges SRE, coupe-circuit, rétentions et échéances PKI/PQC",
       "families_covered": [
         "FAM_D08_03_02",
         "FAM_D08_03_01"
@@ -3233,7 +3233,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Compte à rebours de 278 jours vers le 1ᵉʳ mai 2027 : convergence entre BSIF E-23 et Note AMF IA (EXIG-AMF-01..12 sous statut F)",
+      "title": "Compte à rebours de 278 jours (27 juill. 2026 → 1ᵉʳ mai 2027 ; 150 jours au gel du 2 déc. 2026) : convergence entre BSIF E-23 et Note AMF IA (EXIG-AMF-01–12 sous Statut F)",
       "families_covered": [
         "FAM_D09_01_01",
         "FAM_D09_01_02"
@@ -3314,7 +3314,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Banc d'essai éliminatoire des fournisseurs : 7 critères bloquants sur 8 (Tableau 54 du Tome 2, MCP, A2A a2a-tck et export FOCUS 1.4+)",
+      "title": "Banc d'essai éliminatoire des fournisseurs : 7 critères bloquants sur 8 (Tableau 54 du Tome 2 repris au Tableau 27.1, MCP, A2A a2a-tck et export FOCUS v1.4+)",
       "families_covered": [
         "FAM_D09_03_02"
       ],
@@ -3328,7 +3328,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Bouclier d'approvisionnement réversible : les 10 clauses minimales EXIG-APP-07..16 et le droit de sortie annuel POR-016",
+      "title": "Bouclier d'approvisionnement réversible : les 10 clauses minimales EXIG-APP-07–16 et le droit de sortie annuel POR-016",
       "families_covered": [
         "FAM_D09_03_01"
       ],
@@ -3358,7 +3358,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Matrice sectorielle des systèmes d'entreprise : étalon des cinq profils réglementés (M-14..M-18, 24 PEX), noyau invariant et transposition multisectorielle",
+      "title": "Matrice sectorielle des systèmes d'entreprise : étalon des cinq profils réglementés (M-14–M-18, 24 PEX), noyau invariant et transposition multisectorielle",
       "families_covered": [
         "FAM_D10_01_01"
       ],
@@ -3377,7 +3377,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Double qualification (BSIF E-23 ∩ BSIF B-10) et six facteurs de durcissement financier",
+      "title": "Double qualification BSIF E-23 et B-10 entourée des six facteurs de durcissement financier",
       "families_covered": [
         "FAM_D10_01_01"
       ],
@@ -3425,7 +3425,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Cycle Naissance, Vie et Mort d'un agent d'entreprise sur les strates C1–C8",
+      "title": "Cycle Naissance, Vie et Mort d'un agent sur les strates C1–C8",
       "families_covered": [
         "FAM_D10_02_01"
       ],
@@ -3440,7 +3440,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Anatomie comparée des trois blueprints de référence (`bp1` SoR, `bp2` enclave RAG ACL, `bp3` maillage B2B) sur C1–C8 et C01–C40",
+      "title": "Anatomie comparée des trois blueprints de référence (bp1 SoR, bp2 enclave RAG ACL, bp3 maillage B2B) sur C1–C8 et C01–C40",
       "families_covered": [
         "FAM_D10_02_01"
       ],
@@ -3473,7 +3473,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Chronogramme Cognitive DR (RTO < 15 min) et bandes d'homologation pass^5_DR",
+      "title": "Chronogramme Cognitive DR sous RTO < 15 minutes et bandes pass^5_DR",
       "families_covered": [
         "FAM_D10_02_02"
       ],
@@ -3502,7 +3502,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Chaîne d'industrialisation IAP et fabrique d'agents : Golden Paths GitOps cognitif, barrière d'admission et asymétrie des 10 suites SaaS",
+      "title": "Chaîne d'industrialisation IAP et fabrique d'agents : chemins balisés (*Golden Paths*) GitOps cognitifs, barrière d'admission et asymétrie des 10 suites SaaS",
       "families_covered": [
         "FAM_D10_03_01"
       ],
@@ -3519,7 +3519,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Topologie organisationnelle Team Topologies et ArchiMate reliant l'IAP aux blueprints",
+      "title": "Topologie Team Topologies et ArchiMate reliant l'IAP aux trois blueprints sectoriels",
       "families_covered": [
         "FAM_D10_03_01"
       ],
@@ -3535,7 +3535,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Verrou d'architecture : les 10 anti-patrons bloquants (EXIG-ORC-29, AP-01..AP-12) et 9 défauts ArchiMate face aux patrons sûrs",
+      "title": "Verrou d'architecture : les 10 motifs d'orchestration (EXIG-ORC-29), 12 anti-patrons bloquants (AP-01–AP-12) et 9 défauts ArchiMate du Tableau 44.2 du Tome 1 face aux patrons sûrs",
       "families_covered": [
         "FAM_D10_03_02"
       ],
@@ -3565,7 +3565,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Arbitrage minimax EMA (3 000 LHS) des scénarios A, B et C sous plafond DC-P12",
+      "title": "Arbitrage minimax EMA entre scénarios A, B et C sous plafond DC-P12",
       "families_covered": [
         "FAM_D11_01_01"
       ],
@@ -3678,7 +3678,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Courbes en ciseaux : gains de productivité 0–12 mois vs érosion du repli à 3–5 ans",
+      "title": "Courbes en ciseaux entre productivité à 0–12 mois et érosion du repli à 3–5 ans",
       "families_covered": [
         "FAM_D11_03_01"
       ],
@@ -3707,7 +3707,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Écrans différentiels, CIBA et cas témoins à l'aveugle contre la validation réflexe (Loi 25 art. 12.1)",
+      "title": "Écrans différentiels, CIBA et cas témoins à l'aveugle contre l'approbation réflexe (Loi 25 art. 12.1)",
       "families_covered": [
         "FAM_D11_03_01"
       ],
@@ -3768,7 +3768,7 @@
       "engine": "mmd",
       "notation": "Mermaid",
       "status": "",
-      "title": "Grille PRR-75 en cinq domaines (S/R/O/G/F) et arbre mécanique des 24 portes [BLOQUANT] + fiche 2027-B001",
+      "title": "Grille PRR-75 en cinq domaines (S/R/O/G/F) et arbre mécanique des 24 portes bloquantes + fiche 2027-B001",
       "families_covered": [
         "FAM_D12_01_02"
       ],
@@ -3783,7 +3783,7 @@
       "engine": "puml",
       "notation": "PlantUML",
       "status": "",
-      "title": "Architecture bicéphale du Tome 8 : manuel CC BY 4.0, quatre modules Python/OPA MIT et barrière G0 à exit 0",
+      "title": "Architecture bicéphale du Tome 8 : manuel CC BY 4.0, quatre modules Python/OPA MIT et barrière G0 à code de sortie 0",
       "families_covered": [
         "FAM_D12_02_01"
       ],
@@ -3813,7 +3813,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Preuve synthétique bornée DC-P12 (FEDS/EMA C07 = 65 %) et chaîne CI des 8 contrats crypto-agiles C.1–C.8",
+      "title": "Preuve synthétique bornée DC-P12 (FEDS/EMA DC-C07 = 65 %) et chaîne CI des 8 contrats crypto-agiles C.1–C.8",
       "families_covered": [
         "FAM_D12_02_02"
       ],
@@ -3828,7 +3828,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Fil d'exécution des huit contrats C.1 à C.8 sur l'achat de 12 480 $",
+      "title": "Fil d'exécution des huit contrats C.1 à C.8 sur l'achat de 12 480 $ CA",
       "families_covered": [
         "FAM_D12_02_02"
       ],
@@ -3843,7 +3843,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Pierre de Rosette des cinq découpages en couches et trois rectifications DIV-02",
+      "title": "Pierre de Rosette des cinq découpages architecturaux et trois rectifications DIV-02",
       "families_covered": [
         "FAM_D12_03_01"
       ],
@@ -3890,7 +3890,7 @@
       "engine": "svg",
       "notation": "Infographie SVG bilingue métier-tech",
       "status": "",
-      "title": "Boussole unifiée de l'appareil probatoire et désambiguïsation des homonymes [A]/[C]/[D]",
+      "title": "Boussole unifiée des quatre grilles probatoires et alerte sur les homonymes A, C et D",
       "families_covered": [
         "FAM_D12_03_02"
       ],

@@ -92,3 +92,14 @@ Le Compendium satisfait intégralement aux critères éditoriaux, normatifs, vis
   - **`Compendium/Compendium.md`** : `1 924 974` octets, `8 638` lignes, `247 581` mots totaux (`len(md_text.split())`), `404` titres `H1–H4` dont `403` titres hors TDM en bijection stricte `1:1` avec les `403` signets PDF (`CompendiumPdfIndex.from_repo` validé sans écart).
   - **Manuscrit (`42` unités)** : `183 655` mots prose (`count_prose_words` dans `[165 600, 194 400]`), ventilés en `169 017` mots sur les `37` unités narratives et `14 638` mots sur les `5` Annexes déterministes (`Annexe A = 3 112`, `Annexe B = 2 366`, `Annexe C = 2 912`, `Annexe D = 2 810`, `Annexe E = 3 438`).
 - **Barrières `G0`–`G5` et suites de tests** : `execute_g0.py --verify-sync-manifest` (`PASS`, `exit 0`), double recollation stratifiée disjointe `G3` (`seed=20270901` : `148/148` ; `seed=20270902` : `148/148`, `0` chevauchement), `verifie_manuscrit.py --strict --check-deliverables` (`0` erreur) et `62/62` tests `pytest` d'ouvrage et de gabarit PDF (`43` + `19`) réussis.
+
+---
+
+## 8. Actualisation post-audit intégral et remédiation transversale (`T01`–`T13`)
+
+- **Portée de la remédiation intégrale** : résolution des `13` chantiers transversaux (`T01`–`T13`) et de l'ensemble des `1 685` constats réconciliés (`192 C1`, `692 C2`, `466 C3`, `335 C4`) couvrant les `42` unités du manuscrit, les `37` bibliographies `ch00..ch36-sources.md`, les `139` schémas (`58` PlantUML, `23` Mermaid, `58` SVG), les `7` registres SSOT (`glossaire-termes.json` porté à `79` vedettes sur `37/37` unités, `ancres-chronologiques.json` à `77` entrées / `74` jalons distincts), `genere_annexes.py`, `assemble_livre.py` et `verifie_specs.py`.
+- **Métriques finales vérifiées des livrables publiés** :
+  - **`Compendium/Compendium.pdf`** : `869` pages physiques (`25 714 399` octets), `408` signets TOC, `139/139` figures rendues, `0` page blanche, `0` `Syntax Error`, `0` `\$` brut, `0` marqueur interne résiduel.
+  - **`Compendium/Compendium.md`** : `1 948 172` octets, `8 689` lignes, `250 565` mots totaux (`184 832` mots prose `CA-01` : `170 626` narratifs + `14 206` annexes), `409` titres `H1–H4`, `139/139` figures et `115/115` tableaux appelés en prose.
+  - **`Sources/Cartographie/`** : `380` nœuds (`260` thèmes), `616` interrelations, `79` vedettes glossaire, `corpus-mindmap-data.json` (`5 527 396` octets) et `MindMap - Cartographie thématique du Compendium.html` (`4 323 698` octets).
+- **Barrières `G0`–`G5`, contre-audit et suites de tests** : `verifie_specs.py`, `collecte_mlr_ouverte.py --verify`, `compile_schemas_compendium.py --check-only`, `execute_g0.py --verify-sync-manifest`, `verifie_manuscrit.py --strict --check-deliverables` (`0` erreur) et **`74/74` tests `pytest`** (`43` ouvrage + `12` cartographie + `19` gabarit PDF) passants, avec intégrité absolue de l'archive figée `Tomes/` et `Sources/Tomes/`.

@@ -3,14 +3,14 @@
   "schema_version": "2.0.0",
   "lang": "fr-CA",
   "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité et automatisation agentique des systèmes d'entreprise (Compendium)",
-  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 139 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et automatisation agentique des systèmes d'entreprise » (872 pages PDF, 56 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
+  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 139 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et automatisation agentique des systèmes d'entreprise » (869 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
   "corpus_scope": {
-    "compendium_pdf_pages": 872,
-    "compendium_markdown_lines": 8638,
+    "compendium_pdf_pages": 869,
+    "compendium_markdown_lines": 8689,
     "compendium_units": 42,
     "compendium_sections": 15,
     "compendium_schemas": 139,
-    "glossary_terms": 56,
+    "glossary_terms": 79,
     "sources_l_plus": 135,
     "statut_f_excluded": 27,
     "ca_g0_sync_excerpts": 14,
@@ -21,7 +21,7 @@
     "historical_tome_diagrams": 319,
     "total_markdown_files": 2,
     "total_tomes": 8,
-    "total_pdf_pages": 872,
+    "total_pdf_pages": 869,
     "total_diagrams": 139,
     "files": [
       {

@@ -19,7 +19,7 @@
     <g id="node-1" class="node" data-node="true">
       <rect x="34" y="152" width="543" height="117" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
       <text x="46" y="176" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#7F1D1D">INTERDIT · Conteneur noyau partagé</text>
-      <text x="46" y="198" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Conteneur runc nu ou socket monté</text>
+      <text x="46" y="198" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Conteneur runc nu ou connecteur monté</text>
       <text x="46" y="217" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Surface noyau exposée proscrite</text>
     </g>
     <g id="node-2" class="node" data-node="true">
@@ -32,7 +32,7 @@
       <rect x="34" y="410" width="543" height="117" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
       <text x="46" y="434" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#134E4A">PAR DÉFAUT · MicroVM Firecracker/Kata</text>
       <text x="46" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Noyau dédié isolé matériellement</text>
-      <text x="46" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Démarrage instantané &lt; 15 ms</text>
+      <text x="46" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Démarrage cible &lt; 15 ms WarmPool (froid &lt; 125 ms)</text>
     </g>
   </g>
   <g id="zone-Z2">
@@ -42,7 +42,7 @@
     <g id="node-4" class="node" data-node="true">
       <rect x="623" y="150" width="543" height="88" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
       <text x="635" y="171" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#064E3B">1. Zéro sortie réseau (EXIG-SEC-12..13)</text>
-      <text x="635" y="192" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">defaultEgress: DENY_ALL · IMDSv2 (hop limit = 1)</text>
+      <text x="635" y="192" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">defaultEgress: DENY_ALL · IMDSv2 (limite de sauts = 1)</text>
       <text x="635" y="210" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Bloque SSRF, 169.254.169.254 &amp; 11 plages IANA</text>
     </g>
     <g id="node-5" class="node" data-node="true">
@@ -61,7 +61,7 @@
       <rect x="623" y="444" width="543" height="88" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
       <text x="635" y="465" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#064E3B">4. Journal d'exécution immuable hors bac (EXIG-SEC-16)</text>
       <text x="635" y="486" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Ajout seul WORM (EXIG-OBS-13) distinct traces &amp; audit</text>
-      <text x="635" y="504" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Requêtes, commandes &amp; diff disque capturés hors invité</text>
+      <text x="635" y="504" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" fill="#1E293B">Requêtes, commandes &amp; différentiel disque capturés hors invité</text>
     </g>
   </g>
   <g id="flows-bar">
@@ -69,11 +69,12 @@
     <text x="34" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F2942">Flux numérotés :</text>
     <text x="34" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">① Validation statique hors ligne du code généré (anti-eval, Decimal sans</text>
     <text x="34" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">float).</text>
-    <text x="610" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">② Démarrage d'une microVM Firecracker (&lt; 15 ms) ou bac WASI à noyau isolé.</text>
-    <text x="34" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">③ Injection du seul jeton temporaire via vsock, sans secret ni réseau dans</text>
-    <text x="34" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">l'invité.</text>
-    <text x="610" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">④ Capture externe de la trace et destruction intégrale à l'échéance (≤ 60</text>
-    <text x="610" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">min).</text>
+    <text x="610" y="606" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" fill="#334155">② Démarrage d'une microVM Firecracker à noyau isolé (cible &lt; 15 ms</text>
+    <text x="610" y="620" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" fill="#334155">WarmPool) ou bac par capacités WASI 0.2.</text>
+    <text x="34" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#334155">③ Appel d'outil relayé via vsock vers le mandataire hôte, qui injecte</text>
+    <text x="34" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#334155">le jeton temporaire hors de la microVM (zéro secret ni réseau invité).</text>
+    <text x="610" y="638" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" fill="#334155">④ Capture externe de la trace et destruction intégrale à l'échéance</text>
+    <text x="610" y="652" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.8" fill="#334155">(≤ 60 min).</text>
   </g>
   <g id="legend-bar">
     <rect x="20" y="680" width="1160" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>

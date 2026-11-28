@@ -2,16 +2,16 @@
 flowchart LR
   subgraph Z1["Z1 · Jalons fermes CA/Browser Forum SC-081v3"]
     direction TB
-    N1["2026 : Plafond TLS 200 jours"]:::det
-    N2["15 mars 2027 (ANC-023) :<br/>Plafond TLS 100 jours"]:::warn
-    N3["15 mars 2029 (ANC-030) :<br/>Plafond 47 j · validation 10 j"]:::warn
+    N1["2026 : Cycle annuel 398 j → plafond TLS 200 j"]:::det
+    N2["15 mars 2027 (ANC-023) :<br/>Plafond TLS 100 j · validation 100 j"]:::warn
+    N3["15 mars 2029 (ANC-030) :<br/>Plafond TLS 47 j · validation 10 j"]:::warn
     N1 --> N2 --> N3
   end
 
-  subgraph Z2["Z2 · Piège #7 — Collision cryptographique"]
+  subgraph Z2["Z2 · Collision de renouvellement TLS (préparant le piège n° 7, → Chapitre 32)"]
     direction TB
     N4["① Inventaire 100 % passerelles MCP/A2A,<br/>courtiers et serveurs OAuth"]:::det
-    N5["Renouvellements manuels ×8 :<br/>pannes silencieuses et blocage Palier 2"]:::warn
+    N5["Renouvellements manuels ×8 (contre 398 j) :<br/>pannes silencieuses et blocage Palier 2"]:::warn
     N4 -.->|"Sans ACME"| N5
   end
 

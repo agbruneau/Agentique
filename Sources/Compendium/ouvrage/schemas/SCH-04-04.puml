@@ -22,11 +22,11 @@ skinparam ranksep 26
 skinparam padding 7
 
 top to bottom direction
-title Topologie des quatre patrons mono-agents encapsulés sous harnais 80/20
+title Topologie des quatre patrons mono-agent encapsulés sous harnais 80/20
 
-package "Z1 — Planification itérative vs graphe découplé" {
+package "Z1 — Planification itérative face au graphe découplé" {
   rectangle "① ReAct : boucle itérative\nRéinjecte l'historique complet à chaque pas\n(usage exploratoire sous plafond strict)" as N1 <<prob>>
-  rectangle "② ReWOO / LLMCompiler : graphe DAG\nPlanifie avant les observations :\n−5× jetons et +4 % précision HotpotQA" as N2 <<det>>
+  rectangle "② ReWOO / LLMCompiler : graphe DAG\nPlanifie avant les observations :\n5× moins de jetons (÷ 5) et +4 % précision HotpotQA" as N2 <<det>>
   rectangle "Exécuteur parallèle d'outils\nValidation préalable des variables liées" as N3 <<blue>>
   N2 --> N3 : Résolution du graphe
 }
@@ -39,7 +39,7 @@ package "Z2 — Rétroaction bornée sous oracle externe" {
 }
 
 package "Z3 — Unification exécutable sous confinement" {
-  rectangle "④ CodeAct : code Python unifié\n+20 % réussite et −30 % d'actions\nsur M3ToolEval sans verbiage JSON" as N6 <<teal>>
+  rectangle "④ CodeAct : code Python unifié\n+20 % réussite et −30 % d'actions\nsur M3ToolEval sans verbiage JSON" as N6 <<prob>>
   rectangle "Bac à sable microVM / WASI\nZéro privilège ambiant et\naucun accès réseau sortant (CH-21)" as N7 <<green>>
   N6 --> N7 : Confinement obligatoire
 }
@@ -51,8 +51,8 @@ N5 --> N8
 N7 --> N8
 
 legend bottom
-  **Bleu ardoise / Indigo** : Graphe découplé ReWOO/LLMCompiler et harnais déterministe 80/20
-  **Ambre / Pointillé** : Boucle itérative ReAct ou Reflexion exigeant un plafonnement strict
-  **Vert émeraude / Turquoise** : Oracle externe déterministe et confinement matériel microVM / WASI sans réseau
+  **Bleu ardoise / Bleu** : Graphe découplé ReWOO/LLMCompiler, exécuteur parallèle et harnais déterministe 80/20
+  **Ambre / Pointillé** : Boucles probabilistes (ReAct, Reflexion, CodeAct) exigeant un plafonnement strict
+  **Vert émeraude** : Oracle externe déterministe et confinement matériel microVM / WASI sans réseau
 end legend
 @enduml

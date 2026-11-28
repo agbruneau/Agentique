@@ -2,13 +2,13 @@
 flowchart TD
   subgraph Z1["Z1 : Boucle de fraîcheur à 30 jours"]
     VEILLE["① Veille événementielle ≤ 30 jours<br/>MCP, PQC NIST IR 8547, Omnibus, AMF"]:::prob
-    REOUV["② Réouverture source primaire<br/>MAJ Annexe N, H v1.2, 159/999 notices"]:::det
+    REOUV["② Réouverture source primaire<br/>Mise à jour Annexe N, H v1.2, 159/999 notices"]:::det
   end
   subgraph Z2["Z2 : Chaîne gabarit-pdf/ unifiée"]
-    COMP["③ compile_diagrams (319) & compile_pdf<br/>8 tomes Typst (4 542 p.) + 2 HTML"]:::det
+    COMP["③ compile_diagrams (319) et compile_schemas_compendium (139)<br/>8 tomes Typst (4 542 p.) + Compendium + 3 HTML base64"]:::det
     VIS["Contrôle visuel G5 à 100,0 %<br/>Synchronisation MD / PDF / HTML"]:::ok
   end
-  subgraph Z3["Z3 : Bouclier juridique & licences"]
+  subgraph Z3["Z3 : Bouclier juridique et licences"]
     NONAVIS["④ Clause non-avis (DC-P01 / AO-05)<br/>Frontière privé/public EF-06<br/>Licences duales CC BY 4.0 / MIT"]:::ok
   end
   VEILLE -.->|Péremption détectée| REOUV --> COMP --> VIS --> NONAVIS

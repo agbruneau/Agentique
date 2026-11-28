@@ -13,7 +13,7 @@ Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et pu
   - `manuscrit/` : `00 - Liminaire.md`, `12` parties (`36` chapitres `D01`–`D12`) et `5` annexes déterministes (`13 - Annexes/Annexe A..E.md` générées sans édition manuelle par `outils/genere_annexes.py`).
   - `schemas/` : `139` sources iconographiques (`58` `.puml`, `23` `.mmd`, `58` `.svg`) et leurs rendus compilés sous `schemas/rendus/`.
   - `sources/` et `recherche/` : `37` bibliographies fermées (`ch00..ch36-sources.md`), corpus primaire ouvert de `135` sources `L+` hachées `SHA-256` et registre de `27` exclusions `Statut F`.
-  - `registre/` : `7` registres JSON SSOT (`mindmap-complet.json` à `380` nœuds et `616` relations, `specifications-lplus.json` à `57` entrées, `matrice-exig-prr-c40.json` à `305 EXIG-*` et `52 CAP` dont `42` invariantes, `concordance-taxonomies.json`, `ancres-chronologiques.json` à `77` jalons uniques, `faits-empiriques.json` à `16` faits, `glossaire-termes.json` à `56` vedettes incluant **`Automatisation agentique`**, **`Continuum d'automatisation`**, **`Système d'entreprise`** et **`Agentivité des systèmes`**).
+  - `registre/` : `7` registres JSON SSOT (`mindmap-complet.json` à `380` nœuds et `616` relations, `specifications-lplus.json` à `57` entrées, `matrice-exig-prr-c40.json` à `305 EXIG-*` et `52 CAP` dont `42` invariantes, `concordance-taxonomies.json`, `ancres-chronologiques.json` à `77` entrées / `74` jalons distincts, `faits-empiriques.json` à `16` faits, `glossaire-termes.json` à `79` vedettes incluant **`Automatisation agentique`**, **`Continuum d'automatisation`**, **`Système d'entreprise`** et **`Agentivité des systèmes`**).
   - `ancrage/` et `aq/` : `37` journaux d'audit atomique `G2`, rapport `G0` (`rapports-g0.json` scellant `14/14` extraits `CA-G0-SYNC` sur `Tome 8/trousse/`), doubles recollations `G3` (`148 × 2`), journaux `G4`/`G5`.
   - `outils/` : `14` fichiers — `9` scripts Python déterministes (`_communs.py`, `verifie_specs.py`, `collecte_mlr_ouverte.py`, `compile_schemas_compendium.py`, `execute_g0.py`, `genere_annexes.py`, `echantillon_aq.py`, `verifie_manuscrit.py`, `assemble_livre.py`) et `5` suites `pytest` totalisant `43` tests (`test_collecte_mlr.py`, `test_compile_schemas.py`, `test_execute_g0.py`, `test_outillage_aq.py`, `test_verifie_specs.py`).
 
@@ -21,8 +21,8 @@ Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et pu
 
 ## Livrables publiés (`../../Compendium/`)
 
-- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `872` pages (`Typst 6,14 × 9,21 po`, `25 300 905` octets).
-- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 924 974` octets, `8 638` lignes, `247 581` mots totaux, `183 655` mots de prose `CA-01`, `42` unités, `37` bibliographies, `139` figures).
+- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `869` pages (`Typst 6,14 × 9,21 po`, `25 714 399` octets).
+- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 948 172` octets, `8 689` lignes, `250 565` mots totaux, `184 832` mots de prose `CA-01`, `42` unités, `37` bibliographies, `139` figures).
 
 ---
 

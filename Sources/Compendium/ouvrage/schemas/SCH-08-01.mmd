@@ -13,16 +13,16 @@ flowchart TB
 
   subgraph Z2["Z2 · Axe horizontal A2A v1.0.1 (inter-domaines / B2B) et rejet ANP"]
     direction TB
-    N5["③ Délégation horizontale A2A v1.0.1<br/>(submitted → working → input-required)"]:::green
-    N6["Garde-fous Z1–Z5 obligatoires<br/>(Agent Card JWS/JCS et anti-SSRF)"]:::green
-    N7["④ Rejet ANP v1.2 en production<br/>(méta-protocole négocié à la volée non auditable)"]:::warn
+    N5["③ Délégation horizontale A2A v1.0.1<br/>(TASK_STATE_SUBMITTED → WORKING → INPUT_REQUIRED)"]:::green
+    N6["Garde-fous (Z1–Z5, ch. 09) obligatoires<br/>(Carte d'agent / AgentCard JWS/JCS et anti-SSRF)"]:::green
+    N7["④ Rejet ANP en production<br/>(méta-protocole négocié à la volée non auditable)"]:::warn
     N5 --> N6
   end
 
   subgraph Z3["Z3 · Désambiguïsation ACP : cinq acceptions (Tableau 8.1)"]
     direction TB
-    N8["ACP éteint (fusionné dans A2A)<br/>contre Agentic Control Plane"]:::amber
-    N9["Offre commerciale et module<br/>AGNTCY : sigle « ACP » nu proscrit"]:::warn
+    N8["(a) ACP éteint (fusionné dans A2A)<br/>contre (b) Agentic Control Plane"]:::amber
+    N9["(c) Offre IBM, (d) module AGNTCY et (e) ACP commercial<br/>(OpenAI / Stripe — Surveiller) : sigle « ACP » nu proscrit"]:::warn
   end
 
   N3 -->|"Pair opaque"| N5

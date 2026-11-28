@@ -30,14 +30,14 @@ title Attestations éphémères SPIFFE/SPIRE (1 h) en interne et trajectoire vLE
 package "Z1 — Socle interne immédiat : Attestation SPIFFE/SPIRE et veille WIMSE" {
   rectangle "Attestation nœud & charge\n(TPM 2.0, kubelet, condensat OCI)" as N1 <<green>>
   rectangle "SPIRE Server / Agent & Envoy SDS\nX.509-SVID éphémère 1 h (préféré au JWT 15 min)" as N2 <<green>>
-  rectangle "Isolation hors production / production (IEC 62443 SL-3)\nRotation Edge 72 h · adaptateurs WIMSE" as N3 <<green>>
-  N1 --> N2 : ① Injection en mémoire (0 disque)
+  rectangle "Domaines isolés hors-prod / prod · frontière industrielle IDMZ (IEC 62443-3-3 SL-3)\nRotation Edge 72 h · adaptateurs WIMSE réversibles" as N3 <<green>>
+  N1 --> N2 : ① Injection en mémoire (sans écriture sur disque)
   N2 --> N3 : ② Domaines isolés
 }
 
 package "Z2 — Architecture cible B2B : Passeport d'agent virtuel à 4 (+1) pièces" {
   rectangle "AgentCard signée + registre + mandat +\nattestations (+1 AIBOM provenance)" as N4 <<blue>>
-  rectangle "③ 4 substituts provisoires internes\n(conformité BSIF E-23 / AMF 1er mai 2027)" as N5 <<blue>>
+  rectangle "③ 4 substituts provisoires internes\n(préparation échéance future BSIF E-23 / repère AMF via AIBanks.ca, statut F : 1ᵉʳ mai 2027)" as N5 <<blue>>
   N3 --> N4
   N4 --> N5
 }
@@ -50,8 +50,8 @@ package "Z3 — Ancrage légal Palier 3 : GLEIF vLEI (ISO 17442-3) et W3C VC 2.0
 }
 
 legend bottom
-  **Vert émeraude** : Socle SPIFFE/SPIRE X.509-SVID opérationnel en interne sans secret fixe
-  **Bleu** : Substituts provisoires du passeport d'agent et adaptateurs WIMSE réversibles
+  **Vert émeraude** : Socle SPIFFE/SPIRE X.509-SVID interne sans secret fixe et adaptateurs WIMSE réversibles
+  **Bleu** : Substituts provisoires du passeport d'agent (préparation BSIF E-23 / repère AMF statut F)
   **Or ambré** : Fédération externe GLEIF vLEI / W3C VC 2.0 activée au Palier 3 sur signaux SIG
 end legend
 @enduml

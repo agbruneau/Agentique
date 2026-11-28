@@ -60,16 +60,16 @@ skinparam padding 7
 
 title Boucle d'érosion cognitive : comment l'automatisation fragilise la relève et le repli manuel
 package "Z1 : Boucle d'érosion silencieuse (E1 → E5)" {
-  rectangle "E1. Automatisation 1er niveau\nGains +26 % à +40 %" as E1 <<prob>>
-  rectangle "E2. Contraction relève junior\n-20 % (22–25 ans Stanford) · 18 % frein" as E2 <<ext>>
+  rectangle "E1. Automatisation 1er niveau\n+26,08 % tâches (Cui) · −40 % temps / +18 % qualité (Noy et Zhang)" as E1 <<prob>>
+  rectangle "E2. Contraction relève junior\n−20 % (22–25 ans, pic fin 2022–sept. 2025, HAI) · 18 % frein" as E2 <<ext>>
   rectangle "E3. Approbation réflexe\nÉmoussement du jugement clinique" as E3 <<ext>>
   rectangle "E4. Atrophie du savoir-faire\nPerte de mémoire transactive" as E4 <<ext>>
   rectangle "E5. Échec du repli manuel\nIncapacité sous crise B-10 / E-21" as E5 <<danger>>
 }
 package "Z2 : Trois disjoncteurs possédés (D1, D2 et D3)" {
-  rectangle "D1 : Couloir lecture seule\n& propriétaire unique" as D1 <<det>>
-  rectangle "D2 : Ergonomie anti-complaisance\n& cas témoins à l'aveugle" as D2 <<det>>
-  rectangle "D3 : Quotas formateurs manuels\n& exercices sans agent" as D3 <<ok>>
+  rectangle "D1 : Couloir lecture seule\net propriétaire unique" as D1 <<det>>
+  rectangle "D2 : Ergonomie anti-complaisance\net cas témoins à l'aveugle" as D2 <<det>>
+  rectangle "D3 : Quotas formateurs manuels\net exercices sans agent" as D3 <<ok>>
 }
 E1 -right-> E2 : ① tarit pratique
 E2 -right-> E3 : raréfie relève
@@ -78,7 +78,7 @@ E4 -left-> E5 : ③ expose en panne
 E5 .[#B45309]up.> E1 : pousse à automatiser
 D1 -up-> E1 : ④ borne accès
 D2 -up-> E3 : ④ mesure vigilance
-D3 -up-> E4 : ④ préserve relève & repli
+D3 -up-> E4 : ④ préserve relève et repli
 legend bottom
   **Ambre pointillé** : automatisation initiale E1 masquant la dette cognitive
   **Gris / Rouge** : enchaînement E2 → E5 menant à l'échec du repli manuel

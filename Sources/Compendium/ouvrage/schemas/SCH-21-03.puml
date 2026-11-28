@@ -61,11 +61,12 @@ skinparam padding 7
 title Coupe-circuits hiérarchisés, révocation SSF/CAEP et repli < 60 s sans briser les sagas
 package "Z1 : Détection AISPM/AIDR et automate à 5 états" {
   rectangle "Sonde AISPM / AIDR & FinOps\nEmballement ASI08/10, GTG-1002" as DET <<prob>>
-  rectangle "Automate coupe-circuit\nCLOSED → OPEN → FORCED_OPEN" as FSM <<det>>
+  rectangle "Automate coupe-circuit (5 états)\nCLOSED / HALF_OPEN / OPEN /\nDEGRADED / FORCED_OPEN" as FSM <<det>>
 }
 package "Z2 : Coupure 4 paliers et révocation SSF/CAEP" {
   rectangle "Passerelle PEP (POR-003)\nBlocage voie avant < 10 s (0,050 ms local)" as PEP <<danger>>
-  rectangle "SOAR & OpenID SSF/CAEP\nÉviction SPIRE & OAuth ≤ 15 min (CAD26)\nIdentité SOC propre (hors PIM/TAP F-57)" as SOAR <<danger>>
+  rectangle "SOAR (identité SOC propre,\nhors PIM/TAP F-57)" as SOAR <<danger>>
+  rectangle "OpenID SSF/CAEP\nÉviction SPIRE & OAuth ≤ 15 min (CAD26)" as SSF <<danger>>
   rectangle "Rétrogradation autonomie\nRepli vers N2/L0 < 60 s (POR-015)" as REPLI <<prob>>
 }
 package "Z3 : Sanctuaire de reprise Saga & forensique" {
@@ -73,8 +74,10 @@ package "Z3 : Sanctuaire de reprise Saga & forensique" {
   rectangle "Canal de compensation Saga\nEXIG-ORC-28 maintenu ouvert\nAnnulation propre en cours" as SAGA <<ok>>
 }
 DET .[#B45309].> FSM : ① anomalie / budget épuisé
-FSM --> PEP : ② bascule FORCED_OPEN
-PEP --> SOAR : ③ propage révocation
+FSM --> SOAR : ② alerte critique SOC
+FSM --> PEP : ② bascule locale
+SOAR --> PEP : ③ commande FORCED_OPEN (< 10 s)
+SOAR --> SSF : ③ diffuse révocation SSF/CAEP (≤ 15 min)
 FSM --> REPLI : repli < 60 s
 PEP --> GEL : fige file & artefacts
 PEP --> SAGA : ④ canal isolé préservé

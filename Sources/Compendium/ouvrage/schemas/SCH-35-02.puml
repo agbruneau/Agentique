@@ -60,21 +60,21 @@ skinparam padding 7
 
 title Les cinq blocs critiques du Tableau 12 du Tome 2 (5 SBB) dans la trousse exécutable
 package "Z1 : Plan A (Contrôle préventif) — 3 SBB actifs" {
-  rectangle "SBB-SECRETS-VAULT\nobo_dpop.py (0 token passthrough)" as SBB1 <<danger>>
+  rectangle "SBB-SECRETS-VAULT\nobo_dpop.py (0 passage de jeton)" as SBB1 <<danger>>
   rectangle "SBB-GUARDRAILS-ENGINE\nOpaPolicyEngine (100 % default allow := false)" as SBB2 <<danger>>
   rectangle "SBB-SIGNED-HUMAN-APPROVAL\nciba_approval.py (jeton unique sur JCS)" as SBB3 <<danger>>
 }
-package "Z2 : Plan B (Preuve et FinOps) — 2 SBB probatoires" {
+package "Z2 : Plan B (FinOps pré-exécution et preuve) — 2 SBB probatoires" {
+  rectangle "SBB-FINOPS-BUDGET-QUOTA\ndecimal_money.py + audit_scitt_focus.py\n(rejet strict float/bool)" as SBB5 <<det>>
   rectangle "SBB-IMMUTABLE-AUDIT-LEDGER\nAuditChainLedger (SCITT + SLH-DSA)" as SBB4 <<det>>
-  rectangle "SBB-FINOPS-BUDGET-QUOTA\ndecimal_money.py (rejet strict float)" as SBB5 <<det>>
 }
 package "Z3 : Arrimage PRR-75 et ADR 2027-B001" {
-  rectangle "Validation mécanique G0\nmatrice-exig-prr-c40.json &\nvalidate_adr_2027_b001 (tests négatifs)" as VAL <<ok>>
+  rectangle "Validation mécanique G0\nmatrice-exig-prr-c40.json et\nvalidate_adr_2027_b001 (tests négatifs)" as VAL <<ok>>
 }
 SBB1 --> SBB2 : ① supprime secrets statiques
 SBB2 --> SBB3 : ② bloque combinaisons risquées
-SBB3 --> SBB4 : ③ signature P3 scellée
-SBB4 --> SBB5 : ④ trace & montant exact Decimal
+SBB3 --> SBB5 : ③ réserve / décrémentation Decimal (avant exécution)
+SBB5 --> SBB4 : ④ trace immuable SCITT et SLH-DSA
 SBB1 --> VAL
 SBB2 --> VAL
 SBB3 --> VAL

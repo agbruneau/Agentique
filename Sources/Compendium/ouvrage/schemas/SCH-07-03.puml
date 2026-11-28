@@ -25,23 +25,23 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Scellement SHA-256 et défense OAuth des outils MCP contre le rug-pull et 102 failles NVD
+title Scellement SHA-256 et défense OAuth des outils MCP contre le rug-pull et la dérive silencieuse (40,58 %)
 
-package "Z1 — Menaces vérifiées sur serveurs tiers (102 fiches NVD / ASI04)" {
+package "Z1 — Menaces sur serveurs tiers (40,58 % dérive L+ / 102 fiches NVD hors L+ / ASI04)" as Z1 {
   rectangle "Rug-pull (mutation silencieuse post-visa)\n& annotations mensongères (readOnlyHint)" as N1 <<red>>
-  rectangle "Relais de jeton (token passthrough)\n& abus du mécanisme d'elicitation" as N2 <<red>>
+  rectangle "Passage de jeton (token passthrough)\n& abus du mécanisme d'elicitation" as N2 <<red>>
 }
 
-package "Z2 — Sceau cryptographique au catalogue (EXIG-MCP-14..20)" {
+package "Z2 — Sceau cryptographique au catalogue (EXIG-MCP-14..20)" as Z2 {
   rectangle "Catalogue interne : JSON Schema 2020-12\n+ empreinte SHA-256 JCS (RFC 8785) + SemVer" as N3 <<det>>
-  rectangle "Passerelle PEP : concordance Mcp-Method/Name\n(rejet HeaderMismatch au moindre octet)" as N4 <<det>>
+  rectangle "Passerelle PEP : contrôle SHA-256 JCS (au moindre octet)\n& concordance MCP-Protocol-Version/Mcp-Method/Name (-32020)" as N4 <<det>>
   rectangle "Annotations déclaratives ignorées\n(seul le palier P0–P3 du catalogue fait foi)" as N5 <<det>>
   N3 --> N4 : ①② Contrôle à chaque appel
-  N4 --> N5 : ③ Ignore hints
+  N4 --> N5 : ③ Ignore les annotations
 }
 
-package "Z3 — Bouclier OAuth 2.1 sans relais de jeton" {
-  rectangle "Serveur de ressources OAuth 2.1\nAudience unique (RFC 8707) & iss (RFC 9207)" as N6 <<green>>
+package "Z3 — Bouclier OAuth 2.1 sans passage de jeton" as Z3 {
+  rectangle "Serveur de ressources OAuth 2.1 : découverte RFC 9728,\naudience unique (RFC 8707) & iss (RFC 9207)" as N6 <<green>>
   rectangle "Client ID Metadata Documents (≠ RFC 7591)\n& neutralisation elicitation (EXIG-MCP-21)" as N7 <<green>>
   N1 .[#B91C1C].> N4 : Bloqué par SHA-256 JCS
   N2 .[#B91C1C].> N6 : Bloqué par audience RFC 8707
@@ -50,8 +50,8 @@ package "Z3 — Bouclier OAuth 2.1 sans relais de jeton" {
 }
 
 legend bottom
-  **Rouge** : Surface d'attaque MCP (rug-pull, relais de jeton, 102 NVD, hints falsifiés)
-  **Bleu ardoise** : Contrôle d'intégrité déterministe (SHA-256 JCS RFC 8785, HeaderMismatch)
-  **Vert émeraude** : Identité et portée OAuth 2.1 (audience RFC 8707, validation iss RFC 9207)
+  **Rouge** : Surface d'attaque MCP (rug-pull, 40,58 % dérive L+, passage de jeton, 102 NVD hors L+, annotations falsifiées)
+  **Bleu ardoise** : Contrôle d'intégrité déterministe (SHA-256 JCS RFC 8785, concordance d'en-têtes -32020)
+  **Vert émeraude** : Identité et portée OAuth 2.1 (découverte RFC 9728, audience RFC 8707, validation iss RFC 9207)
 end legend
 @enduml

@@ -29,7 +29,7 @@ title Parades aux 14 modes d'échec MAST : enveloppe minimale (EXIG-ORC-23..25) 
 
 package "Z1 — Taxonomie des défaillances (14 modes MAST v3 et 7 frontaliers)" {
   rectangle "① FM-1 conception (44,2 %) · FM-2 désalignement (32,3 %)\nFM-3 vérification (23,5 %)" as N1 <<red>>
-  rectangle "7 dérives frontalières : routage erroné,\ndérive HT/TTC, cascade Replit #1152" as N2 <<red>>
+  rectangle "7 pannes frontalières : routage erroné,\nconfusion hors taxes / taxes incluses,\ncascade Replit n° 1152 (cas indicatif, réf. à confirmer)" as N2 <<red>>
   N1 --> N2
 }
 
@@ -43,15 +43,16 @@ package "Z2 — Enveloppe de délégation minimale (EXIG-ORC-23..25)" {
 package "Z3 — Scission B2B Diplomate DMZ / Évaluateur interne et TEE (ADR-026)" {
   rectangle "③ Diplomate A2A en DMZ (≤ 4 tours)\nsans accès aux prix planchers ni marges" as N5 <<amber>>
   rectangle "Évaluateur interne & salle blanche TEE\n(calcul d'utilité confidentiel)" as N6 <<amber>>
-  rectangle "④ Filtrage retours + règlement Cedar\n& suite d'injection de fautes CI" as N7 <<blue>>
-  N4 --> N5
+  rectangle "④ Filtrage retours + politiques Cedar (ex.)\n+ arbitre tripartite AP2/x402 & suite d'injection de fautes CI" as N7 <<blue>>
+  N4 --> N5 : Flux B2B externes
+  N4 --> N7 : Délégation interne
   N5 --> N6
   N6 --> N7
 }
 
 legend bottom
   **Rouge** : Angles morts MAST (spécification floue, boucle de répétition, dérive sémantique)
-  **Bleu** : Enveloppe de délégation minimale et contrats typés imputables par rôle
-  **Or** : Cloisonnement strict des secrets B2B (Évaluateur interne, TEE et arbitre Cedar)
+  **Bleu** : Enveloppe de délégation minimale, politiques Cedar et contrats typés imputables par rôle
+  **Or** : Cloisonnement strict des secrets B2B (Évaluateur interne, TEE et arbitre tripartite AP2/x402)
 end legend
 @enduml

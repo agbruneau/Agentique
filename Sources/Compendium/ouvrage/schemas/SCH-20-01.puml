@@ -70,16 +70,21 @@ package "Z2 : Poste-frontière obligé PEP" {
 package "Z3 : Moteur déterministe PDP hors modèle" {
   rectangle "OPA / Rego v1 (G0 : 45/45)\ndefault allow := false (EXIG-SEC-06)" as OPA <<ok>>
   rectangle "Cedar SMT (< 1,5 ms · cible hors G0)\nforbid prioritaire & entiers 64 bits" as CEDAR <<ext>>
-  rectangle "Runbooks bornés SRE R1–R3\nRefroidissement 30 min, 0 shell libre" as RUNBOOK <<det>>
   rectangle "Refus fermé journalisé\nChamp manquant ou shell libre" as DENY <<danger>>
 }
+package "Z4 : Exécution autorisée (hors PDP)" {
+  rectangle "Connecteurs métier MCP / A2A\nExécution bornée des actions LLM" as MCP_EXEC <<det>>
+  rectangle "Guides d'exploitation bornés SRE R1–R3\nRefroidissement 30 min, 0 shell libre" as RUNBOOK <<det>>
+}
 LLM .[#B45309].> PEP : ① intention structurée MCP/A2A
-SRE_R0 .[#B45309].> PEP : ① demande runbook R1–R3
+SRE_R0 .[#B45309].> PEP : ① demande guide d'exploitation R1–R3
 PEP --> AUTHZ : ② transit mTLS obligé
 AUTHZ --> OPA : ③ évaluation déterministe (G0)
 AUTHZ --> CEDAR : ③ cible hors G0 (< 1,5 ms)
-OPA --> RUNBOOK : autorisé & borné
-CEDAR --> RUNBOOK : autorisé & borné
+OPA --> MCP_EXEC : autorisé (flux LLM)
+CEDAR --> MCP_EXEC : autorisé (flux LLM)
+OPA --> RUNBOOK : autorisé (flux SRE R1–R3)
+CEDAR --> RUNBOOK : autorisé (flux SRE R1–R3)
 OPA --> DENY : ④ refus par défaut
 CEDAR --> DENY : ④ forbid / erreur
 legend bottom

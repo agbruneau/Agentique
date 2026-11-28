@@ -1,15 +1,15 @@
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'DejaVu Sans', 'fontSize': '13px', 'lineColor': '#334155', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F2942'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 30, 'padding': 18, 'subGraphTitleMargin': {'top': 8, 'bottom': 14}}}}%%
 flowchart LR
   subgraph Z1["Z1 : Trois horloges désynchronisées"]
-    HOR["③ Éditeurs (trim.) · Standards (ann.)<br/>Lois fixes : 1er mai 2027 E-23/AMF,<br/>2 déc. 2027 AI Act, 15 mars 2029 TLS 47 j"]:::danger
+    HOR["③ Éditeurs (trim.) · Standards (ann.)<br/>Lois fixes : 1er mai 2027 E-23 / AMF (statut F, sous réserve),<br/>2 déc. 2027 AI Act, 15 mars 2029 TLS 47 j"]:::danger
   end
   subgraph Z2["Z2 : Porte 1 (J0–J90)"]
     P90["① 6 priorités lecture seule :<br/>Inventaire, coupe-circuits, 0 secret,<br/>lecture seule, CPO, journal unifié"]:::det
   end
   subgraph Z3["Z3 : Rampe J1–J5 et 16 indicateurs"]
-    J12["② J1 (3 m) N0/N1 → J2 (9 m) MCP<br/>& J2a (1er nov. 2027 EN 18286)"]:::det
-    J3["J3 (18 m) N3 via PEP<br/>& 16 indicateurs suivis"]:::ok
-    J45["④ J4–J5 (> 18 m) N4, ACME TLS 47 j,<br/>PQC & révision 30 juin 2033"]:::ok
+    J12["② J1 (3 mois) L0–L1 → J2 (9 mois)<br/>L2/L3 intra-domaine et MCP"]:::det
+    J3["J2a (1er nov. 2027, EN 18286) → J3 (18 mois)<br/>L3 interdomaines via PEP · Niveau 3 Défini<br/>et 16 indicateurs suivis"]:::ok
+    J45["④ J4–J5 (> 18 mois) Niveaux 4–5 maturité (~36 / ~48 mois),<br/>ACME TLS 47 j, PQC et révision 30 juin 2033"]:::ok
   end
   P90 --> J12 --> J3 --> J45
   HOR -.-> J12

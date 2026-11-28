@@ -73,7 +73,7 @@
       "modules_trousse": [
         "harness_proto"
       ],
-      "adapter_boundary": "Fenêtre minimale de dépréciation >= 12 mois jusqu'au 2027-07-28 à compter de la révision 2026-07-28."
+      "adapter_boundary": "Fenêtre minimale de dépréciation ≥ 12 mois jusqu'au 2027-07-28 à compter de la révision 2026-07-28."
     },
     {
       "spec_id": "SPEC-MCP-SEP-3398",
@@ -144,7 +144,7 @@
         "harness_proto",
         "evalops_prr"
       ],
-      "adapter_boundary": "À ce tag 1.0.0.alpha3, conformance-vectors/a2a-jcs-v01 est ABSENT du dépôt et CARD-SIGN-001..004 sont marqués NOT_AUTOMATABLE dans tck/requirements/agent_card.py ; vérifiés localement en G0 sur trousse/vectors/a2a_tck (Tome 8) et rfc8785."
+      "adapter_boundary": "À ce tag 1.0.0.alpha3, conformance-vectors/a2a-jcs-v01 est ABSENT du dépôt et CARD-SIGN-001–004 sont marqués NOT_AUTOMATABLE dans tck/requirements/agent_card.py ; vérifiés localement en G0 sur trousse/vectors/a2a_tck (Tome 8) et rfc8785."
     },
     {
       "spec_id": "SPEC-OPA-REGO-V1-22-4",
@@ -180,7 +180,7 @@
       "spec_id": "SPEC-OTEL-V1-41-0",
       "title": "OpenTelemetry Semantic Conventions GenAI Registry",
       "version_or_tag": "v1.41.0@e018fe6f",
-      "maturity_status": "FINAL_STANDARD",
+      "maturity_status": "SPEC_DEVELOPMENT",
       "license_spdx": "Apache-2.0",
       "source_l_plus_id": "SRC-089",
       "sha256": "74e99ecc4e35c6c7c7541dd310d1bd2f9e9c24f26e35338a332901cce43993da",
@@ -188,7 +188,7 @@
       "modules_trousse": [
         "authz_pqc_audit"
       ],
-      "adapter_boundary": "Table v1.41.0 ; nécessite pont vers semantic-conventions-genai@244465e9 pour attributs Development et cache_write."
+      "adapter_boundary": "Table v1.41.0 épinglée (0 attribut GenAI stable : 50 Development + 10 Deprecated) ; pont vers semantic-conventions-genai@244465e9 pour les 85 attributs Development dont cache_write."
     },
     {
       "spec_id": "SPEC-OTEL-GENAI-DEV-85",
@@ -202,7 +202,7 @@
       "modules_trousse": [
         "authz_pqc_audit"
       ],
-      "adapter_boundary": "85 attributs Development incluant cache_creation/cache_write mappés par otel_pii_mapper.py."
+      "adapter_boundary": "85 attributs Development incluant cache_creation/cache_write mis en correspondance par otel_pii_mapper.py."
     },
     {
       "spec_id": "SPEC-OTEL-AGENT-SPANS",
@@ -236,8 +236,8 @@
     {
       "spec_id": "SPEC-JSON-SCHEMA-2020-12",
       "title": "JSON Schema Draft 2020-12 Core (draft-bhutton-json-schema-01)",
-      "version_or_tag": "2020-12",
-      "maturity_status": "FINAL_STANDARD",
+      "version_or_tag": "Draft 2020-12 (draft-bhutton-json-schema-01)",
+      "maturity_status": "IETF_INDIVIDUAL_DRAFT",
       "license_spdx": "BSD-3-Clause",
       "source_l_plus_id": "SRC-021",
       "sha256": "ece40a12059837b62bc4867673924eafd5845d73223d3f04ff3b99254b6c9875",
@@ -246,7 +246,7 @@
         "harness_proto",
         "evalops_prr"
       ],
-      "adapter_boundary": null
+      "adapter_boundary": "Brouillon individuel IETF expiré (draft-bhutton-json-schema-01, statut visé Informational) constituant le standard communautaire de facto validé par Draft202012Validator."
     },
     {
       "spec_id": "SPEC-CLOUDEVENTS-1-0-2",
@@ -295,8 +295,8 @@
     {
       "spec_id": "SPEC-RFC-8032-EDDSA",
       "title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
-      "version_or_tag": "RFC 8032",
-      "maturity_status": "FINAL_STANDARD",
+      "version_or_tag": "RFC 8032 (IRTF Informational)",
+      "maturity_status": "INFORMATIONAL_RFC",
       "license_spdx": "IETF-Trust",
       "source_l_plus_id": "SRC-076",
       "sha256": "29c43d9f68a78933e16355eba485ce654fb7256858b69f8d1f02af9ea40e25cc",
@@ -304,7 +304,7 @@
       "modules_trousse": [
         "authz_pqc_audit"
       ],
-      "adapter_boundary": null
+      "adapter_boundary": "Publié dans le flux IRTF en catégorie Informational (CFRG) ; référence cryptographique de fait pour Ed25519 (signatures de 64 octets) et vecteurs Wycheproof."
     },
     {
       "spec_id": "SPEC-RFC-8693-OBO",
@@ -337,8 +337,8 @@
     {
       "spec_id": "SPEC-RFC-8785-JCS",
       "title": "RFC 8785: JSON Canonicalization Scheme (JCS)",
-      "version_or_tag": "RFC 8785",
-      "maturity_status": "FINAL_STANDARD",
+      "version_or_tag": "RFC 8785 (Independent Stream Informational)",
+      "maturity_status": "INFORMATIONAL_RFC",
       "license_spdx": "IETF-Trust",
       "source_l_plus_id": "SRC-077",
       "sha256": "be00e8aeddaf91fcf40b1c5ecaa33f2d627dac1e3c338e80a1eb0445e31af642",
@@ -347,13 +347,13 @@
         "harness_proto",
         "authz_pqc_audit"
       ],
-      "adapter_boundary": null
+      "adapter_boundary": "Publié dans le flux Independent Submission en catégorie Informational ; canonisation JSON déterministe préalable au hachage SHA-256 (C.6, C.8, épinglage MCP)."
     },
     {
       "spec_id": "SPEC-RFC-9334-RATS",
       "title": "RFC 9334: Remote ATtestation procedureS (RATS) Architecture",
-      "version_or_tag": "RFC 9334 (Informational)",
-      "maturity_status": "FINAL_STANDARD",
+      "version_or_tag": "RFC 9334 (IETF Informational)",
+      "maturity_status": "INFORMATIONAL_RFC",
       "license_spdx": "IETF-Trust",
       "source_l_plus_id": "SRC-010",
       "sha256": "9cf8aa2510befad61a50b4808a031e37e6ac1658b0d3efd7df940a07770325b1",
@@ -361,7 +361,7 @@
       "modules_trousse": [
         "authz_pqc_audit"
       ],
-      "adapter_boundary": "Publié en catégorie Informational (et non Standards Track) ; cadre Attester/Verifier conceptuel sans format de fil normatif."
+      "adapter_boundary": "Publié en catégorie IETF Informational (et non Standards Track) ; cadre Attester/Verifier conceptuel sans format de fil normatif."
     },
     {
       "spec_id": "SPEC-RFC-9396-RAR",
@@ -418,7 +418,7 @@
       "modules_trousse": [
         "authz_pqc_audit"
       ],
-      "adapter_boundary": "En-têtes OBO ML-DSA-65 (3 309 o) / ML-DSA-87 (4 627 o) : provoquent HTTP 431 (8 192 o) dès le saut 1-2, résolus par Transaction Tokens O(1)."
+      "adapter_boundary": "En-têtes OBO ML-DSA-65 (3 309 o) / ML-DSA-87 (4 627 o) : provoquent HTTP 431 (8 192 o) dès le saut 1–2, résolus par jetons de transaction O(1)."
     },
     {
       "spec_id": "SPEC-DRAFT-TXTOKENS-11",
@@ -647,7 +647,7 @@
         "evalops_prr",
         "authz_pqc_audit"
       ],
-      "adapter_boundary": "Prise en application attendue le 1er mai 2027 (non en vigueur au 2026-12-02)."
+      "adapter_boundary": "Prise en application attendue le 1ᵉʳ mai 2027 (non en vigueur au 2026-12-02)."
     },
     {
       "spec_id": "SPEC-REG-BSIF-B10-2023",
@@ -807,7 +807,7 @@
     {
       "spec_id": "SPEC-RFC-9745",
       "title": "RFC 9745: The Deprecation HTTP Response Header Field",
-      "version_or_tag": "RFC 9745 (2025-04)",
+      "version_or_tag": "RFC 9745 (2025-03)",
       "maturity_status": "FINAL_STANDARD",
       "license_spdx": "IETF-Trust",
       "source_l_plus_id": "SRC-135",
@@ -816,7 +816,7 @@
       "modules_trousse": [
         "harness_proto/pipeline.py"
       ],
-      "adapter_boundary": "Signalement normalisé de dépréciation API (>= 60 j)."
+      "adapter_boundary": "Signalement normalisé de dépréciation API (≥ 60 j)."
     }
   ]
 }

@@ -63,27 +63,28 @@ package "Z1 : Absence de personnalité et écart réel ↔ apparent" {
   actor "Mandant (entreprise)\nDéploie et répond de l'agent" as MAND <<ext>>
   rectangle "Autorité réelle configurée\nJeton OBO, politiques OPA, plafonds" as REEL <<ok>>
   rectangle "Autorité apparente perçue\nCanal, marque, carte A2A sans réserve" as APP <<prob>>
-  rectangle "ÉCART JURIDIQUE (risque Moffatt)\nAB-316 & Dir. (UE) 2024/2853" as ECART <<danger>>
+  rectangle "ÉCART JURIDIQUE (risque Moffatt, AB-316 : repérage doctrinal hors L+)\net Dir. (UE) 2024/2853 (hors B2B pur, post-9 déc. 2026)" as ECART <<danger>>
   actor "Tiers / partenaire B2B\nCroit l'agent habilité" as TIERS <<ext>>
 }
 package "Z2 : Zone d'exposition B2B" {
-  rectangle "Contrats B2B (LCCJTI, LUCE, CNUDCI)\n& alignement tarifaire (anti-collusion PRR G-14)" as B2B <<prob>>
-  rectangle "Angles morts d'assurance\nExclusions IA Verisk/ISO" as ASSUR <<danger>>
+  rectangle "Contrats B2B (lois positives LCCJTI, LUCE ;\nloi type non contraignante CNUDCI-2024)\net alignement tarifaire (anti-collusion PRR G-14)" as B2B <<prob>>
+  rectangle "Angles morts d'assurance\nExclusions IA Verisk/ISO (repérage doctrinal hors L+)" as ASSUR <<danger>>
 }
 package "Z3 : Quatre garde-fous juridiques et architecturaux" {
-  rectangle "Mandats AP2 plafonnés, divulgation\nnon-avis, avenants & Diplomate/Évaluateur" as GUARD <<ok>>
+  rectangle "(1) Avenants LCCJTI/LUCE, mandats AP2 et Diplomate/Évaluateur\n(2) Mention non-avis · (3) Verrous anti-collusion PRR G-14\n(4) Audit annuel des exclusions d'assurance" as GUARD <<ok>>
 }
 MAND --> REEL : ① configure bornes
 TIERS .[#B45309].> APP : perçoit canal
-REEL --> ECART : ① mesure écart
+REEL --> ECART : ② expose écart
 APP .[#B45309].> ECART : excède mandat réel
 ECART --> B2B : ③ engage entreprise
-ECART --> ASSUR : ④ découvert cyber/RC
-GUARD --> APP : ② réduit apparence (non-avis)
-GUARD --> B2B : encadre LCCJTI/LUCE
+ECART --> ASSUR : ④ exclusions cyber et resp. prof.
+GUARD --> APP : ⑤ réduit apparence (clause non-avis)
+GUARD --> B2B : encadre LCCJTI/LUCE et G-14
+GUARD --> ASSUR : contrôle exclusions IA
 legend bottom
-  **Rouge litige** : écart autorité réelle ↔ apparente, collusion tarifaire et exclusions Verisk/ISO
+  **Rouge litige** : écart autorité réelle ↔ apparente, collusion tarifaire et exclusions Verisk/ISO (hors L+)
   **Ambre apparent** : perception tiers et formation involontaire d'engagements B2B
-  **Vert garde-fou** : mandats AP2 plafonnés, divulgation non-avis et scission Diplomate/Évaluateur
+  **Vert garde-fou** : avenants LCCJTI/LUCE, mandats AP2, mention non-avis, PRR G-14 et audit d'assurance
 end legend
 @enduml

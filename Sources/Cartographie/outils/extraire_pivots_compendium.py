@@ -589,10 +589,10 @@ def _build_glossary(
     unit_spans: dict[str, tuple[int, int]],
     pdf_index: Any | None = None,
 ) -> dict[str, Any]:
-    """Enrichit les 56 vedettes du glossaire avec leur ligne vérifiée dans ``Compendium.md``."""
+    """Enrichit les vedettes du glossaire avec leur ligne vérifiée dans ``Compendium.md``."""
     terms_raw: list[dict[str, Any]] = gloss["terms"]
-    if len(terms_raw) != 56:
-        raise ValueError(f"56 termes glossaire attendus, trouvés {len(terms_raw)}")
+    if len(terms_raw) < 56:
+        raise ValueError(f"Au moins 56 termes glossaire attendus, trouvés {len(terms_raw)}")
 
     enriched_terms: list[dict[str, Any]] = []
     has_system_agency = False

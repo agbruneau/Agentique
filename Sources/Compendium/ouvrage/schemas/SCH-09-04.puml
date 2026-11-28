@@ -25,31 +25,34 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Aiguillage cognitif à trois paliers (SLM 70–78 %) et ordonnancement KV-cache Endpoint Picker
+title Aiguillage cognitif (Palier 0 L0 · cible interne SLM 70–78 % / empirique 40–70 %) et Endpoint Picker
 
-package "Z1 — Aiguilleur cognitif à trois paliers qualifié en E2 (EXIG-FIN-06)" {
-  rectangle "Classifieur E2 (protection anti-éponge)\nÉvalue complexité et incertitude" as N1 <<det>>
-  rectangle "Palier 1 : SLM (3B–14B)\n70–78 % des appels bornés" as N2 <<green>>
-  rectangle "Palier 2 : LLM frontière\nIntentions complexes" as N3 <<prob>>
-  rectangle "Palier 3 : Calcul réflexif\n(test-time compute sous plafond FinOps)" as N4 <<prob>>
-  N1 --> N2 : ① Voie frugale par défaut
-  N1 .[#D97706].> N3 : ④ Escalade incertitude
+package "Z1 — Pré-filtre L0 et aiguilleur cognitif à trois paliers qualifié en E2 (EXIG-FIN-06)" as Z1 {
+  rectangle "Palier 0 : Court-circuit déterministe N0/L0\n(0 jeton · règles, API, BPMN)" as N0 <<det>>
+  rectangle "Classificateur E2 (protection anti-éponge)\nÉvalue complexité et incertitude" as N1 <<det>>
+  rectangle "Palier 1 : SLM (3B–14B)\nCible interne 70–78 % (empirique 40–70 %)" as N2 <<green>>
+  rectangle "Palier 2 : LLM frontière\nCible interne 17–24 % (intentions complexes)" as N3 <<prob>>
+  rectangle "Palier 3 : Calcul réflexif\nCible interne 3–7 % (test-time compute sous plafond FinOps)" as N4 <<prob>>
+  N0 --> N1 : ① Hors court-circuit L0
+  N1 --> N2 : ② Voie frugale par défaut
+  N1 .[#D97706].> N3 : Escalade incertitude
   N1 .[#D97706].> N4 : Raisonnement profond
 }
 
-package "Z2 — Ordonnanceur Gateway API Inference Extension (EPP / llm-d)" {
+package "Z2 — Ordonnanceur Gateway API Inference Extension (EPP / llm-d)" as Z2 {
   rectangle "Endpoint Picker (EPP / EXIG-FIN-07)\nInspecte empreinte préfixe & files VRAM" as N5 <<det>>
   rectangle "Réplique GPU avec KV-cache chaud\n(RadixAttention · réutilisation préfixe KV)" as N6 <<green>>
   rectangle "Désagrégation prefill / decode\n(remplace répartition circulaire aveugle)" as N7 <<det>>
-  N2 --> N5 : ② Sélection réplique
+  N2 --> N5 : ③ Sélection réplique
   N3 .[#D97706].> N5
-  N5 --> N6 : ③ Hit KV-cache chaud (TTFT réduit)
+  N4 .[#D97706].> N5 : Routage sous plafond FinOps
+  N5 --> N6 : ④ Succès KV-cache chaud (TTFT réduit)
   N5 --> N7 : Délestage charge
 }
 
 legend bottom
-  **Vert émeraude** : Voie frugale SLM (70–78 %) et hit KV-cache chaud en VRAM
-  **Bleu ardoise** : Ordonnanceur Endpoint Picker et préfixes déterministes stables
-  **Ambre pointillé** : Escalade vers LLM frontière ou calcul réflexif sous plafond budgétaire
+  **Vert émeraude** : Voie frugale SLM (cible interne 70–78 % ; empirique 40–70 %) et succès KV-cache chaud en VRAM
+  **Bleu ardoise** : Pré-filtre N0/L0, classificateur E2 et ordonnanceur Endpoint Picker à préfixes déterministes
+  **Ambre pointillé** : Escalade vers LLM frontière (17–24 %) ou calcul réflexif (3–7 %) sous plafond budgétaire
 end legend
 @enduml

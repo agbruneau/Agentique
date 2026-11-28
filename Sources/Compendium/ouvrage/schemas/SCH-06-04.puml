@@ -25,33 +25,33 @@ skinparam ranksep 28
 skinparam padding 7
 
 top to bottom direction
-title Maturité N1–N5, diagnostic patrimonial S_ready (c_sec ≥ 60), outils ACI et budgets QoS
+title Maturité N1–N5, diagnostic patrimonial S_ready (c_sec ≥ 60), ergonomie d'outils et budgets QoS
 
-package "Z1 — Grille à cinq niveaux N1–N5 et quatre portes G1–G4" {
-  rectangle "N1 Ad hoc → G1 → N2 Départemental\n(niveaux non gouvernés)" as N1 <<red>>
-  rectangle "G2 Homologation → N3 Gouverné\n(socle E-23 / AI Act : Temporal, NHI, pass^5)" as N2 <<det>>
-  rectangle "G3 → N4 Orchestré SI → G4 → N5 Fédéré B2B\n(aucun saut N1 → N4 autorisé)" as N3 <<green>>
+package "Z1 — Grille à cinq niveaux N1–N5 et quatre portes G1–G4" as Z1 {
+  rectangle "N1 ad hoc → G1 (NHI sans secret partagé) → N2 départemental\n(niveaux non gouvernés)" as N1 <<red>>
+  rectangle "G2 homologation → N3 gouverné\n(façade déterministe, idempotence, pass^5 ≥ 0,95)" as N2 <<det>>
+  rectangle "G3 (exécution durable) → N4 orchestré SI → G4 → N5 fédéré B2B\n(aucun saut N1 → N4 autorisé)" as N3 <<green>>
   N1 --> N2 : Porte G2 bloquante
   N2 --> N3 : Portes G3–G4
 }
 
-package "Z2 — Score patrimonial S_ready et triage automatisé" {
-  rectangle "5 critères pondérés + seuil c_sec ≥ 60\n(< 50 ou c_sec < 60 → QUARANTINE_L1)" as N4 <<red>>
-  rectangle "50–75 → écriture sous quotas (REMEDIATE)\n≥ 75 → natif N3/N4 (PROMOTE)" as N5 <<det>>
-  N4 --> N5 : ①④ Triage automatisé
+package "Z2 — Score patrimonial S_ready et triage automatisé" as Z2 {
+  rectangle "5 critères pondérés + seuil c_sec ≥ 60\n(< 50 ou c_sec < 60 → QUARANTINE_L1 / DECOMMISSION)" as N4 <<red>>
+  rectangle "[50, 75[ → écriture sous quotas (REMEDIATE)\n≥ 75 → natif N3/N4 (PROMOTE)" as N5 <<det>>
+  N4 --> N5 : ① Triage automatisé S_ready
 }
 
-package "Z3 — Ergonomie d'outils ACI et budgets QoS en CI" {
-  rectangle "Façades d'intention (≤ 15 outils)\nErreurs actionnables (zéro CRUD 1:1)" as N6 <<det>>
+package "Z3 — Ergonomie d'outils et budgets QoS en CI" as Z3 {
+  rectangle "Façades d'intention (≤ 15 outils, CH-07 / CH-13)\nErreurs actionnables (zéro CRUD 1:1)" as N6 <<det>>
   rectangle "Budgets QoS (coût, précision, latence)\nBorealis-Bench & TCK A2A en CI" as N7 <<green>>
   N5 --> N6 : ② Refondre interfaces
   N6 --> N7 : ③ Valider en CI
-  N7 --> N2
+  N7 --> N2 : ④ Attester porte G2 → N3
 }
 
 legend bottom
-  **Corail / Rouge** : Niveaux N1–N2 et systèmes confinés en L1 (c_sec < 60)
-  **Bleu ardoise** : Socle minimal critique N3 Gouverné et outils ACI
+  **Corail / Rouge** : Niveaux N1–N2 et systèmes confinés en L1 ou décommissionnés (c_sec < 60)
+  **Bleu ardoise** : Socle minimal critique N3 gouverné et ergonomie d'outils
   **Vert émeraude** : Niveaux N4–N5 atteints après portes G2–G4 et budgets QoS
 end legend
 @enduml

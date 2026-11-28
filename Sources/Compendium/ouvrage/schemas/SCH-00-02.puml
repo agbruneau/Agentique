@@ -34,32 +34,35 @@ package "Z1 — Identité et mandat sans secret statique (D06)" {
 }
 
 package "Z2 — Passerelle PEP à 9 contrôles et séparation protocolaire (D03 + D07)" {
-  rectangle "Agent cognitif (MCP ≤ 15 outils\nou pair A2A v1.0.1 JWS/JCS)" as N4 <<blue>>
+  rectangle "Agent cognitif (MCP ≤ 15 outils\nou pair A2A v1.0.1 JWS/JCS)" as N4 <<prob>>
   rectangle "Passerelle PEP bidirectionnelle\n(9 contrôles en échec fermé)" as N5 <<red>>
   rectangle "Politique hors modèle OPA/Rego\n(default allow := false)" as N6 <<red>>
   rectangle "Règle de deux & provenance CaMeL\n(coupe-circuit SOC < 10 s)" as N7 <<red>>
 }
 
 package "Z3 — Voûte probatoire, socle multi-juridictions et systèmes d'entreprise (D08 + D09 + SoR)" {
-  database "Double couloir OTel GenAI\n(zéro PII opérationnelle)" as N8 <<blue>>
-  database "Registre JCS / SCITT scellé\n(Loi 25, BSIF E-23, AMF, AI Act)" as N9 <<blue>>
-  rectangle "Systèmes d'entreprise & couche ACL (SoR)\nERP / CRM / SIRH / ITSM / Mainframe / OT\n(écriture idempotente autorisée)" as N10 <<det>>
+  database "Couloir 1 : Télémétrie OTel GenAI\n(zéro PII opérationnelle)" as N8 <<blue>>
+  database "Couloir 2 : Registre JCS / SCITT scellé\n(Loi 25, BSIF E-23, AMF*, AI Act)" as N9 <<blue>>
+  rectangle "Systèmes d'entreprise & couche anti-corruption (ACL)\nERP / CRM / SIRH / ITSM / mainframes / OT\n(écriture idempotente autorisée)" as N10 <<det>>
 }
 
 N1 --> N2 : ① Jeton de mandat borné (RAR)
-N2 --> N4 : ② Flux MCP vertical / A2A horizontal
-N4 --> N5 : ③ Requête avant effet externe
+N2 --> N4 : ② Identité NHI / jeton OBO délégué
+N4 --> N5 : ③ Flux MCP vertical / A2A horizontal (avant effet externe)
 N5 --> N6 : Vérifie refus par défaut
 N6 --> N7 : Contrôle triade & CaMeL
+N7 --> N5 : Verdict allow/deny
 N5 --> N3 : ④ Impact sensible (CIBA/FIDO2)
 N3 --> N5 : Jeton lié à h = SHA-256(JCS)
-N5 --> N10 : Exécution via ACL (idempotente)
-N5 --> N8 : ⑤ Trace OTel caviardée
-N8 --> N9 : Scellement probatoire unifié
+N5 --> N10 : Exécution via couche anti-corruption (idempotente)
+N5 --> N8 : ⑤ Couloir 1 — Trace OTel caviardée sans PII
+N5 --> N9 : ⑥ Couloir 2 — Enregistrement probatoire scellé JCS/SCITT
 
 legend bottom
   **Violet** : Identité cryptographique et mandat atténué (NHI, OBO, DPoP, CIBA)
+  **Ambre pointillé** : Agent cognitif probabiliste borné (MCP ≤ 15 outils / A2A v1.0.1)
   **Rouge** : Verrous hors modèle à échec fermé (PEP, OPA, Règle de deux, coupe-circuit SOC)
-  **Bleu / Ardoise** : Preuve unifiée (OTel, JCS/SCITT) et systèmes d'entreprise SoR (ERP, CRM, SIRH, ITSM, Mainframe, OT)
+  **Bleu / Ardoise** : Double couloir probatoire (OTel, JCS/SCITT) et systèmes d'entreprise (ERP, CRM, SIRH, ITSM, mainframes, OT)
+  * AMF : portail en statut F (réserve documentaire AO-01)
 end legend
 @enduml

@@ -38,16 +38,16 @@ package "Z2 — APRÈS (EXIG-ARC-03) : Canal AG-UI et catalogue fermé A2UI / MC
   rectangle "Canal SSE / AG-UI structuré" as N4 <<det>>
   rectangle "② Moteur d'interface : liste plate A2UI\nhomologuée (zéro JS généré)" as N5 <<green>>
   rectangle "③ Rendu tiers confiné en iframe\nMCP-UI dépourvue de privilèges" as N6 <<green>>
-  rectangle "④ Audio duplex WebRTC (UDP/SRTP < 200 ms)\nsans contournement de validation d'écriture" as N7 <<det>>
+  rectangle "④ Canal média parallèle : Audio duplex WebRTC\n(UDP/SRTP < 200 ms · zéro écriture directe)" as N7 <<det>>
   N3 --> N4
   N4 --> N5
   N4 --> N6
-  N4 --> N7
+  N7 --> N5 : Confirmation écrite A2UI / hors bande
 }
 
 legend bottom
   **Rouge** : Exécution de HTML ou JavaScript généré par modèle (proscrite par EXIG-ARC-03)
   **Vert émeraude** : Composants déclaratifs homologués A2UI et iframe isolée MCP-UI
-  **Bleu ardoise** : Transport d'état typé AG-UI / SSE (JSON Patch RFC 6902)
+  **Bleu ardoise** : Transport d'état typé AG-UI / SSE (JSON Patch RFC 6902) et canal vocal WebRTC parallèle (UDP/SRTP)
 end legend
 @enduml

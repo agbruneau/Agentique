@@ -60,16 +60,16 @@ skinparam padding 7
 
 title Chaîne probatoire Wyvern (G0–G5), réconciliation CA-16, L+ / Statut F et degrés d'absence
 package "Z1 : Collecte conforme L+ SHA-256 et Statut F (AO-01)" {
-  rectangle "Sources primaires ouvertes L+\nTextes intégraux SHA-256 (95 T8, 79 T7,\n160 PRISMA, 449 sources T2, 1 101 URLs)" as LPLUS <<ok>>
-  rectangle "Quarantaine Statut F (AO-01 / A4)\n0 contournement WAF/403, 0 METADATA_ONLY" as STATF <<ext>>
+  rectangle "Sources primaires ouvertes L+\nTextes intégraux SHA-256 (135 L+ Compendium ;\n95 T8, 79 T7, 160 PRISMA, 449 sources T2, 1 101 URLs)" as LPLUS <<ok>>
+  rectangle "Quarantaine Statut F (AO-01 / A4 ; 27 Statut F)\n0 contournement WAF/403, 0 METADATA_ONLY" as STATF <<ext>>
 }
 package "Z2 : Appareil critique et trois degrés d'absence" {
-  rectangle "Qualification [A]/[B]/[C] & degrés 1–3\nDegré 1 vérifié · Degré 2 réserve · Degré 3 silence\nRéserve F-01 (« démontre » vs « promet »)" as DEGR <<det>>
+  rectangle "Qualification [A]/[B]/[C] et degrés 1–3\nDegré 1 vérifié · Degré 2 réserve · Degré 3 silence\nRéserve F-01 (« démontre » contre « promet »)" as DEGR <<det>>
 }
 package "Z3 : Pipeline G0–G5 et double recollation CA-16" {
   rectangle "Barrières G0 → G1 → G2 Wyvern\n100 % assertions au verdict supporté" as G02 <<det>>
-  rectangle "Double recollation aveugle CA-16 (G3)\nInspecteurs disjoints (60/60 T4/7/8, 40/40 T5)" as CA16 <<ok>>
-  rectangle "G4 revue contradictoire aveugle & G5 lissage\nAnnexes automatisées CA-17 & audit visuel" as G45 <<det>>
+  rectangle "Double recollation aveugle CA-16 (G3)\nInspecteurs disjoints (148×2 Compendium,\n60/60 T4/7/8, 40/40 T5)" as CA16 <<ok>>
+  rectangle "G4 revue contradictoire aveugle et G5 lissage\nAnnexes automatisées CA-17 et audit visuel" as G45 <<det>>
 }
 LPLUS --> DEGR : ① admet sources hachées
 STATF --> DEGR : ① consigne refus sans lisser

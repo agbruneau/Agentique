@@ -27,31 +27,39 @@ skinparam padding 7
 top to bottom direction
 title Prévenir l'approbation réflexe (ASI09) : circuit CIBA/JCS, vue différentielle et PC3 / Loi 25
 
-package "Z1 — Distinction identitaire (Tableau 7) et filtrage à la passerelle" {
+package "Z1 — Distinction identitaire (Tome 2, Tableau 7) et filtrage à la passerelle" {
   rectangle "Agent interactif ou ambiant\n(triple exclusion identitaire · blocage < N4)" as N1 <<red>>
   rectangle "Passerelle PEP : filtre I-JSON\nh = SHA-256(JCS(...)) & boîte persistante" as N2 <<purple>>
   N1 --> N2 : ① Calculer condensat h
 }
 
-package "Z2 — Approbation hors bande CIBA/FIDO2 et ergonomie ASI09" {
-  rectangle "Console différentielle A2UI hors LLM\n(zéro texte persuasif · 12,36 % / > 15 % AL-Ali)" as N3 <<blue>>
+package "Z2 — Approbation hors bande CIBA/FIDO2 et ergonomie anti-ASI09" {
+  rectangle "Supervision de façade (risque OWASP ASI09)\nConstat AL-Ali et coll. (simulateur) :\n12,36 % IA non calibrée · > 15 % sous cadence" as N8 <<red>>
+  rectangle "Console différentielle A2UI hors LLM\n(zéro texte persuasif · échec réduit à 0,8 % par calibration)" as N3 <<blue>>
   rectangle "Dispositif distinct CIBA + FIDO2\n+ RFC 9396 (≤ 15 min · jti atomique)" as N4 <<purple>>
   rectangle "Garde anti-saturation (≤ 33 cas/quart)\n3–5 % témoins POR-014 · INI-043 · repli < 60 s" as N5 <<blue>>
   N2 --> N3 : ② Exposer pièces brutes
+  N8 .[#B91C1C].> N3 : Biais contré par calibration
   N3 --> N4 : Signature liée à h
   N3 --> N5 : ③ Surveiller cadence
 }
 
-package "Z3 — Frontière juridique : arrêt préventif PC3 par rapport à Loi 25 art. 12.1" {
-  rectangle "Arrêt préventif PC3 (H-31)\n(bloque ou libère avant acte irréversible P3)" as N6 <<purple>>
-  rectangle "Circuit Loi 25 art. 12.1 : avis PC1, facteurs PC2,\nrectification, révision humaine & archive ≥ 1 an" as N7 <<blue>>
-  N4 --> N6 : Libération P3 signée
-  N5 --> N7 : ④ Révision effective aval
+package "Z3 — Frontière juridique : arrêt préventif PC3 face à la Loi 25 (art. 12.1)" {
+  rectangle "Arrêt préventif PC3 (H-31)\n(bloque ou libère AVANT acte irréversible P3)" as N6 <<purple>>
+  rectangle "Circuit distinct Loi 25 art. 12.1 (AVAL)\nAvis PC1, facteurs PC2, rectification,\nrévision humaine & archive ≥ 1 an\n(décision exclusivement automatisée)" as N7 <<blue>>
+  N4 --> N6 : ④ Libération P3 signée
+  N5 --> N6 : Cadence validée
+  N6 -[hidden]right-> N7
 }
 
+note bottom of N7
+  Séparation juridique et opérationnelle infranchissable (Tableau 5.2) :
+  aucun chaînage PC3 → Loi 25 art. 12.1 ; circuits disjoints (avant acte contre aval).
+end note
+
 legend bottom
-  **Corail / Rouge** : Supervision HITL de façade (biais ASI09 : 12,36 % / > 15 % sous cadence) et écriture ambiante bloquée
-  **Violet** : Jeton CIBA/FIDO2 retenu au PEP (≤ 15 min, jti atomique, lié à h)
-  **Bleu** : Console différentielle hors modèle, témoins POR-014 et dossier Loi 25 (≥ 1 an)
+  **Corail / Rouge** : Supervision de façade (OWASP ASI09 ; constat empirique AL-Ali et coll. : 12,36 % / > 15 % en simulateur) et écriture ambiante bloquée
+  **Violet** : Jeton CIBA/FIDO2 retenu au PEP (≤ 15 min, jti atomique, lié à h) et arrêt préventif PC3
+  **Bleu** : Console différentielle A2UI (0,8 % calibré), témoins POR-014 et circuit distinct Loi 25 art. 12.1 (≥ 1 an)
 end legend
 @enduml

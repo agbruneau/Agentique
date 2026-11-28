@@ -58,27 +58,27 @@ skinparam nodesep 22
 skinparam ranksep 26
 skinparam padding 7
 
-title Parcours Loi 25 complet : ÉFVP (art. 3.3, 17), art. 12.1 (PC3) et crypto-effacement (art. 23, 27)
+title Parcours Loi 25 complet : ÉFVP (art. 3.3, 17), révision art. 12.1 et crypto-effacement (art. 23, 27)
 package "Z1 : Poste 1 — Avant le pilote (ÉFVP et transfert)" {
   rectangle "ÉFVP préalable (art. 3.3)\nInventaire RP : outils, A2A, mémoire" as EFVP <<det>>
-  rectangle "Verrou transfert hors Québec (art. 17)\nBlocage 3 chemins (modèle, PEP, mémoire)\n& risque CLOUD Act" as XFER <<danger>>
+  rectangle "Verrou transfert hors Québec (art. 17)\nBlocage 3 chemins (modèle, PEP, mémoire)\net risque CLOUD Act" as XFER <<danger>>
 }
 package "Z2 : Poste 2 — Décision automatisée (art. 12.1)" {
-  rectangle "Décision « exclusivement automatisée »\nAvis légal immédiat & dossier art. 12.1 (≥ 1 an)" as ART12 <<prob>>
-  rectangle "Point d'arrêt humain PC3\nRévision qualifiée & outillée\n(zéro validation mécanique)" as PC3 <<ok>>
+  rectangle "Décision « exclusivement automatisée »\nAvis légal immédiat et dossier art. 12.1 (≥ 1 an)\nExtension non dérogeable EXIG-CON-21 (décisions partiellement\nautomatisées) et vérification juridique P3 (EXIG-CON-22)" as ART12 <<prob>>
+  rectangle "Recours en révision humaine (art. 12.1 / EXIG-CON-08)\nRéexamen qualifié et outillé\n(distinct de l'arrêt préventif PC3)" as REV12 <<ok>>
 }
 package "Z3 : Poste 3 — Portabilité et crypto-effacement" {
   rectangle "Portabilité structurée (art. 27)\nExport technologique couramment utilisé" as PORT <<det>>
-  database "KMS & clés DEK par client\nDestruction DEK → purge CoALA/RAG\n(art. 23, EXIG-CON-10, PRR G-10)" as DEK <<ok>>
+  database "KMS et clés DEK par client\nDestruction DEK → purge CoALA/RAG\n(art. 23, EXIG-CON-10, PRR G-10)" as DEK <<ok>>
 }
-EFVP --> XFER : ① cartographie & bloque
+EFVP --> XFER : ① cartographie et bloque
 XFER --> ART12 : ② pilote autorisé au Québec
-ART12 .[#B45309].> PC3 : ③ contestation / facteurs
-ART12 --> PORT : ④ demande d'accès client
-ART12 --> DEK : ④ demande d'effacement
+ART12 .[#B45309].> REV12 : ③ contestation / facteurs
+XFER --> PORT : ④ demande de portabilité (art. 27)
+XFER --> DEK : ⑤ fins accomplies / purge (art. 23)
 legend bottom
   **Bleu juridique** : obligations Loi 25 (ÉFVP art. 3.3/17, portabilité art. 27)
-  **Ambre contrôle** : critère « exclusivement automatisée » (art. 12.1)
-  **Vert sécurité** : révision humaine qualifiée PC3 et crypto-effacement DEK (art. 23)
+  **Ambre contrôle** : critère « exclusivement automatisée » (art. 12.1) et extension EXIG-CON-21
+  **Vert sécurité** : révision humaine qualifiée (art. 12.1, distincte de PC3) et crypto-effacement DEK (art. 23)
 end legend
 @enduml

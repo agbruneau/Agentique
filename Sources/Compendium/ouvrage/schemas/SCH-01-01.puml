@@ -36,10 +36,10 @@ package "Z1 — Avant : Modèle conversationnel isolé (un tour sans effet de bo
 }
 
 package "Z2 — Après : Couche d'automatisation agentique — System of Action (SoA, distinct de SOA Ch. 03)" {
-  rectangle "Intention structurée (SoE → SoA)\nSocle L0 préalable puis 5 paliers" as N4 <<det>>
+  rectangle "Intention structurée (SoE : portails, CRM → SoA)\nSocle L0 préalable puis 5 paliers" as N4 <<det>>
   rectangle "Boucle PEAS / BDI / POMDP\n(automatisation agentique bornée)" as N5 <<prob>>
-  rectangle "Outils d'intention via PEP & ACL\n(ADR-001 : zéro SQL direct)" as N6 <<det>>
-  database "Systems of Record (SoR)\nERP · CRM · SIRH · ITSM" as N7 <<green>>
+  rectangle "Outils d'intention via PEP & couche anti-corruption (ACL)\n(ADR-001 : zéro SQL direct)" as N6 <<det>>
+  database "Systèmes d'enregistrement (SoR)\nERP · SCM · SIRH · ITSM · Grands livres" as N7 <<green>>
   N4 --> N5 : ①② Intention & palier
   N5 .[#D97706].> N6 : ③ Propose action
   N6 --> N5 : Observation bornée
@@ -56,6 +56,6 @@ package "Z3 — Cinq archétypes fonctionnels (sans super-agent)" {
 legend bottom
   **Gris** : Assistant conversationnel mono-tour sans actionneur
   **Bleu ardoise / pointillé ambre** : Couche d'automatisation agentique — System of Action (SoA ≠ architecture SOA)
-  **Vert émeraude** : Systèmes d'entreprise SoR (ERP, CRM, SIRH, ITSM) protégés et arrêt vérifié
+  **Vert émeraude** : Systèmes d'enregistrement SoR (ERP, SCM, SIRH, ITSM, grands livres) protégés et arrêt vérifié
 end legend
 @enduml

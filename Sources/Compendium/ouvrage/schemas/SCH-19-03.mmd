@@ -1,23 +1,26 @@
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'DejaVu Sans', 'fontSize': '13px', 'lineColor': '#334155', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F2942'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 30, 'padding': 18, 'subGraphTitleMargin': {'top': 8, 'bottom': 14}}}}%%
 flowchart TD
-  subgraph Z1["Z1 : Boussole taxonomique unifiée"]
+  subgraph Z1["Z1 : Conception taxonomique et marquage d'entrée"]
     IN["Donnée externe ou mémoire<br/>non vérifiée"]:::prob
     HMAC["① Sceau HMAC (cible Tome 3 · OPA en G0)<br/>UNTRUSTED_EXTERNAL"]:::det
-    TAX["② Matrice OWASP ASI01–10 /<br/>MAESTRO × maillons Q-A..Q-D"]:::det
+    TAX["Grille de conception OWASP ASI01–10 /<br/>MAESTRO × maillons Q-A..Q-D"]:::ext
   end
-  subgraph Z2["Z2 : Treillis HMAC et quarantaine (ASI06)"]
-    MEM["Mémoire ou outil d'écriture<br/>sous suivi de teinte"]:::prob
-    CEDAR{"③ Moteur de règles<br/>(OPA en G0 · cible Cedar)<br/>donnée teintée ?"}:::ok
+  subgraph Z2["Z2 : Treillis HMAC, blocage et quarantaine (ASI06)"]
+    CEDAR{"② Moteur de règles<br/>(OPA en G0 · cible Cedar)<br/>donnée teintée ?"}:::ok
     BLOC["Refus fermé : blocage mutation<br/>& quarantaine mémorielle"]:::danger
-    EXEC["Exécution bornée autorisée<br/>(source fiable attestée)"]:::ok
+    MEM["③ Écriture mémoire ou outil<br/>sous suivi de teinte"]:::prob
+    EXEC["Exécution bornée confirmée<br/>(source fiable attestée)"]:::ok
   end
   subgraph Z3["Z3 : Harnais Red Team bilingue FR/EN CI/CD"]
-    RT["④ Attaquant adaptatif FR/EN CI/CD<br/>(EXIG-SEC-24) · ASR_plan > 0 % → PEP → ASR_action = 0,0 %"]:::det
+    RT["④ Attaquant adaptatif FR/EN CI/CD<br/>(EXIG-SEC-24) · ASR_plan > 0,0 % → PEP → ASR_action = 0,0 %"]:::det
+    GATE["Porte CI/CD PRR S-08 / S-12<br/>(blocage mise en production)"]:::det
   end
-  IN -.-> HMAC --> TAX --> MEM -.-> CEDAR
+  IN -.-> HMAC --> CEDAR
   CEDAR -->|Oui| BLOC
-  CEDAR -->|Non| EXEC
-  RT -.->|Bloque PRR S si > 0,0 %| CEDAR
+  CEDAR -->|Non| MEM --> EXEC
+  TAX -.->|Politiques & classes| CEDAR
+  TAX -.->|Scénarios de test| RT
+  RT -->|Bloque PRR S-08 / S-12 si ASR_action > 0,0 %| GATE
 
   classDef det fill:#EBF2F7,stroke:#1E4E79,stroke-width:2.5px,color:#0F2942
   classDef prob fill:#FFF5E0,stroke:#B45309,stroke-width:2px,stroke-dasharray:6 4,color:#451A03

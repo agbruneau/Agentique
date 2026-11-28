@@ -27,15 +27,15 @@ skinparam padding 7
 top to bottom direction
 title Filtrage RBAC/ABAC pré-récupération (OpenFGA/RLS), modèles Silo/Bridge/Pool et évaluation RAG
 
-package "Z1 — Filtre d'habilitation pré-récupération (EXIG-ARC-16 / EXIG-ARC-23 vs OWASP LLM08)" {
+package "Z1 — Filtre d'habilitation pré-récupération (EXIG-ARC-16 / EXIG-ARC-23 face à OWASP LLM08)" as Z1 {
   rectangle "① Requête + jeton d'identité déléguée\ndu mandant effectif" as N1 <<det>>
-  rectangle "Moteur OpenFGA / PostgreSQL RLS (ABAC)\nFiltre AVANT tout calcul de similarité" as N2 <<det>>
+  rectangle "Moteur OpenFGA (ReBAC) / PostgreSQL RLS (RBAC/ABAC)\nSynchronisé SIRH/IAM · filtre AVANT similarité" as N2 <<det>>
   rectangle "Anti-patron proscrit : post-filtrage tardif\n(risque de fuite vectorielle LLM08:2025)" as N3 <<red>>
   N1 --> N2
   N2 .[#B91C1C].> N3 : Exclu
 }
 
-package "Z2 — Trois architectures d'isolation multi-locataires" {
+package "Z2 — Trois architectures d'isolation multi-locataires" as Z2 {
   database "② Modèle Silo : isolation physique\n(données sensibles / par filiale)" as N4 <<green>>
   database "Modèle Bridge : partition logique\n(Qdrant / pgvector RLS)" as N5 <<green>>
   database "Modèle Pool : documents publics\nexclusivement" as N6 <<det>>
@@ -44,17 +44,17 @@ package "Z2 — Trois architectures d'isolation multi-locataires" {
   N2 --> N6
 }
 
-package "Z3 — Ancrage vérifiable et évaluation RAG dissociée" {
+package "Z3 — Ancrage vérifiable et évaluation RAG dissociée" as Z3 {
   rectangle "③ Génération à citations énoncé par énoncé\n+ abstention si preuve manquante" as N7 <<green>>
-  rectangle "④ Banc CI dissocié : Recall@K (recherche)\npar rapport à RAGAS / ARES / CRAG (génération)" as N8 <<det>>
+  rectangle "④ Banc CI dissocié (hors ligne) : Recall@K face à\nRAGAS / ARES / CRAG + tests d'accès croisés multi-identités" as N8 <<det>>
   N4 --> N7
   N5 --> N7
   N6 --> N7
-  N7 --> N8
+  N7 .[#475569].> N8 : Évaluation CI hors ligne
 }
 
 legend bottom
-  **Bleu ardoise** : Évaluation des droits pré-récupération (OpenFGA, RLS, RBAC/ABAC)
+  **Bleu ardoise** : Évaluation des droits pré-récupération (OpenFGA ReBAC, RLS RBAC/ABAC, synchro SIRH/IAM) et banc CI hors ligne
   **Vert émeraude** : Cloisonnement Silo/Bridge et citation vérifiable énoncé par énoncé
   **Rouge** : Fuite vectorielle OWASP LLM08:2025 par index Pool non filtré ou post-filtrage
 end legend

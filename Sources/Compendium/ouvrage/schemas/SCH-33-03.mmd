@@ -1,16 +1,19 @@
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'DejaVu Sans', 'fontSize': '13px', 'lineColor': '#334155', 'edgeLabelBackground': '#FFFFFF', 'primaryTextColor': '#0F2942'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 30, 'padding': 18, 'subGraphTitleMargin': {'top': 8, 'bottom': 14}}}}%%
 flowchart LR
-  subgraph Z1["Z1 : Déclencheur > 70 % & quota INI-043"]
+  subgraph Z1["Z1 : Déclencheur > 70 % et quota INI-043"]
     TRIG["① Tableau de bord :<br/>automatisation > 70,0 % ?"]:::prob
-    QUOTA["② Quota formateur INI-043<br/>Dossiers bruts sans IA (juniors)<br/>& parcours RH-IT Hub-and-Spoke"]:::ok
+    QUOTA["② Quota formateur INI-043<br/>Dossiers bruts sans IA (juniors)<br/>et parcours RH-IT Hub-and-Spoke"]:::ok
   end
-  subgraph Z2["Z2 : Game Days POR-009 / POR-014"]
+  subgraph Z2["Z2 : Game Days POR-009 / POR-014 (EXIG-HUM-04)"]
     GAME["③ Exercice à blanc annuel<br/>(semestriel si critique)<br/>Coupure complète sous B-10 / E-21"]:::det
-    CHK{"④ Débit dégradé & accessibilité<br/>(Dir. 2019/882) conformes ?"}:::det
+    CHK{"④ Débit dégradé et accessibilité<br/>(Dir. 2019/882) conformes ?"}:::det
     VAL["Porte POR-009 / POR-014 validée<br/>Relève et repli maintenus"]:::ok
     REM["Plan correctif obligatoire<br/>avant maintien d'autonomie"]:::danger
   end
-  TRIG -.->|Oui| QUOTA --> GAME --> CHK
+  TRIG -.->|"Oui (> 70 %)"| QUOTA
+  QUOTA --> GAME
+  TRIG -->|"Non (tout système critique)"| GAME
+  GAME --> CHK
   CHK -->|Oui| VAL
   CHK -->|Non| REM
 

@@ -77,6 +77,17 @@ def adapt_ssot_schemas_for_compendium(ssot_schemas: dict[str, dict]) -> dict[str
                 owner_schema["enum"] = ch_enum
     if "SpecificationsLPlusRegistry" in adapted:
         adapted["SpecificationsLPlusRegistry"]["additionalProperties"] = True
+        mat_enum = (
+            adapted["SpecificationsLPlusRegistry"]
+            .get("properties", {})
+            .get("specs", {})
+            .get("items", {})
+            .get("properties", {})
+            .get("maturity_status", {})
+            .get("enum")
+        )
+        if isinstance(mat_enum, list) and "INFORMATIONAL_RFC" not in mat_enum:
+            mat_enum.append("INFORMATIONAL_RFC")
     if "ConcordanceTaxonomiesRegistry" in adapted:
         adapted["ConcordanceTaxonomiesRegistry"]["additionalProperties"] = True
     return adapted

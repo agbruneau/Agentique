@@ -27,7 +27,7 @@ skinparam padding 7
 top to bottom direction
 title Autopsie des 14 pannes MAST (1 642 traces) et arbitrage mono-agent / collectif
 
-package "Z1 — Répartition des 14 modes d'échec MAST v3 (1 642 traces)" {
+package "Z1 — Répartition des 14 modes d'échec MAST (1 642 traces)" {
   rectangle "FM-1 : Conception & spécification\n(44,2 % des pannes)" as N1 <<red>>
   rectangle "FM-2 : Désalignement inter-agents\n(32,3 % · perte de contexte)" as N2 <<red>>
   rectangle "FM-3 : Vérification & terminaison\n(23,5 % sur 7 cadriciels)" as N3 <<red>>
@@ -40,22 +40,23 @@ package "Z2 — Arbitrage économique et cognitif" {
 }
 
 package "Z3 — Conditions strictes d'autorisation (EXIG-ORC-01 / ORC-02)" {
-  rectangle "Proscription des chambres d'écho\net débats libres non bornés" as N7 <<red>>
+  rectangle "Proscription des chambres d'écho\net débats libres non bornés" as N7 <<det>>
   rectangle "Ouverture multi-agents conditionnelle\n(parallélisme prouvé ou séparation sécurité)" as N8 <<green>>
   rectangle "Preuve de gain pass^k et CPO\nrequise face au mono-agent" as N9 <<green>>
 }
 
-N4 --> N1 : ① Partir du mono-agent
-N1 --> N2 : ② Auditer risques MAST
-N2 --> N3
-N5 .[#D97706].> N6 : ③ Écarter débats libres
-N6 --> N7
-N3 --> N8 : ④ Démontrer gain pass^k/CPO
-N8 --> N9
+N1 --> N4 : ① Partir du mono-agent (éviter FM-1)
+N2 --> N5 : Risque de désalignement (FM-2)
+N3 --> N8 : Vérification externe requise (FM-3)
+N5 .[#D97706].> N6 : ② Dégradation collective
+N6 --> N7 : ③ Proscrire débats libres
+N4 --> N8 : Ouverture uniquement si justifiée
+N7 --> N8 : Garde-fou EXIG-ORC-01/02
+N8 --> N9 : ④ Démontrer gain pass^k / CPO
 
 legend bottom
-  **Rouge** : Causes architecturales et coordination MAST (44,2 % + 32,3 %)
+  **Rouge** : Causes architecturales, coordination et vérification MAST (44,2 % + 32,3 % + 23,5 %)
   **Ambre** : Zone de surcoût 15× et baisse de performance (−70 %) sur tâches séquentielles
-  **Vert émeraude** : Parcimonie validée (rédacteur unique continu ou parallélisme prouvé)
+  **Bleu ardoise / Vert émeraude** : Garde-fou normatif (proscription des débats libres) et parcimonie validée
 end legend
 @enduml

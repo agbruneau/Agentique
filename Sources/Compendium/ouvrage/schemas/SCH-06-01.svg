@@ -5,16 +5,16 @@
 <rect x="28" y="14" width="110" height="24" rx="5" fill="#1D4ED8"/><text x="83" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-06-01</text>
 <rect x="148" y="14" width="330" height="24" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/><text x="313" y="31" text-anchor="middle" font-size="12" fill="#E2E8F0">Métaphore architecturale en couches</text>
 <text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Systèmes d'entreprise · fr-CA</text>
-<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Fermeture DIV-02 : modèle unifié à cinq couches, urbanisation TOGAF</text>
+<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Fermeture DIV-02 : modèle unifié à cinq couches, urbanisation ABB → SBB</text>
 <text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">et correspondance ArchiMate 4.0 des systèmes d'entreprise (PC1–PC5)</text>
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
   <rect x="28" y="122" width="8" height="136" rx="4" fill="#1B4F72"/>
-  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#1B4F72">Z1 — Cinq couches pivot C1–C5 soudées aux six vraies couches CAD26 § 5.2 (DIV-02)</text>
+  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#1B4F72">Z1 — Cinq couches pivots C1–C5 soudées aux six vraies couches CAD26 § 5.2 (DIV-02)</text>
   <g id="node-1" class="node" data-node="true">
-    <rect x="42.0" y="160" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="53.0" y="182" font-size="13" font-weight="bold" fill="#064E3B">C1 Interaction → Canaux C1</text>
-    <line x1="53.0" y1="194" x2="393.7" y2="194" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="42.0" y="160" width="362.7" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
+    <text x="53.0" y="182" font-size="13" font-weight="bold" fill="#0F2942">C1 Interaction → Couche 1 CAD26</text>
+    <line x1="53.0" y1="194" x2="393.7" y2="194" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
     <text x="53.0" y="208" font-size="11.8" fill="#1E293B">Authentifiée, sans invite métier</text>
     <text x="53.0" y="224" font-size="11.8" fill="#1E293B">Point PC1 (avis Loi 25 art. 12.1)</text>
   </g>
@@ -22,15 +22,15 @@
     <rect x="418.7" y="160" width="362.7" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
     <text x="429.7" y="182" font-size="13" font-weight="bold" fill="#0F2942">C2 Agents &amp; C3 Contexte</text>
     <line x1="429.7" y1="194" x2="770.3" y2="194" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="429.7" y="208" font-size="11.8" fill="#1E293B">Soudés à C2/C3/C5 CAD26</text>
+    <text x="429.7" y="208" font-size="11.8" fill="#1E293B">Soudés aux Couches 2/3/5 CAD26</text>
     <text x="429.7" y="224" font-size="11.8" fill="#1E293B">Points PC2, PC3 (arrêt) et PC4 (gel)</text>
   </g>
   <g id="node-3" class="node" data-node="true">
-    <rect x="795.3" y="160" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="806.3" y="182" font-size="13" font-weight="bold" fill="#064E3B">C4 Accès &amp; C5 Modèles</text>
-    <line x1="806.3" y1="194" x2="1147.0" y2="194" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="806.3" y="208" font-size="11.8" fill="#1E293B">C4 → Médiation/ERP/CRM/SIRH/OT (C4–C6)</text>
-    <text x="806.3" y="224" font-size="11.8" fill="#1E293B">C5 → Exécution confinée (PC5)</text>
+    <rect x="795.3" y="160" width="362.7" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
+    <text x="806.3" y="182" font-size="13" font-weight="bold" fill="#0F2942">C4 Accès &amp; C5 Modèles</text>
+    <line x1="806.3" y1="194" x2="1147.0" y2="194" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="806.3" y="208" font-size="11.0" fill="#1E293B">C4 → Médiation/ERP/SIRH/OT (Couches 4–6 CAD26)</text>
+    <text x="806.3" y="224" font-size="11.0" fill="#1E293B">C5 Modèles → Couche 3 CAD26 (non Couche 6 · PC5)</text>
   </g>
 </g>
 <g id="zone-Z2" class="zone">
@@ -62,18 +62,18 @@
 <g id="zone-Z3" class="zone">
   <rect x="28" y="422" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <rect x="28" y="422" width="8" height="136" rx="4" fill="#047857"/>
-  <text x="46" y="444" font-size="13.5" font-weight="bold" fill="#047857">Z3 — Urbanisation TOGAF ABB → SBB (EXIG-ARC-20) et règles ArchiMate 4.0 des systèmes d'entreprise (DISC-04)</text>
+  <text x="46" y="444" font-size="13.5" font-weight="bold" fill="#047857">Z3 — Urbanisation par blocs ABB → SBB (EXIG-ARC-20) et règles ArchiMate 4.0 des systèmes d'entreprise (DISC-04)</text>
   <g id="node-7" class="node" data-node="true">
-    <rect x="42.0" y="460" width="551.0" height="86" rx="8" fill="#EBF2F7" stroke="#1B4F72" stroke-width="2"/>
-    <text x="53.0" y="482" font-size="13" font-weight="bold" fill="#0F2942">Révision trimestrielle TOGAF ABB → SBB</text>
-    <line x1="53.0" y1="494" x2="582.0" y2="494" stroke="#1B4F72" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="42.0" y="460" width="551.0" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+    <text x="53.0" y="482" font-size="13" font-weight="bold" fill="#064E3B">Révision trimestrielle des blocs ABB → SBB</text>
+    <line x1="53.0" y1="494" x2="582.0" y2="494" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
     <text x="53.0" y="508" font-size="11.8" fill="#1E293B">Dérogations ≤ 6 mois / 90 j (GOV-16)</text>
     <text x="53.0" y="524" font-size="11.8" fill="#1E293B">SBB d'intégration d'entreprise substituables</text>
   </g>
   <g id="node-8" class="node" data-node="true">
-    <rect x="607.0" y="460" width="551.0" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="618.0" y="482" font-size="13" font-weight="bold" fill="#064E3B">Typage ArchiMate 4.0 C260</text>
-    <line x1="618.0" y1="494" x2="1147.0" y2="494" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="607.0" y="460" width="551.0" height="86" rx="8" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+    <text x="618.0" y="482" font-size="13" font-weight="bold" fill="#312E81">Typage ArchiMate 4.0 C260</text>
+    <line x1="618.0" y1="494" x2="1147.0" y2="494" stroke="#4338CA" stroke-opacity="0.35" stroke-width="1"/>
     <text x="618.0" y="508" font-size="11.8" fill="#1E293B">«Cognitive Actor» = Application Component</text>
     <text x="618.0" y="524" font-size="11.8" fill="#1E293B">Relié aux SoR/ERP/ITSM sans exigence orpheline</text>
   </g>
@@ -85,26 +85,28 @@
   <text x="42.0" y="627" font-size="11.5" fill="#334155">une décision vise une personne.</text>
   <text x="609.0" y="612" font-size="11.5" fill="#334155">② C2 Orchestration et C3 Contexte gèrent l'état durable et appliquent PC3 (arrêt) et</text>
   <text x="609.0" y="627" font-size="11.5" fill="#334155">PC4 (gel procédural).</text>
-  <text x="42.0" y="650" font-size="11.5" fill="#334155">③ Chaque appel transite par C4 Accès (PEP/ACL) vers les systèmes d'entreprise</text>
-  <text x="42.0" y="665" font-size="11.5" fill="#334155">(ERP, CRM, SIRH, ITSM, OT) et C5 Modèles confiné (PC5).</text>
+  <text x="42.0" y="650" font-size="11.3" fill="#334155">③ Chaque appel transite par C4 Accès (PEP et couche anti-corruption ACL) vers les</text>
+  <text x="42.0" y="665" font-size="11.3" fill="#334155">systèmes d'entreprise (ERP, CRM, SIRH, ITSM, OT) et C5 Modèles confiné (PC5).</text>
   <text x="609.0" y="650" font-size="11.5" fill="#334155">④ Les Plans A, B et C tracent chaque exigence depuis le Driver ArchiMate jusqu'au</text>
-  <text x="609.0" y="665" font-size="11.5" fill="#334155">SBB TOGAF homologué sans orphelin.</text>
+  <text x="609.0" y="665" font-size="11.5" fill="#334155">SBB homologué sans orphelin.</text>
 </g>
 <g id="legend-box">
   <rect x="28" y="704" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <rect x="42.0" y="715" width="14" height="14" rx="3" fill="#1B4F72"/>
-  <text x="62.0" y="726" font-size="11" fill="#1E293B">Cinq couches horizontales C1–C5 et blocs TOGAF ABB</text>
+  <text x="62.0" y="726" font-size="11" fill="#1E293B">Cinq couches pivots C1–C5 (soudées CAD26) et</text>
+  <text x="62.0" y="741" font-size="11" fill="#1E293B">points de contrôle PC1–PC5</text>
   <rect x="418.7" y="715" width="14" height="14" rx="3" fill="#4338CA"/>
-  <text x="438.7" y="726" font-size="11" fill="#1E293B">Trois plans transversaux (A, B, C) et traçabilité</text>
-  <text x="438.7" y="741" font-size="11" fill="#1E293B">ArchiMate 4.0</text>
+  <text x="438.7" y="726" font-size="11" fill="#1E293B">Trois plans transversaux (A, B, C) et typage</text>
+  <text x="438.7" y="741" font-size="11" fill="#1E293B">ArchiMate 4.0 C260</text>
   <rect x="795.3" y="715" width="14" height="14" rx="3" fill="#047857"/>
-  <text x="815.3" y="726" font-size="11" fill="#1E293B">Points de contrôle PC1–PC5 et SBB substituables</text>
+  <text x="815.3" y="726" font-size="11" fill="#1E293B">Blocs d'architecture ABB → SBB substituables</text>
+  <text x="815.3" y="741" font-size="11" fill="#1E293B">(EXIG-ARC-20, hors outil propriétaire en G0)</text>
 </g>
 <g id="takeaway-box">
   <rect x="28" y="774" width="1144" height="68" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
   <rect x="28" y="774" width="6" height="68" rx="3" fill="#1B4F72"/>
   <text x="44" y="794" font-size="12" font-weight="bold" fill="#0F2942">Synthèse doctrinale</text>
-  <text x="44" y="812" font-size="11.5" fill="#1E293B">L'urbanisation TOGAF et ArchiMate 4.0 articule les cinq couches (DIV-02) et trois plans transversaux aux systèmes d'entreprise,</text>
+  <text x="44" y="812" font-size="11.5" fill="#1E293B">L'urbanisation ABB → SBB et ArchiMate 4.0 articule les cinq couches (DIV-02) et trois plans transversaux aux systèmes d'entreprise,</text>
   <text x="44" y="828" font-size="11.5" fill="#1E293B">assurant la traçabilité continue de chaque exigence réglementaire jusqu'au composant logiciel substituable (SBB).</text>
 </g>
 </svg>

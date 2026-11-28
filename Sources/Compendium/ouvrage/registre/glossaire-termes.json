@@ -14,17 +14,17 @@
     {
       "fr": "Clause non-avis",
       "en": "Non-Legal-Advice Disclaimer",
-      "definition": "Mention obligatoire rappelant que l'ouvrage et la trousse logicielle constituent une référence technique pédagogique au gel du 2 décembre 2026 et non un avis juridique ou réglementaire.",
+      "definition": "Convention méthodologique interne (AO-05) rappelant que l'ouvrage et la trousse logicielle constituent une référence technique pédagogique au gel du 2 décembre 2026 et non un avis juridique ou réglementaire (cf. Loi 25 SRC-063, BSIF E-23 SRC-065).",
       "chapitre_proprietaire": "00-liminaire",
-      "source_l_plus_id": "SRC-055",
+      "source_l_plus_id": "SRC-063, SRC-065",
       "statut_preuve": "l_plus"
     },
     {
       "fr": "Statut F",
       "en": "Status F (Access-Blocked Exclusion)",
-      "definition": "Qualification AO-01 appliquée après au plus une requête infructueuse à toute source bloquée par HTTP 401/403/429/451, WAF, CAPTCHA ou mur payant, excluant son contenu de l'évidence probante.",
+      "definition": "Convention méthodologique interne (AO-01) appliquée après au plus une requête infructueuse à toute source bloquée par HTTP 401/403/429/451, WAF, CAPTCHA ou mur payant, excluant son contenu de l'évidence probante au profit de relais ouverts vérifiés (ex. EN 18286:2026 SRC-067, AIBanks.ca SRC-071).",
       "chapitre_proprietaire": "ch36",
-      "source_l_plus_id": "SRC-063",
+      "source_l_plus_id": "SRC-067, SRC-071",
       "statut_preuve": "l_plus"
     },
     {
@@ -78,7 +78,7 @@
     {
       "fr": "Passage de jeton",
       "en": "Token Passthrough",
-      "definition": "Antipattern interdit (EXIG-MCP-11) consistant à transmettre sans validation ni échange RFC 8693 un jeton émis pour un autre destinataire (aud).",
+      "definition": "Anti-patron interdit (EXIG-MCP-11) consistant à transmettre sans validation ni échange RFC 8693 un jeton émis pour un autre destinataire (aud).",
       "chapitre_proprietaire": "ch17",
       "source_l_plus_id": "SRC-041",
       "statut_preuve": "l_plus"
@@ -166,8 +166,8 @@
     {
       "fr": "Constance pass^k",
       "en": "pass^k Consistency",
-      "definition": "Probabilité empirique qu'un agent réussisse intégralement une même tâche opérationnelle sur k exécutions indépendantes consécutives, mesurant la fiabilité réelle en production par opposition à pass@k.",
-      "chapitre_proprietaire": "ch23",
+      "definition": "Probabilité empirique qu'un agent réussisse intégralement une même tâche opérationnelle sur k exécutions indépendantes consécutives, mesurant la fiabilité réelle en production par opposition à pass@k (fondation mathématique au Chapitre 02 ; instrumentation EvalOps au Chapitre 23).",
+      "chapitre_proprietaire": "ch02",
       "source_l_plus_id": "SRC-029",
       "statut_preuve": "l_plus"
     },
@@ -190,21 +190,21 @@
     {
       "fr": "Porte PRR bloquante",
       "en": "Blocking Production Readiness Gate",
-      "definition": "Critère bloquant issu des 24 points [BLOQUANT] du dossier Tome 3 (Compendium 2027) et de la fiche 2027-B001 conditionnant la mise en production.",
+      "definition": "Critère bloquant issu des 24 points bloquants de la grille PRR-75 (Tome 3, Compendium 2027) et de la fiche 2027-B001 conditionnant la mise en production selon la force normative RFC 2119 (SRC-125).",
       "chapitre_proprietaire": "ch34",
-      "source_l_plus_id": "SRC-067",
+      "source_l_plus_id": "SRC-125, SRC-065, SRC-067",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "tissu conjonctif agentique",
-      "en": "agentic connective tissue",
-      "definition": "Architecture d'interopérabilité multicouche (protocolaire, contractuelle, sémantique, événementielle et identitaire) et de contrôle d'exécution reliant l'automatisation agentique au continuum déterministe (règles, BPM, iPaaS, RPA) ainsi qu'aux systèmes d'entreprise (SoR, SoE, ERP, CRM, SIRH, ITSM, OT) et aux superviseurs humains.",
+      "fr": "Tissu conjonctif agentique",
+      "en": "Agentic Connective Tissue",
+      "definition": "Architecture d'interopérabilité multicouche (protocolaire MCP/A2A, contractuelle, sémantique, événementielle et identitaire) et de contrôle d'exécution reliant l'automatisation agentique au continuum déterministe (règles, BPM, iPaaS, RPA) ainsi qu'aux systèmes d'entreprise (SoR, SoE, ERP, CRM, SIRH, ITSM, OT) et aux superviseurs humains.",
       "chapitre_proprietaire": "00-liminaire",
-      "source_l_plus_id": "SRC-039",
+      "source_l_plus_id": "SRC-072, SRC-083",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "règle du maillon le plus élevé",
+      "fr": "Règle du maillon le plus élevé",
       "en": "High-Water Mark Rule",
       "definition": "Principe selon lequel le niveau d'exigence sécuritaire et réglementaire d'une chaîne d'agents s'aligne sur le maillon aval le plus critique sans sas d'assainissement, sans étendre les droits de mutation en amont.",
       "chapitre_proprietaire": "ch05",
@@ -212,176 +212,176 @@
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "industrialisation cognitive",
-      "en": "cognitive industrialization",
+      "fr": "Industrialisation cognitive",
+      "en": "Cognitive Industrialization",
       "definition": "Standardisation et baisse exponentielle du coût unitaire de nombreuses tâches cognitives sous l'effet composé des gains matériels, algorithmiques et d'investissement, déplaçant le goulot d'étranglement vers l'interopérabilité, la gouvernance hors modèle et la sûreté des mutations sur les systèmes d'entreprise.",
       "chapitre_proprietaire": "ch01",
       "source_l_plus_id": "SRC-001, SRC-027",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "loi de Lusser",
-      "en": "Lusser's reliability law for agent chains",
+      "fr": "Loi de Lusser",
+      "en": "Lusser's Reliability Law for Agent Chains",
       "definition": "Loi multiplicative de fiabilité en série montrant que le taux de succès sans erreur d'une chaîne de n étapes indépendantes décroît exponentiellement dès que chaque maillon probabiliste demeure imparfait.",
       "chapitre_proprietaire": "ch02",
       "source_l_plus_id": "SRC-024",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "coût de transaction cognitif",
-      "en": "cognitive transaction cost",
+      "fr": "Coût de transaction cognitif",
+      "en": "Cognitive Transaction Cost",
       "definition": "Ensemble des coûts de recherche d'information, de négociation contractuelle, de traduction inter-organisations et de vérification qui redessinent les frontières de la firme lorsqu'ils sont abaissés par des agents.",
       "chapitre_proprietaire": "ch03",
       "source_l_plus_id": "SRC-097",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "économie d'agents virtuels",
-      "en": "virtual agent economy",
+      "fr": "Économie d'agents virtuels",
+      "en": "Virtual Agent Economy",
       "definition": "Écosystème d'agents autonomes coordonnés par des mécanismes d'enchères, d'entiercement, de réputation et d'audit qui réalisent des échanges économiques à haute fréquence sous mandat humain.",
       "chapitre_proprietaire": "ch03",
       "source_l_plus_id": "SRC-096",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "noyau de contrôle déterministe",
-      "en": "deterministic control core",
+      "fr": "Noyau de contrôle déterministe",
+      "en": "Deterministic Control Core",
       "definition": "Composants logiciels non probabilistes possédés par l'organisation (registre d'agents, identités, passerelles de politiques, contrats typés, machines à états durables et journaux d'audit) encadrant des modèles substituables.",
       "chapitre_proprietaire": "ch06",
       "source_l_plus_id": "SRC-066",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "dette cognitive et d'intention",
-      "en": "cognitive and intent debt",
+      "fr": "Dette cognitive et d'intention",
+      "en": "Cognitive and Intent Debt",
       "definition": "Accumulation d'artefacts et de décisions automatisées dont l'équipe ne maîtrise plus la logique sous-jacente ni les hypothèses métier initiales, fragilisant maintenance et conformité.",
       "chapitre_proprietaire": "ch03",
       "source_l_plus_id": "SRC-040",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "quadruple dette agentique",
-      "en": "quadruple agentic debt",
+      "fr": "Quadruple dette agentique",
+      "en": "Quadruple Agentic Debt",
       "definition": "Engrenage fermé liant dette technique, dette cognitive, dette d'intention et dette de couplage global lorsqu'une chaîne d'agents s'appuie sur le contexte du modèle plutôt que sur un noyau déterministe.",
       "chapitre_proprietaire": "ch03",
       "source_l_plus_id": "SRC-040",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "interopérabilité verticale et horizontale",
-      "en": "vertical and horizontal interoperability",
-      "definition": "Séparation entre les protocoles verticaux (MCP) raccordant un agent aux façades d'intention, API et adaptateurs encapsulant les systèmes d'entreprise (ERP, CRM, SIRH, ITSM, SoR, OT) sous passerelle PEP, et les protocoles horizontaux (A2A) coordonnant la délégation asynchrone inter-domaines et B2B.",
+      "fr": "Interopérabilité verticale et horizontale",
+      "en": "Vertical and Horizontal Interoperability",
+      "definition": "Séparation entre les protocoles verticaux (MCP, SRC-072/SRC-074) raccordant un agent aux façades d'intention, API et adaptateurs encapsulant les systèmes d'entreprise (ERP, CRM, SIRH, ITSM, SoR, OT) sous passerelle PEP, et les protocoles horizontaux (A2A, ch. 08 / SRC-083) coordonnant la délégation asynchrone inter-domaines et B2B.",
       "chapitre_proprietaire": "ch07",
-      "source_l_plus_id": "SRC-072, SRC-083",
+      "source_l_plus_id": "SRC-072, SRC-074",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "couche anti-corruption",
+      "fr": "Couche anti-corruption",
       "en": "Anti-Corruption Layer",
-      "definition": "Façade déterministe (sigle ACL) placée devant les systèmes d'enregistrement patrimoniaux (mainframes COBOL/EBCDIC, ERP, CRM, SIRH, passerelles EDI) pour traduire les schémas historiques, préserver l'exactitude décimale et protéger les bases d'autorité contre toute requête ou mutation directe du modèle.",
+      "definition": "Façade déterministe (sigle ACL) gouvernée par contrats de schémas stricts (JSON Schema 2020-12, SRC-021) placée devant les systèmes d'enregistrement patrimoniaux (mainframes COBOL/EBCDIC, ERP, CRM, SIRH, passerelles EDI) pour traduire les schémas historiques, préserver l'exactitude décimale et protéger les bases d'autorité contre toute requête ou mutation directe du modèle.",
       "chapitre_proprietaire": "ch12",
-      "source_l_plus_id": "SRC-021, SRC-070",
+      "source_l_plus_id": "SRC-021",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "couche sémantique métier",
-      "en": "enterprise semantic layer",
+      "fr": "Couche sémantique métier",
+      "en": "Enterprise Semantic Layer",
       "definition": "Registre gouverné de définitions univoques harmonisant les entités, unités, états et invariants métiers entre systèmes d'entreprise hétérogènes (ERP, CRM, SCM, SIRH, industrie, santé, finance ISO 20022/FIBO) afin que deux composants échangeant un schéma valide partagent un sens commun.",
       "chapitre_proprietaire": "ch10",
       "source_l_plus_id": "SRC-021",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "blanchiment de frontière",
-      "en": "boundary laundering",
+      "fr": "Blanchiment de frontière",
+      "en": "Boundary Laundering",
       "definition": "Défaut de compositionnalité où une donnée externe contaminée reçue par un agent amont est réécrite en prose naturelle vers un agent aval, qui la traite à tort comme une consigne fiable.",
       "chapitre_proprietaire": "ch19",
       "source_l_plus_id": "SRC-055",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "exécution durable",
-      "en": "durable execution",
+      "fr": "Exécution durable",
+      "en": "Durable Execution",
       "definition": "Mécanisme déterministe de machine à états hors processus persistant chaque transition, appel de système d'entreprise et réponse d'inférence dans un journal d'événements rejouable afin de reprendre une tâche longue après panne sans dupliquer les effets de bord déjà produits.",
       "chapitre_proprietaire": "ch15",
       "source_l_plus_id": "SRC-034",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "clé d'idempotence transactionnelle",
-      "en": "transactional idempotency key",
+      "fr": "Clé d'idempotence transactionnelle",
+      "en": "Transactional Idempotency Key",
       "definition": "Jeton unique et déterministe associé par l'appelant à une mutation pour garantir qu'une reprise après délai d'attente ou réessai réseau n'applique l'effet métier qu'une seule fois.",
       "chapitre_proprietaire": "ch15",
       "source_l_plus_id": "SRC-036",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "effet Ringelmann multi-agents",
-      "en": "multi-agent Ringelmann effect",
+      "fr": "Effet Ringelmann multi-agents",
+      "en": "Multi-Agent Ringelmann Effect",
       "definition": "Dégradation marginale de l'efficacité et hausse du coût de coordination lorsque la taille d'un collectif d'agents dépasse son seuil optimal au lieu de préserver une spécialisation frugale.",
       "chapitre_proprietaire": "ch13",
       "source_l_plus_id": "SRC-032",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "délégation au nom du mandant",
-      "en": "On-Behalf-Of delegation",
-      "definition": "Mécanisme d'échange de jetons (sigle OBO) préservant l'identité du mandant humain initial (`sub`) et celle de l'agent mandataire (`act`) tout en réduisant les privilèges au strict nécessaire.",
+      "fr": "Délégation au nom du mandant",
+      "en": "On-Behalf-Of Delegation",
+      "definition": "Mécanisme d'échange de jetons (sigle OBO) préservant l'identité du mandant humain initial (sub) et celle de l'agent mandataire (act) tout en réduisant les privilèges au strict nécessaire.",
       "chapitre_proprietaire": "ch17",
       "source_l_plus_id": "SRC-041",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "crypto-agilité post-quantique",
-      "en": "post-quantum cryptographic agility",
+      "fr": "Crypto-agilité post-quantique",
+      "en": "Post-Quantum Cryptographic Agility",
       "definition": "Capacité à renouveler et négocier sans refonte applicative des algorithmes de chiffrement et de signature résistants au quantique malgré l'accroissement des tailles de clés, signatures et rotations de certificats.",
       "chapitre_proprietaire": "ch18",
       "source_l_plus_id": "SRC-050, SRC-051",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "injection indirecte de consignes",
-      "en": "indirect prompt injection",
+      "fr": "Injection indirecte de consignes",
+      "en": "Indirect Prompt Injection",
       "definition": "Attaque où des instructions adverses dissimulées dans un document, un courriel ou une réponse d'outil externe détournent l'exécution d'un agent opérant sous les droits d'un usager légitime.",
       "chapitre_proprietaire": "ch19",
       "source_l_plus_id": "SRC-054",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "séparation par construction entre contrôle et données",
-      "en": "control-data separation by design",
+      "fr": "Séparation par construction entre contrôle et données",
+      "en": "Control-Data Separation by Design",
       "definition": "Architecture inspirée des langages à capacités qui extrait le graphe d'appels depuis l'instruction fiable et confine les données non approuvées comme variables opaques.",
       "chapitre_proprietaire": "ch20",
       "source_l_plus_id": "SRC-007",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "analyse de contrôle STPA",
-      "en": "System-Theoretic Process Analysis",
-      "definition": "Méthode de sûreté système dérivée de STAMP (sigle STPA) recensant les actions de contrôle dangereuses et défauts de rétroaction entre agents, logiciels déterministes et superviseurs humains.",
-      "chapitre_proprietaire": "ch21",
-      "source_l_plus_id": "SRC-058",
+      "fr": "Sûreté système STAMP/STPA",
+      "en": "System-Theoretic Process Analysis (STAMP/STPA)",
+      "definition": "Méthode de sûreté système dérivée de STAMP (sigle STPA, SRC-058) recensant les actions de contrôle dangereuses et défauts de rétroaction entre agents, moteurs de politiques déterministes (SRC-087) et superviseurs humains.",
+      "chapitre_proprietaire": "ch20",
+      "source_l_plus_id": "SRC-058, SRC-087",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "décision fondée exclusivement sur un traitement automatisé",
-      "en": "solely automated decision",
+      "fr": "Décision fondée exclusivement sur un traitement automatisé",
+      "en": "Solely Automated Decision",
       "definition": "Décision affectant une personne sans intervention humaine critique dans la boucle, déclenchant en vertu de l'article 12.1 de la Loi 25 des devoirs d'information, d'explication et de révision.",
       "chapitre_proprietaire": "ch25",
       "source_l_plus_id": "SRC-063",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "approbation réflexe",
-      "en": "rubber-stamping / automation bias",
+      "fr": "Approbation réflexe",
+      "en": "Rubber-Stamping / Automation Bias",
       "definition": "Défaut de supervision où un valideur entérine machinalement les propositions persuasives d'un agent sans examen critique, exposant l'organisation au régime des décisions exclusivement automatisées.",
       "chapitre_proprietaire": "ch33",
       "source_l_plus_id": "SRC-073",
       "statut_preuve": "l_plus"
     },
     {
-      "fr": "trajectoire adaptative sous seuils",
-      "en": "Dynamic Adaptive Policy Pathways",
+      "fr": "Trajectoire adaptative sous seuils",
+      "en": "Dynamic Adaptive Policy Pathways (DAPP)",
       "definition": "Planification stratégique (sigle DAPP) pré-positionnant des bascules d'architecture et de conformité déclenchées par des signaux mesurables (coût, régulation, cryptographie) plutôt que par des prévisions rigides.",
       "chapitre_proprietaire": "ch31",
       "source_l_plus_id": "SRC-112",
@@ -392,7 +392,7 @@
       "en": "Agentic Automation",
       "definition": "Modalité d'automatisation dans laquelle une boucle cognitive bornée planifie, sélectionne des outils typés et traite les cas ambigus à l'intérieur d'un exosquelette déterministe, en complément et non en remplacement des automatismes déterministes (L0).",
       "chapitre_proprietaire": "00-liminaire",
-      "source_l_plus_id": "SRC-027, SRC-101, SRC-122",
+      "source_l_plus_id": "SRC-027, SRC-066",
       "statut_preuve": "l_plus"
     },
     {
@@ -400,7 +400,7 @@
       "en": "Enterprise Automation Continuum",
       "definition": "Graduation ordonnée reliant les automatismes déterministes sans modèle (L0 : code, SQL, politiques OPA, DMN, BPM/BPMN, iPaaS, RPA fixe) aux niveaux d'autonomie assistée et déléguée (L1–L4) selon la prévisibilité du flux et la réversibilité des effets.",
       "chapitre_proprietaire": "ch04",
-      "source_l_plus_id": "SRC-027, SRC-066, SRC-101",
+      "source_l_plus_id": "SRC-027, SRC-021",
       "statut_preuve": "l_plus"
     },
     {
@@ -408,7 +408,7 @@
       "en": "Enterprise System",
       "definition": "Application sociotechnique critique soutenant les opérations d'une organisation — systèmes d'enregistrement (SoR : ERP, grands livres, SIRH, PLM), systèmes d'engagement (SoE : CRM, portails), plateformes transverses (ITSM, SCM) et systèmes industriels (OT/SCADA) — soumise à des invariants d'intégrité, de sécurité et de conformité.",
       "chapitre_proprietaire": "ch06",
-      "source_l_plus_id": "SRC-055, SRC-066, SRC-122",
+      "source_l_plus_id": "SRC-055, SRC-066, SRC-068",
       "statut_preuve": "l_plus"
     },
     {
@@ -416,15 +416,15 @@
       "en": "Semantic and Pragmatic Interoperability",
       "definition": "Capacité de systèmes d'entreprise et d'agents hétérogènes à préserver non seulement la validité syntaxique des messages échangés, mais aussi la signification univoque des concepts métiers, des unités, de la bi-temporalité et de l'effet d'état attendu.",
       "chapitre_proprietaire": "ch10",
-      "source_l_plus_id": "SRC-021, SRC-035, SRC-083",
+      "source_l_plus_id": "SRC-021, SRC-077",
       "statut_preuve": "l_plus"
     },
     {
       "fr": "Sobriété d'orchestration",
-      "en": "Orchestration Sobriety (OO1–OO4)",
-      "definition": "Discipline d'architecture imposant de résoudre tout processus d'entreprise par le palier le plus simple qui satisfait l'objectif — flux déterministe (OO1), appel enrichi unique (OO2) ou agent unique outillé (OO3) — avant d'autoriser un collectif multi-agents (OO4).",
+      "en": "Orchestration Sobriety",
+      "definition": "Discipline d'architecture dissociant l'arbre de sobriété (résoudre tout flux par le palier le plus simple : déterminisme pur L0 sans LLM selon DISC-01, chaîne fixe + appel unique, agent unique outillé, enveloppe déterministe BPMN/durable appelant localement un agent borné, puis collectif multi-agents borné sur gain démontré) de la grille d'autorité d'orchestration OO1–OO4 (OO1 chaîne fixe déterministe + appel unique, OO2 agent unique outillé, OO3 enveloppe déterministe BPMN/durable patron cible, OO4 collectif multi-agents borné).",
       "chapitre_proprietaire": "ch13",
-      "source_l_plus_id": "SRC-011, SRC-027, SRC-032",
+      "source_l_plus_id": "SRC-028, SRC-031, SRC-032",
       "statut_preuve": "l_plus"
     },
     {
@@ -432,7 +432,7 @@
       "en": "Deterministic IT/OT Airlock and CUA Confinement",
       "definition": "Double dispositif de sûreté frontalière combinant l'isolation physique ou logique entre le système d'information (IT) et les équipements industriels (OT, interdisant toute commande directe hors automate déterministe ou arbitre Simplex) et l'encadrement dérogatoire en microVM éphémère (bail maximal de 12 mois) des agents pilotant l'écran de progiciels sans API (CUA).",
       "chapitre_proprietaire": "ch12",
-      "source_l_plus_id": "SRC-008, SRC-010, SRC-055, SRC-058, SRC-101",
+      "source_l_plus_id": "SRC-058, SRC-068",
       "statut_preuve": "l_plus"
     },
     {
@@ -445,11 +445,195 @@
     },
     {
       "fr": "Agentivité des systèmes",
-      "en": "system agency",
+      "en": "System Agency",
       "definition": "Propriété émergente, composite et bornée par laquelle un système d'entreprise exécute des processus multi-étapes grâce au couplage vérifiable entre automatismes déterministes, modèles cognitifs, protocoles d'interopérabilité, outils typés, mémoire gouvernée, identité non humaine et supervision humaine, plutôt que par les seuls poids d'un modèle.",
       "chapitre_proprietaire": "ch01",
-      "source_l_plus_id": "SRC-001, SRC-122, SRC-123",
+      "source_l_plus_id": "SRC-001, SRC-027, SRC-122",
       "statut_preuve": "l_plus"
+    },
+    {
+      "fr": "Aiguillage cognitif",
+      "en": "Cognitive Routing",
+      "definition": "Mécanisme de passerelle acheminant chaque requête selon sa complexité et sa sensibilité entre petits modèles spécialisés (SLM), modèles généralistes et règles déterministes avec ordonnancement KV-cache conscient de la localité.",
+      "chapitre_proprietaire": "ch09",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-123"
+    },
+    {
+      "fr": "Catalogue de contrats",
+      "en": "Contract Catalog",
+      "definition": "Registre unifié et versionné recensant les schémas d'outils MCP, cartes d'agent A2A, politiques d'accès et cycles de dépréciation (RFC 9745) en amont de toute invocation en production.",
+      "chapitre_proprietaire": "ch09",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-021, SRC-135"
+    },
+    {
+      "fr": "Write-Audit-Publish",
+      "en": "Write-Audit-Publish (WAP)",
+      "definition": "Patron d'ingénierie des données isolant toute écriture produite ou déclenchée par un agent dans une branche transitoire contrôlée par règles déterministes avant publication dans la table de production.",
+      "chapitre_proprietaire": "ch10",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-021"
+    },
+    {
+      "fr": "Mémoire agentique CoALA",
+      "en": "CoALA Agentic Memory",
+      "definition": "Architecture cognitive structurant l'état d'un agent en quatre compartiments gouvernés (mémoire de travail, épisodique, sémantique et procédurale) soumis au filtrage ACL pré-récupération et au droit à l'effacement.",
+      "chapitre_proprietaire": "ch11",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-026"
+    },
+    {
+      "fr": "Bus événementiel",
+      "en": "Event Mesh / Event Bus",
+      "definition": "Infrastructure asynchrone découplant producteurs et consommateurs d'événements normalisés (CloudEvents) sous contre-pression, file de lettres mortes (DLQ) et vecteurs de corrélation anti-boucle.",
+      "chapitre_proprietaire": "ch14",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-035"
+    },
+    {
+      "fr": "DPoP",
+      "en": "Demonstrating Proof-of-Possession (RFC 9449)",
+      "definition": "Mécanisme cryptographique liant un jeton d'accès OAuth 2.1 à la clé privée du client émetteur afin d'empêcher son rejeu ou son détournement sur une autre charge de travail.",
+      "chapitre_proprietaire": "ch17",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-043"
+    },
+    {
+      "fr": "ML-DSA",
+      "en": "Module-Lattice-Based Digital Signature Algorithm (FIPS 204)",
+      "definition": "Algorithme de signature numérique post-quantique normalisé par le NIST (FIPS 204, profilé JOSE/COSE dans RFC 9964) complété par SLH-DSA (FIPS 205) pour le scellage d'audit à long terme.",
+      "chapitre_proprietaire": "ch18",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-050, SRC-012"
+    },
+    {
+      "fr": "Triade létale",
+      "en": "Lethal Trifecta",
+      "definition": "Combinaison critique au sein d'une même session d'agent de l'accès à des données sensibles, de l'exposition à des contenus externes non fiables et d'une capacité d'exfiltration vers l'extérieur, interdite sans mitigation déterministe (EXIG-SEC-06).",
+      "chapitre_proprietaire": "ch19",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-055"
+    },
+    {
+      "fr": "Coupe-circuit",
+      "en": "Kill Switch / Circuit Breaker",
+      "definition": "Dispositif hiérarchisé de confinement et d'arrêt d'urgence révoquant en moins de 10 secondes les sessions et jetons d'un agent hors bornes tout en préservant le canal de compensation Saga (EXIG-ORC-28).",
+      "chapitre_proprietaire": "ch21",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-055, SRC-087"
+    },
+    {
+      "fr": "Révocation SSF/CAEP",
+      "en": "SSF/CAEP Continuous Session Revocation",
+      "definition": "Propagation quasi instantanée des événements de sécurité (Shared Signals Framework / Continuous Access Evaluation Profile) déclenchant l'invalidation terminale des sessions et jetons d'agents compromis depuis le SOC.",
+      "chapitre_proprietaire": "ch21",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-055, SRC-062"
+    },
+    {
+      "fr": "EvalOps",
+      "en": "Hermetic Agent Evaluation Operations (EvalOps)",
+      "definition": "Discipline d'évaluation continue et hermétique en intégration continue (étages E1–E3) combinant doublures déterministes, constance pass^k, borne de Wilson et tests métamorphiques sans oracle.",
+      "chapitre_proprietaire": "ch23",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-022, SRC-092"
+    },
+    {
+      "fr": "HYOK",
+      "en": "Hold Your Own Key",
+      "definition": "Modèle de souveraineté cryptographique dans lequel l'organisation conserve exclusivement ses clés maîtresses dans un module matériel (HSM) sous sa juridiction, empêchant tout déchiffrement unilatéral par un fournisseur infonuagique.",
+      "chapitre_proprietaire": "ch26",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-060, SRC-062"
+    },
+    {
+      "fr": "Souveraineté matérielle",
+      "en": "Hardware & Jurisdictional Sovereignty",
+      "definition": "Maîtrise vérifiable de la localisation physique des couches d'état, des clés cryptographiques (HYOK) et des substrats d'inférence face aux lois extraterritoriales et aux exigences de résidence.",
+      "chapitre_proprietaire": "ch26",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-060, SRC-062"
+    },
+    {
+      "fr": "Approvisionnement réversible",
+      "en": "Reversible Procurement",
+      "definition": "Stratégie contractuelle et technique intégrant les dix clauses minimales de sortie (EXIG-APP-07–16), la portabilité des artefacts et un exercice annuel de bascule (POR-016) contre le verrouillage.",
+      "chapitre_proprietaire": "ch27",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-068"
+    },
+    {
+      "fr": "Tampon déterministe",
+      "en": "Deterministic Transaction Buffer",
+      "definition": "Sas applicatif non probabiliste validant les schémas, plafonds, contrôles réglementaires et formats canoniques (ex. ISO 20022 pacs.008) avant toute transmission vers un cœur transactionnel réglementé.",
+      "chapitre_proprietaire": "ch28",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-065, SRC-070"
+    },
+    {
+      "fr": "Reprise après sinistre cognitif",
+      "en": "Cognitive Disaster Recovery (Cognitive DR)",
+      "definition": "Plan de continuité spécifique aux systèmes agentiques garantissant une bascule sous objectif RTO inférieur à 15 minutes vers un modèle ou mode dégradé homologué selon les bandes pass^5_DR.",
+      "chapitre_proprietaire": "ch29",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-065, SRC-087"
+    },
+    {
+      "fr": "Borealis-Bench",
+      "en": "Borealis-Bench Reference Benchmark",
+      "definition": "Banc de référence interne de non-régression utilisé pour qualifier les trois blueprints de référence (bp1–bp3) et mesurer le maintien des bandes pass^5_DR lors des exercices de reprise cognitive.",
+      "chapitre_proprietaire": "ch29",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-086, SRC-087"
+    },
+    {
+      "fr": "Zero-Egress",
+      "en": "Zero-Egress Sovereign Enclave",
+      "definition": "Architecture réseau fermée interdisant toute sortie de données hors de l'enclave d'exécution souveraine, imposée au Blueprint 2 (enclave RAG ACL haute confidentialité).",
+      "chapitre_proprietaire": "ch29",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-063, SRC-087"
+    },
+    {
+      "fr": "GitOps cognitif",
+      "en": "Cognitive GitOps",
+      "definition": "Gestion versionnée et immuable en dépôt Git du triplet indissociable manifeste d'agent, schémas d'outils MCP et politiques OPA/Cedar, promu par livraison progressive sous chemins balisés.",
+      "chapitre_proprietaire": "ch30",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-021, SRC-087"
+    },
+    {
+      "fr": "Gouvernance duale",
+      "en": "Dual Enterprise Governance (EA / SA)",
+      "definition": "Articulation formelle entre l'architecture d'entreprise (portefeuille, souveraineté, réversibilité) et l'architecture de solutions (patrons exécutables, sécurité hors modèle) avec revue indépendante de 2ᵉ ligne.",
+      "chapitre_proprietaire": "ch32",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-065, SRC-068"
+    },
+    {
+      "fr": "CRE-IA-2026-01",
+      "en": "Enterprise AI Reference Requirements Standard (CRE-IA-2026-01 v1.2)",
+      "definition": "Référentiel normatif exécutable du traité consolidant 305 exigences (255 DOIT, 34 NE_DOIT_PAS, 16 DEVRAIT) réparties en seize préfixes et dix interdictions absolues sans dérogation (EXIG-GOV-17).",
+      "chapitre_proprietaire": "ch34",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-125, SRC-065, SRC-067"
+    },
+    {
+      "fr": "PRR-75",
+      "en": "Production Readiness Review 75-Point Grid",
+      "definition": "Grille d'homologation en production regroupant 75 points de contrôle répartis en cinq domaines (S, R, O, G, F), dont 24 portes bloquantes exécutées mécaniquement avant mise en service.",
+      "chapitre_proprietaire": "ch34",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-065, SRC-067, SRC-125"
+    },
+    {
+      "fr": "Barrière logicielle G0",
+      "en": "Executable Software Gate G0",
+      "definition": "Première porte de la chaîne probatoire Wyvern validant de façon déterministe la trousse compagnon (suite pytest, couverture OPA/Rego à 100 %, schémas JSON, SPDX MIT, empreintes verrouillées et vecteurs tiers).",
+      "chapitre_proprietaire": "ch35",
+      "statut_preuve": "l_plus",
+      "source_l_plus_id": "SRC-021, SRC-087, SRC-088"
     }
   ]
 }

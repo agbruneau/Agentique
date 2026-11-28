@@ -27,24 +27,24 @@ skinparam padding 7
 top to bottom direction
 title Posséder son noyau (42 CAP invariantes face à 10 sur signal), gravité SoR et clauses de sortie
 
-package "Z1 — Trois conditions du plan de contrôle et 42 CAP invariantes (DISC-03)" {
+package "Z1 — Trois conditions du plan de contrôle et 42 CAP invariantes (DISC-03)" as Z1 {
   rectangle "3 conditions d'effectivité : PEP obligé,\nregistre à 7 états et preuve hors modèle" as N1 <<det>>
-  rectangle "42 capacités invariantes dès P1\n(17 plan de contrôle + 25 points de coupure)" as N2 <<det>>
+  rectangle "42 capacités invariantes (29 en P1 + 13 en P2)\n(17 plan de contrôle + 25 points de coupure)" as N2 <<det>>
   N1 --> N2 : ① Financer sans regret
 }
 
-package "Z2 — Dix capacités conditionnelles sur signal SIG-*" {
-  rectangle "Interfaces légères en P1–P2\n(CAP-004,006,013,014,025,027,028,033,034,041)" as N3 <<amber>>
+package "Z2 — Dix capacités conditionnelles sur signal SIG-*" as Z2 {
+  rectangle "Interfaces légères en P1–P2\n(CAP-004, 006, 013, 014, 025, 027, 028, 033, 034, 041)" as N3 <<amber>>
   rectangle "Déploiement complet sur signal SIG-*\nselon scénarios A, B ou C" as N4 <<amber>>
   N2 --> N3 : ② Maintenir en attente
   N3 .[#B45309].> N4 : Signal SIG-* vérifié
 }
 
-package "Z3 — Gravité autour des SoR d'entreprise (EXIG-ARC-21) et clauses de sortie (EXIG-APP-07..16)" {
-  rectangle "Ancrage de gravité sur les SoR (ERP, CRM, SIRH, ITSM)\n(≥ 85 % local · confinement SaaS mono-silo, zéro lien latéral)" as N5 <<det>>
+package "Z3 — Gravité autour des systèmes d'entreprise (EXIG-ARC-21) et clauses de sortie (EXIG-APP-07..16)" as Z3 {
+  rectangle "Ancrage de gravité sur les systèmes d'entreprise (SoR/SoE)\n(≥ 85 % local · confinement SaaS monosilo, zéro lien latéral)" as N5 <<det>>
   rectangle "Dépôt Git des actifs (SKILL.md, politiques OPA)\n(interchangeabilité ≠ transférabilité d'état)" as N6 <<green>>
   rectangle "10 clauses de sortie EXIG-APP-07..16 (9 T3 / B-10 / Data Act)\n(restitution formats ouverts & test annuel de réversibilité)" as N7 <<green>>
-  N2 --> N5 : ③ Appliquer gravité SoR (EXIG-ARC-21)
+  N2 --> N5 : ③ Appliquer gravité SoR/SoE (EXIG-ARC-21)
   N5 --> N6 : ④ Préserver actifs
   N6 --> N7
 }

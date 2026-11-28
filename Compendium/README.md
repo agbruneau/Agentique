@@ -12,15 +12,15 @@
 
 | Livrable | Format | Volume mesuré | Description |
 |---|---|---|---|
-| [**Compendium.pdf**](Compendium.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `872` pages · `25 300 905` octets | Édition imprimable et navigable (`COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES SYSTÈMES D'ENTREPRISE · COMPENDIUM`) avec table des matières, `139` figures intégrées et clause opposable `(non-avis)` |
-| [**Compendium.md**](Compendium.md) | Markdown UTF-8 (`LF`) | `1 924 974` octets · `8 638` lignes · `247 581` mots (`183 655` mots de prose `CA-01` pour une cible de `180 000` `± 8 %`, `42` unités) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, `37` bibliographies fermées (liminaire et `36` chapitres) et `5` annexes déterministes |
+| [**Compendium.pdf**](Compendium.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `869` pages · `25 714 399` octets | Édition imprimable et navigable (`COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES SYSTÈMES D'ENTREPRISE · COMPENDIUM`) avec table des matières, `139` figures intégrées et clause opposable `(non-avis)` |
+| [**Compendium.md**](Compendium.md) | Markdown UTF-8 (`LF`) | `1 948 172` octets · `8 689` lignes · `250 565` mots (`184 832` mots de prose `CA-01` pour une cible de `180 000` `± 8 %`, `42` unités) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, `37` bibliographies fermées (liminaire et `36` chapitres) et `5` annexes déterministes |
 
 ---
 
 ## Architecture et périmètre de l'ouvrage
 
 - **Liminaire et `12` parties (`D01`–`D12`)** : `36` chapitres (`ch01`–`ch36`) sans chevauchement conceptuel, couvrant `71` familles et `260` thèmes structurés dans la [MindMap HTML](../Sources/Cartographie/MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html).
-- **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des systèmes d'entreprise et le socle probatoire (`Annexe A`), cartographie des `616` interrelations d'interopérabilité et d'automatisation (`Annexe B`), réconciliations inter-tomes (`DIV-02`, `DISC-01`–`DISC-05`) et calendrier vérifié `2023–2035` à `77` jalons uniques (`Annexe C`), homologation exécutable `G0–G5` et matrice `305 EXIG-*` / `52 CAP` (`42` invariantes) / `24 PEX` / `PRR-75` / `C01–C40` / `5 SBB` (`Annexe D`), et catalogue des `139` schémas raccordés aux `319` figures historiques des huit tomes (`Annexe E`).
+- **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des systèmes d'entreprise et le socle probatoire (`Annexe A`), cartographie des `616` interrelations d'interopérabilité et d'automatisation (`Annexe B`), réconciliations inter-tomes (`DIV-02`, `DISC-01`–`DISC-05`) et calendrier vérifié `2018–2035` à `77` entrées (`74` jalons distincts) (`Annexe C`), homologation exécutable `G0–G5` et matrice `305 EXIG-*` / `52 CAP` (`42` invariantes) / `24 PEX` / `PRR-75` / `C01–C40` / `5 SBB` (`Annexe D`), et catalogue des `139` schémas raccordés aux `319` figures historiques des huit tomes (`Annexe E`).
 - **`139` schémas d'architecture et de vulgarisation (`SCH-00-01` à `SCH-AD-01`)** : `58` diagrammes `PlantUML` (`.svg`), `23` diagrammes `Mermaid` (`.png` `300 DPI`) et `58` infographies `SVG` métier-tech (`5` panoramas liminaires, `131` chapitres, `3` annexes).
 - **Chaîne de preuve `Wyvern G0–G5`** : `135` sources primaires ouvertes `L+` (`0,0 %` `METADATA_ONLY`), `27` exclusions `Statut F` sans contournement (`AO-01`), `14` extraits scellés `CA-G0-SYNC` liés en lecture seule à la trousse exécutable du Tome 8, `37/37` journaux d'ancrage `G2`, double recollation stratifiée à l'aveugle (`148 × 2` en `G3`) et validation géométrique intégrale du PDF (`G5`).
 

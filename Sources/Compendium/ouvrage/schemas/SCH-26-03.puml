@@ -59,26 +59,26 @@ skinparam ranksep 26
 skinparam padding 7
 
 title Souveraineté cognitive et coffre matériel : géorepérage 6 couches, SEAL, HYOK et GPU TEE
-package "Z1 : Grille SEAL-0..4 et arbitrage juridictionnel" {
-  rectangle "Routeur géofencé & grille SEAL\nSEAL-1/2 (résidence) vs SEAL-3/4\n(immunité CLOUD Act, Gaia-X/SecNumCloud)" as SEAL <<det>>
-  rectangle "Profil d'arbitrage ADR-027\nCoût/latence vs exposition juridique" as ADR <<ext>>
+package "Z1 : Grille SEAL-0–4 et arbitrage juridictionnel" {
+  rectangle "Routeur à géorepérage et grille SEAL\nSEAL-1/2 (résidence) contre SEAL-3/4\n(souveraineté juridique renforcée : SecNumCloud 3.2 / Gaia-X L3 auto-déclaratif)" as SEAL <<det>>
+  rectangle "Profil d'arbitrage ADR-027\nCoût/latence par rapport à l'exposition juridique" as ADR <<ext>>
 }
-package "Z2 : Géorepérage des 6 substrats d'état (F-04..F-06)" {
+package "Z2 : Géorepérage des 6 substrats d'état (PRR F-04–F-06)" {
   database "6 substrats verrouillés\nTemporal, CoALA, KV-cache,\ncourtiers, OTel, journaux fournisseur" as SUB6 <<det>>
 }
-package "Z3 : Boucliers matériels C2 (HYOK) et C3 (GPU TEE)" {
-  rectangle "Classe C2 : HYOK HMAC-FPE (RTT ≤ 35 ms)\nPseudonymisation fail-closed sous\nHSM détenu par l'entreprise" as HYOK <<det>>
-  rectangle "Classe C3 : CPU/GPU TEE (limite TEE.fail)\nEnclave attestée SEV-SNP / TDX / H100\nDéchiffrement si mesure PCR conforme" as TEE <<ok>>
+package "Z3 : Boucliers matériels Classe-S2 (HYOK) et Classe-S3 (GPU TEE)" {
+  rectangle "Classe-S2 : HYOK HMAC-FPE (RTT ≤ 35 ms)\nPseudonymisation en mode fermé sous\nHSM détenu par l'entreprise" as HYOK <<det>>
+  rectangle "Classe-S3 : CPU/GPU TEE (limite TEE.fail)\nEnclave attestée SEV-SNP / TDX / H100\nDéchiffrement si mesure PCR conforme" as TEE <<ok>>
   rectangle "Bascule Cognitive DR\nGrappe souveraine poids ouverts" as DR <<ok>>
 }
-SEAL --> SUB6 : ① classe C1/C2/C3 & géorepère
+SEAL --> SUB6 : ① Classe-S2 / Classe-S3 et géorepère
 ADR --> SEAL : arbitre seuils
-SUB6 --> HYOK : ② flux C2 pseudonymisé
-SUB6 --> TEE : ③ flux C3 attesté à distance
+SUB6 --> HYOK : ② flux Classe-S2 pseudonymisé
+SUB6 --> TEE : ③ flux Classe-S3 attesté à distance
 SEAL --> DR : ④ dégradation SEAL / juridique
 legend bottom
   **Bleu souverain** : grille SEAL, géorepérage des 6 substrats et clés HSM HYOK maîtrisées
-  **Vert matériel** : enclaves attestées CPU/GPU TEE (C3) et bascule souveraine Cognitive DR
-  **Gris arbitrage** : compromis FinOps vs exposition extraterritoriale (ADR-027)
+  **Vert matériel** : enclaves attestées CPU/GPU TEE (Classe-S3) et bascule souveraine Cognitive DR
+  **Gris arbitrage** : compromis FinOps par rapport à l'exposition extraterritoriale (ADR-027)
 end legend
 @enduml
