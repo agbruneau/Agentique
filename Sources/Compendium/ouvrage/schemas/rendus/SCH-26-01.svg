@@ -8,8 +8,8 @@
   <rect id="bg-canvas" x="0" y="0" width="1200" height="820" fill="#FFFFFF"/>
   <g id="header-bar">
     <rect x="20" y="16" width="1160" height="74" rx="10" fill="#0F2942"/>
-    <text x="38" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">SCH-26-01 — Triple qualification européenne des systèmes d'entreprise et calendrier</text>
-    <text x="38" y="70" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#CBD5E1">EU AI Act et Digital Omnibus 2026/1744, EN 18286:2026, DORA/NIS 2, CRA et marché · Systèmes d'entreprise (fr-CA)</text>
+    <text x="38" y="44" font-family="DejaVu Sans, Arial, sans-serif" font-size="17.5" font-weight="bold" fill="#FFFFFF">SCH-26-01 — Triple qualification européenne des écosystèmes d'entreprise et calendrier</text>
+    <text x="38" y="70" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" fill="#CBD5E1">EU AI Act et Digital Omnibus 2026/1744, EN 18286:2026, DORA/NIS 2, CRA et marché · Écosystèmes d'entreprise (fr-CA)</text>
   </g>
   <g id="zone-Z1">
     <rect x="20" y="104" width="374" height="446" rx="10" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.8"/>

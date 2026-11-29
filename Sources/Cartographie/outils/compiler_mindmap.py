@@ -28,7 +28,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-PAGE_TITLE = "MindMap — Interopérabilité et automatisation agentique des systèmes d'entreprise (Compendium)"
+PAGE_TITLE = "MindMap — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Compendium)"
 TOME_ORDER: dict[str, int] = {
     "R": 0, "LIM": 1, "P01": 2, "P02": 3, "P03": 4, "P04": 5, "P05": 6,
     "P06": 7, "P07": 8, "P08": 9, "P09": 10, "P10": 11, "P11": 12, "P12": 13, "ANN": 14,
@@ -988,14 +988,14 @@ def _build_reading_paths(
     specs = [
         {
             "path_id": "essentiel",
-            "title": "Parcours Essentiel — Interopérabilité, 80/20 & Systèmes d'entreprise",
+            "title": "Parcours Essentiel — Interopérabilité, 80/20 & Écosystèmes d'entreprise",
             "audience": "Direction · Décideurs · Tous publics",
-            "description": "Saisir le continuum d'automatisation L0–L4, la loi de Lusser, la partition hybride 80/20, l'interopérabilité MCP, la sobriété OO1–OO4 et le panorama des systèmes d'entreprise.",
+            "description": "Saisir le continuum d'automatisation L0–L4, la loi de Lusser, la partition hybride 80/20, l'interopérabilité MCP, la sobriété OO1–OO4 et le panorama des écosystèmes d'entreprise.",
             "units": ["00-liminaire", "ch01", "ch02", "ch04", "ch07", "ch13", "annexe-e"],
         },
         {
             "path_id": "ae-strategie",
-            "title": "Architecte d'Entreprise (AE) — Systèmes d'entreprise, Anti-verrouillage & Portefeuille",
+            "title": "Architecte d'Entreprise (AE) — Écosystèmes d'entreprise, Anti-verrouillage & Portefeuille",
             "audience": "Architecte d'entreprise (AE) · Direction TI",
             "description": "Gouverner l'économie de l'interopérabilité, le noyau possédé (42 CAP sur 52), les passerelles PEP, la sémantique canonique, la matrice sectorielle et la trajectoire DAPP 2028–2035.",
             "units": ["00-liminaire", "ch03", "ch06", "ch09", "ch10", "ch27", "ch28", "ch30", "ch31"],
@@ -1009,14 +1009,14 @@ def _build_reading_paths(
         },
         {
             "path_id": "rssi-securite",
-            "title": "RSSI & Sécurité — Identité NHI, Passerelles PEP & Sûreté des systèmes d'entreprise",
+            "title": "RSSI & Sécurité — Identité NHI, Passerelles PEP & Sûreté des écosystèmes d'entreprise",
             "audience": "RSSI · Cybersécurité · SRE",
             "description": "Verrouiller les passerelles PEP à neuf contrôles, fédérer les identités NHI/OBO/CIBA, automatiser la PKI 47 jours et le post-quantique, appliquer OPA/Cedar et la Règle de deux, confiner vers L0 et sceller l'audit.",
             "units": ["ch09", "ch16", "ch17", "ch18", "ch19", "ch20", "ch21", "ch22", "ch24"],
         },
         {
             "path_id": "juridique-2035",
-            "title": "Juridique, Conformité & Homologation vérifiable des systèmes d'entreprise",
+            "title": "Juridique, Conformité & Homologation vérifiable des écosystèmes d'entreprise",
             "audience": "Juridique · Conformité · Audit",
             "description": "Articuler supervision anti-complaisance, Loi 25 (art. 12.1 et 27), étalon BSIF E-23/AMF, EU AI Act/DORA/Data Act, maintien du repli humain L0, référentiel CRE-IA/PRR-75 et homologation exécutable G0–G5.",
             "units": ["ch05", "ch25", "ch26", "ch33", "ch34", "ch35", "ch36", "annexe-c", "annexe-d"],

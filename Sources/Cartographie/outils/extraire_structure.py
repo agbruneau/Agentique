@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extracteur structurel intégral du Compendium — Interopérabilité et automatisation agentique des systèmes d'entreprise (CommonMark strict).
+"""Extracteur structurel intégral du Compendium — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (CommonMark strict).
 
 Parse en CommonMark strict :
 - ``Compendium/README.md`` (section ``R``)
@@ -540,7 +540,7 @@ def extract_corpus_structure(repo_root: Path) -> dict[str, Any]:
     r_title = (
         r_headings[0][2]
         if r_headings
-        else "Interopérabilité et automatisation agentique des systèmes d'entreprise"
+        else "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise"
     )
     r_sec, r_fcnt = _build_section_payload(
         section_id="R",

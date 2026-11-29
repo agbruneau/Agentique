@@ -1,6 +1,6 @@
 # Journal de recollation à froid `G3` — Passe 2 (`seed=20270902`)
 
-- **Ouvrage audité :** *Interopérabilité et automatisation agentique des systèmes d'entreprise — Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)*
+- **Ouvrage audité :** *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise — Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)*
 - **Barrière :** `G3` — Passe 2 (`CA-14`, `CA-16`)
 - **Inspecteur indépendant :** `recollateur-2` (auditeur distinct de `recollateur-1`, actualisation post-adaptation Vague 3A)
 - **Date de référence et de gel :** `2 décembre 2026` (`2026-12-02`)

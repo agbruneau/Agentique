@@ -129,7 +129,7 @@ Cette discipline trimestrielle garantit que les échanges multi-agents n'ouvrent
 
 *Figure 112 — SCH-30-03 : Trajectoire d'industrialisation sur trois horizons (`J0–J90` sous `ARB 1` en `Z1`, `J90–J180` sous `ARB 2` au palier `M3` en `Z2`, `J180–J360` sous `ARB 3` vers `M4–M5` avec retrait `Strangler Fig` du `RPA` en `Z3`) et gains issus des 750 simulations rapportées par Acharya.*
 
-Avec la clôture de la Partie X (`D10`, ← Chapitres 28 et 29), l'entreprise dispose d'une matrice sectorielle à six verticaux coiffée par l'étalon prudentiel, de trois blueprints d'intégration validés et d'une usine `IAP` `GitOps` conduisant la sortie du `RPA` fragile. La **Partie XI (`D11`)** inscrit cette capacité dans le temps long 2028–2035 via les trajectoires adaptatives sous seuils (*Dynamic Adaptive Policy Pathways*, `DAPP`), la gouvernance duale entre architecture d'entreprise (`AE`) et architecture de solutions (`AS`) des systèmes d'entreprise et le maintien du repli humain vers `L0` (→ Partie XI, Chapitre 31).
+Avec la clôture de la Partie X (`D10`, ← Chapitres 28 et 29), l'entreprise dispose d'une matrice sectorielle à six verticaux coiffée par l'étalon prudentiel, de trois blueprints d'intégration validés et d'une usine `IAP` `GitOps` conduisant la sortie du `RPA` fragile. La **Partie XI (`D11`)** inscrit cette capacité dans le temps long 2028–2035 via les trajectoires adaptatives sous seuils (*Dynamic Adaptive Policy Pathways*, `DAPP`), la gouvernance duale entre architecture d'entreprise (`AE`) et architecture de solutions (`AS`) des écosystèmes d'entreprise et le maintien du repli humain vers `L0` (→ Partie XI, Chapitre 31).
 
 > **Trois invariants exécutables — Chapitre 30**
 >

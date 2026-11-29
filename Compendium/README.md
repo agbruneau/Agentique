@@ -1,10 +1,10 @@
-# Interopérabilité et automatisation agentique des systèmes d'entreprise
+# Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise
 
 *Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)*
 
 [Accueil du dépôt](../README.md) · [PDF (`Compendium.pdf`)](Compendium.pdf) · [Markdown (`Compendium.md`)](Compendium.md) · [Archive des Tomes (`../Tomes/`)](../Tomes/README.md) · [Sources éditoriales (`../Sources/Compendium/`)](../Sources/Compendium/README.md) · [MindMap HTML](../Sources/Cartographie/MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html)
 
-**Interopérabilité et automatisation agentique des systèmes d'entreprise** est l'ouvrage maître unifié du référentiel. Il articule l'**interopérabilité de bout en bout** (`6` strates `EIF` / `LCIM` / `ISO 11354`), le **continuum d'automatisation `L0 → L1–L4`** sous partition hybride `80/20` (subordonnant toute invocation cognitive aux automatismes déterministes `SQL`, `DMN`, `OPA`, `BPMN 2.0`, `iPaaS`/`EDI` et `RPA` stable) et la maîtrise hors modèle de l'**agentivité des systèmes** (*system agency*) à travers le parc réel des **systèmes d'entreprise** (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM`, cœurs transactionnels `SoR`, plateformes `SoE` et environnements industriels `OT` sur six verticaux, avec le secteur financier réglementé en étalon *high-water mark*). Réancré sur `135` sources primaires ouvertes `L+` hachées `SHA-256` au gel du **2 décembre 2026** (parution : janvier 2027), il consolide et réconcilie l'archive historique des huit tomes ([`../Tomes/README.md`](../Tomes/README.md)) tout en conservant les noms de livrables stables `Compendium.pdf` et `Compendium.md` désignant le Volume `0` de la collection.
+**Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise** est l'ouvrage maître unifié du référentiel. Il articule l'**interopérabilité de bout en bout** (`6` strates `EIF` / `LCIM` / `ISO 11354`), le **continuum d'automatisation `L0 → L1–L4`** sous partition hybride `80/20` (subordonnant toute invocation cognitive aux automatismes déterministes `SQL`, `DMN`, `OPA`, `BPMN 2.0`, `iPaaS`/`EDI` et `RPA` stable) et la maîtrise hors modèle de l'**agentivité des systèmes** (*system agency*) à travers le parc réel des **systèmes d'entreprise** (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM`, cœurs transactionnels `SoR`, plateformes `SoE` et environnements industriels `OT` sur six verticaux, avec le secteur financier réglementé en étalon *high-water mark*). Réancré sur `135` sources primaires ouvertes `L+` hachées `SHA-256` au gel du **2 décembre 2026** (parution : janvier 2027), il consolide et réconcilie l'archive historique des huit tomes ([`../Tomes/README.md`](../Tomes/README.md)) tout en conservant les noms de livrables stables `Compendium.pdf` et `Compendium.md` désignant le Volume `0` de la collection.
 
 ---
 
@@ -12,15 +12,15 @@
 
 | Livrable | Format | Volume mesuré | Description |
 |---|---|---|---|
-| [**Compendium.pdf**](Compendium.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `869` pages · `25 714 399` octets · `408` signets TOC | Édition imprimable et navigable (`COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES SYSTÈMES D'ENTREPRISE · COMPENDIUM`) avec table des matières, `139` figures intégrées (`0` défaut bloquant) et clause opposable `(non-avis)` |
-| [**Compendium.md**](Compendium.md) | Markdown UTF-8 (`LF`) | `1 948 172` octets · `8 689` lignes · `250 565` mots (`184 832` mots de prose `CA-01` : `170 626` narratifs + `14 206` annexes, cible `180 000 ± 8 %`, `409` titres `H1–H4`, `42` unités) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, `37` bibliographies fermées (liminaire et `36` chapitres), `139/139` figures et `115/115` tableaux appelés en prose, et `5` annexes déterministes |
+| [**Compendium.pdf**](Compendium.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `869` pages · `25 729 113` octets · `408` signets TOC | Édition imprimable et navigable (`COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES ÉCOSYSTÈMES D'ENTREPRISE · COMPENDIUM`) avec table des matières, `139` figures intégrées (`0` défaut bloquant) et clause opposable `(non-avis)` |
+| [**Compendium.md**](Compendium.md) | Markdown UTF-8 (`LF`) | `1 948 904` octets · `8 689` lignes · `250 633` mots (`184 892` mots de prose `CA-01` : `170 674` narratifs + `14 218` annexes, cible `180 000 ± 8 %`, `409` titres `H1–H4`, `42` unités) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, `37` bibliographies fermées (liminaire et `36` chapitres), `139/139` figures et `115/115` tableaux appelés en prose, et `5` annexes déterministes |
 
 ---
 
 ## Architecture et périmètre de l'ouvrage
 
 - **Liminaire et `12` parties (`D01`–`D12`)** : `36` chapitres (`ch01`–`ch36`) sans chevauchement conceptuel, couvrant `71` familles et `260` thèmes structurés dans la [MindMap HTML](../Sources/Cartographie/MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html).
-- **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des systèmes d'entreprise, socle probatoire et propriété terminologique des `79` vedettes du glossaire couvrant `37/37` unités narratives (`Annexe A`), cartographie des `616` interrelations d'interopérabilité et d'automatisation (`Annexe B`), réconciliations inter-tomes (`DIV-02`, `DISC-01`–`DISC-05`) et calendrier vérifié `2018–2035` à `77` entrées (`74` jalons distincts, noyau réglementaire `2023–2035`) (`Annexe C`), homologation exécutable `G0–G5` et matrice `305 EXIG-*` (`287 + 4 = 291` universelles + `14` sectorielles) / `52 CAP` (`42` invariantes, `10` conditionnelles) / `24 PEX v1.2` (`5` enrichies, `12` complétées, `7` créées) / `PRR-75` (`24` bloquantes) / `57` spécifications `L+` / `C01–C40` / `5 SBB` (`Annexe D`), et catalogue des `139` schémas raccordés aux `319` figures historiques des huit tomes (`Annexe E`).
+- **`5` annexes déterministes (`A`–`E`)** : traçabilité `MindMap` vers l'architecture des écosystèmes d'entreprise, socle probatoire et propriété terminologique des `79` vedettes du glossaire couvrant `37/37` unités narratives (`Annexe A`), cartographie des `616` interrelations d'interopérabilité et d'automatisation (`Annexe B`), réconciliations inter-tomes (`DIV-02`, `DISC-01`–`DISC-05`) et calendrier vérifié `2018–2035` à `77` entrées (`74` jalons distincts, noyau réglementaire `2023–2035`) (`Annexe C`), homologation exécutable `G0–G5` et matrice `305 EXIG-*` (`287 + 4 = 291` universelles + `14` sectorielles) / `52 CAP` (`42` invariantes, `10` conditionnelles) / `24 PEX v1.2` (`5` enrichies, `12` complétées, `7` créées) / `PRR-75` (`24` bloquantes) / `57` spécifications `L+` / `C01–C40` / `5 SBB` (`Annexe D`), et catalogue des `139` schémas raccordés aux `319` figures historiques des huit tomes (`Annexe E`).
 - **`139` schémas d'architecture et de vulgarisation (`SCH-00-01` à `SCH-AD-01`)** : `58` diagrammes `PlantUML` (`.svg`), `23` diagrammes `Mermaid` (`.png` `300 DPI`) et `58` infographies `SVG` métier-tech (`5` panoramas liminaires, `131` chapitres, `3` annexes), avec `139/139` figures et `115/115` tableaux appelés en prose.
 - **Chaîne de preuve `Wyvern G0–G5` et remédiation intégrale (`T01`–`T13`)** : `135` sources primaires ouvertes `L+` hachées `SHA-256` (`0,0 %` `METADATA_ONLY`, `57` spécifications `L+`), `27` exclusions `Statut F` sans contournement (`AO-01`, incluant le portail `AMF` `lautorite.qc.ca` bloqué `HTTP 403` et la norme payante `ISO/IEC 42001`), `79` vedettes du glossaire (`37/37` unités narratives), `14/14` extraits scellés `CA-G0-SYNC` liés en lecture seule à la trousse exécutable du Tome 8, `37/37` journaux d'ancrage `G2`, double recollation stratifiée à l'aveugle (`148 × 2` en `G3`), validation géométrique intégrale du PDF (`G5`, `0` défaut bloquant), passe d'audit intégral et de remédiation transversale (`T01`–`T13`, `1 685` constats réconciliés et contre-audit indépendant) et `74/74` tests `pytest` passants (`43` ouvrage + `12` cartographie + `19` gabarit PDF).
 
@@ -30,9 +30,9 @@
 
 | Partie | Domaine | Chapitres | Intitulé canonique (`manifest.json`) |
 |---|---|---|---|
-| **Liminaire** | Vue d'ensemble | `00` | Sommaire exécutif : interopérabilité, automatisation agentique des systèmes d'entreprise, doctrine `80/20` et Panorama directeur |
+| **Liminaire** | Vue d'ensemble | `00` | Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine `80/20` et Panorama directeur |
 | **Partie I** | `D01` | `ch01`–`ch03` | Fondements de l'automatisation agentique, fiabilité probabiliste et économie de l'interopérabilité d'entreprise |
-| **Partie II** | `D02` | `ch04`–`ch06` | Architecture hybride `80/20` des systèmes d'entreprise, continuum d'automatisation `L0–L4` et noyau d'interopérabilité possédé |
+| **Partie II** | `D02` | `ch04`–`ch06` | Architecture hybride `80/20` des écosystèmes d'entreprise, continuum d'automatisation `L0–L4` et noyau d'interopérabilité possédé |
 | **Partie III** | `D03` | `ch07`–`ch09` | Interopérabilité protocolaire verticale et horizontale (`MCP`, `A2A`), passerelles d'entreprise `PEP` et anti-verrouillage `SaaS` |
 | **Partie IV** | `D04` | `ch10`–`ch12` | Interopérabilité sémantique canonique, mémoire `CoALA` à quatre tiroirs et intégration patrimoniale (`SoR`, `ERP`, `ACL`, `OT`) |
 | **Partie V** | `D05` | `ch13`–`ch15` | Automatisation agentique sobre (`L0–L4` et autorité `OO1–OO4`), interopérabilité événementielle et exécution durable `Saga` inter-systèmes |
@@ -40,9 +40,9 @@
 | **Partie VII** | `D07` | `ch19`–`ch21` | Sécurité hors modèle des connecteurs d'entreprise, politiques interopérables `OPA`/`Cedar`, Règle de deux et coupe-circuit `SOAR` |
 | **Partie VIII** | `D08` | `ch22`–`ch24` | Interopérabilité télémétrique `OpenTelemetry`/`SCITT`, qualification `EvalOps CI/CD` et pilotage `SRE`/`FinOps` au résultat conforme |
 | **Partie IX** | `D09` | `ch25`–`ch27` | Conformité multi-juridictions des décisions automatisées (`QC`, `CA`, `UE`, int.), portabilité et réversibilité contractuelle |
-| **Partie X** | `D10` | `ch28`–`ch30` | Profils sectoriels des systèmes d'entreprise, trois blueprints d'intégration `C01–C40` et industrialisation `GitOps` |
+| **Partie X** | `D10` | `ch28`–`ch30` | Profils sectoriels des écosystèmes d'entreprise, trois blueprints d'intégration `C01–C40` et industrialisation `GitOps` |
 | **Partie XI** | `D11` | `ch31`–`ch33` | Trajectoires d'interopérabilité et d'automatisation `2028–2035` (`DAPP`), gouvernance d'entreprise `AE`/`AS` et repli humain |
-| **Partie XII** | `D12` | `ch34`–`ch36` | Homologation vérifiable des systèmes d'entreprise (`CRE-IA` / `PRR-75`), trousse exécutable du Tome 8 et chaîne `Wyvern G0–G5` |
+| **Partie XII** | `D12` | `ch34`–`ch36` | Homologation vérifiable des écosystèmes d'entreprise (`CRE-IA` / `PRR-75`), trousse exécutable du Tome 8 et chaîne `Wyvern G0–G5` |
 
 ---
 

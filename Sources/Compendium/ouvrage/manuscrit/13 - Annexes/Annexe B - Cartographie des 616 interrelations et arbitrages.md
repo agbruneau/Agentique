@@ -1,6 +1,6 @@
 # Annexe B — Cartographie analytique des 616 interrelations systémiques d'interopérabilité et d'automatisation, nœuds carrefours et arbitrages
 
-Cette annexe compile mécaniquement la topologie complète des **616 interrelations typées** d'interopérabilité, d'automatisation et de gouvernance reliant les **260 thèmes** du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise* répartis sur douze domaines (`D01`–`D12` ; les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7). Le degré moyen s'établit à **4,74** arêtes par thème ; **390 liaisons (63,3 %)** franchissent une frontière de domaine tandis que **226 liaisons (36,7 %)** consolident la cohérence interne d'un même domaine.
+Cette annexe compile mécaniquement la topologie complète des **616 interrelations typées** d'interopérabilité, d'automatisation et de gouvernance reliant les **260 thèmes** du traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* répartis sur douze domaines (`D01`–`D12` ; les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7). Le degré moyen s'établit à **4,74** arêtes par thème ; **390 liaisons (63,3 %)** franchissent une frontière de domaine tandis que **226 liaisons (36,7 %)** consolident la cohérence interne d'un même domaine.
 
 ## 1. Répartition et sémantique des huit types canoniques d'interrelations
 
@@ -21,7 +21,7 @@ Le *Tableau B.1* présente la distribution et la règle sémantique des huit typ
 
 ## 2. Analyse des vingt-cinq nœuds carrefours d'interopérabilité et d'automatisation
 
-Les vingt-cinq nœuds carrefours concentrent l'essentiel du couplage transversal entre la médiation d'interopérabilité protocolaire et sémantique (`D03`–`D04`), le confinement déterministe de l'automatisation (`D02`, `D05`, `D07`, `D08`) et la gouvernance multi-juridictions des systèmes d'entreprise (`D09`–`D12`).
+Les vingt-cinq nœuds carrefours concentrent l'essentiel du couplage transversal entre la médiation d'interopérabilité protocolaire et sémantique (`D03`–`D04`), le confinement déterministe de l'automatisation (`D02`, `D05`, `D07`, `D08`) et la gouvernance multi-juridictions des écosystèmes d'entreprise (`D09`–`D12`).
 
 **Rangs 1 à 5 :** rang 1, `bsif-e-23` (D09, degré 30, 21 sortantes et 9 entrantes, Architecture prudentielle fédérale : BSIF E-23 (1ᵉʳ mai 2027), B-10/B-13/E-21/B-15 et temporisation 2033) ; rang 2, `protocole-mcp` (D03, degré 25, 10 sortantes et 15 entrantes, Protocole MCP (2026-07-28) sans état, ≤ 15 outils d'intention et bascule juillet 2027) ; rang 3, `passerelle-mcp-ai-gateway` (D03, degré 24, 14 sortantes et 10 entrantes, Passerelle d'agents bidirectionnelle PEP à 9 contrôles ordonnés et budget Borealis-Bench) ; rang 4, `finops-focus-cpo` (D08, degré 24, 6 sortantes et 18 entrantes, Pilotage économique au coût complet par résultat conforme (CPO), FOCUS v1.4 et disjoncteurs) ; rang 5, `exigences-cre-ia-305` (D12, degré 23, 5 sortantes et 18 entrantes, Porte unique d'homologation : 305 EXIG-* v1.2 × 75 PRR (24 bloquants) × 15 POR et 10 interdits GOV-17).
 

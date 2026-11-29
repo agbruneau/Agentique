@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "generated_at": "2026-11-28T15:20:28Z",
+  "generated_at": "2026-11-29T22:11:04Z",
   "generator": "Sources/Cartographie/outils/extraire_pivots_compendium.py",
   "freeze_dates": {
     "compendium": "2026-12-02 (parution janvier 2027)",
@@ -9,14 +9,14 @@
     "tomes_7_et_8": "2026-12-02 (gel unifié du Compendium)"
   },
   "collection_metrics": {
-    "compendium_title": "Interopérabilité et automatisation agentique des systèmes d'entreprise",
+    "compendium_title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise",
     "compendium_pdf_file": "Compendium/Compendium.pdf",
     "compendium_md_file": "Compendium/Compendium.md",
     "compendium_pdf_pages": 869,
-    "compendium_pdf_bytes": 25714399,
-    "compendium_md_bytes": 1948172,
+    "compendium_pdf_bytes": 25729113,
+    "compendium_md_bytes": 1948904,
     "compendium_md_lines": 8689,
-    "compendium_md_words": 250565,
+    "compendium_md_words": 250633,
     "compendium_units": 42,
     "compendium_sections": 15,
     "compendium_schemas": 139,
@@ -33,7 +33,7 @@
     "total_markdown_files": 2,
     "total_consolidated_files": 2,
     "total_pdf_pages": 869,
-    "total_pdf_bytes": 25714399,
+    "total_pdf_bytes": 25729113,
     "total_diagrams": 139,
     "historical_tomes_pdf_pages": 4542,
     "historical_tomes_diagrams": 319,
@@ -53,7 +53,7 @@
         "tome_id": "R",
         "part_id": "R",
         "file": "Compendium/README.md",
-        "title": "Interopérabilité et automatisation agentique des systèmes d'entreprise (Index éditorial)",
+        "title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Index éditorial)",
         "units": [],
         "line_start": 1,
         "pdf_page_start": null,
@@ -63,7 +63,7 @@
         "tome_id": "LIM",
         "part_id": "LIM",
         "file": "Compendium/Compendium.md",
-        "title": "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique des systèmes d'entreprise, doctrine 80/20 et Panorama directeur",
+        "title": "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine 80/20 et Panorama directeur",
         "units": [
           "00-liminaire"
         ],
@@ -91,7 +91,7 @@
         "part_id": "P02",
         "part_roman": "II",
         "file": "Compendium/Compendium.md",
-        "title": "Partie II — D02 : Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
+        "title": "Partie II — D02 : Architecture hybride 80/20 des écosystèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
         "units": [
           "ch04",
           "ch05",
@@ -211,7 +211,7 @@
         "part_id": "P10",
         "part_roman": "X",
         "file": "Compendium/Compendium.md",
-        "title": "Partie X — D10 : Profils sectoriels des systèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
+        "title": "Partie X — D10 : Profils sectoriels des écosystèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
         "units": [
           "ch28",
           "ch29",
@@ -241,7 +241,7 @@
         "part_id": "P12",
         "part_roman": "XII",
         "file": "Compendium/Compendium.md",
-        "title": "Partie XII — D12 : Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
+        "title": "Partie XII — D12 : Homologation vérifiable des écosystèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
         "units": [
           "ch34",
           "ch35",
@@ -12049,7 +12049,7 @@
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
         "compendium_md_line": 4322,
-        "pdf_page": 452
+        "pdf_page": 453
       },
       {
         "fr": "Approbation réflexe",
@@ -12920,7 +12920,7 @@
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
         "compendium_md_line": 4322,
-        "pdf_page": 452
+        "pdf_page": 453
       },
       {
         "fr": "Approbation réflexe",

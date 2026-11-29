@@ -1,6 +1,6 @@
 # Journal d'ancrage atomique Wyvern — Chapitre 06 (`Chapitre 06.md`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 621` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des systèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 621` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
 - **Agent auditeur :** `wyvern-b2-1` (auditeur atomique Wyvern neuf, barrière `G2` selon `AO-07`)
 - **Base fermée autorisée :** `Compendium/ouvrage/sources/ch06-sources.md` (`[1]`–`[8]`), textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, registres `Compendium/ouvrage/registre/*.json`, exclusions `Compendium/ouvrage/recherche/registre-statut-f.json`, spécifications `Compendium/ouvrage/specs/{manifest.json,protocole-mlr-compendium.json}`, rapport `Compendium/ouvrage/aq/rapports-g0.json`, schéma `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/adr_2027_b001.schema.json` et renvois internes vérifiés dans `Corpus/Tome 1..8*.md`
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
@@ -212,7 +212,7 @@
 
 ---
 
-## Mise à jour d'adaptation éditoriale (`Vague 2` — architecture de référence des systèmes d'entreprise et noyau d'interopérabilité)
+## Mise à jour d'adaptation éditoriale (`Vague 2` — architecture de référence des écosystèmes d'entreprise et noyau d'interopérabilité)
 
 - **C06-V2-01 (`L1–L17`, `L40`, `L60`, `L68`, `§ 6.1`, `§ 6.2.1`)** — Nouveau titre, question directrice, vedettes propriétaires `noyau de contrôle déterministe` et `Système d'entreprise`, typage `ArchiMate` de `«Cognitive Actor»` en `Application Component` au côté des `ERP`/`CRM`/`BPM`/`iPaaS` (`DISC-04`), confinement des agents captifs `CRM`/`ERP`/`SIRH`/`ITSM` sous `EXIG-ARC-21`, et articulation entre l'étalon `BSIF B-10` (`[4]`) et la portabilité `EU Data Act` (`ANC-003`).
   - *Preuve primaire :* `specs/manifest.json` (`ch06`), `registre/glossaire-termes.json` (`noyau de contrôle déterministe`, `Système d'entreprise`), `registre/concordance-taxonomies.json` (`DISC-04`), `SRC-068.txt` (`[4]`), `registre/ancres-chronologiques.json` (`ANC-003`).

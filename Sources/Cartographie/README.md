@@ -2,21 +2,21 @@
 
 [Compendium (`Compendium/`)](../../Compendium/README.md) · [Compendium PDF](../../Compendium/Compendium.pdf) · [Compendium MD](../../Compendium/Compendium.md) · [Retour à l'index principal](../../README.md) · [Sources (`Sources/`)](../README.md) · [Sources Compendium (`Sources/Compendium/`)](../Compendium/README.md) · [Tomes (`Tomes/`)](../../Tomes/README.md) · [Ouvrir la MindMap interactive](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html)
 
-Application HTML autonome hors ligne (`file://`, sans CDN ni requête réseau externe) cartographiant l'intégralité du traité unifié [**Interopérabilité et automatisation agentique des systèmes d'entreprise**](../../Compendium/README.md) ([`Compendium.md`](../../Compendium/Compendium.md) et [`Compendium.pdf`](../../Compendium/Compendium.pdf)), avec concordance historique figée vers les `319` figures des Tomes `1` à `8` ([`Tomes/README.md`](../../Tomes/README.md)). Le nom du livrable [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) et la clé `localStorage` `agy_compendium_reading_v1` sont maintenus stables pour préserver les liens croisés du dépôt et le suivi de lecture existant.
+Application HTML autonome hors ligne (`file://`, sans CDN ni requête réseau externe) cartographiant l'intégralité du traité unifié [**Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise**](../../Compendium/README.md) ([`Compendium.md`](../../Compendium/Compendium.md) et [`Compendium.pdf`](../../Compendium/Compendium.pdf)), avec concordance historique figée vers les `319` figures des Tomes `1` à `8` ([`Tomes/README.md`](../../Tomes/README.md)). Le nom du livrable [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) et la clé `localStorage` `agy_compendium_reading_v1` sont maintenus stables pour préserver les liens croisés du dépôt et le suivi de lecture existant.
 
 ## Métriques vérifiées du graphe et du Compendium
 
-- **Périmètre source (Compendium)** : [`Compendium/Compendium.pdf`](../../Compendium/Compendium.pdf) (`869` pages physiques, `25 714 399` octets, `408` signets TOC) et [`Compendium/Compendium.md`](../../Compendium/Compendium.md) (`8 689` lignes, `250 565` mots totaux dont `184 832` mots de prose `CA-01`, `1 948 172` octets, `409` titres `H1–H4`) organisés en `15` sections (`R`, `LIM`, `P01`–`P12`, `ANN`) et `42` unités éditoriales (`00-liminaire`, `ch01`–`ch36`, `annexe-a`–`annexe-e`).
-- **Structure extraite (`CommonMark` strict)** : `414` titres `H1–H6` sur les `15` sections (`8 746` lignes, `251 648` mots, hors `14` blocs de code clôturés filtrés), `952` identifiants normatifs et techniques uniques (`EXIG-*`, `CAP-*`, `PEX-*`, `SCH-*`, `SRC-*`, `POR-*`, `SIG-*`, `INI-*`, `OO1–OO4`, `PRR-75`, `C01–C40`, `L0–L4`, `DIV-02`, `SBB-*`, `G0–G5`).
+- **Périmètre source (Compendium)** : [`Compendium/Compendium.pdf`](../../Compendium/Compendium.pdf) (`869` pages physiques, `25 729 113` octets, `408` signets TOC) et [`Compendium/Compendium.md`](../../Compendium/Compendium.md) (`8 689` lignes, `250 633` mots totaux dont `184 892` mots de prose `CA-01`, `1 948 904` octets, `409` titres `H1–H4`) organisés en `15` sections (`R`, `LIM`, `P01`–`P12`, `ANN`) et `42` unités éditoriales (`00-liminaire`, `ch01`–`ch36`, `annexe-a`–`annexe-e`).
+- **Structure extraite (`CommonMark` strict)** : `414` titres `H1–H6` sur les `15` sections (`8 746` lignes, `251 722` mots, hors `14` blocs de code clôturés filtrés), `952` identifiants normatifs et techniques uniques (`EXIG-*`, `CAP-*`, `PEX-*`, `SCH-*`, `SRC-*`, `POR-*`, `SIG-*`, `INI-*`, `OO1–OO4`, `PRR-75`, `C01–C40`, `L0–L4`, `DIV-02`, `SBB-*`, `G0–G5`).
 - **Arbre thématique (5 niveaux)** : `380` nœuds (`1` racine, `12` domaines `D01–D12`, `36` sous-domaines, `71` familles thématiques, `260` thèmes détaillés), `100 %` ancrés aux lignes exactes de `Compendium/Compendium.md` et aux pages de `Compendium/Compendium.pdf`.
 - **Couverture & interrelations** : `616` interrelations typées sur les `8` types canoniques (`0` arête cassée, `0` auto-boucle), `42 / 42` unités éditoriales mappées (`0` orphelin) et `1 301` unités structurelles liées directement aux thèmes (`180` cellules `12 × 15` dans la matrice de concordance).
 - **Schémas, glossaire & socle probatoire** : `139` schémas compilés (`58` PlantUML `.svg`, `23` Mermaid `.png` `300 DPI`, `58` SVG infographies), `79` vedettes du glossaire couvrant `37/37` unités narratives (incluant **`Automatisation agentique`**, **`Continuum d'automatisation`**, **`Système d'entreprise`** et **`Agentivité des systèmes`** / *system agency*), `135` sources `L+` hachées `SHA-256`, `57` spécifications `L+`, `27` exclusions `Statut F`, `14` extraits `CA-G0-SYNC`, `37/37` journaux Wyvern `G2`, `74` jalons distincts / `77` entrées chronologiques consolidées (`2018–2035`), `5` discordances résolues (`DISC-01`..`DISC-05`) + fermeture `DIV-02`, et `237` entrées uniques de traçabilité (`40` `C01–C40`).
 - **Cinq parcours de lecture guidés par rôle** :
-  1. `essentiel` (*Parcours Essentiel — Interopérabilité, 80/20 & Systèmes d'entreprise*, `7` unités) ;
-  2. `ae-strategie` (*Architecte d'Entreprise (AE) — Systèmes d'entreprise, Anti-verrouillage & Portefeuille*, `9` unités) ;
+  1. `essentiel` (*Parcours Essentiel — Interopérabilité, 80/20 & Écosystèmes d'entreprise*, `7` unités) ;
+  2. `ae-strategie` (*Architecte d'Entreprise (AE) — Écosystèmes d'entreprise, Anti-verrouillage & Portefeuille*, `9` unités) ;
   3. `as-ingenierie` (*Architecte de Solutions (AS) — Interopérabilité MCP/A2A, Patrimoine & Automatisation Saga*, `11` unités) ;
-  4. `rssi-securite` (*RSSI & Sécurité — Identité NHI, Passerelles PEP & Sûreté des systèmes d'entreprise*, `9` unités) ;
-  5. `juridique-2035` (*Juridique, Conformité & Homologation vérifiable des systèmes d'entreprise*, `9` unités).
+  4. `rssi-securite` (*RSSI & Sécurité — Identité NHI, Passerelles PEP & Sûreté des écosystèmes d'entreprise*, `9` unités) ;
+  5. `juridique-2035` (*Juridique, Conformité & Homologation vérifiable des écosystèmes d'entreprise*, `9` unités).
 
 ## Les 4 vues dynamiques
 
@@ -29,7 +29,7 @@ Application HTML autonome hors ligne (`file://`, sans CDN ni requête réseau ex
 
 | Fichier | Rôle |
 |---|---|
-| [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) | Application interactive autonome hors ligne (`file://`, `4` vues, `4 323 707` octets) |
+| [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) | Application interactive autonome hors ligne (`file://`, `4` vues, `4 327 570` octets) |
 | [`outils/index_pdf_compendium.py`](outils/index_pdf_compendium.py) | Indexeur PDF `pymupdf` alignant les titres hors TDM et les `139` schémas sur les signets et pages de `Compendium/Compendium.pdf` |
 | [`outils/extraire_structure.py`](outils/extraire_structure.py) | Parseur CommonMark strict de `Compendium/README.md` et `Compendium/Compendium.md` (`15` sections, `42` unités) → `structure-integrale.json` |
 | [`outils/inventorier_schemas_compendium.py`](outils/inventorier_schemas_compendium.py) | Inventorie et vérifie sur disque les `139` schémas du Compendium (`58` PlantUML, `23` Mermaid, `58` SVG) → `inventaire-139-schemas-compendium.json` |
@@ -48,7 +48,7 @@ Application HTML autonome hors ligne (`file://`, sans CDN ni requête réseau ex
 | [`donnees/pivots-concordance.json`](donnees/pivots-concordance.json) | Tables pivots (glossaire `79` vedettes sur `37/37` unités, `135` `L+`, `57` specs `L+`, `27` `Statut F`, `14` `CA-G0-SYNC`, `37/37` `G2`, chronologie `74` jalons distincts / `77` entrées `2018–2035`, `237` entrées) |
 | [`donnees/structure-integrale.json`](donnees/structure-integrale.json) | Arbre intégral `H1–H6` des `15` sections / `42` unités du Compendium |
 | [`donnees/synthese-transversale.json`](donnees/synthese-transversale.json) | Graphe thématique unifié (`380` nœuds, `616` relations, occurrences vérifiées dans `Compendium.md`) |
-| [`donnees/corpus-mindmap-data.json`](donnees/corpus-mindmap-data.json) | Bundle unifié (`5 527 369` octets : graphe + structure + pivots + schémas + parcours) injecté dans la MindMap HTML |
+| [`donnees/corpus-mindmap-data.json`](donnees/corpus-mindmap-data.json) | Bundle unifié (`5 531 115` octets : graphe + structure + pivots + schémas + parcours) injecté dans la MindMap HTML |
 | [`tests/test_cartographie.py`](tests/test_cartographie.py) | Suite `pytest` (`12/12` tests) + validation syntaxique et smoke-tests DOM `4` vues sous `Node.js` |
 
 ## Commandes de régénération et de vérification

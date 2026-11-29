@@ -1,6 +1,6 @@
 # Journal d'ancrage atomique — Chapitre 04 (`ch04`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 04.md` (`4 275` mots prose, plage `[4 076, 4 784]` — *Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des systèmes d'entreprise*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 04.md` (`4 275` mots prose, plage `[4 076, 4 784]` — *Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des écosystèmes d'entreprise*)
 - **Auditeur indépendant (barrière G2, `AO-07`) :** `wyvern-04`
 - **Référentiel probatoire fermé :** `Compendium/ouvrage/sources/ch04-sources.md` (`[1]` à `[8]`), `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, `Compendium/ouvrage/aq/rapports-g0.json`, `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/`, `Compendium/ouvrage/registre/*.json`
 - **Passe G2 initiale (supportés)** : 31

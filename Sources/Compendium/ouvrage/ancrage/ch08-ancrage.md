@@ -79,7 +79,7 @@ Toutes les formulations perfectibles relevées à la passe initiale ont été di
 
 - **Contrôle `REV-04` :** `verifie_manuscrit.py --unit ch08 --strict` = `exit 0`, **100,0 % supporté**.
 
-## Mise à jour Vague 2 — Traité « Interopérabilité et automatisation agentique des systèmes d'entreprise »
+## Mise à jour Vague 2 — Traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise »
 
 | ID | Localisation | Adaptation vérifiée | Source / Preuve primaire vérifiée | Statut | Verdict |
 |---|---|---|---|---|---|

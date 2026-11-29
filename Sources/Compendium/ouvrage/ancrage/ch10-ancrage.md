@@ -68,7 +68,7 @@ Toutes les formulations à préciser ou à réancrer relevées lors de la passe 
 
 ---
 
-## 3. Mise à jour Vague 2 — Traité « Interopérabilité et automatisation agentique des systèmes d'entreprise »
+## 3. Mise à jour Vague 2 — Traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise »
 
 | ID | Localisation | Adaptation vérifiée | Source / Preuve primaire vérifiée | Statut | Verdict |
 |---|---|---|---|---|---|

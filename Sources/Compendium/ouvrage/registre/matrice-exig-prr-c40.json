@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0.0",
   "freeze_date": "2026-12-02",
-  "description": "Matrice unifiée SSOT des systèmes d'entreprise : tronc multisectoriel universel de 291 exigences (287 du socle v1.1 + 4 ajouts transversaux v1.2 : 2 EXIG-SEC PQC et 2 EXIG-CON RTR/EN 18286, avec réserve sectorielle sur EXIG-CON-27 ACVM 11-348), 42 CAP invariantes, PRR-75 dont 24 BLOQUANT, 3 blueprints SoR/ACL/B2B C01–C40, 5 SBB et modules sectoriels haute régulation (10 CAP conditionnelles, 12 EXIG-AMF, 2 EXIG-CON financières, 24 PEX) sur 305 EXIG-* CRE-IA-2026-01 v1.2 (255 DOIT / 34 NE_DOIT_PAS / 16 DEVRAIT) et 95 liaisons exécutables G0.",
+  "description": "Matrice unifiée SSOT des écosystèmes d'entreprise : tronc multisectoriel universel de 291 exigences (287 du socle v1.1 + 4 ajouts transversaux v1.2 : 2 EXIG-SEC PQC et 2 EXIG-CON RTR/EN 18286, avec réserve sectorielle sur EXIG-CON-27 ACVM 11-348), 42 CAP invariantes, PRR-75 dont 24 BLOQUANT, 3 blueprints SoR/ACL/B2B C01–C40, 5 SBB et modules sectoriels haute régulation (10 CAP conditionnelles, 12 EXIG-AMF, 2 EXIG-CON financières, 24 PEX) sur 305 EXIG-* CRE-IA-2026-01 v1.2 (255 DOIT / 34 NE_DOIT_PAS / 16 DEVRAIT) et 95 liaisons exécutables G0.",
   "exig_cre_ia_v1_2": {
     "code_norme": "CRE-IA-2026-01 v1.2",
     "total": 305,

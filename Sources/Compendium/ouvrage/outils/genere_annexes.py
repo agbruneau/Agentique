@@ -664,7 +664,7 @@ def _render_annexe_a(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         f"# {unit_meta['title']}",
         (
             f"Cette annexe consolidée est générée mécaniquement à la date de gel du {metrics['freeze_date']} (`CA-17`) "
-            "à partir du manifeste du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise*, "
+            "à partir du manifeste du traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise*, "
             "du registre MindMap, du glossaire bilingue (déplié en section 7 pour l'ensemble des sigles techniques et "
             "réglementaires), du manifeste `SHA-256` des sources ouvertes `L+`, du registre `Statut F` et des journaux `G2`."
         ),
@@ -827,7 +827,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         (
             "Les vingt-cinq nœuds carrefours concentrent l'essentiel du couplage transversal entre la médiation "
             "d'interopérabilité protocolaire et sémantique (`D03`–`D04`), le confinement déterministe de l'automatisation "
-            "(`D02`, `D05`, `D07`, `D08`) et la gouvernance multi-juridictions des systèmes d'entreprise (`D09`–`D12`)."
+            "(`D02`, `D05`, `D07`, `D08`) et la gouvernance multi-juridictions des écosystèmes d'entreprise (`D09`–`D12`)."
         ),
     ]
     for start in range(0, min(25, len(top_hubs)), 5):
@@ -974,7 +974,7 @@ def _render_annexe_b(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         (
             f"Cette annexe compile mécaniquement la topologie complète des "
             f"**{len(relations)} interrelations typées** d'interopérabilité, d'automatisation et de gouvernance reliant "
-            f"les **{len(mm.get('themes', []))} thèmes** du traité *Interopérabilité et automatisation agentique des systèmes d'entreprise* "
+            f"les **{len(mm.get('themes', []))} thèmes** du traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* "
             f"répartis sur douze domaines (`D01`–`D12` ; les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7). Le degré moyen s'établit à "
             f"**{f'{avg_deg:.2f}'.replace('.', ',')}** arêtes par thème ; **{inter_dom} liaisons "
             f"({f'{inter_pct:.1f}'.replace('.', ',')} %)** franchissent une frontière de domaine tandis que "
@@ -1083,7 +1083,7 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         "Le *Tableau C.1* synthétise les cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) et leurs emplacements "
         "normatifs dans le traité.\n\n"
         + _md_table(["ID", "Sujet", "Décision canonique du traité", "Emplacement Compendium"], ["---", "---", "---", "---"], c_rows)
-        + "\n\n*Tableau C.1 — Synthèse des cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) appliquées aux systèmes d'entreprise dans le présent traité unifié.*"
+        + "\n\n*Tableau C.1 — Synthèse des cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) appliquées aux écosystèmes d'entreprise dans le présent traité unifié.*"
     )
 
     div02 = conc_data.get("div_02", {})
@@ -1308,7 +1308,7 @@ def _render_annexe_c(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         f"# {unit_meta['title']}",
         (
             f"Cette annexe consolide mécaniquement la soudure architecturale et terminologique entre les huit tomes "
-            f"historiques du Corpus et le traité unifié *Interopérabilité et automatisation agentique des systèmes d'entreprise* "
+            f"historiques du Corpus et le traité unifié *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* "
             f"(les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7) : "
             f"fermeture `DIV-02` (`52 CAP + 24 PEX → 305 EXIG-*`), **{len(concs)} réconciliations `DISC-01`–`DISC-05`**, "
             f"**{len(facts)} grandeurs empiriques ancrées** et calendrier des **{len(anchors)} entrées de jalons vérifiés** "
@@ -1675,7 +1675,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
     required = [
         f"# {unit_meta['title']}",
         (
-            f"Cette annexe publie le bilan exécutable des barrières `G0`–`G5` appliquées à l'homologation des systèmes "
+            f"Cette annexe publie le bilan exécutable des barrières `G0`–`G5` appliquées à l'homologation des écosystèmes "
             f"d'entreprise (les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7), "
             f"la matrice unifiée de traçabilité (**{len(mappings)} liaisons exécutables `G0`** reliant "
             f"`305 EXIG-*` — dont un tronc multisectoriel universel de `291` exigences [`287` du socle `v1.1` + `4` ajouts "
@@ -1694,7 +1694,7 @@ def _render_annexe_d(root: Path, unit_meta: dict, manifest: dict, metrics: dict)
         ),
         (
             "## 2. Clause `non-avis` et régime dual de licences (`CC-BY-4.0` / `MIT`)\n\n"
-            f"Le présent traité *Interopérabilité et automatisation agentique des systèmes d'entreprise* et ses **{len(manifest.get('figures', []))} schémas** sont diffusés sous licence **`CC-BY-4.0`**, tandis que "
+            f"Le présent traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* et ses **{len(manifest.get('figures', []))} schémas** sont diffusés sous licence **`CC-BY-4.0`**, tandis que "
             "l'outillage déterministe d'homologation et la trousse compagnon (`Tome 8`) relèvent de la licence **`MIT`**. "
             f"Conformément au statut `non-avis` arrêté au {metrics['freeze_date']}, l'ouvrage constitue une référence technique "
             "pédagogique couvrant l'ensemble des systèmes d'entreprise (`ERP`, `CRM`, `SIRH`, `ITSM`, `SCM`, cœurs transactionnels "

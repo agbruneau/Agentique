@@ -1,6 +1,6 @@
 # Journal d'ancrage atomique Wyvern — Chapitre 00 (`00 - Liminaire.md`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/00 - Liminaire.md` (`00-liminaire` — *Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique des systèmes d'entreprise, doctrine 80/20 et Panorama directeur*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/00 - Liminaire.md` (`00-liminaire` — *Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine 80/20 et Panorama directeur*)
 - **Agent auditeur :** `wyvern-00` (auditeur atomique Wyvern neuf, barrière `G2` selon `AO-07`, distinct de la rédaction)
 - **Base fermée autorisée :** `Compendium/ouvrage/sources/ch00-sources.md` (`[1]`–`[19]`), textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, registres SSOT `Compendium/ouvrage/registre/{ancres-chronologiques.json, faits-empiriques.json, concordance-taxonomies.json, matrice-exig-prr-c40.json, mindmap-complet.json, glossaire-termes.json}`, manifestes `Compendium/ouvrage/recherche/{manifeste-sources-sha256.json, registre-statut-f.json}`, schémas `Compendium/ouvrage/schemas/SCH-00-01..04` et rapport `Compendium/ouvrage/aq/rapports-g0.json`
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
@@ -265,9 +265,9 @@
 
 ---
 
-## 5. Mise à jour d'adaptation éditoriale (`Vague 2` — interopérabilité et automatisation agentique des systèmes d'entreprise)
+## 5. Mise à jour d'adaptation éditoriale (`Vague 2` — interopérabilité et automatisation agentique au sein des écosystèmes d'entreprise)
 
-- **L00-V2-01 (`L1–L9`)** — *Énoncé :* Nouveau titre directeur, question directrice centrée sur l'interopérabilité et l'automatisation agentique des systèmes d'entreprise, élargissement de la **Clause non-avis** aux audits TI et à l'homologation d'interopérabilité, et présence des trois vedettes propriétaires (`Clause non-avis`, `tissu conjonctif agentique`, `Automatisation agentique`).
+- **L00-V2-01 (`L1–L9`)** — *Énoncé :* Nouveau titre directeur, question directrice centrée sur l'interopérabilité et l'automatisation agentique au sein des écosystèmes d'entreprise, élargissement de la **Clause non-avis** aux audits TI et à l'homologation d'interopérabilité, et présence des trois vedettes propriétaires (`Clause non-avis`, `tissu conjonctif agentique`, `Automatisation agentique`).
   - *Preuve primaire :* `specs/manifest.json` (`00-liminaire`), `registre/glossaire-termes.json` (`Clause non-avis`, `tissu conjonctif agentique`, `Automatisation agentique`), `SRC-055.txt` (`[8]`), `SRC-065.txt` (`[13]`), `SRC-063.txt` (`[14]`), `SRC-060.txt` (`[15]`).
   - Verdict : supporté
 - **L00-V2-02 (`L13`, `§ 0.1`)** — *Énoncé :* Tripartition entre automatisation déterministe sans modèle (`L0`/`N0` : moteurs de règles `DMN`, processus `BPMN 2.0`, flux `iPaaS`/`EDI` typés, scripts `RPA`), assistance conversationnelle périphérique et **automatisation agentique** en boucle fermée (`L1–L4`, strate des **Systèmes d'agentivité**) `[1, 12]`.

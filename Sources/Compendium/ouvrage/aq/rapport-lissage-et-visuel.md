@@ -1,6 +1,6 @@
 # Rapport de lissage éditorial (`G5`) et d'inspection visuelle intégrale (`CA-16`)
 
-- **Ouvrage inspecté :** *Interopérabilité et automatisation agentique des systèmes d'entreprise — Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)*
+- **Ouvrage inspecté :** *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise — Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)*
 - **Rôle exécutant :** `inspecteur-visuel` (`T9-S3`), `revise-outils-livrables` (`REV-05`) et `assemblage-aq-pdf` (`Vague 3A` — édition adaptée)
 - **Date de référence et de gel :** `2 décembre 2026` (`2026-12-02`)
 - **Livrables inspectés (post-révision `REV-05`) :**
@@ -81,12 +81,12 @@ Le Compendium satisfait intégralement aux critères éditoriaux, normatifs, vis
 
 ---
 
-## 7. Actualisation d'adaptation intégrale — « Interopérabilité et automatisation agentique des systèmes d'entreprise »
+## 7. Actualisation d'adaptation intégrale — « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise »
 
 - **Appareil titulaire et collection vérifiés (`Compendium/Compendium.pdf` et `Compendium/Compendium.md`)** :
-  - **Titre principal (`70` caractères)** : *Interopérabilité et automatisation agentique des systèmes d'entreprise* (composé sans césure en `3` lignes équilibrées en couverture `p. 1` et en faux-titre intérieur `p. 2`, et sur `1` ligne unique dans les `405` en-têtes courants pairs).
+  - **Titre principal (`81` caractères)** : *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* (composé sans césure en `3` lignes équilibrées en couverture `p. 1` et en faux-titre intérieur `p. 2`, et sur `1` ligne unique dans les `405` en-têtes courants pairs).
   - **Sous-titre canonique (`104` caractères)** : *Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)* (`(non-avis)` rendu insécable sur une seule ligne en couverture `p. 1` et faux-titre `p. 2` via `#show "(non-avis)": box[(non-avis)]`).
-  - **Bannière de collection** : `COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES SYSTÈMES D'ENTREPRISE · COMPENDIUM`.
+  - **Bannière de collection** : `COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES ÉCOSYSTÈMES D'ENTREPRISE · COMPENDIUM`.
 - **Métriques finales exactes des livrables publiés** :
   - **`Compendium/Compendium.pdf`** : `872` pages physiques (`25 300 905` octets), `403` signets TOC, `810` en-têtes courants pairs/impairs sur `1` ligne (`405` + `405`), `Figure 1` à `Figure 139` séquentielles, `0` caractère `U+FFFD`, `0` débordement `bbox`, `0` artifice LaTeX/Typst brut.
   - **`Compendium/Compendium.md`** : `1 924 974` octets, `8 638` lignes, `247 581` mots totaux (`len(md_text.split())`), `404` titres `H1–H4` dont `403` titres hors TDM en bijection stricte `1:1` avec les `403` signets PDF (`CompendiumPdfIndex.from_repo` validé sans écart).
@@ -99,7 +99,7 @@ Le Compendium satisfait intégralement aux critères éditoriaux, normatifs, vis
 
 - **Portée de la remédiation intégrale** : résolution des `13` chantiers transversaux (`T01`–`T13`) et de l'ensemble des `1 685` constats réconciliés (`192 C1`, `692 C2`, `466 C3`, `335 C4`) couvrant les `42` unités du manuscrit, les `37` bibliographies `ch00..ch36-sources.md`, les `139` schémas (`58` PlantUML, `23` Mermaid, `58` SVG), les `7` registres SSOT (`glossaire-termes.json` porté à `79` vedettes sur `37/37` unités, `ancres-chronologiques.json` à `77` entrées / `74` jalons distincts), `genere_annexes.py`, `assemble_livre.py` et `verifie_specs.py`.
 - **Métriques finales vérifiées des livrables publiés** :
-  - **`Compendium/Compendium.pdf`** : `869` pages physiques (`25 714 399` octets), `408` signets TOC, `139/139` figures rendues, `0` page blanche, `0` `Syntax Error`, `0` `\$` brut, `0` marqueur interne résiduel.
-  - **`Compendium/Compendium.md`** : `1 948 172` octets, `8 689` lignes, `250 565` mots totaux (`184 832` mots prose `CA-01` : `170 626` narratifs + `14 206` annexes), `409` titres `H1–H4`, `139/139` figures et `115/115` tableaux appelés en prose.
-  - **`Sources/Cartographie/`** : `380` nœuds (`260` thèmes), `616` interrelations, `79` vedettes glossaire, `corpus-mindmap-data.json` (`5 527 369` octets) et `MindMap - Cartographie thématique du Compendium.html` (`4 323 707` octets).
+  - **`Compendium/Compendium.pdf`** : `869` pages physiques (`25 729 113` octets), `408` signets TOC, `139/139` figures rendues, `0` page blanche, `0` `Syntax Error`, `0` `\$` brut, `0` marqueur interne résiduel.
+  - **`Compendium/Compendium.md`** : `1 948 904` octets, `8 689` lignes, `250 633` mots totaux (`184 892` mots prose `CA-01` : `170 674` narratifs + `14 218` annexes), `409` titres `H1–H4`, `139/139` figures et `115/115` tableaux appelés en prose.
+  - **`Sources/Cartographie/`** : `380` nœuds (`260` thèmes), `616` interrelations, `79` vedettes glossaire, `corpus-mindmap-data.json` (`5 531 115` octets) et `MindMap - Cartographie thématique du Compendium.html` (`4 327 570` octets).
 - **Barrières `G0`–`G5`, contre-audit et suites de tests** : `verifie_specs.py`, `collecte_mlr_ouverte.py --verify`, `compile_schemas_compendium.py --check-only`, `execute_g0.py --verify-sync-manifest`, `verifie_manuscrit.py --strict --check-deliverables` (`0` erreur) et **`74/74` tests `pytest`** (`43` ouvrage + `12` cartographie + `19` gabarit PDF) passants, avec intégrité absolue de l'archive figée `Tomes/` et `Sources/Tomes/`.

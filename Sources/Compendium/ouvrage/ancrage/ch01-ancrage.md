@@ -1,6 +1,6 @@
 # Journal d'ancrage Wyvern G2 — Chapitre 01 (`ch01`)
 
-- **Unité auditée :** [Chapitre 01.md](file:///c:/Github/Agentique/Sources/Compendium/ouvrage/manuscrit/01%20-%20Partie%20I/Chapitre%2001.md) (`4 946` mots, plage `[4 251, 4 989]` — *Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique des systèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante*)
+- **Unité auditée :** [Chapitre 01.md](file:///c:/Github/Agentique/Sources/Compendium/ouvrage/manuscrit/01%20-%20Partie%20I/Chapitre%2001.md) (`4 946` mots, plage `[4 251, 4 989]` — *Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante*)
 - **Base documentaire fermée :** [ch01-sources.md](file:///c:/Github/Agentique/Compendium/ouvrage/sources/ch01-sources.md) (`[1]`–`[9]` en statut `L+`, `3` exclusions `statut F`) ; registres `registre/{ancres-chronologiques, faits-empiriques, glossaire-termes}.json` ; protocole `specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; manifeste `recherche/manifeste-sources-sha256.json` (`135` sources `L+`) et `recherche/registre-statut-f.json` (`27` exclusions)
 - **Date de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-01`
@@ -202,7 +202,7 @@
 
 ## Mise à jour d'adaptation éditoriale (`Vague 2` — continuum déterministe-agentique et interopérabilité d'entreprise)
 
-- **C01-V2-01 (`L1–L23`, `§ 1.1.1`)** — *Affirmation :* Nouveau titre et question directrice inscrivant la boucle fermée dans le passage de l'automatisation déterministe à l'automatisation agentique des systèmes d'entreprise ; distinction explicite entre `SoA` (*System of Action*) et `SOA` (*Service-Oriented Architecture*) ; élargissement des `SoE`/`SoR` (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM`, `PLM`) et formulation de la réduction `N×M → N+M` comme première loi d'interopérabilité.
+- **C01-V2-01 (`L1–L23`, `§ 1.1.1`)** — *Affirmation :* Nouveau titre et question directrice inscrivant la boucle fermée dans le passage de l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise ; distinction explicite entre `SoA` (*System of Action*) et `SOA` (*Service-Oriented Architecture*) ; élargissement des `SoE`/`SoR` (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM`, `PLM`) et formulation de la réduction `N×M → N+M` comme première loi d'interopérabilité.
   - **Appui vérifié :** `specs/manifest.json` (`ch01`), `registre/glossaire-termes.json` (`industrialisation cognitive`, `Système d'agentivité`, `Agentivité des systèmes`), `registre/matrice-exig-prr-c40.json` (`ADR-001`).
   - **Verdict : supporté**
 - **C01-V2-02 (`L27–L47`, `§ 1.1.2`, `Tableau 1.1`, `SCH-01-01`)** — *Affirmation :* Positionnement du palier de référence `0` (`L0`/`N0` : moteurs `DMN`, orchestrations `BPMN 2.0`, flux `iPaaS` et `RPA` stable sans modèle en boucle) en amont des cinq paliers d'autonomie de trajectoire, ouverture multisectorielle de l'archétype *Spécialiste de domaine* (`Tableau 1.1`) et mise à jour de la légende `SCH-01-01`.

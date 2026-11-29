@@ -1,8 +1,8 @@
-# Chapitre 06 — Architecture de référence des systèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale
+# Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale
 
 *Question directrice :* Comment unifier l'urbanisation des systèmes d'entreprise autour d'un noyau déterministe d'interopérabilité et d'automatisation possédé (42 capacités invariantes sur 52), convertir les choix produits en 12 contrats neutres et qualifier la maturité patrimoniale (`S_ready`) sans verrouillage éditeur ?
 
-## 6.1 Souveraineté architecturale des systèmes d'entreprise et fermeture de la divergence DIV-02
+## 6.1 Souveraineté architecturale des écosystèmes d'entreprise et fermeture de la divergence DIV-02
 
 L'encapsulation d'un agent dans un harnais à huit jalons (Chapitre 04) et la gradation de son autonomie (Chapitre 05) demeureraient fragiles si chaque projet redéfinissait à sa guise les plans de l'architecture d'entreprise, les standards d'intégration ou les critères d'approvisionnement. En pratique, l'obsolescence rapide des trousses de développement logicielles (`SDK`) — souvent remaniées en moins de douze mois — et la stratégie des suites infonuagiques fermées sur le plan de contrôle exposent l'organisation à une captivité structurelle. Pour y parer, le présent chapitre (domaine `D02`) arrête l'architecture de référence unifiée gouvernant l'interopérabilité et l'automatisation agentique de chaque **système d'entreprise** (`SoR`, `SoE`, `ERP`, `CRM`, `SIRH`, `SCM`, `ITSM` et périphérie industrielle `OT`), et sanctuarise le **noyau de contrôle déterministe** que l'organisation DOIT détenir en propre.
 

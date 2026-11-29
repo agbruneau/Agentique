@@ -1,4 +1,4 @@
-# Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des systèmes d'entreprise
+# Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des écosystèmes d'entreprise
 
 *Question directrice :* Comment articuler 80 % d'automatisation et de contrats déterministes avec 20 % d'inférence probabiliste au sein d'un harnais à huit jalons pour raccorder sans corruption les systèmes d'entreprise (`ERP`, `CRM`, `SCM`, `ITSM`, cœurs patrimoniaux) et moderniser leurs interfaces par exécution en miroir (*Shadow Mirroring*) ?
 

@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité et automatisation agentique des systèmes d'entreprise (Compendium)",
-  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 139 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et automatisation agentique des systèmes d'entreprise » (869 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
+  "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Compendium)",
+  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 139 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (869 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
   "corpus_scope": {
     "compendium_pdf_pages": 869,
     "compendium_markdown_lines": 8689,
@@ -28,14 +28,14 @@
         "tome_id": "R",
         "section_id": "R",
         "file": "Compendium/README.md",
-        "title": "Interopérabilité et automatisation agentique des systèmes d'entreprise (Index éditorial)",
+        "title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Index éditorial)",
         "role_default": "synthese"
       },
       {
         "tome_id": "LIM",
         "section_id": "LIM",
         "file": "Compendium/Compendium.md",
-        "title": "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique des systèmes d'entreprise, doctrine 80/20 et Panorama directeur",
+        "title": "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine 80/20 et Panorama directeur",
         "role_default": "synthese"
       },
       {
@@ -49,7 +49,7 @@
         "tome_id": "P02",
         "section_id": "P02",
         "file": "Compendium/Compendium.md",
-        "title": "Partie II — D02 : Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
+        "title": "Partie II — D02 : Architecture hybride 80/20 des écosystèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
         "role_default": "architecture"
       },
       {
@@ -105,7 +105,7 @@
         "tome_id": "P10",
         "section_id": "P10",
         "file": "Compendium/Compendium.md",
-        "title": "Partie X — D10 : Profils sectoriels des systèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
+        "title": "Partie X — D10 : Profils sectoriels des écosystèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
         "role_default": "patron"
       },
       {
@@ -119,7 +119,7 @@
         "tome_id": "P12",
         "section_id": "P12",
         "file": "Compendium/Compendium.md",
-        "title": "Partie XII — D12 : Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
+        "title": "Partie XII — D12 : Homologation vérifiable des écosystèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
         "role_default": "executable"
       },
       {
@@ -164,7 +164,7 @@
       "domain_id": "D01",
       "order": 1,
       "title": "Fondements de l'automatisation agentique, fiabilité probabiliste et économie de l'interopérabilité d'entreprise",
-      "summary": "Passage de l'automatisation déterministe (L0) et des copilotes passifs à l'automatisation agentique des systèmes d'entreprise (strate SoA subordonnée aux SoR, SoE et OT) et maîtrise de l'agentivité des systèmes (system agency), loi de Lusser, cascades inter-systèmes, constance pass^k, économie de l'interopérabilité de Coase et quadruple dette agentique.",
+      "summary": "Passage de l'automatisation déterministe (L0) et des copilotes passifs à l'automatisation agentique au sein des écosystèmes d'entreprise (strate SoA subordonnée aux SoR, SoE et OT) et maîtrise de l'agentivité des systèmes (system agency), loi de Lusser, cascades inter-systèmes, constance pass^k, économie de l'interopérabilité de Coase et quadruple dette agentique.",
       "color": "#2563eb",
       "subdomains_canonical": [
         "Rupture épistémique, automatisation agentique et architecture SoR–SoE–SoA",
@@ -184,7 +184,7 @@
     {
       "domain_id": "D02",
       "order": 2,
-      "title": "Architecture hybride 80/20 des systèmes d'entreprise, continuum d'automatisation (L0–L4) et noyau possédé",
+      "title": "Architecture hybride 80/20 des écosystèmes d'entreprise, continuum d'automatisation (L0–L4) et noyau possédé",
       "summary": "Continuum d'automatisation L0–L4, séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais contractuel à 8 étapes sous JSON Schema strict devant ERP/CRM/SIRH/SCM/ITSM, modélisation ArchiMate, 4 plans, 6 couches et DIV-02, noyau d'interopérabilité possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage achat, assemblage et construction.",
       "color": "#0284c7",
       "subdomains_canonical": [
@@ -356,12 +356,12 @@
     {
       "domain_id": "D10",
       "order": 10,
-      "title": "Profils sectoriels des systèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
+      "title": "Profils sectoriels des écosystèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
       "summary": "Matrice sectorielle à deux étages : étalon financier haute régulation (5 profils M-14 à M-18 et 24 PEX) et transposition contrôlée aux 5 autres verticaux d'entreprise, 3 blueprints C01–C40 et 5 SBB, cas illustratif Groupe Boréal Inc. (BEL industrie/logistique, BCA finance/assurance, BSN services numériques), usine GitOps, 12 anti-patrons et sortie du RPA.",
       "color": "#db2777",
       "subdomains_canonical": [
-        "Matrice sectorielle des systèmes d'entreprise (étalon financier M-14..M-18, 24 PEX et transposition)",
-        "Trois blueprints d'intégration des systèmes d'entreprise et cas Groupe Boréal (BEL/BCA/BSN)",
+        "Matrice sectorielle des écosystèmes d'entreprise (étalon financier M-14..M-18, 24 PEX et transposition)",
+        "Trois blueprints d'intégration des écosystèmes d'entreprise et cas Groupe Boréal (BEL/BCA/BSN)",
         "Usine logicielle GitOps et anti-patrons agentiques"
       ],
       "key_identifiers": ["PEX-001..044", "C01–C40", "bp1..bp3", "BEL", "SOX", "GitOps"],
@@ -394,8 +394,8 @@
     {
       "domain_id": "D12",
       "order": 12,
-      "title": "Homologation vérifiable des systèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
-      "summary": "Référentiel d'homologation des systèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 287 + 4 = 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
+      "title": "Homologation vérifiable des écosystèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
+      "summary": "Référentiel d'homologation des écosystèmes d'entreprise CRE-IA-2026-01 v1.2 (305 EXIG-* dont 287 + 4 = 291 formant le tronc multisectoriel), grille PRR-75 (24 bloquantes), fiche ADR 2027-B001, 5 SBB et C01–C40, trousse exécutable Python/OPA du Tome 8 (83 pytest, 45 OPA 100 %, 4 vecteurs tiers), fermeture DIV-02 et DISC-01..05, ancrage Wyvern G0–G5 sur 135 sources L+ SHA-256, licences CC-BY-4.0/MIT et clause non-avis.",
       "color": "#64748b",
       "subdomains_canonical": [
         "Exigences CRE-IA-2026-01, PRR-75 et 24 portes bloquantes",
@@ -491,13 +491,13 @@
       "depth": 0,
       "node_kind": "root",
       "label": "Racine Compendium",
-      "description": "Nœud racine unique représentant le traité unifié « Interopérabilité et automatisation agentique des systèmes d'entreprise » (Compendium : 15 sections, 42 unités, 139 schémas compilés) et sa concordance avec les 8 Tomes historiques."
+      "description": "Nœud racine unique représentant le traité unifié « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (Compendium : 15 sections, 42 unités, 139 schémas compilés) et sa concordance avec les 8 Tomes historiques."
     },
     {
       "depth": 1,
       "node_kind": "domain",
       "label": "Domaines D01–D12",
-      "description": "Les 12 domaines canoniques de l'interopérabilité, de l'automatisation agentique et de la gouvernance des systèmes d'entreprise."
+      "description": "Les 12 domaines canoniques de l'interopérabilité, de l'automatisation agentique et de la gouvernance des écosystèmes d'entreprise."
     },
     {
       "depth": 2,
@@ -675,6 +675,6 @@
     "Intégrité référentielle à 100 % des 616 arêtes (REL_0001..REL_0616) : chaque source et chaque target existe dans les nœuds synthétisés, sans auto-boucle (source != target).",
     "Chaque arête porte un type appartenant aux 8 types canoniques et une justification non vide.",
     "Zéro unité éditoriale (00-liminaire, ch01..ch36, annexe-a..annexe-e) orpheline : chaque unité du Compendium est reliée à des nœuds thématiques existants et à des occurrences vérifiées dans Compendium/Compendium.md.",
-    "Hiérarchie MindMap complète à 5 niveaux (profondeurs 0 à 4) sans cycle ni nœud détaché, avec intégration explicite de l'interopérabilité des systèmes d'entreprise, du continuum d'automatisation L0–L4 et de l'agentivité des systèmes (system agency) dans D01."
+    "Hiérarchie MindMap complète à 5 niveaux (profondeurs 0 à 4) sans cycle ni nœud détaché, avec intégration explicite de l'interopérabilité des écosystèmes d'entreprise, du continuum d'automatisation L0–L4 et de l'agentivité des systèmes (system agency) dans D01."
   ]
 }

@@ -85,7 +85,7 @@ Toutes les formulations demandant une reformulation ou un réancrage à la passe
 
 - **Contrôle `REV-04` :** `verifie_manuscrit.py --unit ch07 --strict` = `exit 0`, **100,0 % supporté**.
 
-## Mise à jour Vague 2 — Traité « Interopérabilité et automatisation agentique des systèmes d'entreprise »
+## Mise à jour Vague 2 — Traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise »
 
 | ID | Localisation | Adaptation vérifiée | Source / Preuve primaire vérifiée | Statut | Verdict |
 |---|---|---|---|---|---|

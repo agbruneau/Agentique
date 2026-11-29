@@ -4,9 +4,9 @@
 <rect id="header-bg" x="0" y="0" width="1200" height="104" fill="#0F2942"/>
 <rect x="28" y="14" width="110" height="24" rx="5" fill="#1D4ED8"/><text x="83" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-06-01</text>
 <rect x="148" y="14" width="330" height="24" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/><text x="313" y="31" text-anchor="middle" font-size="12" fill="#E2E8F0">Métaphore architecturale en couches</text>
-<text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Systèmes d'entreprise · fr-CA</text>
+<text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Écosystèmes d'entreprise · fr-CA</text>
 <text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Fermeture DIV-02 : modèle unifié à cinq couches, urbanisation ABB → SBB</text>
-<text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">et correspondance ArchiMate 4.0 des systèmes d'entreprise (PC1–PC5)</text>
+<text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">et correspondance ArchiMate 4.0 des écosystèmes d'entreprise (PC1–PC5)</text>
 <g id="zone-Z1" class="zone">
   <rect x="28" y="122" width="1144" height="136" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
   <rect x="28" y="122" width="8" height="136" rx="4" fill="#1B4F72"/>
@@ -62,7 +62,7 @@
 <g id="zone-Z3" class="zone">
   <rect x="28" y="422" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <rect x="28" y="422" width="8" height="136" rx="4" fill="#047857"/>
-  <text x="46" y="444" font-size="13.5" font-weight="bold" fill="#047857">Z3 — Urbanisation par blocs ABB → SBB (EXIG-ARC-20) et règles ArchiMate 4.0 des systèmes d'entreprise (DISC-04)</text>
+  <text x="46" y="444" font-size="13.0" font-weight="bold" fill="#047857">Z3 — Urbanisation par blocs ABB → SBB (EXIG-ARC-20) et règles ArchiMate 4.0 des écosystèmes d'entreprise (DISC-04)</text>
   <g id="node-7" class="node" data-node="true">
     <rect x="42.0" y="460" width="551.0" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
     <text x="53.0" y="482" font-size="13" font-weight="bold" fill="#064E3B">Révision trimestrielle des blocs ABB → SBB</text>

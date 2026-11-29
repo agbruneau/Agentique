@@ -1,5 +1,5 @@
 """Suite de tests automatisés pour la cartographie interactive du Compendium
-« Interopérabilité et automatisation agentique des systèmes d'entreprise ».
+« Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise ».
 
 Couvre :
 - l'extraction structurelle CommonMark stricte des 15 sections du Compendium (`R`, `LIM`, `P01`–`P12`, `ANN`, 42 unités, titres et lignes lus dynamiquement sur `Compendium/Compendium.md`) ;

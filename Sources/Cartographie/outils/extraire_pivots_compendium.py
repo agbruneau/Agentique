@@ -305,7 +305,7 @@ def _build_concordance_section(
     lim_title = _clean_text(
         lim_unit.get(
             "title",
-            "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique des systèmes d'entreprise, doctrine 80/20 et Panorama directeur",
+            "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine 80/20 et Panorama directeur",
         )
     )
     compendium_parts: list[dict[str, Any]] = [
@@ -313,7 +313,7 @@ def _build_concordance_section(
             "tome_id": "R",
             "part_id": "R",
             "file": "Compendium/README.md",
-            "title": "Interopérabilité et automatisation agentique des systèmes d'entreprise (Index éditorial)",
+            "title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Index éditorial)",
             "units": [],
             "line_start": 1,
             "pdf_page_start": None,

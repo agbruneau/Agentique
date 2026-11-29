@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "generated_at": "2026-11-28T15:20:29Z",
+  "generated_at": "2026-11-29T22:11:05Z",
   "generator": "Sources/Cartographie/outils/consolider_catalogue_schemas.py",
   "source_shards": [
     "Sources/Cartographie/donnees/prd_schemas_shards/schemas-global-et-annexe-e.json",
@@ -55,8 +55,8 @@
         "noyau-controle-possede-cap",
         "harnais-deterministe-8-etapes"
       ],
-      "title": "Interopérabilité et automatisation agentique des systèmes d'entreprise : exosquelette déterministe à 80 % encadrant 20 % de cognition probabiliste",
-      "insertion_point": "Liminaire § 0.2 — après la présentation de la doctrine hybride 80/20, du continuum d'automatisation L0–L4 sur systèmes d'entreprise et de la concordance (Tableau 0.1)",
+      "title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise : exosquelette déterministe à 80 % encadrant 20 % de cognition probabiliste",
+      "insertion_point": "Liminaire § 0.2 — après la présentation de la doctrine hybride 80/20, du continuum d'automatisation L0–L4 au sein des écosystèmes d'entreprise et de la concordance (Tableau 0.1)",
       "target_audiences": [
         "Direction / Métier",
         "AE / AS",
@@ -64,7 +64,7 @@
       ],
       "visual_archetype": "Métaphore architecturale en couches",
       "recommended_notation": "Infographie SVG bilingue métier-tech",
-      "pedagogical_objective": "Ce schéma frontispice permet à un dirigeant ou à un architecte de saisir d'emblée le triptyque directeur de l'ouvrage : l'automatisation agentique des systèmes d'entreprise ne relève ni d'un assistant conversationnel sans frein ni d'un script RPA fragile. Quatre-vingts pour cent du dispositif forment un exosquelette déterministe possédé par l'organisation (règles métier L0, calculs Decimal exacts, contrats d'interopérabilité et passerelles PEP), encadrant 20 % de cognition probabiliste substituable pour raccorder sans dépendance propriétaire les interfaces usagers (SoE) aux systèmes d'enregistrement et opérationnels (ERP, CRM, SIRH, ITSM, SCM, core métier et OT).",
+      "pedagogical_objective": "Ce schéma frontispice permet à un dirigeant ou à un architecte de saisir d'emblée le triptyque directeur de l'ouvrage : l'automatisation agentique au sein des écosystèmes d'entreprise ne relève ni d'un assistant conversationnel sans frein ni d'un script RPA fragile. Quatre-vingts pour cent du dispositif forment un exosquelette déterministe possédé par l'organisation (règles métier L0, calculs Decimal exacts, contrats d'interopérabilité et passerelles PEP), encadrant 20 % de cognition probabiliste substituable pour raccorder sans dépendance propriétaire les interfaces usagers (SoE) aux systèmes d'enregistrement et opérationnels (ERP, CRM, SIRH, ITSM, SCM, core métier et OT).",
       "vulgarization_angle": "Mettre en parallèle l'architecture hybride 80/20 et une infrastructure ferroviaire d'entreprise guidée sur rails déterministes (aiguillages L0, signalisation protocolaire MCP/A2A et freinage d'urgence PEP), où le modèle probabiliste opère comme aide à la décision bornée entre les canaux d'engagement (SoE) et les systèmes d'entreprise (SoR / OT).",
       "visual_blueprint": {
         "zones": [
@@ -607,14 +607,14 @@
       ],
       "visual_archetype": "Métaphore architecturale en couches",
       "recommended_notation": "Infographie SVG bilingue métier-tech",
-      "pedagogical_objective": "Cette carte maîtresse permet à tout lecteur d'embrasser l'architecture modulaire des 12 domaines orthogonaux (36 chapitres, 71 familles, 260 thèmes) structurant l'interopérabilité et l'automatisation agentique des systèmes d'entreprise, de repérer les quinze corridors d'interrelations dominants (≥ 7 liens) et de suivre l'un des quatre itinéraires de lecture adaptés à son rôle.",
+      "pedagogical_objective": "Cette carte maîtresse permet à tout lecteur d'embrasser l'architecture modulaire des 12 domaines orthogonaux (36 chapitres, 71 familles, 260 thèmes) structurant l'interopérabilité et l'automatisation agentique au sein des écosystèmes d'entreprise, de repérer les quinze corridors d'interrelations dominants (≥ 7 liens) et de suivre l'un des quatre itinéraires de lecture adaptés à son rôle.",
       "vulgarization_angle": "Présenter le traité non comme un manuel linéaire à lire de la première à la dernière page, mais comme un plan de réseau métropolitain reliant quatre grands blocs architecturaux par quinze artères critiques et quatre itinéraires dédiés par profil.",
       "visual_blueprint": {
         "zones": [
           {
             "zone_id": "Z1",
             "label": "Quatre blocs et douze Parties (D01–D12, CH-01..CH-36)",
-            "content": "Regroupement des douze domaines en quatre ensembles : Fondations et architecture 80/20 (D01–D02), Interopérabilité MCP/A2A/PEP, Sémantique & Patrimoine et Automatisation, Orchestration & Sagas (D03–D05), Identité NHI, Sécurité et Pilotage (D06–D08), Conformité, Systèmes d'entreprise & Blueprints, Prospective et Homologation (D09–D12)."
+            "content": "Regroupement des douze domaines en quatre ensembles : Fondations et architecture 80/20 (D01–D02), Interopérabilité MCP/A2A/PEP, Sémantique & Patrimoine et Automatisation, Orchestration & Sagas (D03–D05), Identité NHI, Sécurité et Pilotage (D06–D08), Conformité, Écosystèmes d'entreprise & Blueprints, Prospective et Homologation (D09–D12)."
           },
           {
             "zone_id": "Z2",
@@ -624,7 +624,7 @@
           {
             "zone_id": "Z3",
             "label": "Quatre itinéraires de lecture par profil métier et technique",
-            "content": "Quatre itinéraires guidant Direction / Découverte (interopérabilité, 80/20 et systèmes d'entreprise), Architectes AE / AS (anti-verrouillage, MCP/A2A et Sagas), Ingénierie / RSSI / SRE (NHI, PEP et sûreté) et Juridique / Conformité (Loi 25, EU AI Act et homologation G0–G5)."
+            "content": "Quatre itinéraires guidant Direction / Découverte (interopérabilité, 80/20 et écosystèmes d'entreprise), Architectes AE / AS (anti-verrouillage, MCP/A2A et Sagas), Ingénierie / RSSI / SRE (NHI, PEP et sûreté) et Juridique / Conformité (Loi 25, EU AI Act et homologation G0–G5)."
           }
         ],
         "numbered_flows": [
@@ -683,7 +683,7 @@
         "taxonomie-acteurs-agentiques"
       ],
       "title": "Du copilote passif à la boucle System of Action : cinq paliers d'autonomie de trajectoire et cinq archétypes sans super-agent",
-      "insertion_point": "Chapitre 01 (§ 01.1 — De l'automatisation déterministe à l'automatisation agentique des systèmes d'entreprise, après `rupture-modele-conversationnel-agent-boucle`)",
+      "insertion_point": "Chapitre 01 (§ 01.1 — De l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise, après `rupture-modele-conversationnel-agent-boucle`)",
       "target_audiences": [
         "Direction / Métier",
         "AE / AS",
@@ -4140,7 +4140,7 @@
       ],
       "visual_archetype": "Matrice visuelle de risques et garde-fous",
       "recommended_notation": "Infographie SVG bilingue métier-tech",
-      "pedagogical_objective": "Cette matrice démontre que les protocoles ouverts (MCP, A2A, AP2) ne couvrent que les strates basses d'interopérabilité et affichent 0 lien natif sur 15 avec les exigences d'imputabilité réglementaire. Elle déploie les quatre strates du cadre européen EIF et l'échelle LCIM comme ossature d'interopérabilité des systèmes d'entreprise (zones compensatoires Z1–Z5, abstraction ouverte des cœurs transactionnels CAP-026) et verrouille les suites SaaS (ERP, CRM, SIRH, ITSM) sous EXIG-ARC-21.",
+      "pedagogical_objective": "Cette matrice démontre que les protocoles ouverts (MCP, A2A, AP2) ne couvrent que les strates basses d'interopérabilité et affichent 0 lien natif sur 15 avec les exigences d'imputabilité réglementaire. Elle déploie les quatre strates du cadre européen EIF et l'échelle LCIM comme ossature d'interopérabilité des écosystèmes d'entreprise (zones compensatoires Z1–Z5, abstraction ouverte des cœurs transactionnels CAP-026) et verrouille les suites SaaS (ERP, CRM, SIRH, ITSM) sous EXIG-ARC-21.",
       "vulgarization_angle": "Les protocoles forment une infrastructure routière normalisée (couches technique et syntaxique EIF) qui n'emporte ni code juridique ni couverture d'assurance : cinq postes compensatoires Z1–Z5 comblent ces lacunes hors protocole, tandis que des clauses de réversibilité EXIG-ARC-21 empêchent les suites commerciales de verrouiller l'écosystème interne.",
       "visual_blueprint": {
         "zones": [
@@ -9361,7 +9361,7 @@
             "meaning": "Rétentions chaudes (30/45 j), certificats TLS (47 j) et trajectoire PQC 2035"
           }
         ],
-        "key_takeaway_box": "Gouverner l'automatisation agentique des systèmes d'entreprise revient à synchroniser dix ordres de grandeur temporels, de 50 microsecondes au PEP jusqu'à dix ans pour la cryptographie post-quantique."
+        "key_takeaway_box": "Gouverner l'automatisation agentique au sein des écosystèmes d'entreprise revient à synchroniser dix ordres de grandeur temporels, de 50 microsecondes au PEP jusqu'à dix ans pour la cryptographie post-quantique."
       },
       "reuse_status": "creation_originale",
       "linked_tome_figures": [],
@@ -9706,7 +9706,7 @@
         "maillage-reglementaire-international",
         "systeme-qualite-en-18286-dora-cra"
       ],
-      "title": "Triple qualification européenne des systèmes d'entreprise : EU AI Act et Digital Omnibus 2026/1744, EN 18286:2026, DORA/NIS 2 et CRA",
+      "title": "Triple qualification européenne des écosystèmes d'entreprise : EU AI Act et Digital Omnibus 2026/1744, EN 18286:2026, DORA/NIS 2 et CRA",
       "insertion_point": "Chapitre 26 — à l'issue de la famille FAM_D09_02_01 (Droit de l'Union européenne : EU AI Act, DORA, CRA et EN 18286:2026)",
       "target_audiences": [
         "Direction / Métier",
@@ -10256,7 +10256,7 @@
         "profil-assurance-dommages-m17",
         "profil-groupe-diversifie-m18"
       ],
-      "title": "Matrice sectorielle des systèmes d'entreprise : étalon des cinq profils réglementés (M-14..M-18, 24 PEX), noyau invariant et transposition multisectorielle",
+      "title": "Matrice sectorielle des écosystèmes d'entreprise : étalon des cinq profils réglementés (M-14..M-18, 24 PEX), noyau invariant et transposition multisectorielle",
       "insertion_point": "Chapitre 28 — à l'issue de la famille FAM_D10_01_01 (Cinq profils financiers réglementés M-14 à M-18)",
       "target_audiences": [
         "Direction / Métier",
@@ -12609,7 +12609,7 @@
       ],
       "visual_archetype": "Métaphore architecturale en couches",
       "recommended_notation": "PlantUML",
-      "pedagogical_objective": "Ce schéma montre comment une archive probatoire unique (`exigences.json` v1.2) évite la duplication des dossiers d'homologation des systèmes d'entreprise pour la Loi 25, l'EU AI Act, le BSIF E-23 et l'AMF : 291 exigences sur 305 forment le tronc multisectoriel universel (dont 87 exigences d'interopérabilité et 84 d'encadrement de l'automatisation), complétées par les profils sectoriels et dix interdictions absolues (EXIG-GOV-17).",
+      "pedagogical_objective": "Ce schéma montre comment une archive probatoire unique (`exigences.json` v1.2) évite la duplication des dossiers d'homologation des écosystèmes d'entreprise pour la Loi 25, l'EU AI Act, le BSIF E-23 et l'AMF : 291 exigences sur 305 forment le tronc multisectoriel universel (dont 87 exigences d'interopérabilité et 84 d'encadrement de l'automatisation), complétées par les profils sectoriels et dix interdictions absolues (EXIG-GOV-17).",
       "vulgarization_angle": "Comparer le référentiel à un code de construction unifié à trois strates : la charpente normative (16 familles EXIG-*), les dix interdictions coupe-feu non dérogeables (EXIG-GOV-17) et le dossier probatoire unique qui satisfait simultanément les régulateurs québécois, canadiens et européens.",
       "visual_blueprint": {
         "zones": [
@@ -13809,7 +13809,7 @@
           {
             "zone_id": "Z1",
             "label": "Matrice thermique D01–D12 × D01–D12 (616 liaisons)",
-            "content": "Grille carrée colorée par intensité de couplage entre domaine source et domaine cible, mettant en évidence les pôles D09 (conformité), D02 (contrôle 80/20), D03 (interopérabilité protocolaire), D05 (automatisation et Sagas) et D10 (systèmes d'entreprise et blueprints)."
+            "content": "Grille carrée colorée par intensité de couplage entre domaine source et domaine cible, mettant en évidence les pôles D09 (conformité), D02 (contrôle 80/20), D03 (interopérabilité protocolaire), D05 (automatisation et Sagas) et D10 (écosystèmes d'entreprise et blueprints)."
           },
           {
             "zone_id": "Z2",
@@ -13841,7 +13841,7 @@
             "meaning": "Encadrement normatif, atténuation de risque et tensions d'arbitrage"
           }
         ],
-        "key_takeaway_box": "Quarante pour cent des corridors de haut volume gravitent autour des pôles de conformité (D09), d'exosquelette 80/20 (D02), d'interopérabilité protocolaire (D03), d'automatisation (D05) et de systèmes d'entreprise (D10)."
+        "key_takeaway_box": "Quarante pour cent des corridors de haut volume gravitent autour des pôles de conformité (D09), d'exosquelette 80/20 (D02), d'interopérabilité protocolaire (D03), d'automatisation (D05) et d'écosystèmes d'entreprise (D10)."
       },
       "reuse_status": "creation_originale",
       "linked_tome_figures": [],
@@ -14039,7 +14039,7 @@
     "editorial_guidelines": [
       "Chaque schéma de vulgarisation vise une saisie rigoureuse et immédiate de l'intention architecturale et des mécanismes de contrôle par un lecteur non technicien.",
       "Tout acronyme ou terme technique spécialisé (MCP, A2A, OBO, OPA, Saga, CPO, Wilson, PRR-75) est systématiquement accompagné de l'explicitation de son rôle métier.",
-      "Toute fiche de schéma est rédigée en français canadien (`fr-CA`) technique, précis, professionnel, soutenu et fluide, sur un ton strictement neutre de calibre universitaire : proscription du pronom « on », des accroches chronométriques promotionnelles, des métaphores familières et des abréviations relâchées hors code, avec alignement des bandeaux d'en-tête `.svg` sur le triptyque « Systèmes d'entreprise » et « Interopérabilité & automatisation agentique » (l'appellation normée « Système d'agentivité » qualifiant spécifiquement la strate d'action définie au Chapitre 01) ainsi qu'emploi rigoureux des symboles typographiques Unicode (`→`, `↔`, `≤`, `≥`, `–`).",
+      "Toute fiche de schéma est rédigée en français canadien (`fr-CA`) technique, précis, professionnel, soutenu et fluide, sur un ton strictement neutre de calibre universitaire : proscription du pronom « on », des accroches chronométriques promotionnelles, des métaphores familières et des abréviations relâchées hors code, avec alignement des bandeaux d'en-tête `.svg` sur le triptyque « Écosystèmes d'entreprise » et « Interopérabilité et Automatisation Agentique » (l'appellation normée « Système d'agentivité » qualifiant spécifiquement la strate d'action définie au Chapitre 01) ainsi qu'emploi rigoureux des symboles typographiques Unicode (`→`, `↔`, `≤`, `≥`, `–`).",
       "Les synthèses finales de schémas sont formulées sans préfixe injonctif redondant sous l'intitulé « Synthèse doctrinale », en préservant intégralement les chiffres, seuils, identifiants et marqueurs normatifs RFC 2119 du référentiel.",
       "Chaque chapitre CH-01 à CH-36 reçoit de 1 à 6 schémas dont l'union des champs families_covered couvre 100 % des FAM_* du chapitre, complétés par les schémas d'annexes SCH-AB-01, SCH-AC-01 et SCH-AD-01.",
       "Tout schéma classé en réemploi direct ou en adaptation vulgarisée référence au moins une figure existante vérifiée dans inventaire-319-diagrammes.json, sans aucun lien orphelin."

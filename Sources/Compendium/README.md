@@ -2,14 +2,14 @@
 
 [Accueil du dépôt](../../README.md) · [Compendium publié (`../../Compendium/`)](../../Compendium/README.md) · [Archive des Tomes (`../../Tomes/`)](../../Tomes/README.md) · [Index des sources (`../`)](../README.md) · [Cartographie (`../Cartographie/`)](../Cartographie/README.md) · [MindMap HTML](../Cartographie/MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html)
 
-Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et publie le traité unifié **Interopérabilité et automatisation agentique des systèmes d'entreprise** — *Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)* — vers les livrables canoniques [`../../Compendium/Compendium.pdf`](../../Compendium/Compendium.pdf) et [`../../Compendium/Compendium.md`](../../Compendium/Compendium.md).
+Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et publie le traité unifié **Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise** — *Traité unifié d'architecture hybride, de gouvernance hors modèle et d'homologation vérifiable (non-avis)* — vers les livrables canoniques [`../../Compendium/Compendium.pdf`](../../Compendium/Compendium.pdf) et [`../../Compendium/Compendium.md`](../../Compendium/Compendium.md).
 
 ---
 
 ## Contenu du répertoire
 
 - **`ouvrage/`** : atelier complet de spécification, de rédaction, d'ancrage probatoire et d'assemblage publiant vers [`../../Compendium/`](../../Compendium/README.md) :
-  - `specs/` : manifeste normatif (`manifest.json`, titre directeur de `70` caractères, sous-titre `(non-avis)` de `104` caractères, `12` `part_titles`, `42` unités, budget cible `180 000` mots `± 8 %`) et protocole de collecte ouverte (`protocole-mlr-compendium.json`, gel au `2 décembre 2026`).
+  - `specs/` : manifeste normatif (`manifest.json`, titre directeur de `81` caractères, sous-titre `(non-avis)` de `104` caractères, `12` `part_titles`, `42` unités, budget cible `180 000` mots `± 8 %`) et protocole de collecte ouverte (`protocole-mlr-compendium.json`, gel au `2 décembre 2026`).
   - `manuscrit/` : `00 - Liminaire.md`, `12` parties (`36` chapitres `D01`–`D12`) et `5` annexes déterministes (`13 - Annexes/Annexe A..E.md` générées sans édition manuelle par `outils/genere_annexes.py`).
   - `schemas/` : `139` sources iconographiques (`58` PlantUML `.puml` → `.svg`, `23` Mermaid `.mmd` → `.png` `300 DPI`, `58` infographies `.svg`) et leurs rendus compilés sous `schemas/rendus/`.
   - `sources/` et `recherche/` : `37` bibliographies fermées (`ch00..ch36-sources.md`), corpus primaire ouvert de `135` sources `L+` hachées `SHA-256` et registre de `27` exclusions `Statut F`.
@@ -21,8 +21,8 @@ Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et pu
 
 ## Livrables publiés (`../../Compendium/`)
 
-- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `869` pages physiques (`Typst 6,14 × 9,21 po`, `25 714 399` octets, `408` signets TOC, `139` schémas).
-- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 948 172` octets, `8 689` lignes, `250 565` mots totaux, `184 832` mots de prose `CA-01` : `170 626` narratifs + `14 206` annexes, `409` titres `H1–H4`, `42` unités éditoriales, `37` bibliographies, `139/139` figures et `115/115` tableaux appelés en prose).
+- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `869` pages physiques (`Typst 6,14 × 9,21 po`, `25 729 113` octets, `408` signets TOC, `139` schémas).
+- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 948 904` octets, `8 689` lignes, `250 633` mots totaux, `184 892` mots de prose `CA-01` : `170 674` narratifs + `14 218` annexes, `409` titres `H1–H4`, `42` unités éditoriales, `37` bibliographies, `139/139` figures et `115/115` tableaux appelés en prose).
 
 ---
 

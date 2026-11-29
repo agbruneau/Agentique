@@ -988,7 +988,7 @@
       ],
       "visual_archetype": "Matrice visuelle de risques et garde-fous",
       "recommended_notation": "Infographie SVG bilingue métier-tech",
-      "pedagogical_objective": "Cette matrice démontre que les protocoles ouverts (MCP, A2A, AP2) ne couvrent que les strates basses d'interopérabilité et affichent 0 lien natif sur 15 avec les exigences d'imputabilité réglementaire. Elle déploie les quatre strates du cadre européen EIF et l'échelle LCIM comme ossature d'interopérabilité des systèmes d'entreprise (zones compensatoires Z1–Z5, abstraction ouverte des cœurs transactionnels CAP-026) et verrouille les suites SaaS (ERP, CRM, SIRH, ITSM) sous EXIG-ARC-21.",
+      "pedagogical_objective": "Cette matrice démontre que les protocoles ouverts (MCP, A2A, AP2) ne couvrent que les strates basses d'interopérabilité et affichent 0 lien natif sur 15 avec les exigences d'imputabilité réglementaire. Elle déploie les quatre strates du cadre européen EIF et l'échelle LCIM comme ossature d'interopérabilité des écosystèmes d'entreprise (zones compensatoires Z1–Z5, abstraction ouverte des cœurs transactionnels CAP-026) et verrouille les suites SaaS (ERP, CRM, SIRH, ITSM) sous EXIG-ARC-21.",
       "vulgarization_angle": "Les protocoles forment une infrastructure routière normalisée (couches technique et syntaxique EIF) qui n'emporte ni code juridique ni couverture d'assurance : cinq postes compensatoires Z1–Z5 comblent ces lacunes hors protocole, tandis que des clauses de réversibilité EXIG-ARC-21 empêchent les suites commerciales de verrouiller l'écosystème interne.",
       "visual_blueprint": {
         "zones": [

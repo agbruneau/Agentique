@@ -579,7 +579,7 @@
     "paragraph_loc": "ch09:P048",
     "unit": "ch09",
     "category": "empirique",
-    "text": "Ce couplage entre routage frugal `SLM` [9], affinité `KV-cache` (`Endpoint Picker`) et alias logiques abaisse le coût par résultat conforme (Chapitre 24) tout en préservant la réversibilité immédiate des fournisseurs ; ainsi compensée hors fil par `Z1–Z5` sous politique `OPA` [8] et bornée par le code, l'automatisation agentique des systèmes d'entreprise demeure contenue dans le noyau déterministe.",
+    "text": "Ce couplage entre routage frugal `SLM` [9], affinité `KV-cache` (`Endpoint Picker`) et alias logiques abaisse le coût par résultat conforme (Chapitre 24) tout en préservant la réversibilité immédiate des fournisseurs ; ainsi compensée hors fil par `Z1–Z5` sous politique `OPA` [8] et bornée par le code, l'automatisation agentique au sein des écosystèmes d'entreprise demeure contenue dans le noyau déterministe.",
     "refs": [
       8,
       9
@@ -1956,7 +1956,7 @@
     "paragraph_loc": "ch32:P023",
     "unit": "ch32",
     "category": "assertions_g0",
-    "text": "Couplés au contrat `AE ↔ AS` et au parrain physique unique au `SIRH`, le registre à sept états, la détection mensuelle d'agents fantômes et les dix interdits d'`EXIG-GOV-17` transforment la gouvernance de l'interopérabilité et de l'automatisation des systèmes d'entreprise en discipline vérifiable face aux risques `OWASP` [1, 2, 7].",
+    "text": "Couplés au contrat `AE ↔ AS` et au parrain physique unique au `SIRH`, le registre à sept états, la détection mensuelle d'agents fantômes et les dix interdits d'`EXIG-GOV-17` transforment la gouvernance de l'interopérabilité et de l'automatisation des écosystèmes d'entreprise en discipline vérifiable face aux risques `OWASP` [1, 2, 7].",
     "refs": [
       1,
       2,

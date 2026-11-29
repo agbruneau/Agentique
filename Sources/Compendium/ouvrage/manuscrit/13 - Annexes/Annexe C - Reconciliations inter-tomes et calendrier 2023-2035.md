@@ -1,6 +1,6 @@
-# Annexe C — Réconciliations inter-tomes (DIV-02, DISC-01 à DISC-05), concordance des systèmes d'entreprise et calendrier vérifié 2018–2035
+# Annexe C — Réconciliations inter-tomes (DIV-02, DISC-01 à DISC-05), concordance des écosystèmes d'entreprise et calendrier vérifié 2018–2035
 
-Cette annexe consolide mécaniquement la soudure architecturale et terminologique entre les huit tomes historiques du Corpus et le traité unifié *Interopérabilité et automatisation agentique des systèmes d'entreprise* (les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7) : fermeture `DIV-02` (`52 CAP + 24 PEX → 305 EXIG-*`), **5 réconciliations `DISC-01`–`DISC-05`**, **16 grandeurs empiriques ancrées** et calendrier des **77 entrées de jalons vérifiés** (**74 jalons calendaires distincts** : 11 acquis au gel du 2 décembre 2026, 60 échéances datées post-gel et 6 jalons relatifs de trajectoire `DAPP`).
+Cette annexe consolide mécaniquement la soudure architecturale et terminologique entre les huit tomes historiques du Corpus et le traité unifié *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* (les sigles techniques et réglementaires sont définis au glossaire bilingue de l'Annexe A, § 7) : fermeture `DIV-02` (`52 CAP + 24 PEX → 305 EXIG-*`), **5 réconciliations `DISC-01`–`DISC-05`**, **16 grandeurs empiriques ancrées** et calendrier des **77 entrées de jalons vérifiés** (**74 jalons calendaires distincts** : 11 acquis au gel du 2 décembre 2026, 60 échéances datées post-gel et 6 jalons relatifs de trajectoire `DAPP`).
 
 ## 1. Fermeture structurale `DIV-02` et soudure des taxonomies
 
@@ -18,7 +18,7 @@ Le *Tableau C.1* synthétise les cinq réconciliations inter-tomes (`DISC-01` à
 | `DISC-04` | Notation d'architecture d'entreprise : ArchiMate 3.2 (Tome 6) face à ArchiMate 4.0 C260 (Tome 1 et Tome 5) | Neutralité de notation : aucun artefact ArchiMate propriétaire n'est requis à la barrière G0 ; les stéréotypes de séparation contrôleur/acteur/politique restent compatibles aussi bien avec les profils 3.2 qu'avec 4.0 (C260). | Liminaire § 0.2 ; Chapitre 36 |
 | `DISC-05` | Révision normative MCP : MCP 2025-11-25 (Tome 7) face à MCP 2026-07-28 sans état et SEP-2596/SEP-3398 (Tome 1, 2, 3, 5, 6, 8) | Épinglage normatif strict sur MCP 2026-07-28 (commit 5f5440bb) avec refus explicite du transport déprécié HTTP+SSE dans StreamableHttpAdapter (harness_proto/mcp_pinning.py) et isolation par McpTransportAdapter pour la fenêtre SEP-2596 jusqu'au 2027-07-28 et la cible SEP-3398 du 30 mars 2027. | Liminaire § 0.2 ; Chapitre 36 |
 
-*Tableau C.1 — Synthèse des cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) appliquées aux systèmes d'entreprise dans le présent traité unifié.*
+*Tableau C.1 — Synthèse des cinq réconciliations inter-tomes (`DISC-01` à `DISC-05`) appliquées aux écosystèmes d'entreprise dans le présent traité unifié.*
 
 ## 3. Analyse détaillée des réconciliations `DISC-01` à `DISC-05`
 

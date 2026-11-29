@@ -313,11 +313,11 @@
         h.level == 1 or _is-h2-chapter(t, chapter-prefixes, numbered-h2-chapters)
       })
       let current = if calc.even(pnum) {
-        format-running-header(title, max-len: 78)
+        format-running-header(title, max-len: 86)
       } else if majors.len() > 0 {
         format-running-header(majors.last().body)
       } else {
-        format-running-header(title, max-len: 78)
+        format-running-header(title, max-len: 86)
       }
       set text(font: ("Segoe UI", "Libertinus Serif"), size: 7.8pt, fill: rgb("#64748B"), hyphenate: false)
       set par(justify: false)

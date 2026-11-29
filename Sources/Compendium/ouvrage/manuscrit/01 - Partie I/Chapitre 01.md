@@ -1,4 +1,4 @@
-# Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique des systèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante
+# Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante
 
 *Question directrice :* Quelle rupture épistémique et opérationnelle sépare l'automatisation déterministe classique et les copilotes sans effet de bord d'une automatisation agentique opérant en boucle fermée sur les systèmes d'entreprise (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM` et cœurs transactionnels), et quelles preuves empiriques encadrent son adoption réelle ?
 
@@ -6,7 +6,7 @@ La transition des automatismes codés et des copilotes vers des boucles percevan
 
 Ce chapitre pose les fondements conceptuels et probatoires de la Partie I (`D01`). Il démarque automatisme déterministe, copilote et automatisation agentique en boucle fermée — incarnée par le **Système d'agentivité** (`System of Action`, `SoA`) relié aux systèmes d'engagement et d'enregistrement. Il articule le socle `L0` et cinq paliers composés, scinde les privilèges en cinq archétypes, confronte les promesses aux enquêtes de terrain et remplace le mentalisme par des contrats comportementaux observables. Il établit enfin les limites des planificateurs autorégressifs face à la vérification externe et ancre le traité sur une hiérarchie probante à six niveaux conforme à `PRISMA-ScR` (*Preferred Reporting Items for Systematic Reviews and Meta-Analyses — Scoping Reviews*).
 
-## 1.1 Automatisation agentique en boucle fermée sur les systèmes d'entreprise, constats MAP et contrats d'interopérabilité
+## 1.1 Automatisation agentique en boucle fermée au sein des écosystèmes d'entreprise, constats MAP et contrats d'interopérabilité
 
 ### 1.1.1 Du modèle conversationnel à la boucle fermée (PEAS, BDI, POMDP) et strate System of Action
 
