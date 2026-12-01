@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T13:17:55Z",
+  "generated_at": "2026-12-01T15:17:04Z",
   "mode": "check-only",
   "strict": true,
   "units_filter": [],
@@ -51,10 +51,10 @@
       "output": "atelier/figures/rendus/Fig-1.3.svg",
       "render_format": "svg",
       "status": "ok",
-      "width": 991.0,
-      "height": 700.0,
-      "aspect_ratio": 1.416,
-      "sha256": "d124c34280c0b6370ab17525483f49ee0a5f2c862b51dbfacf407e80284b9f3b",
+      "width": 987.0,
+      "height": 736.0,
+      "aspect_ratio": 1.341,
+      "sha256": "4011785fe7b7ae92f697463d52d50a6e081369dad8546fbd2aae473bdc19666c",
       "errors": []
     },
     {
@@ -110,7 +110,7 @@
       "width": 1000.0,
       "height": 530.0,
       "aspect_ratio": 1.887,
-      "sha256": "90c537e0fabbcfc55ab20e6c0b4fd7f8ec7279259c2f331bfe198ae268f59914",
+      "sha256": "d18b4c272081676ec218832800d2a3968647f9bf58aaf009917504ef4afba449",
       "errors": []
     },
     {
@@ -247,10 +247,10 @@
       "output": "atelier/figures/rendus/Fig-4.5.png",
       "render_format": "png",
       "status": "ok",
-      "width": 4080.0,
-      "height": 2718.0,
-      "aspect_ratio": 1.501,
-      "sha256": "1976363f9bb087c3e37c7411fef98196459197a7a1a722acd72caec720ca3dfa",
+      "width": 4395.0,
+      "height": 3294.0,
+      "aspect_ratio": 1.334,
+      "sha256": "538a396e6d9334dd4a4cbc93711247237f8588052e6ce99fc325c271bba148e7",
       "errors": []
     },
     {
@@ -388,9 +388,9 @@
       "render_format": "png",
       "status": "ok",
       "width": 5352.0,
-      "height": 2853.0,
-      "aspect_ratio": 1.876,
-      "sha256": "7f0b1db24b2907125447e01a3eb14f1c1c1f1226daba34b743e2b1b8cd4467a0",
+      "height": 2712.0,
+      "aspect_ratio": 1.973,
+      "sha256": "c8be13aa6ff443367d94b51fb22885d3f164790d77322d66b2a1abc784e29879",
       "errors": []
     },
     {
@@ -404,7 +404,7 @@
       "width": 1080.0,
       "height": 550.0,
       "aspect_ratio": 1.964,
-      "sha256": "7b934ba77d988a102f873922326d2b151d66124f6fa6c85c85e33db006cc172d",
+      "sha256": "feb7d2c69719fab9af3aac6cf13a1c0764de7e72eaf849a487cdd48170615b15",
       "errors": []
     },
     {

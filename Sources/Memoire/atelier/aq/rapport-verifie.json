@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-01T13:18:10Z",
+  "timestamp": "2026-12-01T15:17:19Z",
   "mode": "strict",
   "check_deliverables": true,
   "units_checked": [
@@ -22,22 +22,22 @@
   "exit_code": 0,
   "metrics": {
     "word_counts_by_unit": {
-      "liminaire": 2439,
-      "ch01": 3777,
-      "ch02": 4946,
-      "ch03": 4932,
-      "ch04": 6098,
-      "ch05": 4836,
+      "liminaire": 2449,
+      "ch01": 3784,
+      "ch02": 4950,
+      "ch03": 4935,
+      "ch04": 6144,
+      "ch05": 4839,
       "ch06": 4868,
-      "ch07": 3164,
-      "biblio": 903,
+      "ch07": 3176,
+      "biblio": 905,
       "annexe-a": 596,
-      "annexe-b": 614,
+      "annexe-b": 639,
       "annexe-c": 620,
       "annexe-d": 610
     },
-    "body_words": 35964,
-    "total_words": 38403,
+    "body_words": 36066,
+    "total_words": 38515,
     "pdf_total_pages": 147,
     "pdf_numbered_pages": 135,
     "bullet_ratios": {

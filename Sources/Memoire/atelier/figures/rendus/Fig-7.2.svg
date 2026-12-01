@@ -42,30 +42,30 @@
   <text x="397" y="226" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">Qualité données</text>
   <text x="397" y="260" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Silos (§2.3.6)</text>
 
-  <!-- ==================== Q2 : Compromis Soundness ==================== -->
+  <!-- ==================== Q2 : Compromis correction (Soundness) ==================== -->
   <rect x="548" y="52" width="522" height="242" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
-  <text x="809" y="81" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">2. Rigueur vs Soundness (§7.6)</text>
+  <text x="809" y="81" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#132238">2. Correction (Soundness), §7.6</text>
 
   <!-- 5 paliers ordonnés -->
-  <rect x="558" y="94" width="152" height="34" rx="6" fill="#065F46"/>
-  <text x="634" y="120" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Decision</text>
-  <text x="724" y="120" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1–P3 + DMN (§7.7)</text>
+  <rect x="556" y="94" width="184" height="34" rx="6" fill="#065F46"/>
+  <text x="648" y="119" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Décisionnelle</text>
+  <text x="752" y="119" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">P1–P3 + DMN (§7.7)</text>
 
-  <rect x="558" y="132" width="152" height="34" rx="6" fill="#1B365D"/>
-  <text x="634" y="158" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Classical</text>
-  <text x="724" y="158" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1 ∧ P2 ∧ P3</text>
+  <rect x="556" y="132" width="184" height="34" rx="6" fill="#1B365D"/>
+  <text x="648" y="157" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Classique</text>
+  <text x="752" y="157" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">P1 ∧ P2 ∧ P3</text>
 
-  <rect x="558" y="170" width="152" height="34" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
-  <text x="634" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#1B365D">Weak</text>
-  <text x="724" y="196" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1 ∧ P2 (trans. mortes)</text>
+  <rect x="556" y="170" width="184" height="34" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="648" y="195" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">Faible</text>
+  <text x="752" y="195" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">P1 ∧ P2 (trans. mortes)</text>
 
-  <rect x="558" y="208" width="152" height="34" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
-  <text x="634" y="234" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Relaxed</text>
-  <text x="724" y="234" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P4 (⊥ Weak / Lazy)</text>
+  <rect x="556" y="208" width="184" height="34" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="648" y="233" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">Relâchée</text>
+  <text x="752" y="233" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">P4 (⊥ Faible / Paress.)</text>
 
-  <rect x="558" y="246" width="152" height="34" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
-  <text x="634" y="272" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">Lazy</text>
-  <text x="724" y="272" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">M(o)≤1 (jetons résid.)</text>
+  <rect x="556" y="246" width="184" height="34" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="648" y="271" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">Paresseuse</text>
+  <text x="752" y="271" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">M(o)≤1 (jetons résid.)</text>
 
   <!-- ==================== Q3 : Pièges DFGs ==================== -->
   <rect x="10" y="302" width="522" height="238" rx="10" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>

@@ -1,19 +1,19 @@
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Segoe UI, Arial, sans-serif', 'fontSize': '32px', 'primaryColor': '#EFF6FF', 'primaryTextColor': '#0F172A', 'primaryBorderColor': '#1B365D', 'lineColor': '#1B365D', 'secondaryColor': '#EFF6FF', 'tertiaryColor': '#F8FAFC', 'edgeLabelBackground': '#F8FAFC'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 72, 'wrappingWidth': 580, 'curve': 'linear', 'padding': 7}}}%%
 flowchart TB
   DATA["Données (§7.1–§7.2)<br/>Control Flow Follows Data Flow<br/>Object Lifecycle Conformance"]
-  SS["Structural Soundness (§7.3)<br/>Unique i, unique o<br/>Chemin i → o"]
-  DS["Decision Soundness (§7.7)<br/>Complétude · Couverture<br/>Zéro branche morte"]
+  SS["Correction structurelle<br/>(Structural Soundness, §7.3)<br/>Unique i, unique o · Chemin i → o"]
+  DS["Correction décisionnelle<br/>(Decision Soundness, §7.7)<br/>Complétude · Couverture<br/>Zéro branche morte"]
 
-  CS["Classical Soundness (§7.4)<br/>P1 ∧ P2 ∧ P3 ⟺ PN' vivant & borné"]
+  CS["Correction classique<br/>(Classical Soundness, §7.4)<br/>P1 ∧ P2 ∧ P3 ⟺ PN' vivant & borné"]
 
   subgraph MID[" "]
     direction LR
-    WS["Weak Soundness (§7.6.1)<br/>P1 ∧ P2 (mortes OK)"]
-    RS["Relaxed Soundness (§7.5)<br/>P4 : ∀t sur i→*o (deadlocks OK)"]
+    WS["Correction faible<br/>(Weak Soundness, §7.6.1)<br/>P1 ∧ P2 (mortes OK)"]
+    RS["Correction relâchée<br/>(Relaxed Soundness, §7.5)<br/>P4 : ∀t sur i→*o (deadlocks OK)"]
     WS <-. "Incomparables" .-> RS
   end
 
-  LS["Lazy Soundness (§7.6.2)<br/>M→*M', M'(o)=1, M(o)≤1"]
+  LS["Correction paresseuse<br/>(Lazy Soundness, §7.6.2)<br/>M→*M', M'(o)=1, M(o)≤1"]
 
   DATA -. "cohérence" .-> CS
   SS -. "prérequis" .-> CS

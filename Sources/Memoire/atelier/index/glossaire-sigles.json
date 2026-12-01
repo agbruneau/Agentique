@@ -3543,7 +3543,7 @@
       "sigle": "SQD2",
       "kind": "acronym",
       "expansion_en": "Guiding Sub-Question 2",
-      "expansion_fr": "Sous-question directrice 2 (Modélisation formelle et Soundness)",
+      "expansion_fr": "Sous-question directrice 2 — Modélisation formelle et correction (Soundness)",
       "domain": "Méthodologie",
       "corpus_refs": [
         "Weske, 2024, §4.4",
@@ -4627,7 +4627,7 @@
     },
     {
       "symbol": "P1–P4",
-      "meaning_fr": "Propriétés de Soundness (achèvement, terminaison propre, zéro transition morte, participation) et garde [i] ->* M en Lazy Soundness",
+      "meaning_fr": "Propriétés de correction formelle (Soundness : achèvement, terminaison propre, zéro transition morte, participation) et garde [i] ->* M en correction paresseuse (Lazy Soundness)",
       "latex": "$\\text{P1–P4},\\; \\forall M([i] \\xrightarrow{*} M)\\exists M': M \\xrightarrow{*} M' \\land M'(o)=1,\\; \\forall M([i] \\xrightarrow{*} M): M(o) \\le 1$",
       "corpus_refs": [
         "Weske, 2024, §7.4.2",

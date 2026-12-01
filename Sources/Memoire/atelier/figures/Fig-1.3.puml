@@ -30,7 +30,7 @@ rectangle "PC: Architecture fédérée,\nsûre & gouvernée" as PC #132238;text:
 rectangle "Ch. 2 État\nde l'art" as CH2 #EFF6FF;line:1B365D
 
 rectangle "SQD1: 7-Layer ×\nWfMC × ISA-95" as SQD1 #FFFBEB;line:F59E0B
-rectangle "SQD2: Modèles,\nOnto. & Sound." as SQD2 #FFFBEB;line:F59E0B
+rectangle "SQD2: Modèles,\nOnto. & Correction\n(Soundness)" as SQD2 #FFFBEB;line:F59E0B
 rectangle "SQD3: Zero-Trust\n& Évaluation" as SQD3 #FFFBEB;line:F59E0B
 
 rectangle "Ch. 3 Arch.\nfédérée" as CH3 #ECFDF5;line:065F46

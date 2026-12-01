@@ -1869,16 +1869,16 @@
         },
         {
           "id": "4.5",
-          "title": "Vérification formelle de Soundness, gestion des conflits MAS et rétro-analyse par DFGs",
+          "title": "Vérification de la correction formelle (Soundness), gestion des conflits MAS et rétro-analyse par DFGs",
           "title_prd": "Vérification formelle de `Soundness`, gestion des conflits `MAS` et rétro-analyse par `DFGs`",
-          "h2_heading": "4.5 Vérification formelle de Soundness, gestion des conflits MAS et rétro-analyse par DFGs",
+          "h2_heading": "4.5 Vérification de la correction formelle (Soundness), gestion des conflits MAS et rétro-analyse par DFGs",
           "h2_heading_prd": "4.5 Vérification formelle de `Soundness`, gestion des conflits `MAS` et rétro-analyse par `DFGs`",
           "subsections": [
             {
               "id": "4.5.1",
-              "title": "Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la Structural Soundness des plans d'exécution",
+              "title": "Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la correction structurelle (Structural Soundness) des plans d'exécution",
               "title_prd": "Vérification des `Data Dependencies`, de l'`Object Lifecycle Conformance` et de la `Structural Soundness` des plans d'exécution",
-              "h3_heading": "4.5.1 Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la Structural Soundness des plans d'exécution",
+              "h3_heading": "4.5.1 Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la correction structurelle (Structural Soundness) des plans d'exécution",
               "h3_heading_prd": "4.5.1 Vérification des `Data Dependencies`, de l'`Object Lifecycle Conformance` et de la `Structural Soundness` des plans d'exécution",
               "required_anchors": {
                 "WESKE": [
@@ -1892,9 +1892,9 @@
             },
             {
               "id": "4.5.2",
-              "title": "Théorème de Soundness classique et variantes adaptatives (Relaxed Soundness, Weak Soundness, Lazy Soundness et Decision Soundness) pour les flux de travaux agentiques",
+              "title": "Théorème de correction classique (Soundness) et variantes adaptatives (correction relâchée, faible, paresseuse et décisionnelle) pour les flux de travaux agentiques",
               "title_prd": "Théorème de `Soundness` classique et variantes adaptatives (`Relaxed Soundness`, `Weak Soundness`, `Lazy Soundness` et `Decision Soundness`) pour les flux de travaux agentiques",
-              "h3_heading": "4.5.2 Théorème de Soundness classique et variantes adaptatives (Relaxed Soundness, Weak Soundness, Lazy Soundness et Decision Soundness) pour les flux de travaux agentiques",
+              "h3_heading": "4.5.2 Théorème de correction classique (Soundness) et variantes adaptatives (correction relâchée, faible, paresseuse et décisionnelle) pour les flux de travaux agentiques",
               "h3_heading_prd": "4.5.2 Théorème de `Soundness` classique et variantes adaptatives (`Relaxed Soundness`, `Weak Soundness`, `Lazy Soundness` et `Decision Soundness`) pour les flux de travaux agentiques",
               "required_anchors": {
                 "WESKE": [
@@ -2966,9 +2966,9 @@
           "subsections": [
             {
               "id": "7.2.1",
-              "title": "Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de Soundness et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
+              "title": "Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de correction formelle (Soundness) et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
               "title_prd": "Coûts de calcul liés au *test-time compute*, disponibilité de sources de données de haute qualité, compromis des critères de `Soundness` et limites d'interprétation des `DFGs` (`Paths might not be Executions`, `Loops might not be Loops`)",
-              "h3_heading": "7.2.1 Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de Soundness et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
+              "h3_heading": "7.2.1 Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de correction formelle (Soundness) et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
               "h3_heading_prd": "7.2.1 Coûts de calcul liés au *test-time compute*, disponibilité de sources de données de haute qualité, compromis des critères de `Soundness` et limites d'interprétation des `DFGs` (`Paths might not be Executions`, `Loops might not be Loops`)",
               "required_anchors": {
                 "WESKE": [
@@ -3207,7 +3207,7 @@
       },
       "figures": [],
       "sections_h2": [
-        "Annexe B — Synthèse formelle des patrons de contrôle (Control Flow Patterns), des Service Interaction Patterns et de la hiérarchie des critères de Soundness"
+        "Annexe B — Synthèse formelle des patrons de contrôle (Control Flow Patterns), des Service Interaction Patterns et de la hiérarchie des critères de correction formelle (Soundness)"
       ],
       "sections_h2_prd": [
         "Annexe B — Synthèse formelle des patrons de contrôle (`Control Flow Patterns`), des `Service Interaction Patterns` et de la hiérarchie des critères de `Soundness`"
@@ -3555,7 +3555,7 @@
       "unit_id": "ch04",
       "milestone": "M2",
       "call_section": "4.5.2",
-      "title": "Treillis hiérarchique des critères de Soundness et de conformité données–décisions pour les flux de travaux agentiques",
+      "title": "Treillis hiérarchique des critères de correction formelle (Soundness) et de conformité données–décisions pour les flux de travaux agentiques",
       "title_prd": "Treillis hiérarchique des critères de `Soundness` et de conformité données–décisions pour les flux de travaux agentiques",
       "source_ext": ".mmd",
       "render_ext": ".png",

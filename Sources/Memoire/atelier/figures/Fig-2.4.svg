@@ -45,9 +45,10 @@
 
   <!-- Callout 3 : Interop ∩ MAS \ BPM (Droite) -->
   <rect x="710" y="294" width="276" height="132" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
-  <text x="848" y="328" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">3. Risque formel</text>
-  <text x="848" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Sans Soundness</text>
-  <text x="848" y="394" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Deadlock · Attaques</text>
+  <text x="848" y="324" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">3. Risque formel</text>
+  <text x="848" y="354" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="22" fill="#0F172A">Sans correction</text>
+  <text x="848" y="381" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="21" fill="#0F172A">(Soundness)</text>
+  <text x="848" y="411" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="22" fill="#475569">Deadlock · Attaques</text>
   <line x1="710" y1="348" x2="605" y2="322" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-red)"/>
 
   <!-- Noyau central triple : Cadre cible -->

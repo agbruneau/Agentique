@@ -6,7 +6,7 @@ Conformément au Chapitre 1, l'ensemble du mémoire s'appuie exclusivement sur l
 
 #### Weske (2024)
 
-Mathias Weske (Hasso Plattner Institut, Universität Potsdam, Allemagne), *Business Process Management: Concepts, Languages, Architectures*, 4e édition, hors collection, avant-propos de Wil van der Aalst (`p. VII–VIII`, RWTH Aachen University, mars 2024), Springer-Verlag GmbH, DE, filiale de Springer Nature, Berlin, Allemagne, 2024 (copyrights 2007, 2012, 2019, 2024). Pagination : 464 pages PDF — couverture `C1`, liminaires `p. I–XIX`, corps et appareil `p. 1–455` (*References* `p. 437–449`, *Index* `p. 451–455`). Identifiants : ISBN imprimé `978-3-662-69517-3`, ISBN électronique `978-3-662-69518-0`, DOI `https://doi.org/10.1007/978-3-662-69518-0`. Socle d'orchestration `BPM`/`WfMC`/`SOA`, langages formels, chorégraphies et `Soundness`.
+Mathias Weske (Hasso Plattner Institut, Universität Potsdam, Allemagne), *Business Process Management: Concepts, Languages, Architectures*, 4e édition, hors collection, avant-propos de Wil van der Aalst (`p. VII–VIII`, RWTH Aachen University, mars 2024), Springer-Verlag GmbH, DE, filiale de Springer Nature, Berlin, Allemagne, 2024 (copyrights 2007, 2012, 2019, 2024). Pagination : 464 pages PDF — couverture `C1`, liminaires `p. I–XIX`, corps et appareil `p. 1–455` (*References* `p. 437–449`, *Index* `p. 451–455`). Identifiants : ISBN imprimé `978-3-662-69517-3`, ISBN électronique `978-3-662-69518-0`, DOI `https://doi.org/10.1007/978-3-662-69518-0`. Socle d'orchestration `BPM`/`WfMC`/`SOA`, langages formels, chorégraphies et correction formelle (`Soundness`).
 
 #### Vernadat et al. (2025)
 

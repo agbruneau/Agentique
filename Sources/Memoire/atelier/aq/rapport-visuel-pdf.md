@@ -148,3 +148,16 @@ Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-c
   - **Bibliographie & Annexes A–D (`p. 136`, `p. 140`, `p. 144`, `p. 146`, `final_p_147.png`)** : titres `H2` uniformisés en serif, tableau bibliographique synchronisé (`708` citations / `500` sections), et page finale `p. 147` (`lbl 135`) équilibrée avec répétition d'en-tête et paragraphe de clôture complet.
 
 **Verdict final Passe 2 : `PASS`** — `CA-11` entièrement validé (`0` débordement, `0` collision, `0` artefact Typst/Pandoc).
+
+---
+
+## Contrôle visuel post-francisation `Soundness` (Scénario 1 — `2026-12-01`)
+
+À la suite de la substitution ciblée de `Soundness` par *correction formelle / d'exécution / structurelle / classique / relâchée / faible / paresseuse / décisionnelle* avec maintien explicite de `(Soundness)` / `(<Variante> Soundness)` dans `9` unités du manuscrit, `manifest.json`, `glossaire-sigles.json` et `5` figures (`Fig-1.3`, `Fig-2.4`, `Fig-4.5`, `Fig-7.1`, `Fig-7.2`), `Compendium/Memoire.pdf` (`4 903 732` octets) a été réassemblé et recontrôlé :
+
+- **Métriques géométriques intégrales (`147/147` pages via `pymupdf`)** : `147` pages PDF totales (`[115 ; 150]`), **`135` pages numérotées (`1–135`, dans `[105 ; 135]`)**, `126` signets TOC, `0` bloc texte hors `page.rect`, `0` dessin hors `page.rect` (`p. 2–147`), `0` artefact `Syntax Error` / `\(` / `\)`.
+- **Pages et figures inspectées visuellement (`read_file`, `150 DPI`, `Sources/Memoire/atelier/build/preview/chk_*.png`)** :
+  - `Fig-1.3` (`p. 36` / `lbl 24`), `Fig-2.4` (`p. 53` / `lbl 41`), `Fig-4.5` (`p. 89` / `lbl 77`, après retrait des césures orphelines sur `CS`/`LS`/`DS`), `Fig-7.1` (`p. 128` / `lbl 116`) et `Fig-7.2` (`p. 131` / `lbl 119`, pilules françaises élargies à `184 px`) : tous les libellés tiennent proprement dans leurs cadres sans chevauchement ni débordement.
+  - Sections et tableaux denses : `SQD2` (`p. 35` / `lbl 23`), `§4.5`–`§4.5.2` + `Tableau 4.1` (`p. 87–90` / `lbl 75–78`), `§7.2.1` (`p. 128–129` / `lbl 116–117`) et `Annexe B` (`p. 142–143` / `lbl 130–131`, tableau complet et paragraphe de clôture tenant sur `2` pages).
+
+**Verdict post-francisation : `PASS`** — `CA-11` validé sans dérive de pagination ni régression visuelle.
