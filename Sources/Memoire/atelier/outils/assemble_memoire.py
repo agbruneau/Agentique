@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Assembleur des livrables finaux `Memoire/Memoire.md` et `Memoire/Memoire.pdf`.
+"""Assembleur des livrables finaux `Compendium/Memoire.md` et `Compendium/Memoire.pdf`.
 
-Concatène les 13 unités de `atelier/manuscrit/` dans l'ordre canonique de
+Concatène les 13 unités de `Sources/Memoire/atelier/manuscrit/` dans l'ordre canonique de
 `specs/manifest.json` (sans décalage de niveaux de titres, avec intercalaire
 `# Annexes techniques` avant `annexe-a`), génère la Table des matières GFM
-cliquable pour `Memoire.md`, puis importe en lecture seule `Sources/gabarit-pdf/`
+cliquable pour `Compendium/Memoire.md`, puis importe en lecture seule `Sources/gabarit-pdf/`
 (`compile_pdf.py`, `postprocess_typst.py`, `preprocess_md.py`) pour produire
-`atelier/build/Memoire.typ` et `Memoire/Memoire.pdf`.
+`Sources/Memoire/atelier/build/Memoire.typ` et `Compendium/Memoire.pdf`.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ import unicodedata
 
 TOOLS_DIR = Path(__file__).resolve().parent
 DEFAULT_MEMOIRE_ROOT = TOOLS_DIR.parents[1]
-DEFAULT_REPO_ROOT = TOOLS_DIR.parents[2]
+DEFAULT_REPO_ROOT = TOOLS_DIR.parents[3]
 GABARIT_DIR = DEFAULT_REPO_ROOT / "Sources" / "gabarit-pdf"
 
 if str(GABARIT_DIR) not in sys.path:
@@ -131,8 +131,35 @@ def build_gfm_toc(body_only: str, max_depth: int = 3) -> str:
     return "\n".join(toc_lines) + "\n"
 
 
-def _rewrite_image_links_for_memoire_md(body: str, memoire_root: Path) -> str:
-    """Réécrit `../atelier/figures/rendus/...` en `atelier/figures/rendus/...` et vérifie l'existence."""
+def _resolve_repo_and_deliverables(
+    memoire_root: Path,
+    repo_root: Path | None = None,
+    deliverables_dir: Path | None = None,
+) -> tuple[Path, Path]:
+    resolved_mroot = memoire_root.resolve()
+    if repo_root is not None:
+        resolved_repo = repo_root.resolve()
+    elif resolved_mroot.parent.name == "Sources":
+        resolved_repo = resolved_mroot.parents[1]
+    elif resolved_mroot == DEFAULT_MEMOIRE_ROOT.resolve():
+        resolved_repo = DEFAULT_REPO_ROOT.resolve()
+    else:
+        resolved_repo = resolved_mroot.parent
+    resolved_deliv = (
+        deliverables_dir.resolve()
+        if deliverables_dir is not None
+        else (resolved_repo / "Compendium")
+    )
+    return resolved_repo, resolved_deliv
+
+
+def _rewrite_image_links_for_memoire_md(
+    body: str,
+    memoire_root: Path,
+    deliverables_dir: Path | None = None,
+) -> str:
+    """Réécrit `../atelier/figures/rendus/...` relativement au dossier livrable (`Compendium/`) et vérifie l'existence."""
+    _, resolved_deliv = _resolve_repo_and_deliverables(memoire_root, deliverables_dir=deliverables_dir)
 
     def _repl(match: re.Match[str]) -> str:
         alt = match.group(1)
@@ -142,11 +169,11 @@ def _rewrite_image_links_for_memoire_md(body: str, memoire_root: Path) -> str:
 
         m_fig = re.search(r"(?:^|/)(?:atelier/)?figures/rendus/(Fig-\d+\.\d+\.(?:svg|png))$", raw_target)
         if m_fig:
-            rel_from_memoire = f"atelier/figures/rendus/{m_fig.group(1)}"
-            target_file = memoire_root / rel_from_memoire
+            target_file = (memoire_root / "atelier" / "figures" / "rendus" / m_fig.group(1)).resolve()
             if not target_file.is_file():
                 raise MissingPrerequisiteError(f"Figure rendue introuvable : {target_file}")
-            return f"![{alt}]({rel_from_memoire})"
+            rel_from_deliv = Path(os.path.relpath(target_file, start=resolved_deliv)).as_posix()
+            return f"![{alt}]({rel_from_deliv})"
 
         if raw_target.startswith("../"):
             cand = (memoire_root / "atelier" / raw_target[3:]).resolve()
@@ -154,7 +181,8 @@ def _rewrite_image_links_for_memoire_md(body: str, memoire_root: Path) -> str:
             cand = (memoire_root / raw_target).resolve()
         if not cand.is_file():
             raise MissingPrerequisiteError(f"Image référencée introuvable : {raw_target} ({cand})")
-        return match.group(0)
+        rel_from_deliv = Path(os.path.relpath(cand, start=resolved_deliv)).as_posix()
+        return f"![{alt}]({rel_from_deliv})"
 
     out_lines: list[str] = []
     fence_char: str | None = None
@@ -178,7 +206,11 @@ def _rewrite_image_links_for_memoire_md(body: str, memoire_root: Path) -> str:
     return "".join(out_lines)
 
 
-def build_assembled_body(memoire_root: Path = DEFAULT_MEMOIRE_ROOT) -> tuple[str, dict[str, Any]]:
+def build_assembled_body(
+    memoire_root: Path = DEFAULT_MEMOIRE_ROOT,
+    *,
+    deliverables_dir: Path | None = None,
+) -> tuple[str, dict[str, Any]]:
     """Assemble les 13 unités dans l'ordre canonique avec intercalaire `# Annexes techniques`."""
     atelier_root = memoire_root / "atelier"
     manifest_path = atelier_root / "specs" / "manifest.json"
@@ -202,7 +234,11 @@ def build_assembled_body(memoire_root: Path = DEFAULT_MEMOIRE_ROOT) -> tuple[str
 
         raw = upath.read_text(encoding="utf-8")
         body, _ = extract_yaml_frontmatter(raw)
-        body = _rewrite_image_links_for_memoire_md(body.strip(), memoire_root)
+        body = _rewrite_image_links_for_memoire_md(
+            body.strip(),
+            memoire_root,
+            deliverables_dir=deliverables_dir,
+        )
 
         if (uid == "annexe-a" or u.get("inject_part_divider_before")) and not annex_divider_inserted:
             annex_divider_inserted = True
@@ -238,13 +274,16 @@ def build_yaml_header(manifest: dict[str, Any]) -> str:
 def assemble_markdown(
     *,
     memoire_root: Path = DEFAULT_MEMOIRE_ROOT,
+    repo_root: Path | None = None,
+    deliverables_dir: Path | None = None,
 ) -> tuple[Path, str, dict[str, Any]]:
-    """Génère `Memoire/Memoire.md` et retourne `(md_path, body_only, manifest)`."""
-    body_only, manifest = build_assembled_body(memoire_root)
+    """Génère `Compendium/Memoire.md` et retourne `(md_path, body_only, manifest)`."""
+    _, resolved_deliv = _resolve_repo_and_deliverables(memoire_root, repo_root, deliverables_dir)
+    body_only, manifest = build_assembled_body(memoire_root, deliverables_dir=resolved_deliv)
     toc_depth = int(manifest.get("metadata", {}).get("typst_config", {}).get("toc_depth", 3))
     toc_md = build_gfm_toc(body_only, max_depth=toc_depth)
     full_md = build_yaml_header(manifest) + toc_md + "\n" + body_only
-    md_out = memoire_root / "Memoire.md"
+    md_out = resolved_deliv / "Memoire.md"
     _atomic_write_text(md_out, full_md)
     return md_out, body_only, manifest
 
@@ -253,22 +292,24 @@ def assemble_pdf(
     *,
     memoire_root: Path = DEFAULT_MEMOIRE_ROOT,
     repo_root: Path = DEFAULT_REPO_ROOT,
+    deliverables_dir: Path | None = None,
     body_only: str | None = None,
     manifest: dict[str, Any] | None = None,
 ) -> tuple[Path, Path]:
-    """Génère `atelier/build/Memoire.typ` et compile `Memoire/Memoire.pdf`."""
+    """Génère `Sources/Memoire/atelier/build/Memoire.typ` et compile `Compendium/Memoire.pdf`."""
     if not shutil.which("pandoc"):
         raise MissingPrerequisiteError("Outil `pandoc` introuvable dans le PATH.")
     if not shutil.which("typst"):
         raise MissingPrerequisiteError("Outil `typst` introuvable dans le PATH.")
 
+    resolved_repo, resolved_deliv = _resolve_repo_and_deliverables(memoire_root, repo_root, deliverables_dir)
     if body_only is None or manifest is None:
-        body_only, manifest = build_assembled_body(memoire_root)
+        body_only, manifest = build_assembled_body(memoire_root, deliverables_dir=resolved_deliv)
 
     body_for_pdf = normalize_image_paths_for_typst(
         body_only,
-        repo_root=repo_root,
-        md_source_path=memoire_root / "Memoire.md",
+        repo_root=resolved_repo,
+        md_source_path=resolved_deliv / "Memoire.md",
     )
 
     meta = manifest.get("metadata", {})
@@ -300,7 +341,7 @@ def assemble_pdf(
             "outillage éditorial sous licence MIT."
         ),
         "integrity_note": (
-            "*Note d'intégrité* : mémoire conçu sur cahier des charges humain (`Memoire/PRD.md`), "
+            "*Note d'intégrité* : mémoire conçu sur cahier des charges humain (`Sources/Memoire/PRD.md`), "
             "fondé exclusivement sur le corpus tripartite Weske (2024) × Vernadat et al. (2025) × Huang (2025) ; "
             "document analytique à portée consultative (non-avis)."
         ),
@@ -317,12 +358,12 @@ def assemble_pdf(
         "strip_manual_toc": True,
     }
 
-    full_typst = render_typst_document(body_typst, config, typst_root=repo_root)
+    full_typst = render_typst_document(body_typst, config, typst_root=resolved_repo)
     typ_out = memoire_root / "atelier" / "build" / "Memoire.typ"
     _atomic_write_text(typ_out, full_typst)
 
-    pdf_out = memoire_root / "Memoire.pdf"
-    compile_typst_source(full_typst, pdf_out, typst_root=repo_root)
+    pdf_out = resolved_deliv / "Memoire.pdf"
+    compile_typst_source(full_typst, pdf_out, typst_root=resolved_repo)
     return typ_out, pdf_out
 
 
@@ -330,6 +371,7 @@ def run_assemble(
     *,
     memoire_root: Path = DEFAULT_MEMOIRE_ROOT,
     repo_root: Path = DEFAULT_REPO_ROOT,
+    deliverables_dir: Path | None = None,
     md_only: bool = False,
     pdf_only: bool = False,
 ) -> dict[str, Path]:
@@ -339,13 +381,18 @@ def run_assemble(
     manifest: dict[str, Any] | None = None
 
     if not pdf_only:
-        md_path, body_only, manifest = assemble_markdown(memoire_root=memoire_root)
+        md_path, body_only, manifest = assemble_markdown(
+            memoire_root=memoire_root,
+            repo_root=repo_root,
+            deliverables_dir=deliverables_dir,
+        )
         outputs["md"] = md_path
 
     if not md_only:
         typ_path, pdf_path = assemble_pdf(
             memoire_root=memoire_root,
             repo_root=repo_root,
+            deliverables_dir=deliverables_dir,
             body_only=body_only,
             manifest=manifest,
         )
@@ -357,17 +404,17 @@ def run_assemble(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Assemble `Memoire/Memoire.md` et compile `Memoire/Memoire.pdf` via Pandoc + Typst."
+        description="Assemble `Compendium/Memoire.md` et compile `Compendium/Memoire.pdf` via Pandoc + Typst."
     )
     mode_group = parser.add_mutually_exclusive_group()
-    mode_group.add_argument("--md-only", action="store_true", help="Génère uniquement Memoire/Memoire.md.")
-    mode_group.add_argument("--pdf-only", action="store_true", help="Compile uniquement Memoire.typ et Memoire.pdf.")
-    mode_group.add_argument("--all", action="store_true", help="Génère Memoire.md et compile Memoire.pdf (défaut).")
+    mode_group.add_argument("--md-only", action="store_true", help="Génère uniquement Compendium/Memoire.md.")
+    mode_group.add_argument("--pdf-only", action="store_true", help="Compile uniquement Memoire.typ et Compendium/Memoire.pdf.")
+    mode_group.add_argument("--all", action="store_true", help="Génère Compendium/Memoire.md et compile Compendium/Memoire.pdf (défaut).")
     parser.add_argument(
         "--memoire-root",
         type=Path,
         default=DEFAULT_MEMOIRE_ROOT,
-        help="Racine du dossier Memoire/ (utile pour les tests isolés).",
+        help="Racine du dossier Sources/Memoire/ (utile pour les tests isolés).",
     )
     parser.add_argument(
         "--repo-root",
@@ -375,12 +422,19 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_REPO_ROOT,
         help="Racine Typst du dépôt (utile pour les tests isolés).",
     )
+    parser.add_argument(
+        "--deliverables-dir",
+        type=Path,
+        default=None,
+        help="Dossier de sortie pour Memoire.md et Memoire.pdf (défaut : <repo-root>/Compendium).",
+    )
     args = parser.parse_args(argv)
 
     try:
         outputs = run_assemble(
             memoire_root=args.memoire_root.resolve(),
             repo_root=args.repo_root.resolve(),
+            deliverables_dir=args.deliverables_dir.resolve() if args.deliverables_dir else None,
             md_only=args.md_only,
             pdf_only=args.pdf_only,
         )

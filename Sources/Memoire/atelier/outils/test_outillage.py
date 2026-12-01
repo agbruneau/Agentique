@@ -18,7 +18,7 @@ import pytest
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REAL_MEMOIRE_ROOT = TOOLS_DIR.parents[1]
-REAL_REPO_ROOT = TOOLS_DIR.parents[2]
+REAL_REPO_ROOT = TOOLS_DIR.parents[3]
 REAL_MANIFEST_PATH = REAL_MEMOIRE_ROOT / "atelier" / "specs" / "manifest.json"
 REAL_CORPUS_INDEX_PATH = REAL_MEMOIRE_ROOT / "atelier" / "index" / "corpus-index.json"
 
@@ -110,7 +110,7 @@ def _build_valid_unit_markdown(
             "",
             "# Avant-propos et portée du document",
             "",
-            "Ce mémoire analytique à portée consultative (non-avis) est conçu sur cahier des charges humain (`Memoire/PRD.md`) et produit par orchestration multi-agents avec vérification contradictoire.",
+            "Ce mémoire analytique à portée consultative (non-avis) est conçu sur cahier des charges humain (`Sources/Memoire/PRD.md`) et produit par orchestration multi-agents avec vérification contradictoire.",
             "",
             _make_filler_prose(600, "méthode"),
             "",
@@ -211,8 +211,9 @@ def _build_valid_unit_markdown(
 def _setup_synthetic_memoire(tmp_path: Path, *, with_all_units: bool = True, with_figures: bool = True) -> tuple[Path, Path]:
     """Crée un dépôt synthétique complet et isolé dans `tmp_path`."""
     repo_root = tmp_path / "repo"
-    mroot = repo_root / "Memoire"
+    mroot = repo_root / "Sources" / "Memoire"
     atelier = mroot / "atelier"
+    (repo_root / "Compendium").mkdir(parents=True, exist_ok=True)
     (atelier / "specs").mkdir(parents=True, exist_ok=True)
     (atelier / "index").mkdir(parents=True, exist_ok=True)
     (atelier / "corpus-texte").mkdir(parents=True, exist_ok=True)
@@ -605,20 +606,24 @@ def test_lot_integrateur_rejects_bom_and_manifest_mismatch(tmp_path: Path) -> No
 
 
 def test_assemble_memoire_md_only_order_toc_and_annex_divider(tmp_path: Path) -> None:
-    _, mroot = _setup_synthetic_memoire(tmp_path, with_all_units=True, with_figures=True)
-    md_path, _, _ = assemble_memoire.assemble_markdown(memoire_root=mroot)
+    repo_root, mroot = _setup_synthetic_memoire(tmp_path, with_all_units=True, with_figures=True)
+    md_path, _, _ = assemble_memoire.assemble_markdown(memoire_root=mroot, repo_root=repo_root)
+    assert md_path == (repo_root / "Compendium" / "Memoire.md").resolve()
     assert md_path.is_file()
     txt = md_path.read_text(encoding="utf-8")
     assert "## Table des matières" in txt
     assert "# Annexes techniques" in txt
     assert txt.index("# Annexes techniques") < txt.index("## Annexe A")
-    assert "atelier/figures/rendus/Fig-1.1.svg" in txt
+    assert "../Sources/Memoire/atelier/figures/rendus/Fig-1.1.svg" in txt
     assert "../atelier/figures/rendus/" not in txt
+    assert (md_path.parent / "../Sources/Memoire/atelier/figures/rendus/Fig-1.1.svg").resolve().is_file()
 
 
 def test_assemble_memoire_pdf_pipeline_typst(tmp_path: Path) -> None:
     repo_root, mroot = _setup_synthetic_memoire(tmp_path, with_all_units=True, with_figures=True)
     outputs = assemble_memoire.run_assemble(memoire_root=mroot, repo_root=repo_root)
+    assert outputs["md"] == (repo_root / "Compendium" / "Memoire.md").resolve()
+    assert outputs["pdf"] == (repo_root / "Compendium" / "Memoire.pdf").resolve()
     assert outputs["md"].is_file()
     assert outputs["typ"].is_file()
     assert outputs["pdf"].is_file()
@@ -677,7 +682,8 @@ def test_verifie_ca01_word_bounds_and_pdf_pages(tmp_path: Path) -> None:
 
     # Négatif + positif sur comptage de pages PDF via pymupdf
     manifest = _load_real_manifest()
-    _create_synthetic_pdf_with_pages(mroot / "Memoire.pdf", total_pages=122, roman_count=5)
+    deliv_dir = repo_root / "Compendium"
+    _create_synthetic_pdf_with_pages(deliv_dir / "Memoire.pdf", total_pages=122, roman_count=5)
     c_pdf_ok, m_pdf_ok = verifie_memoire._check_ca01(
         units_to_check=[],
         unit_texts={},
@@ -685,12 +691,13 @@ def test_verifie_ca01_word_bounds_and_pdf_pages(tmp_path: Path) -> None:
         check_deliverables=True,
         manifest=manifest,
         memoire_root=mroot,
+        deliverables_dir=deliv_dir,
     )
     assert c_pdf_ok["status"] == "PASS"
     assert m_pdf_ok["pdf_total_pages"] == 122
     assert m_pdf_ok["pdf_numbered_pages"] == 115
 
-    _create_synthetic_pdf_with_pages(mroot / "Memoire.pdf", total_pages=80, roman_count=5)
+    _create_synthetic_pdf_with_pages(deliv_dir / "Memoire.pdf", total_pages=80, roman_count=5)
     c_pdf_bad, _ = verifie_memoire._check_ca01(
         units_to_check=[],
         unit_texts={},
@@ -698,6 +705,7 @@ def test_verifie_ca01_word_bounds_and_pdf_pages(tmp_path: Path) -> None:
         check_deliverables=True,
         manifest=manifest,
         memoire_root=mroot,
+        deliverables_dir=deliv_dir,
     )
     assert c_pdf_bad["status"] == "FAIL"
 
@@ -1306,7 +1314,7 @@ def test_verifie_ca10_gitignore_and_transparency(tmp_path: Path) -> None:
 
     def _leaked_git(args: list[str], cwd: Path) -> tuple[int, str, str]:
         if args[0] == "ls-files":
-            return 0, "Memoire/atelier/corpus-texte/weske.jsonl\n", ""
+            return 0, "Sources/Memoire/atelier/corpus-texte/weske.jsonl\n", ""
         return 0, "", ""
 
     res_leak = verifie_memoire._check_ca10(
@@ -1328,66 +1336,100 @@ def test_verifie_ca10_gitignore_and_transparency(tmp_path: Path) -> None:
 
 
 def test_verifie_ca11_deliverables_freshness_and_toc(tmp_path: Path) -> None:
-    _, mroot = _setup_synthetic_memoire(tmp_path)
-    _create_synthetic_pdf_with_pages(mroot / "Memoire.pdf", total_pages=120, roman_count=5)
-    (mroot / "Memoire.md").write_text("# Mémoire\n", encoding="utf-8")
+    repo_root, mroot = _setup_synthetic_memoire(tmp_path)
+    deliv_dir = repo_root / "Compendium"
+    _create_synthetic_pdf_with_pages(deliv_dir / "Memoire.pdf", total_pages=120, roman_count=5)
+    (deliv_dir / "Memoire.md").write_text("# Mémoire\n", encoding="utf-8")
     (mroot / "atelier" / "aq" / "rapport-visuel-pdf.md").write_text("# Visuel OK\n", encoding="utf-8")
 
     # Positif
-    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot)["status"] == "PASS"
+    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot, deliverables_dir=deliv_dir)["status"] == "PASS"
 
     # Négatif 1 : rapport-visuel-pdf.md absent
     (mroot / "atelier" / "aq" / "rapport-visuel-pdf.md").unlink()
-    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot)["status"] == "FAIL"
+    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot, deliverables_dir=deliv_dir)["status"] == "FAIL"
     (mroot / "atelier" / "aq" / "rapport-visuel-pdf.md").write_text("# Visuel OK\n", encoding="utf-8")
 
     # Négatif 2 : Memoire.pdf sans signets TOC
     with pymupdf.open() as doc:
         doc.new_page().insert_text((72, 72), "Sans TOC")
-        doc.save(mroot / "Memoire.pdf")
-    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot)["status"] == "FAIL"
+        doc.save(deliv_dir / "Memoire.pdf")
+    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot, deliverables_dir=deliv_dir)["status"] == "FAIL"
 
     # Négatif 3 : Memoire.pdf plus ancien que ch01
-    _create_synthetic_pdf_with_pages(mroot / "Memoire.pdf", total_pages=120, roman_count=5)
+    _create_synthetic_pdf_with_pages(deliv_dir / "Memoire.pdf", total_pages=120, roman_count=5)
     ch01 = mroot / "atelier" / "manuscrit" / "ch01-introduction.md"
     now = time.time()
-    os.utime(mroot / "Memoire.pdf", (now - 100, now - 100))
+    os.utime(deliv_dir / "Memoire.pdf", (now - 100, now - 100))
     os.utime(ch01, (now, now))
-    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot)["status"] == "FAIL"
+    assert verifie_memoire._check_ca11(check_deliverables=True, memoire_root=mroot, deliverables_dir=deliv_dir)["status"] == "FAIL"
 
 
 def test_verifie_ca12_git_isolation_detection(tmp_path: Path) -> None:
     repo_root, _ = _setup_synthetic_memoire(tmp_path, with_all_units=False, with_figures=False)
 
-    # Positif : modifications uniquement sous Memoire/ (hors PRD.md)
-    def _git_memoire_only(args: list[str], cwd: Path) -> tuple[int, str, str]:
+    # Positif : modifications uniquement sous Sources/Memoire/ (hors PRD.md), Compendium/Memoire.{md,pdf} et README autorisés
+    def _git_allowed_only(args: list[str], cwd: Path) -> tuple[int, str, str]:
         if args[0] == "status":
-            return 0, " M Memoire/atelier/outils/verifie_memoire.py\n", ""
-        return 0, "Memoire/atelier/outils/verifie_memoire.py\n", ""
+            return (
+                0,
+                " M Sources/Memoire/atelier/outils/verifie_memoire.py\n"
+                " M Compendium/Memoire.md\n"
+                " M Compendium/Memoire.pdf\n"
+                " M Compendium/README.md\n"
+                " M Sources/README.md\n"
+                " M README.md\n"
+                "R  Memoire/PRD.md -> Sources/Memoire/PRD.md\n",
+                "",
+            )
+        return (
+            0,
+            "M\tSources/Memoire/atelier/outils/verifie_memoire.py\n"
+            "M\tCompendium/Memoire.md\n"
+            "M\tCompendium/Memoire.pdf\n"
+            "M\tCompendium/README.md\n"
+            "M\tSources/README.md\n"
+            "M\tREADME.md\n"
+            "R100\tMemoire/PRD.md\tSources/Memoire/PRD.md\n",
+            "",
+        )
 
     res_ok = verifie_memoire._check_ca12(
         check_deliverables=True,
         repo_root=repo_root,
-        git_runner=_git_memoire_only,
+        git_runner=_git_allowed_only,
         gabarit_runner=_ok_gabarit_runner,
     )
-    assert res_ok["status"] == "PASS"
+    assert res_ok["status"] == "PASS", res_ok["errors"]
 
-    # Négatif 1 : modification hors Memoire/
-    def _git_outside(args: list[str], cwd: Path) -> tuple[int, str, str]:
-        return 0, " M Sources/gabarit-pdf/compile_pdf.py\n", ""
+    # Négatif 1 : modifications interdites hors périmètre (gabarit-pdf, Compendium.*, Tomes, Sources/Compendium, etc.)
+    for forbidden_path in (
+        "Sources/gabarit-pdf/compile_pdf.py",
+        "Compendium/Compendium.pdf",
+        "Compendium/Compendium.md",
+        "Tomes/Tome 1.md",
+        "Sources/Compendium/README.md",
+        "Sources/Tomes/Tome 1/doc.md",
+        "Sources/Cartographie/README.md",
+    ):
+        def _git_outside(args: list[str], cwd: Path, _p: str = forbidden_path) -> tuple[int, str, str]:
+            if args[0] == "status":
+                return 0, f" M {_p}\n", ""
+            return 0, f"M\t{_p}\n", ""
 
-    res_out = verifie_memoire._check_ca12(
-        check_deliverables=False,
-        repo_root=repo_root,
-        git_runner=_git_outside,
-        gabarit_runner=_ok_gabarit_runner,
-    )
-    assert res_out["status"] == "FAIL"
+        res_out = verifie_memoire._check_ca12(
+            check_deliverables=False,
+            repo_root=repo_root,
+            git_runner=_git_outside,
+            gabarit_runner=_ok_gabarit_runner,
+        )
+        assert res_out["status"] == "FAIL", f"Attendait FAIL pour {forbidden_path}"
 
-    # Négatif 2 : modification de Memoire/PRD.md
+    # Négatif 2 : modification de Sources/Memoire/PRD.md
     def _git_prd(args: list[str], cwd: Path) -> tuple[int, str, str]:
-        return 0, " M Memoire/PRD.md\n", ""
+        if args[0] == "status":
+            return 0, " M Sources/Memoire/PRD.md\n", ""
+        return 0, "M\tSources/Memoire/PRD.md\n", ""
 
     res_prd = verifie_memoire._check_ca12(
         check_deliverables=False,
@@ -1396,6 +1438,20 @@ def test_verifie_ca12_git_isolation_detection(tmp_path: Path) -> None:
         gabarit_runner=_ok_gabarit_runner,
     )
     assert res_prd["status"] == "FAIL"
+
+    # Négatif 3 : renommage altéré de PRD.md (R099 != R100)
+    def _git_prd_altered_rename(args: list[str], cwd: Path) -> tuple[int, str, str]:
+        if args[0] == "status":
+            return 0, "R  Memoire/PRD.md -> Sources/Memoire/PRD.md\n", ""
+        return 0, "R099\tMemoire/PRD.md\tSources/Memoire/PRD.md\n", ""
+
+    res_prd_alt = verifie_memoire._check_ca12(
+        check_deliverables=False,
+        repo_root=repo_root,
+        git_runner=_git_prd_altered_rename,
+        gabarit_runner=_ok_gabarit_runner,
+    )
+    assert res_prd_alt["status"] == "FAIL"
 
 
 def test_verifie_mode_partiel_units_subset(tmp_path: Path) -> None:
@@ -1545,10 +1601,11 @@ def test_manifest_ssot_completeness_and_cli_exit_codes(tmp_path: Path) -> None:
 def test_verifie_strict_full_13_units_and_deliverables(tmp_path: Path) -> None:
     repo_root, mroot = _setup_synthetic_memoire(tmp_path, with_all_units=True, with_figures=True)
     aq = mroot / "atelier" / "aq"
+    deliv_dir = repo_root / "Compendium"
 
-    # Assembler Memoire.md réel, créer PDF 122 p. valide et artefacts CA-09 / CA-11
-    assemble_memoire.assemble_markdown(memoire_root=mroot)
-    _create_synthetic_pdf_with_pages(mroot / "Memoire.pdf", total_pages=122, roman_count=5)
+    # Assembler Compendium/Memoire.md réel, créer PDF 122 p. valide et artefacts CA-09 / CA-11
+    assemble_memoire.assemble_markdown(memoire_root=mroot, repo_root=repo_root)
+    _create_synthetic_pdf_with_pages(deliv_dir / "Memoire.pdf", total_pages=122, roman_count=5)
     (aq / "rapport-visuel-pdf.md").write_text("# Rapport visuel PDF\n\nInspection OK.\n", encoding="utf-8")
 
     items = [

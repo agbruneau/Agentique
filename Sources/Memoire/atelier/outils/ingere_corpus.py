@@ -2,7 +2,7 @@
 """Ingestion hors ligne, extraction JSONL et indexation du corpus tripartite.
 
 Usage (depuis c:\\Github\\Agentique) :
-    python -B Memoire/atelier/outils/ingere_corpus.py [--pdf-dir <path>] [--force] [--verify]
+    python -B Sources/Memoire/atelier/outils/ingere_corpus.py [--pdf-dir <path>] [--force] [--verify]
 
 Codes de sortie :
     0 : succès
@@ -33,8 +33,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_MEMOIRE_ROOT = REPO_ROOT / "Memoire"
+TOOLS_DIR = Path(__file__).resolve().parent
+DEFAULT_MEMOIRE_ROOT = TOOLS_DIR.parents[1]
+REPO_ROOT = TOOLS_DIR.parents[3]
 DEFAULT_PROSPECTION_DIR = Path(r"C:\Github\Prospection")
 
 EXIT_OK = 0
@@ -197,7 +198,7 @@ def _resolve_pdf_dirs(
     dirs = [default_dir]
     if prospection_dir is not None and prospection_dir.exists():
         dirs.append(prospection_dir)
-    return dirs, "Memoire/atelier/corpus-pdf"
+    return dirs, "Sources/Memoire/atelier/corpus-pdf"
 
 
 def _find_pdf_for_book(spec: BookSpec, search_dirs: list[Path]) -> Path | None:
@@ -670,7 +671,7 @@ def _default_glossaire_payload() -> dict[str, Any]:
     ]
     return {
         "schema_version": "1.0",
-        "source": "Memoire/PRD.md + Memoire/PLAN.md (socle M0, enrichissable M5)",
+        "source": "Sources/Memoire/PRD.md + Sources/Memoire/PLAN.md (socle M0, enrichissable M5)",
         "acronyms": acronyms,
         "formal_notations": formal_notations,
     }

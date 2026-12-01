@@ -3,7 +3,7 @@
 """Générateur d'échantillon stratifié déterministe pour la recollation aveugle `CA-09`.
 
 Usage (depuis c:\\Github\\Agentique) :
-    python -B Memoire/atelier/outils/echantillon_aq.py [--seed 20261130] [--count 30] [--output Memoire/atelier/aq/echantillon-ca09.json]
+    python -B Sources/Memoire/atelier/outils/echantillon_aq.py [--seed 20261130] [--count 30] [--output Sources/Memoire/atelier/aq/echantillon-ca09.json]
 
 Codes de sortie :
     0 : succès
@@ -456,13 +456,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--output",
         type=Path,
         default=None,
-        help="Chemin du fichier JSON de sortie (défaut : Memoire/atelier/aq/echantillon-ca09.json).",
+        help="Chemin du fichier JSON de sortie (défaut : Sources/Memoire/atelier/aq/echantillon-ca09.json).",
     )
     parser.add_argument(
         "--memoire-root",
         type=Path,
         default=DEFAULT_MEMOIRE_ROOT,
-        help="Racine Memoire/ (utile pour les tests isolés).",
+        help="Racine Sources/Memoire/ (utile pour les tests isolés).",
     )
     return parser
 

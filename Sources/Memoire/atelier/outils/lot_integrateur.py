@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Intégrateur atomique de lots Markdown vers `Memoire/atelier/manuscrit/`.
+"""Intégrateur atomique de lots Markdown vers `Sources/Memoire/atelier/manuscrit/`.
 
 Valide l'encodage UTF-8 sans BOM, le bloc YAML (`unit_id`, `milestone`,
 `target_file`, `figures`, `author_worker`) contre `specs/manifest.json`, l'absence
@@ -360,7 +360,7 @@ def check_status(*, memoire_root: Path = DEFAULT_MEMOIRE_ROOT) -> tuple[int, dic
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Intègre atomiquement un lot Markdown validé vers Memoire/atelier/manuscrit/."
+        description="Intègre atomiquement un lot Markdown validé vers Sources/Memoire/atelier/manuscrit/."
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--apply", type=Path, metavar="LOT_MD", help="Valide et applique un lot Markdown.")
@@ -369,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         "--memoire-root",
         type=Path,
         default=DEFAULT_MEMOIRE_ROOT,
-        help="Racine du dossier Memoire/ (utile pour les tests isolés).",
+        help="Racine du dossier Sources/Memoire/ (utile pour les tests isolés).",
     )
     args = parser.parse_args(argv)
     mroot = args.memoire_root.resolve()

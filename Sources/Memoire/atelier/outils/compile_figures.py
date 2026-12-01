@@ -28,7 +28,7 @@ from PIL import Image
 
 TOOLS_DIR = Path(__file__).resolve().parent
 DEFAULT_MEMOIRE_ROOT = TOOLS_DIR.parents[1]
-REPO_ROOT = TOOLS_DIR.parents[2]
+REPO_ROOT = TOOLS_DIR.parents[3]
 GABARIT_DIR = REPO_ROOT / "Sources" / "gabarit-pdf"
 
 if str(GABARIT_DIR) not in sys.path:
@@ -657,7 +657,7 @@ def main(argv: list[str] | None = None) -> int:
         "--memoire-root",
         type=Path,
         default=DEFAULT_MEMOIRE_ROOT,
-        help="Racine du dossier Memoire/ (utile pour les tests isolés).",
+        help="Racine du dossier Sources/Memoire/ (utile pour les tests isolés).",
     )
     args = parser.parse_args(argv)
 

@@ -3,7 +3,7 @@
 """Vérificateur mécanique complet des 12 critères d'acceptation (`CA-01` à `CA-12`).
 
 Usage (depuis c:\\Github\\Agentique) :
-    python -B Memoire/atelier/outils/verifie_memoire.py [--partiel] [--units <csv>] [--strict] [--check-deliverables]
+    python -B Sources/Memoire/atelier/outils/verifie_memoire.py [--partiel] [--units <csv>] [--strict] [--check-deliverables]
 
 Codes de sortie :
     0 : PASS (tous les contrôles actifs réussis)
@@ -29,7 +29,7 @@ import pymupdf
 
 TOOLS_DIR = Path(__file__).resolve().parent
 DEFAULT_MEMOIRE_ROOT = TOOLS_DIR.parents[1]
-DEFAULT_REPO_ROOT = TOOLS_DIR.parents[2]
+DEFAULT_REPO_ROOT = TOOLS_DIR.parents[3]
 
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
@@ -53,6 +53,34 @@ EXPECTED_GITIGNORE_PATTERNS = (
     "*.py[cod]",
     ".pytest_cache/",
 )
+
+ALLOWED_CA12_EXACT_PATHS = frozenset({
+    "Compendium/Memoire.md",
+    "Compendium/Memoire.pdf",
+    "Compendium/README.md",
+    "Sources/README.md",
+    "README.md",
+})
+
+FORBIDDEN_CA12_EXACT_PATHS = frozenset({
+    "Sources/Memoire/PRD.md",
+    "Memoire/PRD.md",
+})
+
+
+def _resolve_deliverables_dir(
+    memoire_root: Path,
+    repo_root: Path | None = None,
+    deliverables_dir: Path | None = None,
+) -> Path:
+    if deliverables_dir is not None:
+        return deliverables_dir.resolve()
+    if repo_root is not None:
+        return repo_root.resolve() / "Compendium"
+    resolved_mroot = memoire_root.resolve()
+    if resolved_mroot.parent.name == "Sources":
+        return resolved_mroot.parents[1] / "Compendium"
+    return resolved_mroot.parent / "Compendium"
 
 AUTHOR_TO_BOOK = {
     "weske": ("WESKE", 2024),
@@ -332,6 +360,7 @@ def _check_ca01(
     check_deliverables: bool,
     manifest: dict[str, Any],
     memoire_root: Path,
+    deliverables_dir: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     errors: list[str] = []
     word_counts: dict[str, int] = {}
@@ -367,7 +396,8 @@ def _check_ca01(
     pdf_total_pages: int | None = None
     pdf_numbered_pages: int | None = None
     if check_deliverables:
-        pdf_path = memoire_root / "Memoire.pdf"
+        deliv_dir = _resolve_deliverables_dir(memoire_root, deliverables_dir=deliverables_dir)
+        pdf_path = deliv_dir / "Memoire.pdf"
         if not pdf_path.is_file():
             errors.append(f"Livrable PDF manquant pour CA-01 : {pdf_path}")
         else:
@@ -431,6 +461,7 @@ def _check_ca02(
     check_deliverables: bool,
     manifest: dict[str, Any],
     memoire_root: Path,
+    deliverables_dir: Path | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
 
@@ -481,7 +512,8 @@ def _check_ca02(
                     errors.append(f"[{uid}] Ordre des titres H1/H2/H3 non conforme au PRD")
 
     if check_deliverables:
-        md_path = memoire_root / "Memoire.md"
+        deliv_dir = _resolve_deliverables_dir(memoire_root, deliverables_dir=deliverables_dir)
+        md_path = deliv_dir / "Memoire.md"
         if not md_path.is_file():
             errors.append(f"Livrable Memoire.md manquant pour CA-02 : {md_path}")
         else:
@@ -1302,12 +1334,16 @@ def _check_ca10(
         ]
         for pat in EXPECTED_GITIGNORE_PATTERNS:
             if pat not in lines:
-                errors.append(f"Motif manquant dans Memoire/.gitignore : {pat!r}")
+                errors.append(f"Motif manquant dans Sources/Memoire/.gitignore : {pat!r}")
 
+    try:
+        memoire_rel = memoire_root.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        memoire_rel = "Sources/Memoire"
     protected_paths = [
-        "Memoire/atelier/corpus-pdf",
-        "Memoire/atelier/corpus-texte",
-        "Memoire/atelier/build",
+        f"{memoire_rel}/atelier/corpus-pdf",
+        f"{memoire_rel}/atelier/corpus-texte",
+        f"{memoire_rel}/atelier/build",
     ]
     rc_ls, out_ls, err_ls = git_runner(["ls-files", "--", *protected_paths], repo_root)
     if rc_ls != 0:
@@ -1359,6 +1395,7 @@ def _check_ca11(
     *,
     check_deliverables: bool,
     memoire_root: Path,
+    deliverables_dir: Path | None = None,
 ) -> dict[str, Any]:
     if not check_deliverables:
         return {
@@ -1368,8 +1405,9 @@ def _check_ca11(
         }
 
     errors: list[str] = []
-    md_path = memoire_root / "Memoire.md"
-    pdf_path = memoire_root / "Memoire.pdf"
+    deliv_dir = _resolve_deliverables_dir(memoire_root, deliverables_dir=deliverables_dir)
+    md_path = deliv_dir / "Memoire.md"
+    pdf_path = deliv_dir / "Memoire.pdf"
     visuel_path = memoire_root / "atelier" / "aq" / "rapport-visuel-pdf.md"
 
     if not md_path.is_file() or md_path.stat().st_size == 0:
@@ -1417,18 +1455,34 @@ def _check_ca11(
     return {"status": status, "errors": errors, "summary": summary}
 
 
-def _parse_porcelain_paths(output: str) -> list[str]:
-    paths: list[str] = []
+def _is_allowed_ca12_path(path: str) -> bool:
+    p = path.strip().strip('"').replace("\\", "/")
+    if not p or p in FORBIDDEN_CA12_EXACT_PATHS:
+        return False
+    return p.startswith("Sources/Memoire/") or p in ALLOWED_CA12_EXACT_PATHS
+
+
+def _parse_porcelain_entries(output: str) -> list[tuple[str, str | None, str]]:
+    entries: list[tuple[str, str | None, str]] = []
     for raw_ln in output.splitlines():
         if not raw_ln.strip():
             continue
-        entry = raw_ln[3:] if len(raw_ln) > 3 else raw_ln
-        if " -> " in entry:
-            entry = entry.split(" -> ", 1)[1]
-        entry = entry.strip().strip('"').replace("\\", "/")
-        if entry:
-            paths.append(entry)
-    return paths
+        xy = raw_ln[:2] if len(raw_ln) >= 2 else "  "
+        body = raw_ln[3:] if len(raw_ln) > 3 else raw_ln.strip()
+        src: str | None = None
+        if " -> " in body:
+            src_raw, dst_raw = body.split(" -> ", 1)
+            src = src_raw.strip().strip('"').replace("\\", "/")
+            dst = dst_raw.strip().strip('"').replace("\\", "/")
+        else:
+            dst = body.strip().strip('"').replace("\\", "/")
+        if dst:
+            entries.append((xy, src, dst))
+    return entries
+
+
+def _parse_porcelain_paths(output: str) -> list[str]:
+    return [dst for _, _, dst in _parse_porcelain_entries(output)]
 
 
 def _check_ca12(
@@ -1444,22 +1498,48 @@ def _check_ca12(
     if rc_st != 0:
         errors.append(f"Erreur `git status --porcelain` ({rc_st}) : {err_st.strip()}")
     else:
-        for p in _parse_porcelain_paths(out_st):
-            if not p.startswith("Memoire/") or p == "Memoire/PRD.md":
-                errors.append(f"Modification/fichier non autorisé dans git status : {p}")
+        for xy, src, dst in _parse_porcelain_entries(out_st):
+            if xy == "R " and src == "Memoire/PRD.md" and dst == "Sources/Memoire/PRD.md":
+                continue
+            if not _is_allowed_ca12_path(dst):
+                errors.append(f"Modification/fichier non autorisé dans git status : {dst}")
 
-    rc_df, out_df, err_df = git_runner(["diff", "--name-only", "HEAD"], repo_root)
+    rc_df, out_df, err_df = git_runner(["diff", "--name-status", "HEAD"], repo_root)
     if rc_df != 0:
         # HEAD peut être absent dans un dépôt nouvellement initialisé sans commit
         if "ambiguous argument 'HEAD'" not in err_df and "unknown revision" not in err_df:
-            errors.append(f"Erreur `git diff --name-only HEAD` ({rc_df}) : {err_df.strip()}")
+            errors.append(f"Erreur `git diff --name-status HEAD` ({rc_df}) : {err_df.strip()}")
     else:
-        for raw_p in out_df.splitlines():
-            p = raw_p.strip().strip('"').replace("\\", "/")
-            if not p:
+        for raw_ln in out_df.splitlines():
+            ln = raw_ln.strip()
+            if not ln:
                 continue
-            if not p.startswith("Memoire/") or p == "Memoire/PRD.md":
-                errors.append(f"Modification détectée dans git diff HEAD : {p}")
+            parts = ln.split("\t")
+            if len(parts) == 1:
+                p = parts[0].strip().strip('"').replace("\\", "/")
+                if not _is_allowed_ca12_path(p):
+                    errors.append(f"Modification détectée dans git diff HEAD : {p}")
+                continue
+            status_code = parts[0].strip()
+            if status_code.startswith("R") and len(parts) >= 3:
+                src = parts[1].strip().strip('"').replace("\\", "/")
+                dst = parts[2].strip().strip('"').replace("\\", "/")
+                if src == "Memoire/PRD.md" and dst == "Sources/Memoire/PRD.md":
+                    if status_code != "R100":
+                        errors.append(f"Modification du contenu de PRD.md détectée ({status_code}) : {dst}")
+                    continue
+                if not _is_allowed_ca12_path(dst):
+                    errors.append(f"Renommage non autorisé dans git diff HEAD : {src} -> {dst}")
+            elif status_code == "D" and len(parts) >= 2:
+                p = parts[1].strip().strip('"').replace("\\", "/")
+                if p.startswith("Memoire/") and p != "Memoire/PRD.md":
+                    continue
+                if not _is_allowed_ca12_path(p):
+                    errors.append(f"Suppression non autorisée dans git diff HEAD : {p}")
+            else:
+                p = parts[-1].strip().strip('"').replace("\\", "/")
+                if not _is_allowed_ca12_path(p):
+                    errors.append(f"Modification détectée dans git diff HEAD : {p}")
 
     if check_deliverables:
         rc_gab, out_gab = gabarit_runner(repo_root)
@@ -1481,6 +1561,7 @@ def run_verification(
     *,
     memoire_root: Path = DEFAULT_MEMOIRE_ROOT,
     repo_root: Path = DEFAULT_REPO_ROOT,
+    deliverables_dir: Path | None = None,
     partiel: bool = False,
     units: list[str] | None = None,
     strict: bool = False,
@@ -1536,6 +1617,7 @@ def run_verification(
 
     g_runner = git_runner or _default_git_runner
     gab_runner = gabarit_runner or _default_gabarit_runner
+    deliv_dir = _resolve_deliverables_dir(memoire_root, repo_root, deliverables_dir)
 
     ca01, ca01_metrics = _check_ca01(
         units_to_check=units_to_check,
@@ -1544,6 +1626,7 @@ def run_verification(
         check_deliverables=check_deliverables,
         manifest=manifest,
         memoire_root=memoire_root,
+        deliverables_dir=deliv_dir,
     )
     ca02 = _check_ca02(
         units_to_check=units_to_check,
@@ -1552,6 +1635,7 @@ def run_verification(
         check_deliverables=check_deliverables,
         manifest=manifest,
         memoire_root=memoire_root,
+        deliverables_dir=deliv_dir,
     )
     ca03, valid_by_unit, citations_total = _check_ca03(
         units_to_check=units_to_check,
@@ -1598,6 +1682,7 @@ def run_verification(
     ca11 = _check_ca11(
         check_deliverables=check_deliverables,
         memoire_root=memoire_root,
+        deliverables_dir=deliv_dir,
     )
     ca12 = _check_ca12(
         check_deliverables=check_deliverables,
@@ -1672,19 +1757,25 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--check-deliverables",
         action="store_true",
-        help="Valide également Memoire.md, Memoire.pdf, CA-09, CA-11 et test_gabarit_pdf.py.",
+        help="Valide également Compendium/Memoire.md, Compendium/Memoire.pdf, CA-09, CA-11 et test_gabarit_pdf.py.",
     )
     parser.add_argument(
         "--memoire-root",
         type=Path,
         default=DEFAULT_MEMOIRE_ROOT,
-        help="Racine Memoire/ (utile pour les tests isolés).",
+        help="Racine Sources/Memoire/ (utile pour les tests isolés).",
     )
     parser.add_argument(
         "--repo-root",
         type=Path,
         default=DEFAULT_REPO_ROOT,
         help="Racine Git du dépôt (utile pour les tests isolés).",
+    )
+    parser.add_argument(
+        "--deliverables-dir",
+        type=Path,
+        default=None,
+        help="Dossier des livrables Memoire.md/.pdf (défaut : <repo-root>/Compendium).",
     )
     return parser
 
@@ -1698,6 +1789,7 @@ def main(argv: list[str] | None = None) -> int:
         exit_code, report = run_verification(
             memoire_root=args.memoire_root.resolve(),
             repo_root=args.repo_root.resolve(),
+            deliverables_dir=args.deliverables_dir.resolve() if args.deliverables_dir else None,
             partiel=args.partiel,
             units=units_list,
             strict=args.strict,
