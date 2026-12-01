@@ -217,7 +217,7 @@ def build_assembled_body(memoire_root: Path = DEFAULT_MEMOIRE_ROOT) -> tuple[str
 
 def build_yaml_header(manifest: dict[str, Any]) -> str:
     meta = manifest.get("metadata", {})
-    title = meta.get("title", "Mémoire professionnel")
+    title = meta.get("short_title") or meta.get("title", "Mémoire professionnel")
     subtitle = meta.get("subtitle", "")
     author = meta.get("author", "André-Guy Bruneau, M.Sc IT")
     pub_date = meta.get("pub_date", "novembre 2026")

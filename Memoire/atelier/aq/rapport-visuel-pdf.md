@@ -122,3 +122,14 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 ## 6. Conclusion de l'inspection visuelle (`CA-11`)
 
 Sur la base de la vérification géométrique intégrale des `143` pages (`pymupdf`) et de l'inspection visuelle directe des `73` rendus PNG à `200 DPI` dans `Memoire/atelier/build/preview/` (incluant les re-vérifications post-remédiation `CA-09` et post-remédiation `ch04` `Figure 4.5` / `Tableau 4.1`), **`Memoire/Memoire.pdf` (`4 861 465` octets) satisfait pleinement le contrôle `CA-11` (`PASS`)** : aucune anomalie typographique, aucun chevauchement texte/figure, aucun débordement de tableau ou de cadre et aucune erreur de compilation Typst/Pandoc n'ont été constatés.
+
+## Contrôle visuel post-audit de contenu (2026-12-01)
+
+Reconstruction de Memoire.pdf après application des correctifs de q/audit-contenu.md (145 pages PDF, 133 numérotées). Rendus PNG à 100 DPI inspectés (Memoire/atelier/build/preview/post_*.png) :
+
+- **p. 9–10 (lbl 9–10)** : tableau des sigles réécrit, en-tête répété, aucun débordement ; ligne `M : P → ℕ` conforme dans les notations.
+- **lbl 22, 35, 46, 55, 76, 113** : légendes des Tableaux 1.1, 2.1, 3.1, 3.2, 4.1 et 7.1 lisibles, centrées au-dessus de chaque tableau, aucun tableau scindé de sa légende.
+- **lbl 48 (Fig. 3.2)** : liaisons L3↔Interfaces 1, 3 et moteur conformes au Tableau 3.1 ; figure lisible, sans chevauchement.
+- **lbl 115 (Fig. 7.1)** : en-tête « 1. Questions (Ch. 1) » conforme.
+
+**Verdict : PASS** — aucun débordement, aucun chevauchement, aucun artefact Typst/Pandoc sur les pages inspectées.

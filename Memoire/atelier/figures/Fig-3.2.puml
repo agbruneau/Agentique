@@ -53,9 +53,12 @@ package "SOA & API\n(Weske · Vernadat · Huang)" as P_SOA #ECFDF5;line:065F46;t
 
 L7 <--> WF24
 L5 <--> WF5
-L4 <--> WF1
+L4 -[hidden]-> WF1
+L3 <--> WF1
 L3 <--> WFE
-L2 <--> WF3
+L2 -[hidden]-> WF3
+L3 <--> WF3
+L2 ..> WFE
 L1 -[hidden]-> WF3
 L6 <--> SEC
 

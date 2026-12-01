@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T02:28:44Z",
+  "generated_at": "2026-12-01T11:08:13Z",
   "mode": "check-only",
   "strict": true,
   "units_filter": [],
@@ -136,9 +136,9 @@
       "render_format": "svg",
       "status": "ok",
       "width": 1296.0,
-      "height": 764.0,
-      "aspect_ratio": 1.696,
-      "sha256": "3a2b6c83e6141e7725cbecbf8c68d7b7d4e6a97d98d029f82a3df27bcbf67e96",
+      "height": 754.0,
+      "aspect_ratio": 1.719,
+      "sha256": "baa53327742d13791972aac796ee6fa7c596a9cf4370fe24136aaa43673515f3",
       "errors": []
     },
     {
@@ -388,9 +388,9 @@
       "render_format": "png",
       "status": "ok",
       "width": 5352.0,
-      "height": 2943.0,
-      "aspect_ratio": 1.819,
-      "sha256": "80b6ae702ac2a4b95f217c6dd289cdbaa835d9a91261bc8d8d1050b46afa2519",
+      "height": 2853.0,
+      "aspect_ratio": 1.876,
+      "sha256": "43c20cdf9c2db94237feea8e9b82c2b34d95a824ae383732bd969470c022ad2b",
       "errors": []
     },
     {

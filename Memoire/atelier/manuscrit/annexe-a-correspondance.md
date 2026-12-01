@@ -1,6 +1,6 @@
 ## Annexe A — Table de correspondance détaillée entre la `Seven-Layer AI Agent Architecture`, l'architecture de référence `WfMC`, la composition `SOA`, la pyramide `ISA-95` et le modèle `4C`
 
-Prolongeant les sections §3.2 et §3.3, la table maître ci-dessous croise la `Seven-Layer AI Agent Architecture` [Huang, 2025, §2.1, p. 24–34 ; Huang, 2025, §9.1.2, p. 281–283] — en rappelant que l'aperçu de page 24 nomme ponctuellement *Development Tools* en `L4` avant la nomenclature canonique notée au §2.3.2 — avec la référence `WfMC`, la composition `SOA`, la pyramide `ISA-95` (`0`–`4` et palier inter-entreprises) et le modèle `4C` [Vernadat et al., 2025, §2.3.2, p. 35–36 ; Vernadat et al., 2025, §4.1, p. 101–102].
+Prolongeant les sections §3.2 et §3.3, la table maître ci-dessous croise la `Seven-Layer AI Agent Architecture` [Huang, 2025, §2.1, p. 24–34 ; Huang, 2025, §9.1.2, p. 281–283] — en rappelant que l'aperçu de page 24 nomme ponctuellement *Development Tools* en `L4` avant la nomenclature canonique (voir le §2.3.2 du présent mémoire) — avec la référence `WfMC`, la composition `SOA`, la pyramide `ISA-95` (`0`–`4` et palier inter-entreprises) et le modèle `4C` [Vernadat et al., 2025, §2.3.2, p. 35–36 ; Vernadat et al., 2025, §4.1, p. 101–102].
 
 | Couche `Seven-Layer` | Référence `WfMC` | `SOA` et `API` agentiques | `ISA-95`, `CPS` et robotique | Ancrage `4C` |
 | :--- | :--- | :--- | :--- | :--- |

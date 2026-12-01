@@ -14,25 +14,25 @@
 
 # Résumé
 
-La transformation numérique des organisations converge autour de trois dynamiques : l'orchestration formelle des processus (`Business Process Management — BPM`, `ERP`, `EAI`, `WfMS`, `RPA`, `SOA`), l'interopérabilité des systèmes collaboratifs (`Industry 4.0/5.0`, `Smart Manufacturing`, `CPS`, `IIoT`, `CNO`, modèle `4C`), et l'essor de l'`Agentic AI`. Tandis que le passage à l'échelle en données et paramètres atteint des rendements décroissants — même au palier de modèles tels qu'`OpenAI o3` —, une nouvelle loi d'échelle privilégie le *test-time compute*, les *process-based reward functions*, la synthèse de données et l'optimisation du raisonnement (`DeepSeek R1`). Des agents capables de planifier, d'invoquer des outils et de gérer leur mémoire deviennent moteurs des flux critiques et de l'`AI Agent Economy`.
+La transformation numérique des organisations converge autour de trois dynamiques : l'orchestration formelle des processus (`Business Process Management — BPM`, `ERP`, `EAI`, `WfMS`, `RPA`, `SOA`), l'interopérabilité des systèmes collaboratifs (`Industry 4.0/5.0`, `Smart Manufacturing`, `CPS`, `IIoT`, `CNO`, modèle `4C`), et l'essor de l'`Agentic AI`. Tandis que le passage à l'échelle des données, des paramètres et du calcul d'entraînement montre des rendements décroissants, une nouvelle loi d'échelle privilégie le *test-time compute*, les *process-based reward functions*, la synthèse de données et l'optimisation de l'entraînement illustrée par `DeepSeek`. Même si les capacités des modèles de fondation plafonnaient au niveau d'`OpenAI o3`, des agents capables de planifier, d'invoquer des outils et de gérer leur mémoire demeureraient moteurs des flux critiques et de l'`AI Agent Economy`.
 
 L'industrialisation des `Multi-Agent Systems (MAS)` soulève toutefois quatre verrous. Premièrement, l'autonomie stochastique expose les exécutions aux hallucinations et aux dérives (`Motivation Drift`, `Representation Drift`), en tension avec le déterminisme `BPM`. Deuxièmement, l'hétérogénéité des cadriciels agentiques et des `Legacy Systems` (`PLM`, `ERP`, `MES`) freine l'interopérabilité `4C` sur ses quatre dimensions (`Technical and Syntactic`, `Semantic`, `Organizational`, `Legal`). Troisièmement, l'interaction dynamique élargit la surface offensive (`Software Supply Chain`, usurpation, `OWASP Top 10 for AI Agents`) et durcit la sûreté des `Embodied AI Agents`. Quatrièmement, l'opacité décisionnelle fragilise la `Human-AI Collaboration`, l'`Algorithmic Fairness` et la conformité transfrontalière.
 
 Fondé exclusivement sur Weske, Vernadat et al. et Huang, ce mémoire propose une architecture hybride fédérée (`Federated Versus Integrated`) articulant la `Seven-Layer AI Agent Architecture` avec le modèle `WfMC`, `SOA`, `ISA-95`, le modèle `4C` et une persistance mixte (`Common Data Environment — CDE` et `Blockchain` `Layer 1` / `Layer 2`). Les protocoles `MAS` (`Deliberative`, `Hybrid`, `Collaborative`, `Competitive`, `ACLs`) sont encadrés par la co-modélisation (`Petri Nets`, `Workflow Nets`, `YAWL`, `BPMN`, `Data Object Lifecycles`, `DMN`, `Hit Policies`, `Declarative Process Modelling`, `Case Handling`, chorégraphies `Public-to-Private`) et un ancrage ontologique (`Metadata`, `Thesauri`, `Semantic Annotations`, pontage `Model-Driven` / `Semantic-Driven`) prévenant le `Representation Drift`.
 
-La sûreté d'exécution est vérifiée *a priori* par les critères de `Soundness` (`Structural`, classique, `Relaxed`, `Weak`, `Lazy`, `Decision`) et la résolution de conflits `MAS`, puis auditée *a posteriori* par `Directly Follows Graphs (DFGs)`. Le cadre intègre une `Zero-Trust Architecture`, l'authentification distribuée (`Distributed PKI`, `Blockchain`, comportementale), le `Human Oversight Model`, la `Legal Interoperability` (`EIF`, `FEI`, `Regulatory Sandboxes`) et l'`Agentic AI Governance`. Validée par évaluation conjointe (`LISI`, `OIM`, `EIMM`, `LCIM`, `Benchmarking` `MAS`, simulation) en industrie manufacturière (`PLM`–`ERP`–`MES`, `B2MML`, robotique) et secteurs réglementés (banque, assurance, santé, services publics, cyberdéfense), l'architecture examine ses limites (*test-time compute*, `DFGs`, friction patrimoniale) et les horizons de `Diachronic Interoperability`, du continuum `Edge–Cloud` et de la `Quantum-Resistant Cryptography`.
+La sûreté d'exécution est vérifiée *a priori* par les critères de `Soundness` (`Structural`, classique, `Relaxed`, `Weak`, `Lazy`, `Decision`) et la résolution de conflits `MAS`, puis auditée *a posteriori* par `Directly Follows Graphs (DFGs)`. Le cadre intègre une `Zero-Trust Architecture`, l'authentification distribuée (`Distributed PKI`, `Blockchain`, comportementale), le `Human Oversight Model`, la `Legal Interoperability` (`EIF`, `FEI`, `Regulatory Sandboxes`) et l'`Agentic AI Governance`. Éprouvée par un protocole d'évaluation conjointe (`LISI`, `OIM`, `EIMM`, `LCIM`, `Benchmarking` `MAS`, simulation) appliqué à des études de cas documentées en industrie manufacturière (`PLM`–`ERP`–`MES`, `B2MML`, robotique) et dans des secteurs réglementés (banque, assurance, santé, services publics, cyberdéfense), l'architecture examine ses limites (*test-time compute*, `DFGs`, friction patrimoniale) et les horizons de `Diachronic Interoperability`, du continuum `Edge–Cloud` et de la `Quantum-Resistant Cryptography`.
 
 **Mots-clés :** `Agentic AI`, `Multi-Agent Systems (MAS)`, *test-time compute*, `BPM`, `BPMN`, `DMN`, `Petri Nets`, `Workflow Nets`, `Soundness`, `DFGs`, `Declarative Process Modelling`, `Case Handling`, `Process Choreographies`, `4C`, `ISA-95`, `B2MML`, `LCIM`, `EIMM`, `Ontological Approaches`, `SOA`, `Zero-Trust Architecture`, `Human Oversight Model`, `Legal Interoperability`, `Agentic AI Governance`.
 
 # Abstract
 
-Enterprise digital transformation converges along three structural axes: formal process orchestration (`Business Process Management — BPM`, `ERP`, `EAI`, `WfMS`, `RPA`, `SOA`), collaborative systems interoperability (`Industry 4.0/5.0`, `Smart Manufacturing`, `CPS`, `IIoT`, `CNO`, `4C` model), and the rise of `Agentic AI`. While traditional scaling in data and parameters faces diminishing returns — even around reasoning baselines exemplified by `OpenAI o3` — a complementary scaling law emphasizes *test-time compute*, *process-based reward functions*, synthetic data generation, and reasoning optimization (`DeepSeek R1`). Tool-using agents managing short- and long-term memory thus become central actors within critical workflows and the `AI Agent Economy`.
+Enterprise digital transformation converges along three structural axes: formal process orchestration (`Business Process Management — BPM`, `ERP`, `EAI`, `WfMS`, `RPA`, `SOA`), collaborative systems interoperability (`Industry 4.0/5.0`, `Smart Manufacturing`, `CPS`, `IIoT`, `CNO`, `4C` model), and the rise of `Agentic AI`. While traditional scaling of data, parameters, and training compute shows diminishing returns, a new scaling law emphasizes *test-time compute*, *process-based reward functions*, synthetic data, and training optimization, as illustrated by `DeepSeek`. Even if foundation model capabilities were to plateau at the level of `OpenAI o3`, tool-using agents that plan and manage short- and long-term memory would remain central actors within critical workflows and the `AI Agent Economy`.
 
 Yet industrializing `Multi-Agent Systems (MAS)` raises four interlocking challenges. First, stochastic autonomy exposes executions to hallucinations, goal misalignment (`Motivation Drift`), and conceptual divergence (`Representation Drift`), conflicting with deterministic termination guarantees in `BPM`. Second, heterogeneous frameworks and `Legacy Systems` (`PLM`, `ERP`, `MES`) impede interoperability across the `4C` ladder and its four dimensions (`Technical and Syntactic`, `Semantic`, `Organizational`, `Legal`). Third, dynamic multi-agent interaction broadens offensive attack surfaces (`Software Supply Chain`, spoofing, `OWASP Top 10 for AI Agents`) and tightens physical safety requirements for `Embodied AI Agents`. Fourth, opaque decision-making undermines `Human-AI Collaboration`, `Algorithmic Fairness`, and cross-border regulatory compliance.
 
 Grounded strictly in Weske, Vernadat et al., and Huang, this monograph establishes a federated hybrid reference architecture (`Federated Versus Integrated`) aligning the `Seven-Layer AI Agent Architecture` with `WfMC`, `SOA`, `ISA-95`, `4C`, and hybrid persistence (`Common Data Environment — CDE` paired with `Layer 1` / `Layer 2` `Blockchain` ledgers). Multi-agent protocols (`Deliberative`, `Hybrid`, `Collaborative`, `Competitive`, `ACLs`) are constrained via imperative, decisional, and declarative co-modelling (`Petri Nets`, `Workflow Nets`, `YAWL`, `BPMN`, `Data Object Lifecycles`, `DMN`, `Hit Policies`, `Declarative Process Modelling`, `Case Handling`, `Public-to-Private` choreographies) and ontological grounding (`Metadata`, `Thesauri`, `Semantic Annotations`, `Model-Driven` / `Semantic-Driven` bridging) against `Representation Drift`.
 
-Execution soundness is verified *a priori* via `Soundness` criteria (`Structural`, classical, `Relaxed`, `Weak`, `Lazy`, `Decision`) and `MAS` conflict resolution, then audited *a posteriori* using `Directly Follows Graphs (DFGs)`. Governance combines `Zero-Trust Architecture`, distributed authentication (`Distributed PKI`, `Blockchain`, behavioral verification), the `Human Oversight Model`, `Legal Interoperability` (`EIF`, `FEI`, `Regulatory Sandboxes`), and `Agentic AI Governance`. Evaluated through maturity assessment (`LISI`, `OIM`, `EIMM`, `LCIM`), `MAS` benchmarking, and simulation across manufacturing (`PLM`–`ERP`–`MES`, `B2MML`, robotics) and regulated domains (banking, insurance, healthcare, public services, cyber defense), the framework examines trade-offs (*test-time compute* overhead, `DFGs` bias, legacy friction) alongside `Diachronic Interoperability`, `Edge–Cloud` convergence, and `Quantum-Resistant Cryptography`.
+Execution soundness is verified *a priori* via `Soundness` criteria (`Structural`, classical, `Relaxed`, `Weak`, `Lazy`, `Decision`) and `MAS` conflict resolution, then audited *a posteriori* using `Directly Follows Graphs (DFGs)`. Governance combines `Zero-Trust Architecture`, distributed authentication (`Distributed PKI`, `Blockchain`, behavioral verification), the `Human Oversight Model`, `Legal Interoperability` (`EIF`, `FEI`, `Regulatory Sandboxes`), and `Agentic AI Governance`. Examined through maturity assessment (`LISI`, `OIM`, `EIMM`, `LCIM`), `MAS` benchmarking, and simulation applied to documented case studies in manufacturing (`PLM`–`ERP`–`MES`, `B2MML`, robotics) and regulated domains (banking, insurance, healthcare, public services, cyber defense), the framework discusses trade-offs (*test-time compute* overhead, `DFGs` bias, legacy friction) alongside `Diachronic Interoperability`, `Edge–Cloud` convergence, and `Quantum-Resistant Cryptography`.
 
 **Keywords:** `Agentic AI`, `Multi-Agent Systems (MAS)`, *test-time compute*, `BPM`, `BPMN`, `DMN`, `Petri Nets`, `Workflow Nets`, `Soundness`, `DFGs`, `Declarative Process Modelling`, `Case Handling`, `Process Choreographies`, `4C`, `ISA-95`, `B2MML`, `LCIM`, `EIMM`, `Ontological Approaches`, `SOA`, `Zero-Trust Architecture`, `Human Oversight Model`, `Legal Interoperability`, `Agentic AI Governance`.
 
@@ -88,44 +88,44 @@ Les sigles majeurs figurent ci-dessous ; les 294 entrées complètes sont index�
 
 | Sigle | Signification | Sigle | Signification |
 | :--- | :--- | :--- | :--- |
-| `4C` | Modèle collaboratif 4C | `MDA` | Architecture par modèles |
-| `ACLs` | Langages communication agentique | `MDI` | Interopérabilité par modèles |
-| `AI` | Intelligence artificielle | `MELT` | Métriques, événements, journaux, traces |
-| `AMRs` | Robots mobiles autonomes | `MES` | Pilotage de production |
-| `API` | Interface applicative | `MITM` | Attaque homme du milieu |
-| `B2MML` | Balisage ERP–MES | `NFV` | Virtualisation réseau |
-| `BPM` | Gestion processus d'affaires | `NHI` | Identités non humaines |
-| `BPMN` | Notation des processus | `NIST` | Institut normalisation américain |
-| `CDE` | Environnement données partagé | `OIM` | Modèle d'interopérabilité organisationnelle |
-| `CNO` | Organisations en réseau | `OPC UA` | Architecture unifiée OPC |
-| `CPS` | Systèmes cyber-physiques | `OWASP` | Sécurité applicative ouverte |
-| `DFG` / `DFGs` | Graphe(s) succession directe | `OWL` | Langage ontologies Web |
-| `DLT` | Registres distribués | `PC` | Problématique centrale |
-| `DMN` | Notation de décision | `PKI` | Infrastructure à clés publiques |
-| `DPE` | Élimination chemins morts | `PLM` | Cycle vie produit |
-| `DRD` | Exigences décisionnelles | `QKD` | Distribution quantique clés |
-| `EAI` | Intégration applicative | `RAG` | Génération augmentée |
-| `EIF` | Cadre européen interopérabilité | `RAMI4.0` | Référence Industrie 4.0 |
-| `EIMM` | Maturité interopérabilité entreprise | `RDF` | Description des ressources |
-| `EPC` | Chaînes événementielles | `RM-ODP` | Traitement distribué ISO/IEC 10746 |
-| `ERP` | Progiciel gestion intégré | `RPA` | Automatisation robotisée processus |
-| `ESB` | Bus de services d'entreprise | `SASM` | Annotation sémantique structurelle |
-| `FEI` | Cadre ISO 11354 | `SDI` | Interopérabilité sémantique |
-| `FIPA-ACL` | Langage FIPA-ACL | `SDN` | Réseautique définie logiciel |
-| `GDPR` | Protection données RGPD | `SIEM` | Événements de sécurité |
-| `HIPAA` | Confidentialité santé É.-U. | `SMPC` | Calcul multipartite sécurisé |
+| `4C` | Modèle collaboratif 4C (communication, coordination, coopération, collaboration) | `MDA` | Architecture dirigée par les modèles |
+| `ACLs` | Langages de communication entre agents | `MDI` | Interopérabilité dirigée par les modèles |
+| `AI` | Intelligence artificielle | `MELT` | Métriques, événements, journaux et traces |
+| `AMRs` | Robots mobiles autonomes | `MES` | Système d'exécution de la fabrication |
+| `API` | Interface de programmation d'applications | `MITM` | Attaque de l'intercepteur (homme du milieu) |
+| `B2MML` | Langage de balisage des échanges ERP–MES (ISA-95) | `NFV` | Virtualisation des fonctions réseau |
+| `BPM` | Gestion des processus d'affaires | `NHI` | Identités non humaines |
+| `BPMN` | Modèle et notation des processus d'affaires | `NIST` | Institut national des normes et de la technologie (É.-U.) |
+| `CDE` | Environnement de données commun | `OIM` | Modèle de maturité de l'interopérabilité organisationnelle |
+| `CNO` | Organisations collaboratives en réseau | `OPC UA` | Architecture unifiée OPC |
+| `CPS` | Systèmes cyber-physiques | `OWASP` | Projet ouvert de sécurité des applications |
+| `DFG` / `DFGs` | Graphe(s) de succession directe | `OWL` | Langage d'ontologies du Web |
+| `DLT` | Technologies de registres distribués | `PC` | Problématique centrale |
+| `DMN` | Modèle et notation de décision | `PKI` | Infrastructure à clés publiques |
+| `DPE` | Élimination des chemins morts | `PLM` | Gestion du cycle de vie des produits |
+| `DRD` | Diagramme des exigences de décision | `QKD` | Distribution quantique de clés |
+| `EAI` | Intégration des applications d'entreprise | `RAG` | Génération augmentée par récupération |
+| `EIF` | Cadre européen d'interopérabilité | `RAMI4.0` | Modèle architectural de référence Industrie 4.0 |
+| `EIMM` | Modèle de maturité de l'interopérabilité d'entreprise | `RDF` | Cadre de description des ressources |
+| `EPC` | Chaînes de processus événementielles | `RM-ODP` | Modèle de référence du traitement distribué ouvert (ISO/IEC 10746) |
+| `ERP` | Progiciel de gestion intégré | `RPA` | Automatisation robotisée des processus |
+| `ESB` | Bus de services d'entreprise | `SASM` | Modèle de structure d'annotation sémantique |
+| `FEI` | Cadre d'interopérabilité d'entreprise (EN ISO 11354-1) | `SDI` | Interopérabilité dirigée par la sémantique |
+| `FIPA-ACL` | Langage de communication entre agents de la FIPA | `SDN` | Réseautique définie par logiciel |
+| `GDPR` | Règlement général sur la protection des données (RGPD) | `SIEM` | Gestion des informations et des événements de sécurité |
+| `HIPAA` | Loi américaine sur la portabilité et la responsabilité en assurance maladie | `SMPC` | Calcul multipartite sécurisé |
 | `HITL` | Humain dans la boucle | `SOA` | Architecture orientée services |
-| `HL7 FHIR` | Normes santé HL7 FHIR | `SOAR` | Orchestration sécurité |
-| `IaaS` | Interopérabilité en service | `SQD1`–`SQD3` | Sous-questions directrices 1–3 |
-| `IIoT` | Internet industriel objets | `TEE` | Exécution de confiance |
-| `iPaaS` | Plateforme d'intégration en service | `TSDFs` | Distance signée tronquée |
-| `ISA-95` | Pyramide entreprise–contrôle | `TSN` | Réseautique sensible temps |
-| `ISMS` | Sécurité de l'information | `V2X` | Véhicule-à-tout (SAE J2735) |
-| `LCIM` | Interopérabilité conceptuelle | `VLM` | Modèle vision–langage |
-| `LISI` | Interopérabilité systèmes | `WfMC` | Coalition gestion flux |
-| `LLM` | Grand modèle langage | `WfMS` | Gestionnaires de flux |
-| `MARL` | Renforcement multi-agents | `XDR` | Détection réponse étendues |
-| `MAS` | Systèmes multi-agents | `YAWL` | Langage formel flux |
+| `HL7 FHIR` | Ressources d'interopérabilité rapide en santé (norme HL7) | `SOAR` | Orchestration, automatisation et réponse de sécurité |
+| `IaaS` | Interopérabilité en tant que service (au sens de Vernadat et al.) | `SQD1`–`SQD3` | Sous-questions directrices 1 à 3 |
+| `IIoT` | Internet industriel des objets | `TEE` | Environnement d'exécution de confiance |
+| `iPaaS` | Plateforme d'intégration en tant que service | `TSDFs` | Champs de distance signés tronqués |
+| `ISA-95` | Norme d'intégration entreprise–contrôle (ISO/IEC 62264) | `TSN` | Réseautique sensible au temps (IEEE 802.1) |
+| `ISMS` | Système de management de la sécurité de l'information | `V2X` | Communications véhicule-à-tout (SAE J2735) |
+| `LCIM` | Modèle des niveaux d'interopérabilité conceptuelle | `VLM` | Modèle vision–langage |
+| `LISI` | Niveaux d'interopérabilité des systèmes d'information | `WfMC` | Coalition pour la gestion des flux de travaux |
+| `LLM` | Grand modèle de langage | `WfMS` | Systèmes de gestion des flux de travaux |
+| `MARL` | Apprentissage par renforcement multi-agents | `XDR` | Détection et réponse étendues |
+| `MAS` | Systèmes multi-agents | `YAWL` | Langage de flux de travaux YAWL (Yet Another Workflow Language) |
 
 ## Notations formelles
 
@@ -133,7 +133,7 @@ Les sigles majeurs figurent ci-dessous ; les 294 entrées complètes sont index�
 | :--- | :--- | :--- |
 | $P=(N,E,\text{type})$ | Modèle processus (nœuds, arêtes) | Weske 2024, ch. 4 |
 | $N=(P,T,F)$ | Réseau de Petri / *Workflow Net* | Weske 2024, ch. 4 |
-| $M:P\to\mathbb{N}_0,\;i,\;o$ | Marquage, source $i$, puits $o$ | Weske 2024, ch. 4 |
+| $M:P\to\mathbb{N},\;i,\;o$ | Marquage ($\mathbb{N}$ incluant 0), source $i$, puits $o$ | Weske 2024, ch. 4 |
 | $M_1\xrightarrow{t}M_2,\;M_1\xrightarrow{*}M_2$ | Franchissement et accessibilité | Weske 2024, ch. 4 |
 | $\text{CPN}=(\Sigma,P,T,A,N,C,G,E,I)$ | Nonuplet *Coloured Petri Net* | Weske 2024, ch. 4 |
 | $A=(E,F,V,m,C)$ | Graphe *Event-driven Process Chain* | Weske 2024, ch. 4 |
