@@ -174,7 +174,7 @@ Execution soundness is verified *a priori* via `Soundness` criteria (`Structural
 
 Ce mémoire repose sur un parti pris méthodologique strict : croiser exclusivement trois ouvrages de référence publiés récemment dans leurs disciplines respectives — Weske pour l'orchestration formelle et la vérification des processus (`BPM`), Vernadat et al. pour les principes, dimensions et normes d'interopérabilité systémique, et Huang pour les fondements architecturaux, sécuritaires et applicatifs de l'`Agentic AI`. Aucune source bibliographique extérieure à ce corpus tripartite n'est mobilisée ; chaque définition formelle, mécanisme architectural ou cas sectoriel s'ancre explicitement par renvoi paginé vers ces trois textes fondateurs. Cette contrainte garantit l'homogénéité conceptuelle de la synthèse tout en révélant les complémentarités exactes entre vérification formelle, fédération des systèmes patrimoniaux et autonomie agentique.
 
-Sur le plan de la transparence éditoriale, la conception intellectuelle, la problématique centrale, les exigences structurelles et le plan iconographique ont été arrêtés par l'auteur humain dans un **cahier des charges** formel (`Memoire/PRD.md`). La rédaction analytique des chapitres, l'extraction des index, le contrôle automatisé des citations et la recollation aveugle sur les ouvrages sources ont ensuite été exécutés par un processus **multi-agents** orchestré et audité.
+Sur le plan de la transparence éditoriale, la conception intellectuelle, la problématique centrale, les exigences structurelles et le plan iconographique ont été arrêtés par l'auteur humain dans un **cahier des charges** formel (`Sources/Memoire/PRD.md`). La rédaction analytique des chapitres, l'extraction des index, le contrôle automatisé des citations et la recollation aveugle sur les ouvrages sources ont ensuite été exécutés par un processus **multi-agents** orchestré et audité.
 
 Le présent document revêt une portée strictement consultative **`non-avis`** : il constitue un ouvrage de synthèse architecturale et méthodologique à vocation analytique. Il ne saurait être interprété comme un avis juridique, une opinion d'ingénierie certifiée, une attestation de conformité réglementaire ou une recommandation professionnelle engageant la responsabilité de l'auteur dans un déploiement particulier.
 
@@ -218,7 +218,7 @@ Les vingt-neuf figures du mémoire sont recensées ci-dessous dans l'ordre d'app
 
 ## Sigles et acronymes
 
-Les sigles majeurs figurent ci-dessous ; les 294 entrées complètes sont indexées dans `Memoire/atelier/index/glossaire-sigles.json`.
+Les sigles majeurs figurent ci-dessous ; les 294 entrées complètes sont indexées dans `Sources/Memoire/atelier/index/glossaire-sigles.json`.
 
 | Sigle | Signification | Sigle | Signification |
 | :--- | :--- | :--- | :--- |

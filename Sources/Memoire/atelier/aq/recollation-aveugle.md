@@ -1,7 +1,7 @@
 # Rapport d'audit indépendant — Recollation aveugle `CA-09`
 
 - **Auditeur** : `auditor_aveugle`
-- **Périmètre** : `Memoire/atelier/manuscrit/*.md` confronté à `Memoire/atelier/aq/echantillon-ca09.json` (`seed=20261130`, `30` assertions) et aux extractions brutes `Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl`
+- **Périmètre** : `Sources/Memoire/atelier/manuscrit/*.md` confronté à `Sources/Memoire/atelier/aq/echantillon-ca09.json` (`seed=20261130`, `30` assertions) et aux extractions brutes `Sources/Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl`
 - **Date d'audit** : `2026-12-01`
 
 ---
@@ -240,4 +240,4 @@
 
 ## Conclusion de recollation aveugle
 
-À l'issue de la confrontation directe des `30` assertions (`CA09-01` à `CA09-30`) issues de `Memoire/atelier/aq/echantillon-ca09.json` (`seed=20261130`) contre les phrases exactes de `Memoire/atelier/manuscrit/*.md` et les extractions `.jsonl` des trois ouvrages sources (`weske.jsonl`, `vernadat.jsonl`, `huang.jsonl`), la contre-vérification confirme **`30 / 30` (`100,0 %`) de conformité directe**, **`0 / 30` écart mineur** et **`0 / 30` hallucination**. Les deux corrections apportées dans `ch05-securite-gouvernance.md` (`CA09-22`, élargi à `p. 91–94`) et `ch06-evaluation-cas.md` (`CA09-23`, élargi à `p. 97–98`) résolvent intégralement les écarts relevés lors du premier passage. Le critère **`CA-09` est VALIDÉ**.
+À l'issue de la confrontation directe des `30` assertions (`CA09-01` à `CA09-30`) issues de `Sources/Memoire/atelier/aq/echantillon-ca09.json` (`seed=20261130`) contre les phrases exactes de `Sources/Memoire/atelier/manuscrit/*.md` et les extractions `.jsonl` des trois ouvrages sources (`weske.jsonl`, `vernadat.jsonl`, `huang.jsonl`), la contre-vérification confirme **`30 / 30` (`100,0 %`) de conformité directe**, **`0 / 30` écart mineur** et **`0 / 30` hallucination**. Les deux corrections apportées dans `ch05-securite-gouvernance.md` (`CA09-22`, élargi à `p. 91–94`) et `ch06-evaluation-cas.md` (`CA09-23`, élargi à `p. 97–98`) résolvent intégralement les écarts relevés lors du premier passage. Le critère **`CA-09` est VALIDÉ**.

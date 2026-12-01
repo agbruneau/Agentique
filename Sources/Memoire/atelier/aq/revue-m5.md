@@ -9,21 +9,21 @@
 
 ## 1. Résumé de la revue et vérification primaire indépendante
 
-L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoire/atelier/manuscrit/00-liminaire.md` (issu de `Memoire/atelier/lots/m5-liminaire.md`), les unités lissées (`ch01`–`ch04`, `ch07`, `08-bibliographie.md`), `Memoire/atelier/index/glossaire-sigles.json`, `Memoire/atelier/lots/registre.json` ainsi que les rapports des travailleurs `W-LISSAGE`, `W-LIMINAIRE` et `W-INTEGRATEUR` — conclut à une **conformité complète** aux exigences de `Memoire/PRD.md`, `Memoire/PLAN.md` et `CA-01` à `CA-08`, `CA-10` et `CA-12`, à l'**absence totale de régression ou de violation d'intégrité**, et à une **marge de pagination Typst valide** (`131` pages numérotées sur `[105 ; 135]`, `143` pages PDF totales sur `[115 ; 150]`).
+L'audit indépendant et contradictoire des livrables du jalon **M5** — `Sources/Memoire/atelier/manuscrit/00-liminaire.md` (issu de `Sources/Memoire/atelier/lots/m5-liminaire.md`), les unités lissées (`ch01`–`ch04`, `ch07`, `08-bibliographie.md`), `Sources/Memoire/atelier/index/glossaire-sigles.json`, `Sources/Memoire/atelier/lots/registre.json` ainsi que les rapports des travailleurs `W-LISSAGE`, `W-LIMINAIRE` et `W-INTEGRATEUR` — conclut à une **conformité complète** aux exigences de `Sources/Memoire/PRD.md`, `Sources/Memoire/PLAN.md` et `CA-01` à `CA-08`, `CA-10` et `CA-12`, à l'**absence totale de régression ou de violation d'intégrité**, et à une **marge de pagination Typst valide** (`131` pages numérotées sur `[105 ; 135]`, `143` pages PDF totales sur `[115 ; 150]`).
 
 ### Résultats des commandes officielles (exécutées indépendamment depuis `c:\Github\Agentique`)
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --strict --check-only` → **`exit 0`** : `attendues=29, sources=29, compilées=0, copiées_svg=0, cache=0, ok=29, manquantes=0, échecs=0`.
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** : `TOTAL : applied=13/13, missing=0, drifted=0, mots=37685` (`liminaire=2 211`, corps `ch01`–`annexe-d=35 474`, dont `ch06=4 804 >= 4 800`, `biblio=882 >= 800`).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel` → **`exit 0`** : `Vérification (partiel, deliverables=False) : PASS (unités=13, citations=830)` (`CA-01`, `CA-02`, `CA-03` [`830` citations, `0` source externe], `CA-04` [`611/611` ancrages `PRD`], `CA-05` [`29/29` figures], `CA-06`, `CA-07`, `CA-08` [`0` collision 13-gramme], `CA-10`, `CA-12` tous `PASS` ; `CA-09` et `CA-11` `SKIPPED` hors `--check-deliverables`).
-4. `python -B Memoire/atelier/outils/ingere_corpus.py --verify` → **`exit 0`** : `Vérification OK : 3/3 PDF indexés, JSONL valides, glossaire conforme, 0 fuite de texte protégé.`
-5. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** : `37 passed in 7.97s`.
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --strict --check-only` → **`exit 0`** : `attendues=29, sources=29, compilées=0, copiées_svg=0, cache=0, ok=29, manquantes=0, échecs=0`.
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** : `TOTAL : applied=13/13, missing=0, drifted=0, mots=37685` (`liminaire=2 211`, corps `ch01`–`annexe-d=35 474`, dont `ch06=4 804 >= 4 800`, `biblio=882 >= 800`).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel` → **`exit 0`** : `Vérification (partiel, deliverables=False) : PASS (unités=13, citations=830)` (`CA-01`, `CA-02`, `CA-03` [`830` citations, `0` source externe], `CA-04` [`611/611` ancrages `PRD`], `CA-05` [`29/29` figures], `CA-06`, `CA-07`, `CA-08` [`0` collision 13-gramme], `CA-10`, `CA-12` tous `PASS` ; `CA-09` et `CA-11` `SKIPPED` hors `--check-deliverables`).
+4. `python -B Sources/Memoire/atelier/outils/ingere_corpus.py --verify` → **`exit 0`** : `Vérification OK : 3/3 PDF indexés, JSONL valides, glossaire conforme, 0 fuite de texte protégé.`
+5. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** : `37 passed in 7.97s`.
 6. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** : `19 passed in 19.54s`.
 7. **Sonde Typst complète en `%TEMP%`** (`assemble_memoire.run_assemble(..., md_only=False)` dans un répertoire temporaire unique supprimé après inspection PNG `160 DPI`) → **`exit 0`** :
    - **`total_pdf_pages = 143`** (`∈ [115 ; 150]`, marge `7` p.)
    - **`numbered_pdf_pages = 131`** (`∈ [105 ; 135]`, marge `4` p.)
    - `roman = 10` (`p. 3–12`, `i..x`), `unlabeled = 2` (`p. 1–2`), `00-liminaire.md = 10` pages arabes (`p. 13–22`, `lbl 1–10`) ; `08-bibliographie.md` tient intégralement sur `3` pages (`p. 132–134`, `lbl 120–122`) avec `Ch. 12` sur `lbl 122` avant `Annexes techniques` (`lbl 123`), sans aucune ligne orpheline.
-8. **Isolation Git et absence de livrables `M6` prématurés** : `git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build` retournent une sortie strictement vide (`exit 0`) ; `Memoire/Memoire.md`, `Memoire/Memoire.pdf` et `Memoire/atelier/build/` sont absents (`exists=False`).
+8. **Isolation Git et absence de livrables `M6` prématurés** : `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build` retournent une sortie strictement vide (`exit 0`) ; `Compendium/Memoire.md`, `Compendium/Memoire.pdf` et `Sources/Memoire/atelier/build/` sont absents (`exists=False`).
 
 ---
 
@@ -32,17 +32,17 @@ L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoir
 *Aucun constat critique, aucun constat majeur et aucune violation d'intégrité (contrôles authentiques vérifiés directement sur les sources Markdown, JSON, SVG, le PDF compilé en `%TEMP%` et les scripts Python). Trois constats mineurs sont documentés ci-dessous.*
 
 ### [Mineur] Constat 1 — Présence résiduelle de `$VIRTUAL` et `$GOAT` dans le texte vectoriel de `Fig-3.5.svg`
-- **Quoi** : Si le lissage `W-LISSAGE` a bien éliminé toute occurrence de `$VIRTUAL` et `$GOAT` dans les fichiers Markdown (`0` occurrence dans `manuscrit/*.md`), les chaînes littérales `$VIRTUAL` et `$GOAT` subsistent dans le rendu vectoriel `Memoire/atelier/figures/rendus/Fig-3.5.svg` (issu de `Fig-3.5.puml`, qui était hors périmètre d'édition en `M5`).
-- **Où** : `Memoire/atelier/figures/rendus/Fig-3.5.svg` (et source `Fig-3.5.puml`).
+- **Quoi** : Si le lissage `W-LISSAGE` a bien éliminé toute occurrence de `$VIRTUAL` et `$GOAT` dans les fichiers Markdown (`0` occurrence dans `manuscrit/*.md`), les chaînes littérales `$VIRTUAL` et `$GOAT` subsistent dans le rendu vectoriel `Sources/Memoire/atelier/figures/rendus/Fig-3.5.svg` (issu de `Fig-3.5.puml`, qui était hors périmètre d'édition en `M5`).
+- **Où** : `Sources/Memoire/atelier/figures/rendus/Fig-3.5.svg` (et source `Fig-3.5.puml`).
 - **Pourquoi** : Sans impact sur la compilation Typst ni sur `CA-07` Markdown, cette présence dans le SVG embarqué pourrait toutefois déclencher une alerte si une sonde textuelle `pymupdf` en `M6` recherchait `$V`/`$G` sur le PDF final.
 - **Suggestion** : Acceptable en l'état pour `M5` (ou retirer le préfixe `$` dans `Fig-3.5.puml` avant `M6` si une politique zéro-`$` PDF est imposée).
 
 ### [Mineur] Constat 2 — Micro-imprécisions d'abréviation et écart `13` vs `14` notations dans `00-liminaire.md`
-- **Quoi** : Dans `# Liste des sigles, acronymes et notations formelles` de `Memoire/atelier/manuscrit/00-liminaire.md` (inspecté en Markdown et en rendu PNG `160 DPI` aux pages `lbl 9–10`) :
+- **Quoi** : Dans `# Liste des sigles, acronymes et notations formelles` de `Sources/Memoire/atelier/manuscrit/00-liminaire.md` (inspecté en Markdown et en rendu PNG `160 DPI` aux pages `lbl 9–10`) :
   1. `PKI` (L104) est défini par « Clés publiques distribuées », alors que `PKI` signifie *Public Key Infrastructure* (« Infrastructure à clés publiques » dans `glossaire-sigles.json`), l'épithète « distribuées » qualifiant spécifiquement `Distributed PKI`.
   2. `iPaaS` (L121) est abrégé en « Intégration en service » (omettant « Plateforme d' », à la différence d'`IaaS` « Interopérabilité en service » en L119), et `OIM` (L99) en « Interopérabilité organisationnelle » (omettant « Modèle d' », alors qu'`EIMM` indique « Maturité interopérabilité entreprise »).
   3. Le tableau `## Notations formelles` recense `13` notations clés et emploie des renvois sans `§` (`Weske 2024, ch. 4`), tandis que `formal_notations` dans `glossaire-sigles.json` comporte `14` entrées (incluant séparément $f_l(a, a', l)$ et $f_{al}(A, l)$).
-- **Où** : `Memoire/atelier/manuscrit/00-liminaire.md`, L99, L104, L119, L121, L130–146.
+- **Où** : `Sources/Memoire/atelier/manuscrit/00-liminaire.md`, L99, L104, L119, L121, L130–146.
 - **Pourquoi** : Ces choix télégraphiques visent à faire tenir la rubrique sur `2` pages Typst sans césure ni dépassement, mais l'abréviation de `PKI` en « Clés publiques distribuées » mêle le sigle général et sa variante distribuée.
 - **Suggestion** : En `M6` (ou lors d'une retouche cosmétique si souhaitée), corriger `PKI` en « Infrastructure à clés publiques » (ou `PKI` → « Infrastructure clés publiques » qui tient sur 1 ligne sans changer la pagination).
 
@@ -51,7 +51,7 @@ L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoir
   1. À la page `lbl 111` (`PDF p. 123`) du rendu Typst, `Tableau 7.1` (`ch07-conclusion.md` L20) résout les césures antérieures (`Ch. 1 à Ch. 7`, `Ch. 3, Ann. A`, `Ch. 4, Ann. B`), mais `Ch. 5–6, Ann. C–D` coupe encore sur `D` en fin de ligne (`Ch. 5–6, Ann. C–` / `D`).
   2. `ch06-evaluation-cas.md` L49 emploie `RAMI 4.0` avec espace alors que `glossaire-sigles.json` l'indexe sous `RAMI4.0` (`chapters: [1, 3, 5, 6]`), et quelques sigles ou étiquettes secondaires en backticks (`5C`, `CI/CD` absent uniquement si non recherché hors regex — vérifié présent dans `glossaire-sigles.json` pour `CI/CD`, absent pour `5C`) restent hors `acronyms`.
   3. Comme consigné par `W-LISSAGE`, relancer `ingere_corpus.py --force` réinjecterait les `11` entités de socle M0 et `LCIM_0..LCIM_6` dans `"acronyms"` via `_merge_glossaire()`.
-- **Où** : `ch07-conclusion.md` L20, `ch06-evaluation-cas.md` L49, `Memoire/atelier/index/glossaire-sigles.json`, `Memoire/atelier/outils/ingere_corpus.py`.
+- **Où** : `ch07-conclusion.md` L20, `ch06-evaluation-cas.md` L49, `Sources/Memoire/atelier/index/glossaire-sigles.json`, `Sources/Memoire/atelier/outils/ingere_corpus.py`.
 - **Suggestion** : Ne pas exécuter `ingere_corpus.py --force` (utiliser exclusivement `--verify`) ; les micro-détails `Ann. C–D` et `RAMI 4.0` n'appellent pas d'action bloquante.
 
 ---
@@ -65,7 +65,7 @@ L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoir
 | **Volumétrie `CA-01`** | `2 211` mots (`∈ [2 140 ; 2 280]`) : Fiche `145`, Résumé `448`, Abstract `424`, Avant-propos `228`, Figures `518`, Sigles & notations `448`. Cumul `37 685` mots (`∈ [37 500 ; 47 000]`). Pagination Typst : `10` p. arabes (`lbl 1–10`), total `131` p. numérotées (`<= 135`), `143` p. PDF (`<= 150`). | **PASS** |
 | **# Fiche signalétique** | Conforme à `PRD.md` et `manifest.json` (`Titre complet`, `non-avis`, `André-Guy Bruneau, M.Sc IT`, `collection`, `novembre 2026` / `30 novembre 2026`, `CC BY 4.0` + `MIT`, champs disciplinaires, `7/26/73/29/4`, corpus Weske/Vernadat et al./Huang). | **PASS** |
 | **# Résumé & # Abstract** | Couverture fidèle de l'Abstract global `PRD.md`, terminologie alignée (*test-time compute*, `OpenAI o3`, `DeepSeek R1`, `4C`, `Seven-Layer`, `Soundness`, `DFGs`, `Zero-Trust`, `Human Oversight Model`, `LCIM`/`EIMM`, cas et horizons), `0` collision verbatim 13-gramme (`CA-08`). | **PASS** |
-| **# Avant-propos et portée du document** | Expose le parti pris méthodologique tripartite exclusif sans source externe, la transparence éditoriale (`cahier des charges` `Memoire/PRD.md`, rédaction/audit `multi-agents`) et la clause consultative `non-avis` (`CA-10 PASS`). | **PASS** |
+| **# Avant-propos et portée du document** | Expose le parti pris méthodologique tripartite exclusif sans source externe, la transparence éditoriale (`cahier des charges` `Sources/Memoire/PRD.md`, rédaction/audit `multi-agents`) et la clause consultative `non-avis` (`CA-10 PASS`). | **PASS** |
 | **# Liste des figures (`29/29`)** | Comparaison scriptée caractère par caractère avec les `29` appels `![Figure X.Y — ...]` dans `ch01`–`ch07` et avec `PRD.md` (légende exacte + section `§X.Y.Z`) : **`0` différence** (`29/29` exacts). | **PASS** |
 | **# Liste des sigles, acronymes et notations formelles** | `76` sigles majeurs (`38` gauche `4C..MAS` + `38` droite `MDA..YAWL`, tri alphabétique strict vérifié sans inversion) renvoyant aux `294` entrées de `glossaire-sigles.json`, suivis de `13` notations formelles incluant `LCIM_0–LCIM_4`, $N=(P,T,F)$, $G=(N,O)$, $>_L$, $a \to a'$ et `PC`, `SQD_1–SQD_3`. *(Voir Constat mineur 2.)* | **PASS** |
 
@@ -87,7 +87,7 @@ L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoir
 
 1. **Pression `CA-01` à l'approche de `M6` (`131` / `135` pages numérotées)** — *Attaque* : Avec `131` pages numérotées, le document dispose de `4` pages de marge sous le plafond `135` (`7` pages sous `150` totales). Toute expansion de prose ou tout saut de page intempestif lors d'éventuelles retouches `CA-09` en `M6` pourrait consommer une partie de cette marge. *Évaluation* : `4` pages de marge est suffisant si `M6` se limite à l'assemblage et aux éventuelles micro-corrections factuelles `CA-09` à volume quasi constant. *Risque résiduel* : **FAIBLE**.
 2. **Exposition `CA-09` et sonde SVG `$VIRTUAL`/`$GOAT`** — *Attaque* : La recollation aveugle `CA-09` (`seed=20261130`) pourrait tirer les lignes éditées en `M5` (`ch03` L49 `/permissions`, L101 `§4.4.7`, `ch04` L99/L106 `Lazy Soundness`, L115 `DFG`) ou inspecter le rendu de `Fig-3.5.svg`. *Évaluation* : Toutes les éditions `M5` dans `ch03` et `ch04` améliorent directement l'exactitude par rapport au corpus (`huang.jsonl §3.10.3, §4.4.7` ; `weske.jsonl §4.8.4, §7.6.2`). Seul le texte SVG `$VIRTUAL`/`$GOAT` de `Fig-3.5.svg` subsiste (Constat mineur 1).
-3. **Zones non encore testées (périmètre `M6`)** : Génération définitive de `Memoire/Memoire.md` et `Memoire/Memoire.pdf`, inspection visuelle complète `CA-11` (`rapport-visuel-pdf.md`), tirage et recollation aveugle `CA-09` (`echantillon-ca09.json`, `recollation-aveugle.md`), `verifie_memoire.py --strict --check-deliverables` et `git push origin main`.
+3. **Zones non encore testées (périmètre `M6`)** : Génération définitive de `Compendium/Memoire.md` et `Compendium/Memoire.pdf`, inspection visuelle complète `CA-11` (`rapport-visuel-pdf.md`), tirage et recollation aveugle `CA-09` (`echantillon-ca09.json`, `recollation-aveugle.md`), `verifie_memoire.py --strict --check-deliverables` et `git push origin main`.
 
 ---
 
@@ -106,7 +106,7 @@ L'audit indépendant et contradictoire des livrables du jalon **M5** — `Memoir
 
 ### 6.1 Vérification directe des correctifs `W-M5-FIX`
 
-Inspection directe de `Memoire/atelier/lots/m5-liminaire.md`, `Memoire/atelier/manuscrit/00-liminaire.md` (parité exacte `lot == manuscrit` vérifiée), `Memoire/atelier/index/glossaire-sigles.json`, `Memoire/atelier/manuscrit/ch04-modelisation.md`, `Memoire/atelier/manuscrit/annexe-b-patrons-soundness.md` et `Memoire/atelier/corpus-texte/weske.jsonl` (`book_page=374`, Définition 7.8) :
+Inspection directe de `Sources/Memoire/atelier/lots/m5-liminaire.md`, `Sources/Memoire/atelier/manuscrit/00-liminaire.md` (parité exacte `lot == manuscrit` vérifiée), `Sources/Memoire/atelier/index/glossaire-sigles.json`, `Sources/Memoire/atelier/manuscrit/ch04-modelisation.md`, `Sources/Memoire/atelier/manuscrit/annexe-b-patrons-soundness.md` et `Sources/Memoire/atelier/corpus-texte/weske.jsonl` (`book_page=374`, Définition 7.8) :
 
 | Élément `W-M5-FIX` | Emplacement (`m5-liminaire` / `00-liminaire`) | Valeur vérifiée | Concordance & statut |
 | :--- | :--- | :--- | :--- |
@@ -119,11 +119,11 @@ Inspection directe de `Memoire/atelier/lots/m5-liminaire.md`, `Memoire/atelier/m
 
 ### 6.2 Ré-exécution indépendante de la suite officielle (6/6 commandes `exit 0`)
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --strict --check-only` → **`exit 0`** : `attendues=29, sources=29, compilées=0, copiées_svg=0, cache=0, ok=29, manquantes=0, échecs=0`.
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** : `[APPLIED] liminaire | 2218 mots` ; `TOTAL : applied=13/13, missing=0, drifted=0, mots=37692`.
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel` → **`exit 0`** : `Vérification (partiel, deliverables=False) : PASS (unités=13, citations=830)` (`CA-01`, `CA-02`, `CA-03`, `CA-04` [`611/611`], `CA-05` [`29`], `CA-06`, `CA-07`, `CA-08`, `CA-10`, `CA-12` tous `PASS`).
-4. `python -B Memoire/atelier/outils/ingere_corpus.py --verify` → **`exit 0`** : `Vérification OK : 3/3 PDF indexés, JSONL valides, glossaire conforme, 0 fuite de texte protégé.`
-5. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** : `37 passed in 8.47s`.
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --strict --check-only` → **`exit 0`** : `attendues=29, sources=29, compilées=0, copiées_svg=0, cache=0, ok=29, manquantes=0, échecs=0`.
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** : `[APPLIED] liminaire | 2218 mots` ; `TOTAL : applied=13/13, missing=0, drifted=0, mots=37692`.
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel` → **`exit 0`** : `Vérification (partiel, deliverables=False) : PASS (unités=13, citations=830)` (`CA-01`, `CA-02`, `CA-03`, `CA-04` [`611/611`], `CA-05` [`29`], `CA-06`, `CA-07`, `CA-08`, `CA-10`, `CA-12` tous `PASS`).
+4. `python -B Sources/Memoire/atelier/outils/ingere_corpus.py --verify` → **`exit 0`** : `Vérification OK : 3/3 PDF indexés, JSONL valides, glossaire conforme, 0 fuite de texte protégé.`
+5. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** : `37 passed in 8.47s`.
 6. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** : `19 passed in 13.20s`.
 
 ### 6.3 Sonde Typst isolée en `%TEMP%`, inspection PNG et isolation Git
@@ -134,11 +134,11 @@ Inspection directe de `Memoire/atelier/lots/m5-liminaire.md`, `Memoire/atelier/m
   - **Inspection visuelle PNG (`200 DPI`)** :
     - `lbl 9` (`pdf_p021`) : `OIM`, `PKI` et `ESB` rendus proprement sans débordement ni collision de colonne.
     - `lbl 10` (`pdf_p022`) : `iPaaS` (`Plateforme d'intégration en service`) rendu sur 2 lignes nettes ; la formule `P1..P4, ∀M([i] ->* M) ∃M' : M ->* M' ∧ M'(o) = 1, M(o) ≤ 1` passe à la ligne proprement après `∧` sans aucune troncature ; le tableau `Notations formelles` s'achève entièrement sur `lbl 10`.
-- **Isolation Git & livrables `M6`** : `Memoire/Memoire.md`, `Memoire/Memoire.pdf` et `Memoire/atelier/build/` absents (`exists=False`) ; `git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build` strictement vides (`exit 0`), exclusions `.gitignore` confirmées par `git check-ignore -v`.
+- **Isolation Git & livrables `M6`** : `Compendium/Memoire.md`, `Compendium/Memoire.pdf` et `Sources/Memoire/atelier/build/` absents (`exists=False`) ; `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build` strictement vides (`exit 0`), exclusions `.gitignore` confirmées par `git check-ignore -v`.
 
 ### 6.4 Micro-observations factuelles résiduelles (non bloquantes)
 
-1. **[Mineur]** Dans `Memoire/atelier/index/glossaire-sigles.json`, l'entrée `formal_notations` pour `P1..P4` omet `, M(o) \le 1` dans son champ `latex` (alors que `00-liminaire.md:L143`, `ch04` et `annexe-b` portent bien la formule complète conforme à Weske p. 374), et l'entrée `iPaaS` porte `"Plateforme d'intégration en tant que service"` tandis que `00-liminaire.md:L121` adopte la forme concise `"Plateforme d'intégration en service"` (cohérente avec `IaaS` en `L119`).
+1. **[Mineur]** Dans `Sources/Memoire/atelier/index/glossaire-sigles.json`, l'entrée `formal_notations` pour `P1..P4` omet `, M(o) \le 1` dans son champ `latex` (alors que `00-liminaire.md:L143`, `ch04` et `annexe-b` portent bien la formule complète conforme à Weske p. 374), et l'entrée `iPaaS` porte `"Plateforme d'intégration en tant que service"` tandis que `00-liminaire.md:L121` adopte la forme concise `"Plateforme d'intégration en service"` (cohérente avec `IaaS` en `L119`).
 2. **[Mineur — héritage Itération 1]** Les constats mineurs résiduels de la Section 2 (chaînes `$VIRTUAL`/`$GOAT` dans `Fig-3.5.svg`, micro-césure `C–/D` au `Tableau 7.1`, `RAMI 4.0` vs `RAMI4.0`, `13` vs `14` notations, et proscription d'`ingere_corpus.py --force`) demeurent inchangés et sans incidence sur la clôture de `M5`.
 
 ### 6.5 Verdict final d'Itération 2

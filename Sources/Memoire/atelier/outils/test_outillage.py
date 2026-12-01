@@ -1378,6 +1378,7 @@ def test_verifie_ca12_git_isolation_detection(tmp_path: Path) -> None:
                 " M Compendium/Memoire.pdf\n"
                 " M Compendium/README.md\n"
                 " M Sources/README.md\n"
+                " M Sources/gabarit-pdf/README.md\n"
                 " M README.md\n"
                 "R  Memoire/PRD.md -> Sources/Memoire/PRD.md\n",
                 "",
@@ -1389,6 +1390,7 @@ def test_verifie_ca12_git_isolation_detection(tmp_path: Path) -> None:
             "M\tCompendium/Memoire.pdf\n"
             "M\tCompendium/README.md\n"
             "M\tSources/README.md\n"
+            "M\tSources/gabarit-pdf/README.md\n"
             "M\tREADME.md\n"
             "R100\tMemoire/PRD.md\tSources/Memoire/PRD.md\n",
             "",

@@ -9,16 +9,16 @@
 
 ## 1. Résumé de la revue et vérification primaire indépendante
 
-L'audit indépendant et adversarial des livrables du jalon `M2` — `Memoire/atelier/manuscrit/ch03-architecture.md`, `Memoire/atelier/manuscrit/ch04-modelisation.md`, les onze figures `Fig-3.1` à `Fig-4.6` (sources `.svg`/`.puml`/`.mmd` et rendus sous `Memoire/atelier/figures/rendus/`), les analyses d'exploration `analysis_ch03.md` / `analysis_ch04.md` ainsi que `sub_orch_m2_integrator/handoff.md` — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, à une **rigoureuse fidélité mathématique et notationnelle** au corpus tripartite (`Weske, 2024` ; `Vernadat et al., 2025` ; `Huang, 2025`), et à **l'absence totale de violation d'intégrité**. Onze constats mineurs (visuels, notationnels, typographiques et éditoriaux) sont consignés ci-après sans rien omettre pour traitement lors du polissage `M5` (ou d'une retouche ciblée optionnelle), accompagnés d'une alerte de trajectoire sur le plafond de `135` pages numérotées (`CA-01`).
+L'audit indépendant et adversarial des livrables du jalon `M2` — `Sources/Memoire/atelier/manuscrit/ch03-architecture.md`, `Sources/Memoire/atelier/manuscrit/ch04-modelisation.md`, les onze figures `Fig-3.1` à `Fig-4.6` (sources `.svg`/`.puml`/`.mmd` et rendus sous `Sources/Memoire/atelier/figures/rendus/`), les analyses d'exploration `analysis_ch03.md` / `analysis_ch04.md` ainsi que `sub_orch_m2_integrator/handoff.md` — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, à une **rigoureuse fidélité mathématique et notationnelle** au corpus tripartite (`Weske, 2024` ; `Vernadat et al., 2025` ; `Huang, 2025`), et à **l'absence totale de violation d'intégrité**. Onze constats mineurs (visuels, notationnels, typographiques et éditoriaux) sont consignés ci-après sans rien omettre pour traitement lors du polissage `M5` (ou d'une retouche ciblée optionnelle), accompagnés d'une alerte de trajectoire sur le plafond de `135` pages numérotées (`CA-01`).
 
 ### Résultats des commandes officielles (exécutées indépendamment depuis `c:\Github\Agentique`)
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict --check-only` → **`exit 0`** (`attendues=11, sources=11, ok=11, manquantes=0, échecs=0`, `Memoire/atelier/aq/rapport-figures.json`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=4/13, missing=9, drifted=0`, `ch03 = 4 847` mots, `ch04 = 5 980` mots, cumul `ch01`–`ch04 = 19 418` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04` → **`exit 0`** (`PASS`, `431` citations valides, `0` source externe, `378/378` ancrages `PRD` couverts, `18` figures valides/appelées/liées, `0` collision verbatim 13-gramme, ratios de puces `0.0`, isolation Git intacte).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.54s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict --check-only` → **`exit 0`** (`attendues=11, sources=11, ok=11, manquantes=0, échecs=0`, `Sources/Memoire/atelier/aq/rapport-figures.json`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=4/13, missing=9, drifted=0`, `ch03 = 4 847` mots, `ch04 = 5 980` mots, cumul `ch01`–`ch04 = 19 418` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04` → **`exit 0`** (`PASS`, `431` citations valides, `0` source externe, `378/378` ancrages `PRD` couverts, `18` figures valides/appelées/liées, `0` collision verbatim 13-gramme, ratios de puces `0.0`, isolation Git intacte).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.54s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** (`19 passed in 11.72s`).
-6. `git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build` → **`exit 0`**, sorties strictement vides (`0` octet modifié hors `Memoire/`, zéro fichier protégé suivi).
+6. `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build` → **`exit 0`**, sorties strictement vides (`0` octet modifié hors `Sources/Memoire/`, zéro fichier protégé suivi).
 
 ---
 
@@ -32,26 +32,26 @@ L'audit indépendant et adversarial des livrables du jalon `M2` — `Memoire/ate
   2. Dans la boîte `3. DFG G = (N, O)` (`x=504..746`, largeur `242`), l'expression `(A,B)∈O ⇔ fₗ ≥ d` (`Consolas 24`) touche presque les deux bordures latérales.
   3. Dans le sous-panneau `Modèle AND (+)` (`x=20..244`), le cercle de l'activité `F` (`cx=229, r=13`) frôle la bordure droite (`x=244`).
   4. Dans le panneau `2. Loops might not be Loops`, l'activité terminale est regroupée en un nœud `CF`, ce qui condense la séquence terminale `C` puis `F` de la trace `ABDBDCF` exposée chez Weske (`§4.8.5, p. 255`).
-- **Où** : `Memoire/atelier/figures/Fig-4.6.svg` (L36–50, L97–98, L151–152, L174–178).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-4.6.svg` (L36–50, L97–98, L151–152, L174–178).
 - **Suggestion** : Élargir légèrement les boîtes `2` et `3` (ou réduire de `1`–`2` caractères le libellé `Journal l ∈ L` / espacer autour de `F`), et optionnellement séparer `C` et `F` en `M5`.
 
 ### [Mineur] Constat 2 — Traversée de titres de paquets par des flèches Graphviz dans `Fig-4.2` et `Fig-4.3`
 - **Quoi** : Dans les rendus PlantUML/Graphviz inspectés sous Typst (`4,46 po`), des arcs traversent directement les libellés d'en-tête des paquets :
   1. Dans `Fig-4.2.svg`, la flèche `DOL -> INP` coupe le mot `Agent` dans le titre `2. DRD DMN & Agent (§5.2-5.4)`, et la flèche `AGT -> CASE` coupe le mot `Case` dans `3. Garde-fous & Case (§4.9, §8.4)`.
   2. Dans `Fig-4.3.svg`, la flèche `COMP -> OPS` traverse la fin du titre `2. Raffinement Public-to-Private (§6.4)`.
-- **Où** : `Memoire/atelier/figures/Fig-4.2.puml` (`rendus/Fig-4.2.svg`) et `Fig-4.3.puml` (`rendus/Fig-4.3.svg`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-4.2.puml` (`rendus/Fig-4.2.svg`) et `Fig-4.3.puml` (`rendus/Fig-4.3.svg`).
 - **Suggestion** : Conserver en `M2` (texte lisible), puis ajuster le routage (`lheight`/`nodesep` ou portage `.svg` natif) lors du polissage `M5`.
 
 ### [Mineur] Constat 3 — Simplifications iconographiques `BPMN` / `YAWL` dans `Fig-4.1.svg`
 - **Quoi** :
   1. Sur le panneau gauche (`1. Processus BPMN`), l'événement frontière `Cancel` (`×`) est accolé à une tâche multi-instances standard (`Tâche MI`), alors que selon la norme `BPMN` exposée par Weske (`§4.7.2, p. 227`), l'événement frontière `Cancel` s'attache spécifiquement à un sous-processus transactionnel.
   2. Sur le panneau droit (`2. Workflow Net / YAWL`), le sous-schéma `États tâche YAWL (Déf. 4.11–4.12)` enchaîne linéairement cinq boîtes (`enable -> active [boucle add] -> exec -> completed -> exit`), omettant la condition `enabled` et mettant visuellement sur le même plan les transitions Petri (`enable`, `exit`) et les conditions d'état (`active`, `exec`, `completed`), alors que Weske (`§4.5.3, Fig. 4.57–4.59, p. 192–194`) place `active` en parallèle de `enabled -> start -> exec -> complete -> completed`. La prose du chapitre (`ch04 §4.1.2`, L19) demeure toutefois strictement exacte.
-- **Où** : `Memoire/atelier/figures/Fig-4.1.svg` (L56–60, L132–162).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-4.1.svg` (L56–60, L132–162).
 - **Suggestion** : Aligner optionnellement en `M5` l'automate `YAWL` (en ajoutant `enabled`) et le marqueur transactionnel `BPMN` (`double bordure` sur `Tâche MI` ou événement `Error`/`Terminate`).
 
 ### [Mineur] Constat 4 — Lisibilité des étiquettes d'arêtes et ratio de `Fig-4.5.png`
-- **Quoi** : Dans `Memoire/atelier/figures/rendus/Fig-4.5.png` (compilé depuis `Fig-4.5.mmd`, `3507×2568`, ratio `1.366`), les boîtes de fond clair (`#F8FAFC`) des étiquettes d'implication (`⟹ (P1∧P2)`, `⟹ (P1∧P3⇒P4)`, `⟹ (M(o)≤1)`) recouvrent visuellement la tige des flèches épaisses `==>`, ne laissant dépasser que la pointe, et `⟹ (M(o)≤1)` se trouve très proche de l'étiquette `Incomparables` (`RS <-.-> LS`). Par ailleurs, `Control Flow Follows Data Flow` se coupe sur deux lignes (`Data` / `Flow`).
-- **Où** : `Memoire/atelier/figures/Fig-4.5.mmd` (`rendus/Fig-4.5.png`).
+- **Quoi** : Dans `Sources/Memoire/atelier/figures/rendus/Fig-4.5.png` (compilé depuis `Fig-4.5.mmd`, `3507×2568`, ratio `1.366`), les boîtes de fond clair (`#F8FAFC`) des étiquettes d'implication (`⟹ (P1∧P2)`, `⟹ (P1∧P3⇒P4)`, `⟹ (M(o)≤1)`) recouvrent visuellement la tige des flèches épaisses `==>`, ne laissant dépasser que la pointe, et `⟹ (M(o)≤1)` se trouve très proche de l'étiquette `Incomparables` (`RS <-.-> LS`). Par ailleurs, `Control Flow Follows Data Flow` se coupe sur deux lignes (`Data` / `Flow`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-4.5.mmd` (`rendus/Fig-4.5.png`).
 - **Suggestion** : En `M5`, décaler légèrement le nœud `LS` ou raccourcir les libellés d'arêtes (`⟹`, `P1∧P2`) et optimiser l'emprise horizontale pour se rapprocher de `[1.75 ; 2.15]`.
 
 ### [Mineur] Constat 5 — Inversion gauche-droite de `Fig-3.5.svg` et ratios `.puml` sous la cible préférentielle `[1.75 ; 2.15]`
@@ -63,24 +63,24 @@ L'audit indépendant et adversarial des livrables du jalon `M2` — `Memoire/ate
 
 ### [Mineur] Constat 6 — Sur-balisage en backticks dans l'encadré `SQD2` et `Annexe B` (`ch04` L119)
 - **Quoi** : À la ligne 119 de `ch04-modelisation.md`, l'intitulé complet entre parenthèses de `SQD2` est entouré de backticks (``> **Synthèse et réponse à `SQD2` (`Modélisation formelle, sémantique ontologique et vérification de Soundness`)**``), de même que ``en `Annexe B` ``. Dans le PDF Typst (`pdf_p67`), Pandoc convertit l'expression française entière en police monospace `Consolas-Bold` surlignée en blanc, rompant l'uniformité avec `ch01 §1.3.3` (où seuls `SQD2` et `Soundness` portent des backticks) et `ch03` (où `Annexe A` et `Annexe C` sont sans backticks).
-- **Où** : `Memoire/atelier/manuscrit/ch04-modelisation.md`, L119.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch04-modelisation.md`, L119.
 - **Suggestion** : Retirer les backticks autour du titre français (ne conserver que `` `SQD2` `` et `` `Soundness` ``) et autour d'`Annexe B` lors du lissage `M5`.
 
 ### [Mineur] Constat 7 — Précision d'échantillonnage des « neuf familles d'*endpoints* » (`ch03` L49)
 - **Quoi** : `ch03 §3.2.2` (L49) énonce « neuf familles d'*endpoints* » puis donne neuf chemins d'exemple entre parenthèses, mais en tire deux de la catégorie 3 (`Memory and Internal Tools` : `/agents/{id}/context` et `/tools/{id}/execute`) en omettant un exemple de la catégorie 4 (`Access Control` : `/permissions`), et simplifie `{agent_id}` / `{tool_id}` en `{id}` par rapport à `Huang §3.10.3` (`p. 86–89`).
-- **Où** : `Memoire/atelier/manuscrit/ch03-architecture.md`, L49.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch03-architecture.md`, L49.
 - **Suggestion** : Remplacer l'un des doublons de catégorie 3 par `/permissions` (ou rétablir `{agent_id}`/`{tool_id}`) en `M5`.
 
 ### [Mineur] Constat 8 — Citation manquante de `§4.4.7` pour l'agent `Luna` (`ch03` L101)
 - **Quoi** : `ch03 §3.4.2` (L101) associe `Virtuals` (`Luna`, `IAO`, `$VIRTUAL`, *buyback-and-burn*) aux sections `[Huang, 2025, §4.4.5, p. 119 ; Huang, 2025, §4.4.6, p. 119–121 ; Huang, 2025, §4.4.8, p. 121]`, alors que l'exemple spécifique `Luna` et les récompenses d'émission `$VIRTUAL` figurent précisément dans `§4.4.7` (`p. 121`).
-- **Où** : `Memoire/atelier/manuscrit/ch03-architecture.md`, L101.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch03-architecture.md`, L101.
 - **Suggestion** : Ajouter `Huang, 2025, §4.4.7, p. 121` dans le bloc de citations en `M5`.
 
 ### [Mineur] Constat 9 — Nuances formelles dans `ch04` (`DFG` `N` et notation `U` de Weske)
 - **Quoi** :
   1. En `ch04 §4.5.3` (L115), la formalisation de `DFG` $G = (N, O)$ caractérise les arcs $(A, B) \in O \iff f_l(A, B, l) \ge d$, sans rappeler explicitement que dans la Définition 4.16 (`Weske, 2024, p. 251`), l'ensemble des nœuds $N$ inclut `start`, `end` et les activités satisfaisant ce même seuil (et $O$ inclut les arcs depuis `start` et vers `end`). De même, l'erratum typographique interne de `Weske Table 4.1 p. 250` (`956` imprimé au lieu de `965`) n'est pas mentionné (sans incidence puisque `ch04` ne reprend pas ce tableau chiffré).
   2. En `ch04 §4.2.2` (L41), la formule de la politique `U` ($\forall i,\, i \in \text{matches}(R_k) \iff i \notin \text{matches}(R_l)$ pour $k \ne l$) reproduit fidèlement la notation de `Weske §5.4.1, p. 289` (exacte pour $m=2$ et employée comme raccourci d'unicité dans l'ouvrage).
-- **Où** : `Memoire/atelier/manuscrit/ch04-modelisation.md`, L41 et L115.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch04-modelisation.md`, L41 et L115.
 - **Suggestion** : Préciser en `M5` que `start, end ∈ N` et que $N$ regroupe les activités reliées au seuil $d$ si le texte détaille $N$.
 
 ### [Mineur] Constat 10 — Densité de paragraphes, micro-variations graphiques et `glossaire-sigles.json`
@@ -89,7 +89,7 @@ L'audit indépendant et adversarial des livrables du jalon `M2` — `Memoire/ate
   2. Micro-variations graphiques héritées de `M1` : `ch03` (L47, L73) emploie `Enterprise Service Bus (ESB)` (cohérent avec `ch02` L19 et `Vernadat §4.4.2`, face à `Enterprise Services Bus` de `Weske §2.6.3` / `PRD.md` / `glossaire-sigles.json`), et `ch03` L77 / `ch04` L61 emploient `CrewAI` (face à `Crew.ai` en `ch01` L47 et `ch02` L70).
   3. Références abrégées en tableaux : `Tableau 3.1` et `Tableau 3.2` utilisent `(Huang §2.1, §9.1.2)` sans année ni page (accepté par `CA-03` car entre parenthèses, non entre crochets).
   4. `glossaire-sigles.json` : plus de `170` nouveaux termes/sigles introduits dans `ch03`–`ch04` (`YAWL`, `WfMC`, `CPPS`, `RM-ODP`, `TSN`, `FEEL`, `SASM`, `OWL`, `RDF`, `OPC UA`, `RAMI4.0`, `IIRA`, `IAO`, `DAO`, etc.) restent à synchroniser en `M5` conformément à `PLAN.md`.
-- **Où** : `ch03-architecture.md`, `ch04-modelisation.md`, `Memoire/atelier/index/glossaire-sigles.json`.
+- **Où** : `ch03-architecture.md`, `ch04-modelisation.md`, `Sources/Memoire/atelier/index/glossaire-sigles.json`.
 - **Suggestion** : Harmoniser en `M5` (`W-LISSAGE` / `W-INTEGRATEUR`).
 
 ### [Mineur — Surveillance `CA-01`] Constat 11 — Marge réduite sur la pagination Typst cumulée (`67` p. pour `ch01`–`ch04`)
@@ -134,12 +134,12 @@ L'audit indépendant et adversarial des livrables du jalon `M2` — `Memoire/ate
 
 Toutes les commandes officielles ont été réexécutées indépendamment depuis `c:\Github\Agentique` après les modifications de `W-FIG-4-FIX` :
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict --check-only` → **`exit 0`** (`attendues=11, sources=11, compilées=0, copiées_svg=0, cache=0, ok=11, manquantes=0, échecs=0`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=4/13, missing=9, drifted=0, mots=19418` : `ch03 = 4 847` mots, `ch04 = 5 980` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04` → **`exit 0`** (`PASS`, `unités=4`, `431` citations valides, `0` source externe, `378/378` ancrages `PRD`, `18` figures valides/appelées/liées, `0` collision 13-gramme, ratios puces `<= 0.25`, isolation Git intacte).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.34s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict --check-only` → **`exit 0`** (`attendues=11, sources=11, compilées=0, copiées_svg=0, cache=0, ok=11, manquantes=0, échecs=0`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=4/13, missing=9, drifted=0, mots=19418` : `ch03 = 4 847` mots, `ch04 = 5 980` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04` → **`exit 0`** (`PASS`, `unités=4`, `431` citations valides, `0` source externe, `378/378` ancrages `PRD`, `18` figures valides/appelées/liées, `0` collision 13-gramme, ratios puces `<= 0.25`, isolation Git intacte).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.34s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** (`19 passed in 11.88s`).
-6. `git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build` → **`exit 0`**, sorties strictement vides.
+6. `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build` → **`exit 0`**, sorties strictement vides.
 
 ### 5.2 Contrôle visuel Typst (`width: 4.46in`, `pymupdf 220 DPI`) des figures `W-FIG-4-FIX`
 

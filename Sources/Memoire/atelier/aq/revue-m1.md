@@ -9,14 +9,14 @@
 
 ## 1. Résumé de la revue et vérification primaire indépendante
 
-L'audit indépendant des livrables du jalon `M1` — `Memoire/atelier/manuscrit/ch01-introduction.md`, `Memoire/atelier/manuscrit/ch02-etat-de-lart.md`, les sept figures `Fig-1.1` à `Fig-2.4` (sources et rendus) ainsi que les quatre rapports de passation des travailleurs (`W-CH01`, `W-CH02`, `W-FIG-12`, `W-INTEGRATEUR`) — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, sans violation d'intégrité ni défaut critique ou majeur. Quatre constats mineurs de polissage typographique, terminologique et iconographique sont consignés pour traitement lors du lissage `M5` ou d'une retouche ciblée non bloquante.
+L'audit indépendant des livrables du jalon `M1` — `Sources/Memoire/atelier/manuscrit/ch01-introduction.md`, `Sources/Memoire/atelier/manuscrit/ch02-etat-de-lart.md`, les sept figures `Fig-1.1` à `Fig-2.4` (sources et rendus) ainsi que les quatre rapports de passation des travailleurs (`W-CH01`, `W-CH02`, `W-FIG-12`, `W-INTEGRATEUR`) — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, sans violation d'intégrité ni défaut critique ou majeur. Quatre constats mineurs de polissage typographique, terminologique et iconographique sont consignés pour traitement lors du lissage `M5` ou d'une retouche ciblée non bloquante.
 
 ### Résultats des commandes officielles (exécutées indépendamment)
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch01,ch02 --strict --check-only` → **`exit 0`** (`attendues=7, sources=7, ok=7, manquantes=0, échecs=0`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=2/13`, `drifted=0`, `ch01 = 3 696 mots`, `ch02 = 4 895 mots`, `total = 8 591 mots`).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02` → **`exit 0`** (`PASS`, `190` citations valides, `0` source externe, `170/170` ancrages `PRD`, `7` figures valides/appelées/liées, `0` collision verbatim 13-gramme, isolation Git intacte).
-4. Isolation Git vérifiée : `git status --porcelain Compendium Tomes Sources Memoire/PRD.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build` retournent une sortie strictement vide.
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch01,ch02 --strict --check-only` → **`exit 0`** (`attendues=7, sources=7, ok=7, manquantes=0, échecs=0`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=2/13`, `drifted=0`, `ch01 = 3 696 mots`, `ch02 = 4 895 mots`, `total = 8 591 mots`).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02` → **`exit 0`** (`PASS`, `190` citations valides, `0` source externe, `170/170` ancrages `PRD`, `7` figures valides/appelées/liées, `0` collision verbatim 13-gramme, isolation Git intacte).
+4. Isolation Git vérifiée : `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build` retournent une sortie strictement vide.
 
 ---
 
@@ -24,7 +24,7 @@ L'audit indépendant des livrables du jalon `M1` — `Memoire/atelier/manuscrit/
 
 ### [Mineur] Constat 1 — Espacement typographique devant le point-virgule (`;`) dans `ch02`
 - **Quoi** : Trois occurrences de point-virgule collé sans espace insécable préalable, contrairement aux conventions typographiques du français canadien et au reste des deux chapitres (` ; `).
-- **Où** : `Memoire/atelier/manuscrit/ch02-etat-de-lart.md`, ligne 15 (`base unique; toutefois`), ligne 19 (`*task mining*; Weske`) et ligne 84 (`conception; ils`).
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch02-etat-de-lart.md`, ligne 15 (`base unique; toutefois`), ligne 19 (`*task mining*; Weske`) et ligne 84 (`conception; ils`).
 - **Pourquoi** : Incohérence typographique locale à corriger lors du lissage `M5` (`W-LISSAGE`).
 - **Suggestion** : Insérer une espace avant `;` aux trois emplacements via un lot de révision `M5`.
 
@@ -38,15 +38,15 @@ L'audit indépendant des livrables du jalon `M1` — `Memoire/atelier/manuscrit/
 - **Suggestion** : Conserver la normalisation `manifest.json` des titres (requise par `gabarit-collection.typ`) et harmoniser éventuellement `Enterprise Services Bus` / `CrewAI` au jalon `M5`.
 
 ### [Mineur] Constat 3 — Synchronisation différée de `glossaire-sigles.json`
-- **Quoi** : Plusieurs sigles et termes techniques balisés en code inline dans `ch01` et `ch02` (`AAS`, `ACID`, `BPEL`, `BPMS`, `CRM`, `DBMS`, `GDPR`, `GPU`, `HIPAA`, `IaaS`, `KPIs`, `MDA`, `MOF`, `MOM`, `OCR`, `OPC UA`, `RAG`, `RAMI4.0`, `SCADA`, `SCM`, `SLAs`, `TFP`, `TPU`, `XML`, etc.) ne figurent pas encore dans `Memoire/atelier/index/glossaire-sigles.json`.
-- **Où** : `Memoire/atelier/index/glossaire-sigles.json` par rapport à `ch01-introduction.md` et `ch02-etat-de-lart.md`.
+- **Quoi** : Plusieurs sigles et termes techniques balisés en code inline dans `ch01` et `ch02` (`AAS`, `ACID`, `BPEL`, `BPMS`, `CRM`, `DBMS`, `GDPR`, `GPU`, `HIPAA`, `IaaS`, `KPIs`, `MDA`, `MOF`, `MOM`, `OCR`, `OPC UA`, `RAG`, `RAMI4.0`, `SCADA`, `SCM`, `SLAs`, `TFP`, `TPU`, `XML`, etc.) ne figurent pas encore dans `Sources/Memoire/atelier/index/glossaire-sigles.json`.
+- **Où** : `Sources/Memoire/atelier/index/glossaire-sigles.json` par rapport à `ch01-introduction.md` et `ch02-etat-de-lart.md`.
 - **Pourquoi** : `PLAN.md §5 M5` confie explicitement à `W-INTEGRATEUR` / `W-LIMINAIRE` la synchronisation du glossaire sur le manuscrit stabilisé ; il convient néanmoins de consigner l'écart dès `M1` pour éviter tout oubli.
 - **Suggestion** : Intégrer ces entrées et mettre à jour le champ `chapters` de `glossaire-sigles.json` au jalon `M5`.
 
 ### [Mineur] Constat 4 — Polissage visuel mineur de `Fig-1.3` et `Fig-2.1`
 - **Quoi** :
-  1. Dans `Memoire/atelier/figures/rendus/Fig-1.3.svg` (compilé depuis `Fig-1.3.puml`), le moteur Graphviz place les quatre verrous dans l'ordre gauche-droite `V4 | V3 | V2 | V1` alors que la prose énumère `V1 → V4`. De plus, le ratio `1.416` (`991×700`) respecte la borne contractuelle `[0.85 ; 2.20]` et préserve une police de `9,07 pt`, tout en se situant sous la plage préférentielle `[1.75 ; 2.15]` de `PROJECT.md`.
-  2. Dans `Memoire/atelier/figures/Fig-2.1.svg`, la vignette `1. Point-to-Point` écrit `½N(N-1) liants` (préférer `liaisons` ou `interfaces`), et les boîtes `Configuration` et `Evaluation` sont coupées par trait d'union (`Configu-ration`, `Evalua-tion`).
+  1. Dans `Sources/Memoire/atelier/figures/rendus/Fig-1.3.svg` (compilé depuis `Fig-1.3.puml`), le moteur Graphviz place les quatre verrous dans l'ordre gauche-droite `V4 | V3 | V2 | V1` alors que la prose énumère `V1 → V4`. De plus, le ratio `1.416` (`991×700`) respecte la borne contractuelle `[0.85 ; 2.20]` et préserve une police de `9,07 pt`, tout en se situant sous la plage préférentielle `[1.75 ; 2.15]` de `PROJECT.md`.
+  2. Dans `Sources/Memoire/atelier/figures/Fig-2.1.svg`, la vignette `1. Point-to-Point` écrit `½N(N-1) liants` (préférer `liaisons` ou `interfaces`), et les boîtes `Configuration` et `Evaluation` sont coupées par trait d'union (`Configu-ration`, `Evalua-tion`).
 - **Où** : `Fig-1.3.puml` / `rendus/Fig-1.3.svg` et `Fig-2.1.svg`.
 - **Suggestion** : Laisser tel quel pour ne pas retarder `M2` (la lisibilité et la conformité géométrique sont acquises) ; polir optionnellement avant `M6`.
 
@@ -73,4 +73,4 @@ L'audit indépendant des livrables du jalon `M1` — `Memoire/atelier/manuscrit/
 
 1. **Hypothèse de pagination globale (`CA-01`)** — *Attaque* : `Ch01 + Ch02` occupe `29` pages (`~296` mots/page avec `7` figures et `2` tableaux). Extrapolée à la cible calibrée de `~36 000` mots de corps (`PROJECT.md`) + `~7` pages pour `00-liminaire.md` (numéroté en arabe par `gabarit-collection.typ`), l'empreinte projetée atteint **`~129` pages numérotées** (dans `[105 ; 135]`, mais à seulement `~6` pages du plafond `135`). *Mitigation* : maintenir strictement les chapitres `M2`–`M4` dans le bas/milieu de leurs fourchettes calibrées (`PROJECT.md`) et mesurer l'empreinte Typst cumulée à chaque jalon.
 2. **Cohérence de `Fig-2.3` (`Digital Workers → AI Agents → MAS`) face à `Huang §8.3.1`** — *Attaque* : `Huang §8.3.1` (`p. 260`) présente les `Digital Workers` bancaires comme une évolution *plus sophistiquée* que les `AI Agents` traditionnels, alors que le `PRD` (`p. 23`) ordonne `Digital Workers → AI Agents → MAS`. *Évaluation* : `ch02 §2.3.2` et `§2.4.1` résolvent explicitement cette tension avec nuance, et `Fig-2.3.svg` étiquette `Digital Workers` par `"Bout-en-bout"` plutôt que `"déterministes"`, évitant toute erreur factuelle. *Risque résiduel* : **FAIBLE**.
-3. **Zones non testées** : Interaction avec les chapitres `M2`–`M4` (non encore rédigés) et rendu final de la TDM (`10` pages romaines) sous `Memoire/Memoire.pdf`.
+3. **Zones non testées** : Interaction avec les chapitres `M2`–`M4` (non encore rédigés) et rendu final de la TDM (`10` pages romaines) sous `Compendium/Memoire.pdf`.

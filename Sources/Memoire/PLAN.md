@@ -1,27 +1,29 @@
-# Plan directeur d'exécution Teamwork (`Memoire/PLAN.md`)
+# Plan directeur d'exécution Teamwork (`Sources/Memoire/PLAN.md`)
 
-**Cahier des charges de référence** : [`Memoire/PRD.md`](./PRD.md) *(lecture seule stricte)*  
+**Cahier des charges de référence** : [`Sources/Memoire/PRD.md`](./PRD.md) *(lecture seule stricte)*  
 **Titre de l'ouvrage cible** : *Orchestration formelle et interopérabilité multidimensionnelle des systèmes multi-agents autonomes : architecture de référence, vérification de sûreté et gouvernance des flux de travaux d'entreprise*  
 **Mode d'orchestration cible** : Exécution autonome multi-agents via le skill **Teamwork** (`/teamwork`) sous Windows / PowerShell  
-**Livrables finaux publiés** : [`Memoire/Memoire.md`](./Memoire.md) et [`Memoire/Memoire.pdf`](./Memoire.pdf)
+**Livrables finaux publiés** : [`Compendium/Memoire.md`](../../Compendium/Memoire.md) et [`Compendium/Memoire.pdf`](../../Compendium/Memoire.pdf)
+
+> **Note de relocalisation** : la fabrique éditoriale et les sources résident sous `Sources/Memoire/`, et les livrables finaux publiés sous `Compendium/Memoire.{md,pdf}` ; [`Sources/Memoire/PRD.md`](./PRD.md) demeure figé en lecture seule.
 
 ---
 
 ## 1. Mandat, objectifs et principes directeurs
 
-Ce document constitue le contrat opérationnel unique permettant à une équipe d'agents orchestrée par **Teamwork** de produire, vérifier et publier intégralement le mémoire professionnel spécifié dans [`Memoire/PRD.md`](./PRD.md), de l'ingestion hors ligne des trois ouvrages fondateurs jusqu'à la compilation PDF Typst, la recollation aveugle et la publication sur `origin main`.
+Ce document constitue le contrat opérationnel unique permettant à une équipe d'agents orchestrée par **Teamwork** de produire, vérifier et publier intégralement le mémoire professionnel spécifié dans [`Sources/Memoire/PRD.md`](./PRD.md), de l'ingestion hors ligne des trois ouvrages fondateurs jusqu'à la compilation PDF Typst, la recollation aveugle et la publication sur `origin main`.
 
 ### 1.1 Principes d'ingénierie non négociables
 
-1. **Fidélité intégrale au PRD** : le manuscrit respecte sans omission ni ajout hors périmètre l'architecture de [`Memoire/PRD.md`](./PRD.md) : pages liminaires (`p. i–xii`), **`7` chapitres** (`p. 1–106`), **`26` sections de niveau 2** (`1.1` à `7.3`), **`73` sous-sections de niveau 3** (`1.1.1` à `7.3.3`), **`29` figures** (`Figure 1.1` à `Figure 7.3`), **bibliographie primaire et index croisé** (`p. 107–109`) et **`4` annexes techniques** (`Annexe A` à `Annexe D`, `p. 110–117`).
+1. **Fidélité intégrale au PRD** : le manuscrit respecte sans omission ni ajout hors périmètre l'architecture de [`Sources/Memoire/PRD.md`](./PRD.md) : pages liminaires (`p. i–xii`), **`7` chapitres** (`p. 1–106`), **`26` sections de niveau 2** (`1.1` à `7.3`), **`73` sous-sections de niveau 3** (`1.1.1` à `7.3.3`), **`29` figures** (`Figure 1.1` à `Figure 7.3`), **bibliographie primaire et index croisé** (`p. 107–109`) et **`4` annexes techniques** (`Annexe A` à `Annexe D`, `p. 110–117`).
 2. **Exclusivité stricte du corpus fondateur tripartite** : l'argumentation, les définitions formelles, les normes, les cadres de maturité et les études de cas s'appuient **exclusivement** sur les trois ouvrages du corpus fondateur :
    - **Weske (2024)** — Mathias Weske, *Business Process Management: Concepts, Languages, Architectures*, 4e éd., Springer, 2024 (`ISBN 978-3-662-69517-3` / `978-3-662-69518-0`, `464 p.`).
    - **Vernadat et al. (2025)** — François Vernadat, Arturo Molina, Hervé Panetto et Georg Weichhart, *Interoperability Principles and Standards: Applications to Collaborative and Automated Systems*, Springer, 2025 (`ISBN 978-3-031-81496-9` / `978-3-031-81497-6`, `343 p.`).
    - **Huang (2025)** — Ken Huang (éd.), *Agentic AI: Theories and Practices*, Springer, 2025 (`ISBN 978-3-031-90025-9` / `978-3-031-90026-6`, `438 p.`).
    Aucun appel bibliographique externe hors de ce corpus tripartite n'est autorisé ; toute norme (`ISA-95`, `B2MML`, `BPMN`, `DMN`, `EIF`, `LCIM`, `OWASP Top 10 for AI Agents`, etc.) ou étude de cas (`Norm AI`, `Composabl`, `JP Morgan COiN`, `Klarna`, `AlphaFold 3`, `Unitree`, etc.) mentionnée dans le texte doit être rattachée à la section précise (`§X.Y`) de l'ouvrage du corpus qui l'expose.
-3. **Protection absolue du droit d'auteur (`.gitignore` bloquant)** : les trois fichiers PDF complets Springer et leurs extractions texte brutes (`Memoire/atelier/corpus-pdf/` et `Memoire/atelier/corpus-texte/`) servent uniquement à l'indexation locale, à la rédaction ancrée et à la recollation aveugle hors ligne. Ils sont **strictement exclus de Git** dès l'initialisation du jalon `M0` et ne doivent jamais être commités ni poussés.
-4. **Isolation stricte dans `Memoire/`** : l'intégralité des fichiers créés ou modifiés réside sous `c:\Github\Agentique\Memoire\`. Les répertoires [`Compendium/`](../Compendium/), [`Tomes/`](../Tomes/), [`Sources/`](../Sources/) et le fichier [`Memoire/PRD.md`](./PRD.md) demeurent en **lecture seule absolue** (`0` octet modifié). Le gabarit [`Sources/gabarit-pdf/gabarit-collection.typ`](../Sources/gabarit-pdf/gabarit-collection.typ) et ses modules Python compagnons (`compile_pdf.py`, `postprocess_typst.py`) sont consommés par simple import en lecture seule.
-5. **Langue et registre éditorial** : rédaction en **français canadien** soutenu, analytique et concis ; conservation en anglais (entourés de backticks dans le corps ou en italique pour expressions telles que *test-time compute*, *process-based reward functions*, *staking*) des termes techniques normalisés, identifiants et noms de standards conformément aux usages établis dans [`Memoire/PRD.md`](./PRD.md).
+3. **Protection absolue du droit d'auteur (`.gitignore` bloquant)** : les trois fichiers PDF complets Springer et leurs extractions texte brutes (`Sources/Memoire/atelier/corpus-pdf/` et `Sources/Memoire/atelier/corpus-texte/`) servent uniquement à l'indexation locale, à la rédaction ancrée et à la recollation aveugle hors ligne. Ils sont **strictement exclus de Git** dès l'initialisation du jalon `M0` et ne doivent jamais être commités ni poussés.
+4. **Isolation stricte dans `Sources/Memoire/` et `Compendium/Memoire.{md,pdf}`** : l'intégralité de la fabrique éditoriale réside sous `c:\Github\Agentique\Sources\Memoire\` et les livrables publiés sous [`Compendium/`](../../Compendium/) (`Compendium/Memoire.md` et `Compendium/Memoire.pdf`). Les livrables préexistants (`Compendium/Compendium.*`), [`Tomes/`](../../Tomes/), les autres répertoires de [`Sources/`](../) et le fichier [`Sources/Memoire/PRD.md`](./PRD.md) demeurent en **lecture seule absolue** (`0` octet modifié). Le gabarit [`Sources/gabarit-pdf/gabarit-collection.typ`](../gabarit-pdf/gabarit-collection.typ) et ses modules Python compagnons (`compile_pdf.py`, `postprocess_typst.py`) sont consommés par simple import en lecture seule.
+5. **Langue et registre éditorial** : rédaction en **français canadien** soutenu, analytique et concis ; conservation en anglais (entourés de backticks dans le corps ou en italique pour expressions telles que *test-time compute*, *process-based reward functions*, *staking*) des termes techniques normalisés, identifiants et noms de standards conformément aux usages établis dans [`Sources/Memoire/PRD.md`](./PRD.md).
 
 ---
 
@@ -35,32 +37,32 @@ Toutes les commandes s'exécutent depuis la racine du dépôt `c:\Github\Agentiq
 | :--- | :--- | :--- |
 | **Python 3.14+** | `python -B` (`pymupdf`, `yaml`, `PIL`, `pytest`) | Ingestion PDF (`import pymupdf`), outillage SSOT, assemblage, vérification `CA-01..CA-12` |
 | **Pandoc 3.14+** | `pandoc` (Markdown → Typst) | Conversion structurée du manuscrit Markdown vers le corps Typst |
-| **Typst 0.15+** | `typst compile --root .` | Compilation finale de `Memoire/Memoire.pdf` via `gabarit-collection.typ` |
+| **Typst 0.15+** | `typst compile --root .` | Compilation finale de `Compendium/Memoire.pdf` via `gabarit-collection.typ` |
 | **PlantUML** | `plantuml -tsvg -charset UTF-8` | Compilation vectorielle `.puml` → `.svg` |
 | **Mermaid CLI** | `mmdc` | Compilation haute résolution `.mmd` → `.png` (`300 DPI`, fond blanc/transparent propre) |
 | **Git** | `git` | Contrôle d'isolation, commits atomiques et publication finale sur `origin main` |
 
 ### 2.2 Localisation et contrat d'entrée des 3 PDF et des 3 fiches TDM
 
-L'outil `Memoire/atelier/outils/ingere_corpus.py` résout les sources selon l'ordre de priorité suivant :
+L'outil `Sources/Memoire/atelier/outils/ingere_corpus.py` résout les sources selon l'ordre de priorité suivant :
 
 1. **Trois PDF intégraux du corpus** (prérequis bloquant de `M0`) :
-   - Variable d'environnement `MEMOIRE_CORPUS_PDF_DIR` si définie, sinon dossier local `Memoire/atelier/corpus-pdf/` (avec recherche de secours en lecture seule dans `C:\Github\Prospection\` si l'utilisateur y a déposé les PDF).
+   - Variable d'environnement `MEMOIRE_CORPUS_PDF_DIR` si définie, sinon dossier local `Sources/Memoire/atelier/corpus-pdf/` (avec recherche de secours en lecture seule dans `C:\Github\Prospection\` si l'utilisateur y a déposé les PDF).
    - Noms canoniques attendus (ou correspondance non ambiguë par préfixe/DOI dans les métadonnées PDF) :
      - `Business_Process_Management_Concepts_Languages_Architectures__4e__Mathias_Weske.pdf` (`~464` pages PDF, code court `WESKE`)
      - `Interoperability_Principles_and_Standards_Applications_to_Collaborative_and_Automated_Systems.pdf` (`~343` pages PDF, code court `VERNADAT`)
      - `Agentic_AI_Theories_and_Practices.pdf` (`~438` pages PDF, code court `HUANG`)
    - **Comportement en cas d'absence** : si l'un des trois PDF est introuvable ou illisible, `ingere_corpus.py` s'arrête immédiatement avec le code de sortie `2` et un message explicite indiquant le chemin exact où déposer les fichiers ; aucun agent rédacteur ne démarre sur un corpus incomplet.
 2. **Trois fiches de tables des matières (`.md`)** :
-   - Copiées automatiquement lors de `M0` depuis `C:\Github\Prospection\` (si présentes et absentes localement) vers `Memoire/atelier/sources-fiches/` :
+   - Copiées automatiquement lors de `M0` depuis `C:\Github\Prospection\` (si présentes et absentes localement) vers `Sources/Memoire/atelier/sources-fiches/` :
      - `Business_Process_Management_Concepts_Languages_Architectures__4e__Mathias_Weske.md`
      - `Interoperability_Principles_and_Standards_Applications_to_Collaborative_and_Automated_Systems.md`
      - `Agentic_AI_Theories_and_Practices.md`
 
 ### 2.3 Artefacts produits par l'ingestion (`M0`)
 
-- **`Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl`** *(ignoré par Git)* : une ligne JSON par page PDF contenant `{"book_id": "WESKE", "pdf_page": 55, "book_page": "39", "section_ids": ["2.3", "2.3.1"], "text": "..."}`.
-- **`Memoire/atelier/index/corpus-index.json`** *(versionné dans Git — zéro texte intégral protégé)* :
+- **`Sources/Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl`** *(ignoré par Git)* : une ligne JSON par page PDF contenant `{"book_id": "WESKE", "pdf_page": 55, "book_page": "39", "section_ids": ["2.3", "2.3.1"], "text": "..."}`.
+- **`Sources/Memoire/atelier/index/corpus-index.json`** *(versionné dans Git — zéro texte intégral protégé)* :
   - Métadonnées bibliographiques exactes, nombre de pages PDF et empreintes `SHA-256` des 3 PDF.
   - Dictionnaire exhaustif de toutes les sections valides (`Preface`, `Preface to Fourth Edition`, `1.1`, `1.1.1`, …, `12.7`) pour chaque ouvrage, avec intitulé exact en anglais, plage `book_page_start..book_page_end` et plage `pdf_page_start..pdf_page_end`.
   - Liste des bibliographies de fin de chapitre / notes bibliographiques des 3 ouvrages (pour alimenter `08-bibliographie.md` sans invention).
@@ -69,15 +71,18 @@ L'outil `Memoire/atelier/outils/ingere_corpus.py` résout les sources selon l'or
 
 ## 3. Arborescence cible et contrats d'interface
 
-### 3.1 Arborescence sous `Memoire/`
+### 3.1 Arborescence sous `Sources/Memoire/` et livrables sous `Compendium/`
 
 ```text
-Memoire/
+Compendium/
+├── Memoire.md                              # Livrable Markdown consolidé final (M6)
+└── Memoire.pdf                             # Livrable PDF Typst final 6,14 × 9,21 po (M6)
+
+Sources/Memoire/
 ├── .gitignore                              # Exclut corpus-pdf/, corpus-texte/, build/, __pycache__/
+├── README.md                               # Guide d'exploitation de la fabrique éditoriale
 ├── PRD.md                                  # Cahier des charges source (LECTURE SEULE)
 ├── PLAN.md                                 # Présent plan directeur d'exécution Teamwork
-├── Memoire.md                              # Livrable Markdown consolidé final (M6)
-├── Memoire.pdf                             # Livrable PDF Typst final 6,14 × 9,21 po (M6)
 └── atelier/
     ├── specs/
     │   └── manifest.json                   # SSOT : 13 unités, 29 figures, budgets mots, ancrages PRD, regex interdits
@@ -128,7 +133,7 @@ Memoire/
 
 ### 3.2 Contrat de balisage Markdown compatible `gabarit-collection.typ`
 
-L'inspection de [`Sources/gabarit-pdf/gabarit-collection.typ`](../Sources/gabarit-pdf/gabarit-collection.typ) impose la correspondance hiérarchique exacte suivante afin d'obtenir automatiquement les sauts de page de chapitres, les en-têtes courants pairs/impairs, la page séparatrice d'annexes et une Table des matières complète (`toc-depth: 3`) :
+L'inspection de [`Sources/gabarit-pdf/gabarit-collection.typ`](../gabarit-pdf/gabarit-collection.typ) impose la correspondance hiérarchique exacte suivante afin d'obtenir automatiquement les sauts de page de chapitres, les en-têtes courants pairs/impairs, la page séparatrice d'annexes et une Table des matières complète (`toc-depth: 3`) :
 
 - **Niveau 1 (`#`)** — Unité majeure avec saut de page automatique :
   - Liminaire : `# Avant-propos, résumés et appareils liminaires` (ou sections liminaires `# Résumé`, `# Abstract`, `# Avant-propos et portée du document`, `# Liste des figures`, `# Liste des sigles, acronymes et notations formelles`)
@@ -145,7 +150,7 @@ L'inspection de [`Sources/gabarit-pdf/gabarit-collection.typ`](../Sources/gabari
     ```markdown
     ![Figure X.Y — <Titre exact du PRD>](../atelier/figures/rendus/Fig-X.Y.<svg|png>)
     ```
-    Lors de l'assemblage de `Memoire/Memoire.md`, `assemble_memoire.py` réécrit le chemin relatif en `atelier/figures/rendus/Fig-X.Y.<svg|png>` (valide depuis `Memoire/`) et résout le chemin pour `typst compile --root .`.
+    Lors de l'assemblage de `Compendium/Memoire.md`, `assemble_memoire.py` réécrit le chemin relatif en `../Sources/Memoire/atelier/figures/rendus/Fig-X.Y.<svg|png>` (valide depuis `Compendium/`) et résout le chemin pour `typst compile --root .`.
 - **Format normalisé des références au corpus dans la prose** :
   - Forme canonique vérifiable mécaniquement par `CA-03`, `CA-04` et `CA-09` :
     - `[Weske, 2024, §2.4.4, p. 55]` ou `[Weske, 2024, Preface to Fourth Edition, p. IX]`
@@ -157,7 +162,7 @@ L'inspection de [`Sources/gabarit-pdf/gabarit-collection.typ`](../Sources/gabari
 ### 3.3 Contrat du verrou intégrateur (`lot_integrateur.py`)
 
 Pour éliminer toute collision d'écriture entre agents parallèles dans Teamwork :
-1. Les workers rédacteurs écrivent **exclusivement** leur livrable dans `Memoire/atelier/lots/<jalon>-<unit_id>.md` muni d'un en-tête YAML :
+1. Les workers rédacteurs écrivent **exclusivement** leur livrable dans `Sources/Memoire/atelier/lots/<jalon>-<unit_id>.md` muni d'un en-tête YAML :
    ```yaml
    ---
    unit_id: ch01
@@ -167,7 +172,7 @@ Pour éliminer toute collision d'écriture entre agents parallèles dans Teamwor
    author_worker: W-CH01
    ---
    ```
-2. Seul l'agent intégrateur (ou le sous-orchestrateur du jalon après clôture des workers de rédaction) exécute `python -B Memoire/atelier/outils/lot_integrateur.py --apply Memoire/atelier/lots/<jalon>-<unit_id>.md`, qui vérifie l'en-tête, valide la structure de base, copie atomiquement le corps dans `Memoire/atelier/manuscrit/<target_file>` et journalise l'opération (empreinte `SHA-256`, compteur de mots, horodatage) dans `Memoire/atelier/lots/registre.json`.
+2. Seul l'agent intégrateur (ou le sous-orchestrateur du jalon après clôture des workers de rédaction) exécute `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --apply Sources/Memoire/atelier/lots/<jalon>-<unit_id>.md`, qui vérifie l'en-tête, valide la structure de base, copie atomiquement le corps dans `Sources/Memoire/atelier/manuscrit/<target_file>` et journalise l'opération (empreinte `SHA-256`, compteur de mots, horodatage) dans `Sources/Memoire/atelier/lots/registre.json`.
 
 ---
 
@@ -177,14 +182,14 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 | Rôle Teamwork | Responsabilité | Chemins autorisés en écriture | Chemins strictement interdits en écriture |
 | :--- | :--- | :--- | :--- |
-| **Orchestrateur / Sous-orchestrateurs (`M0`–`M6`)** | Pilotage par jalons, assignation des briefs autonomes, passage des portes `Gate` | Coordination et lancement via `lot_integrateur.py` | Rédaction directe de prose dans `manuscrit/` ; tout fichier hors `Memoire/` |
-| **Workers d'outillage (`W-M0-1..3`)** | `.gitignore`, ingestion PDF, `manifest.json`, scripts Python `outils/*.py` et tests `pytest` | `Memoire/.gitignore`, `Memoire/atelier/specs/`, `Memoire/atelier/index/`, `Memoire/atelier/sources-fiches/`, `Memoire/atelier/outils/` | `manuscrit/`, hors `Memoire/` |
-| **Workers rédacteurs (`W-CH01`..`W-CH07`, `W-BIBLIO`, `W-ANN-*`, `W-LIMINAIRE`)** | Extraction ciblée dans `corpus-texte/*.jsonl` et rédaction d'une unité unique | Uniquement leur lot assigné `Memoire/atelier/lots/<jalon>-<unit_id>.md` | `manuscrit/` directement, lots des autres workers, `outils/`, `specs/` |
-| **Workers diagrammistes (`W-FIG-*`)** | Conception des sources `.svg` / `.puml` / `.mmd` et compilation via `compile_figures.py` | Uniquement les fichiers `Memoire/atelier/figures/Fig-X.Y.*` de leur tranche et `figures/rendus/` | `manuscrit/`, figures hors de leur tranche |
-| **Intégrateur (`W-INTEGRATEUR`)** | Exécution sérialisée de `lot_integrateur.py`, mise à jour de `glossaire-sigles.json` et assemblage `M6` | `Memoire/atelier/manuscrit/`, `Memoire/atelier/lots/registre.json`, `Memoire/Memoire.md`, `Memoire/Memoire.pdf` | `outils/`, `aq/recollation-aveugle.md` |
-| **Reviewers & Challengers (`reviewer_m1..m5`, `challenger_global`)** | Vérification contradictoire de fond, des formalismes mathématiques (`Petri Nets`, `Soundness`, `DMN`) et de la couverture du PRD | `Memoire/atelier/aq/revue-*.md` | Tout fichier de `lots/`, `manuscrit/`, `figures/`, `outils/` |
-| **Auditeur aveugle (`auditor_aveugle`)** | Recollation indépendante `CA-09` de 30 citations/assertions contre `corpus-texte/*.jsonl` (sans contexte de rédaction) | `Memoire/atelier/aq/echantillon-ca09.json`, `Memoire/atelier/aq/recollation-aveugle.md` | Tout fichier hors `Memoire/atelier/aq/` |
-| **Victory Auditor & Publisher (`victory_auditor`, `W-GIT-PUB`)** | Audit final `CA-01..CA-12`, contrôle d'isolation Git et `git push origin main` | `Memoire/atelier/aq/rapport-verifie.json`, `Memoire/atelier/aq/rapport-visuel-pdf.md`, opérations Git sur `Memoire/` | Toute altération de `Compendium/`, `Tomes/`, `Sources/` |
+| **Orchestrateur / Sous-orchestrateurs (`M0`–`M6`)** | Pilotage par jalons, assignation des briefs autonomes, passage des portes `Gate` | Coordination et lancement via `lot_integrateur.py` | Rédaction directe de prose dans `manuscrit/` ; tout fichier hors `Sources/Memoire/` |
+| **Workers d'outillage (`W-M0-1..3`)** | `.gitignore`, ingestion PDF, `manifest.json`, scripts Python `outils/*.py` et tests `pytest` | `Sources/Memoire/.gitignore`, `Sources/Memoire/atelier/specs/`, `Sources/Memoire/atelier/index/`, `Sources/Memoire/atelier/sources-fiches/`, `Sources/Memoire/atelier/outils/` | `manuscrit/`, hors `Sources/Memoire/` |
+| **Workers rédacteurs (`W-CH01`..`W-CH07`, `W-BIBLIO`, `W-ANN-*`, `W-LIMINAIRE`)** | Extraction ciblée dans `corpus-texte/*.jsonl` et rédaction d'une unité unique | Uniquement leur lot assigné `Sources/Memoire/atelier/lots/<jalon>-<unit_id>.md` | `manuscrit/` directement, lots des autres workers, `outils/`, `specs/` |
+| **Workers diagrammistes (`W-FIG-*`)** | Conception des sources `.svg` / `.puml` / `.mmd` et compilation via `compile_figures.py` | Uniquement les fichiers `Sources/Memoire/atelier/figures/Fig-X.Y.*` de leur tranche et `figures/rendus/` | `manuscrit/`, figures hors de leur tranche |
+| **Intégrateur (`W-INTEGRATEUR`)** | Exécution sérialisée de `lot_integrateur.py`, mise à jour de `glossaire-sigles.json` et assemblage `M6` | `Sources/Memoire/atelier/manuscrit/`, `Sources/Memoire/atelier/lots/registre.json`, `Compendium/Memoire.md`, `Compendium/Memoire.pdf` | `outils/`, `aq/recollation-aveugle.md` |
+| **Reviewers & Challengers (`reviewer_m1..m5`, `challenger_global`)** | Vérification contradictoire de fond, des formalismes mathématiques (`Petri Nets`, `Soundness`, `DMN`) et de la couverture du PRD | `Sources/Memoire/atelier/aq/revue-*.md` | Tout fichier de `lots/`, `manuscrit/`, `figures/`, `outils/` |
+| **Auditeur aveugle (`auditor_aveugle`)** | Recollation indépendante `CA-09` de 30 citations/assertions contre `corpus-texte/*.jsonl` (sans contexte de rédaction) | `Sources/Memoire/atelier/aq/echantillon-ca09.json`, `Sources/Memoire/atelier/aq/recollation-aveugle.md` | Tout fichier hors `Sources/Memoire/atelier/aq/` |
+| **Victory Auditor & Publisher (`victory_auditor`, `W-GIT-PUB`)** | Audit final `CA-01..CA-12`, contrôle d'isolation Git et `git push origin main` | `Sources/Memoire/atelier/aq/rapport-verifie.json`, `Sources/Memoire/atelier/aq/rapport-visuel-pdf.md`, opérations Git sur `Sources/Memoire/` et `Compendium/Memoire.{md,pdf}` | Toute altération de `Compendium/Compendium.*`, `Tomes/`, `Sources/Compendium/`, `Sources/Tomes/`, `Sources/Cartographie/`, `Sources/gabarit-pdf/` |
 
 ---
 
@@ -204,22 +209,22 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 ### Jalon `M0` — Infrastructure, Ingestion des 3 PDF et Outillage SSOT
 
-- **Objectif** : Mettre en place l'usine éditoriale sous `Memoire/`, sécuriser `.gitignore`, extraire et indexer les 3 PDF complets, figer `specs/manifest.json` et livrer les 6 outils Python couverts par tests `pytest`.
+- **Objectif** : Mettre en place l'usine éditoriale sous `Sources/Memoire/`, sécuriser `.gitignore`, extraire et indexer les 3 PDF complets, figer `specs/manifest.json` et livrer les 6 outils Python couverts par tests `pytest`.
 - **Lots parallèles** :
   1. **`W-M0-1` (Sécurité Git, Corpus & Index)** :
-     - Créer `Memoire/.gitignore` excluant `atelier/corpus-pdf/`, `atelier/corpus-texte/`, `atelier/build/`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/`.
-     - Copier les 3 fiches TDM `.md` depuis `C:\Github\Prospection\` vers `Memoire/atelier/sources-fiches/` (si présentes).
-     - Implémenter et exécuter `Memoire/atelier/outils/ingere_corpus.py` pour extraire les 3 PDF vers `atelier/corpus-texte/{weske,vernadat,huang}.jsonl`, produire `atelier/index/corpus-index.json` et `atelier/aq/rapport-ingestion.json`, et initialiser `atelier/index/glossaire-sigles.json` à partir des mots-clés et acronymes du PRD.
+     - Créer `Sources/Memoire/.gitignore` excluant `atelier/corpus-pdf/`, `atelier/corpus-texte/`, `atelier/build/`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/`.
+     - Copier les 3 fiches TDM `.md` depuis `C:\Github\Prospection\` vers `Sources/Memoire/atelier/sources-fiches/` (si présentes).
+     - Implémenter et exécuter `Sources/Memoire/atelier/outils/ingere_corpus.py` pour extraire les 3 PDF vers `atelier/corpus-texte/{weske,vernadat,huang}.jsonl`, produire `atelier/index/corpus-index.json` et `atelier/aq/rapport-ingestion.json`, et initialiser `atelier/index/glossaire-sigles.json` à partir des mots-clés et acronymes du PRD.
   2. **`W-M0-2` (Manifeste SSOT, Intégrateur, Figures & Assembleur)** :
-     - Générer `Memoire/atelier/specs/manifest.json` encodant l'intégralité de la Section 6 (13 unités, 26 sections `H2`, 73 sous-sections `H3`, ancrages obligatoires, budgets de mots) et de la Section 7 (29 figures) du présent plan.
+     - Générer `Sources/Memoire/atelier/specs/manifest.json` encodant l'intégralité de la Section 6 (13 unités, 26 sections `H2`, 73 sous-sections `H3`, ancrages obligatoires, budgets de mots) et de la Section 7 (29 figures) du présent plan.
      - Implémenter `lot_integrateur.py`, `compile_figures.py` et `assemble_memoire.py` (important `gabarit-collection.typ`, `compile_pdf.py` et `postprocess_typst.py` depuis `Sources/gabarit-pdf/` en lecture seule).
   3. **`W-M0-3` (Vérificateur `CA-01..CA-12`, Échantillonneur `CA-09` & Suite `pytest`)** :
      - Implémenter `verifie_memoire.py` (modes `--partiel --units ...` et `--strict --check-deliverables`), `echantillon_aq.py` et `test_outillage.py` (minimum `20` tests unitaires couvrant chaque contrôle `CA-01..CA-12` sur cas positifs et négatifs synthétiques).
 - **Porte de sortie `Gate M0`** :
   ```powershell
-  python -B Memoire/atelier/outils/ingere_corpus.py --verify
-  python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q
-  git status --porcelain Compendium Tomes Sources
+  python -B Sources/Memoire/atelier/outils/ingere_corpus.py --verify
+  python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q
+  git status --porcelain Tomes Sources/Compendium Sources/Tomes Sources/Cartographie Sources/gabarit-pdf Sources/Memoire/PRD.md
   ```
   `ingere_corpus.py --verify` retourne `0` (`3/3` PDF indexés), `pytest` passe à `100 %`, et aucun fichier ignoré (`corpus-pdf/`, `corpus-texte/`) n'apparaît dans `git status`.
 
@@ -237,8 +242,8 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
   - Revue contradictoire par `reviewer_m1` (`aq/revue-m1.md`) vérifiant l'exactitude des extraits de `corpus-texte/*.jsonl` (notamment la loi d'échelle du *test-time compute* `OpenAI o3` / `DeepSeek R1` dans Huang Preface & §1.4, les topologies `EAI`/`WfMS`/`SOA` dans Weske ch. 2, et `Integration Versus Interoperability` / `EIF` / `FEI` / `ISA-95` / `4C` dans Vernadat et al. ch. 1–3).
 - **Porte de sortie `Gate M1`** :
   ```powershell
-  python -B Memoire/atelier/outils/compile_figures.py --units ch01,ch02 --strict
-  python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02
+  python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch01,ch02 --strict
+  python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02
   ```
 
 ---
@@ -256,8 +261,8 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
   - Audit formel par `reviewer_m2` / `challenger_m2` (`aq/revue-m2.md`) portant spécifiquement sur la rigueur mathématique et notationnelle des `Petri Nets`, `Coloured Petri Nets`, `Workflow Nets`, `YAWL`, tables `DMN` (`Hit Policies`), critères `Public-to-Private`, hiérarchie de `Soundness` (`Structural`, classique, `Relaxed`, `Weak`, `Lazy`, `Decision Soundness`) et contre-exemples `DFGs` (`Paths might not be Executions`, `Loops might not be Loops`) d'après Weske ch. 4–8.
 - **Porte de sortie `Gate M2`** :
   ```powershell
-  python -B Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict
-  python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04
+  python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch03,ch04 --strict
+  python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04
   ```
 
 ---
@@ -274,8 +279,8 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
   - Revue contradictoire par `reviewer_m3` (`aq/revue-m3.md`) contrôlant la fidélité stricte des cas nommés dans Huang (`GOAT`, `PyRIT`, `Burpference`, `Big Sleep`, `DeepFuzz`, `Composabl`, `NVIDIA`, `Google DeepMind`, `Unitree`, `Norm AI`, `JP Morgan COiN`, `Klarna`, `Bank of America`, `AlphaFold 3`) et dans Vernadat et al. (scénario fil rouge `PLM`–`ERP`–`MES`, alignement ontologique inter-`ERP`, `B2MML`, normes sectorielles santé/finance/chimie/transport/gouvernement).
 - **Porte de sortie `Gate M3`** :
   ```powershell
-  python -B Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict
-  python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06
+  python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict
+  python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06
   ```
 
 ---
@@ -292,8 +297,8 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
   - Application par `lot_integrateur.py` et revue par `reviewer_m4` (`aq/revue-m4.md`) vérifiant la concordance exacte `Chapitre 3 ↔ Annexe A`, `Chapitre 4 ↔ Annexe B`, `Chapitres 2/5/6 ↔ Annexe C` et `Chapitres 5/6 ↔ Annexe D`.
 - **Porte de sortie `Gate M4`** :
   ```powershell
-  python -B Memoire/atelier/outils/compile_figures.py --strict
-  python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06,ch07,biblio,annexe-a,annexe-b,annexe-c,annexe-d
+  python -B Sources/Memoire/atelier/outils/compile_figures.py --strict
+  python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06,ch07,biblio,annexe-a,annexe-b,annexe-c,annexe-d
   ```
 
 ---
@@ -314,7 +319,7 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
      - Harmonisation des graphies anglaises/françaises et résolution de `100 %` des renvois internes (`Chapitre X`, `§X.Y.Z`, `Figure X.Y`, `Annexe A`–`D`).
 - **Porte de sortie `Gate M5`** :
   ```powershell
-  python -B Memoire/atelier/outils/verifie_memoire.py --partiel
+  python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel
   ```
   (`13/13` unités présentes et valides, `29/29` figures liées, code de sortie `0`).
 
@@ -322,27 +327,27 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 ### Jalon `M6` — Assemblage MD/PDF, Recollation aveugle (`CA-09`), Audit visuel et Publication Git
 
-- **Objectif** : Compiler les livrables finaux `Memoire/Memoire.md` et `Memoire/Memoire.pdf`, exécuter la recollation indépendante à l'aveugle sur les 3 PDF, valider les 12 contrôles bloquants `CA-01..CA-12` et publier proprement sur `origin main`.
+- **Objectif** : Compiler les livrables finaux `Compendium/Memoire.md` et `Compendium/Memoire.pdf`, exécuter la recollation indépendante à l'aveugle sur les 3 PDF, valider les 12 contrôles bloquants `CA-01..CA-12` et publier proprement sur `origin main`.
 - **Séquence d'exécution** :
   1. **Assemblage et compilation PDF (`W-INTEGRATEUR`)** :
      ```powershell
-     python -B Memoire/atelier/outils/compile_figures.py --strict --check-only
-     python -B Memoire/atelier/outils/assemble_memoire.py --all
+     python -B Sources/Memoire/atelier/outils/compile_figures.py --strict --check-only
+     python -B Sources/Memoire/atelier/outils/assemble_memoire.py --all
      ```
   2. **Inspection visuelle du PDF (`W-INTEGRATEUR` / `victory_auditor`)** :
-     - Export PNG par `pymupdf` des pages critiques (couverture, page de titre intérieure, TDM, Liste des figures, ouvertures des Chapitres 1–7, pages contenant les 29 figures et les 4 annexes) dans `Memoire/atelier/build/preview/` et consignation du contrôle visuel (absence de texte tronqué, de débordement de tableau ou de figure illisible) dans `Memoire/atelier/aq/rapport-visuel-pdf.md`.
+     - Export PNG par `pymupdf` des pages critiques (couverture, page de titre intérieure, TDM, Liste des figures, ouvertures des Chapitres 1–7, pages contenant les 29 figures et les 4 annexes) dans `Sources/Memoire/atelier/build/preview/` et consignation du contrôle visuel (absence de texte tronqué, de débordement de tableau ou de figure illisible) dans `Sources/Memoire/atelier/aq/rapport-visuel-pdf.md`.
   3. **Recollation aveugle indépendante `CA-09` (`auditor_aveugle`)** :
-     - Exécution de `python -B Memoire/atelier/outils/echantillon_aq.py --seed 20261130 --count 30 --output Memoire/atelier/aq/echantillon-ca09.json`.
-     - L'agent `auditor_aveugle` (instancié à neuf sans historique de rédaction) vérifie chacune des `30` assertions/références directement dans `Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl` et consigne le verdict détaillé (`CONFORME` / `ECART_MINEUR` / `HALLUCINATION`) dans `Memoire/atelier/aq/recollation-aveugle.md`. Toute erreur factuelle ou de section est corrigée via `lot_integrateur.py`, suivie d'une recompilation complète et d'une re-vérification jusqu'à obtenir **`0` hallucination** et **`≥ 95 %` de conformité stricte**.
+     - Exécution de `python -B Sources/Memoire/atelier/outils/echantillon_aq.py --seed 20261130 --count 30 --output Sources/Memoire/atelier/aq/echantillon-ca09.json`.
+     - L'agent `auditor_aveugle` (instancié à neuf sans historique de rédaction) vérifie chacune des `30` assertions/références directement dans `Sources/Memoire/atelier/corpus-texte/{weske,vernadat,huang}.jsonl` et consigne le verdict détaillé (`CONFORME` / `ECART_MINEUR` / `HALLUCINATION`) dans `Sources/Memoire/atelier/aq/recollation-aveugle.md`. Toute erreur factuelle ou de section est corrigée via `lot_integrateur.py`, suivie d'une recompilation complète et d'une re-vérification jusqu'à obtenir **`0` hallucination** et **`≥ 95 %` de conformité stricte**.
   4. **Validation finale `CA-01..CA-12` et non-régression (`victory_auditor`)** :
      ```powershell
-     python -B Memoire/atelier/outils/verifie_memoire.py --strict --check-deliverables
-     python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q
+     python -B Sources/Memoire/atelier/outils/verifie_memoire.py --strict --check-deliverables
+     python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q
      python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q
      ```
   5. **Publication Git (`W-GIT-PUB`)** :
-     - Vérification que `git status --porcelain Compendium Tomes Sources` est vide et qu'aucun fichier de `corpus-pdf/`, `corpus-texte/` ou `build/` n'est suivi.
-     - Commit structuré des fichiers de `Memoire/` et `git push origin main`.
+     - Vérification que `git status --porcelain Tomes Sources/Compendium Sources/Tomes Sources/Cartographie Sources/gabarit-pdf Sources/Memoire/PRD.md` est vide et qu'aucun fichier de `corpus-pdf/`, `corpus-texte/` ou `build/` n'est suivi.
+     - Commit structuré des fichiers de `Sources/Memoire/` et `Compendium/Memoire.{md,pdf}`, puis `git push origin main`.
 
 ---
 
@@ -372,7 +377,7 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 ### 6.2 Table de correspondance intégrale des sections et ancrages obligatoires (`CA-02` & `CA-04`)
 
-`specs/manifest.json` doit reprendre **textuellement** les intitulés des `7` chapitres, `26` sections `H2`, `73` sous-sections `H3`, de la bibliographie et des `4` annexes de [`Memoire/PRD.md`](./PRD.md) (lignes `49`–`170`), avec leurs ancrages sources obligatoires :
+`specs/manifest.json` doit reprendre **textuellement** les intitulés des `7` chapitres, `26` sections `H2`, `73` sous-sections `H3`, de la bibliographie et des `4` annexes de [`Sources/Memoire/PRD.md`](./PRD.md) (lignes `49`–`170`), avec leurs ancrages sources obligatoires :
 
 - **Chapitre 1 — Introduction générale : genèse agentique, mutation des processus interopérables et problématique d'ingénierie**
   - `1.1` (`1.1.1`, `1.1.2`, `1.1.3`) — Ancrages obligatoires : `Weske §2.1, §2.2.1, §2.2.2, §2.4, §2.6.1` ; `Vernadat et al. §1.1, §1.3` ; `Huang Preface, §1.1, §1.2, §1.4, §4.1.1, §4.1.2, §4.1.3, §4.1.4, §4.2.1, §4.7.1`. Insérer `Figure 1.1` en `§1.1.2`.
@@ -420,7 +425,7 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 ### 7.1 Charte visuelle et contraintes géométriques
 
-- **Palette obligatoire** (alignée sur [`gabarit-collection.typ`](../Sources/gabarit-pdf/gabarit-collection.typ)) : marine principal `#132238`, bleu accent `#1B365D`, ambre d'accentuation `#F59E0B` / `#B45309`, texte principal `#0F172A`, gris secondaire `#475569`, surfaces claires `#F8FAFC` / `#F1F5F9`, bordures `#CBD5E1`, alerte sécurité `#991B1B` / `#FEF2F2`, validation sûreté `#065F46` / `#ECFDF5`.
+- **Palette obligatoire** (alignée sur [`gabarit-collection.typ`](../gabarit-pdf/gabarit-collection.typ)) : marine principal `#132238`, bleu accent `#1B365D`, ambre d'accentuation `#F59E0B` / `#B45309`, texte principal `#0F172A`, gris secondaire `#475569`, surfaces claires `#F8FAFC` / `#F1F5F9`, bordures `#CBD5E1`, alerte sécurité `#991B1B` / `#FEF2F2`, validation sûreté `#065F46` / `#ECFDF5`.
 - **Polices** : `Segoe UI`, `Arial`, `sans-serif` pour les étiquettes de schémas ; `Consolas`, `monospace` pour les identifiants techniques et formules courtes.
 - **Géométrie** : zone imprimable utile de `4,46 po` de largeur et hauteur plafonnée à `5,40 po` dans Typst (`ratio largeur/hauteur` compris entre `0,85` et `2,20` ; taille minimale de police équivalente `≥ 7,5 pt` après réduction à `4,46 po` ; aucun texte superposé ni coupé aux bordures).
 
@@ -464,7 +469,7 @@ Lors de l'exécution par `/teamwork`, le travail est réparti selon une séparat
 
 ## 8. Spécification des 6 outils Python et de l'intégration Typst
 
-Tous les scripts résident dans `Memoire/atelier/outils/`, sont typés, déterministes, compatibles UTF-8 sous Windows (`sys.stdout.reconfigure(encoding="utf-8")`) et retournent `0` en cas de succès, `1` en cas d'échec de validation et `2` en cas de prérequis manquant :
+Tous les scripts résident dans `Sources/Memoire/atelier/outils/`, sont typés, déterministes, compatibles UTF-8 sous Windows (`sys.stdout.reconfigure(encoding="utf-8")`) et retournent `0` en cas de succès, `1` en cas d'échec de validation et `2` en cas de prérequis manquant :
 
 1. **`ingere_corpus.py`**
    - Options : `--pdf-dir <path>`, `--verify`, `--force`.
@@ -477,13 +482,13 @@ Tous les scripts résident dans `Memoire/atelier/outils/`, sont typés, détermi
    - Valide l'en-tête YAML et l'encodage UTF-8 sans BOM du lot, vérifie que `unit_id` et `target_file` correspondent à `specs/manifest.json`, écrit atomiquement `atelier/manuscrit/<target_file>` et met à jour `atelier/lots/registre.json`.
 4. **`assemble_memoire.py`**
    - Options : `--md-only`, `--pdf-only`, `--all`.
-   - Concatène les 13 unités dans l'ordre canonique, génère `Memoire/Memoire.md` (avec bloc de métadonnées, Table des matières GFM cliquable et chemins d'images relatifs `atelier/figures/rendus/...`).
-   - Convertit le corps Markdown vers Typst via `pandoc --from markdown+pipe_tables+backtick_code_blocks+tex_math_dollars --to typst`, applique `postprocess_typst_body` importé depuis `Sources/gabarit-pdf/postprocess_typst.py`, invoque `render_typst_document` depuis `Sources/gabarit-pdf/compile_pdf.py` avec `#import "/Sources/gabarit-pdf/gabarit-collection.typ": collection-pdf, divider, horizontalRule` (`toc_depth: 3`, `collection: "MÉMOIRE PROFESSIONNEL DE RÉFÉRENCE · ARCHITECTURE & SYSTÈMES MULTI-AGENTS"`, `license_badge: "CC BY 4.0"`), écrit `Memoire/atelier/build/Memoire.typ` et exécute `typst compile --root . Memoire/atelier/build/Memoire.typ Memoire/Memoire.pdf`.
+   - Concatène les 13 unités dans l'ordre canonique, génère `Compendium/Memoire.md` (avec bloc de métadonnées, Table des matières GFM cliquable et chemins d'images relatifs `../Sources/Memoire/atelier/figures/rendus/...`).
+   - Convertit le corps Markdown vers Typst via `pandoc --from markdown+pipe_tables+backtick_code_blocks+tex_math_dollars --to typst`, applique `postprocess_typst_body` importé depuis `Sources/gabarit-pdf/postprocess_typst.py`, invoque `render_typst_document` depuis `Sources/gabarit-pdf/compile_pdf.py` avec `#import "/Sources/gabarit-pdf/gabarit-collection.typ": collection-pdf, divider, horizontalRule` (`toc_depth: 3`, `collection: "MÉMOIRE PROFESSIONNEL DE RÉFÉRENCE · ARCHITECTURE & SYSTÈMES MULTI-AGENTS"`, `license_badge: "CC BY 4.0"`), écrit `Sources/Memoire/atelier/build/Memoire.typ` et exécute `typst compile --root . Sources/Memoire/atelier/build/Memoire.typ Compendium/Memoire.pdf`.
 5. **`verifie_memoire.py`**
    - Options : `--partiel`, `--units <csv>`, `--strict`, `--check-deliverables`.
-   - Exécute les contrôles mécaniques `CA-01` à `CA-12` (Section 9) et écrit le rapport structuré `Memoire/atelier/aq/rapport-verifie.json`.
+   - Exécute les contrôles mécaniques `CA-01` à `CA-12` (Section 9) et écrit le rapport structuré `Sources/Memoire/atelier/aq/rapport-verifie.json`.
 6. **`echantillon_aq.py`**
-   - Options : `--seed 20261130`, `--count 30`, `--output Memoire/atelier/aq/echantillon-ca09.json`.
+   - Options : `--seed 20261130`, `--count 30`, `--output Sources/Memoire/atelier/aq/echantillon-ca09.json`.
    - Extrait de façon déterministe `30` phrases contenant une citation `[Weske|Vernadat et al.|Huang, ...]` (stratifiées : `10` Weske, `10` Vernadat et al., `10` Huang, couvrant les `7` chapitres) et joint automatiquement l'extrait de texte correspondant issu de `corpus-texte/*.jsonl` (plage de pages de la section citée) pour permettre la vérification à l'aveugle par `auditor_aveugle`.
 
 ---
@@ -494,18 +499,18 @@ Le script `verifie_memoire.py --strict --check-deliverables` doit retourner `0` 
 
 | ID | Contrôle | Règle mécanique vérifiée |
 | :--- | :--- | :--- |
-| **`CA-01`** | **Volumétrie et pagination** | Chaque unité respecte sa fourchette `[min_words ; max_words]` de la Section 6.1 ; prose du corps numéroté dans `[35 000 ; 44 000]` mots (total avec liminaire dans `[37 500 ; 47 000]`) ; `Memoire.pdf` compte entre `105` et `135` pages numérotées (hors couverture, page de titre et TDM romaine, soit `115` à `150` pages PDF totales). |
+| **`CA-01`** | **Volumétrie et pagination** | Chaque unité respecte sa fourchette `[min_words ; max_words]` de la Section 6.1 ; prose du corps numéroté dans `[35 000 ; 44 000]` mots (total avec liminaire dans `[37 500 ; 47 000]`) ; `Compendium/Memoire.pdf` compte entre `105` et `135` pages numérotées (hors couverture, page de titre et TDM romaine, soit `115` à `150` pages PDF totales). |
 | **`CA-02`** | **Conformité structurelle au PRD** | Présence dans l'ordre exact des `7` chapitres, `26` sections `H2` (`1.1`..`7.3`), `73` sous-sections `H3` (`1.1.1`..`7.3.3`), de la bibliographie (`2` sections `H2`), de l'intercalaire `# Annexes techniques` et des `4` annexes (`Annexe A`..`Annexe D`), ainsi que des rubriques liminaires (`Résumé`, `Abstract`, `Avant-propos`, `Liste des figures`, `Liste des sigles`). |
 | **`CA-03`** | **Exclusivité et validité du corpus** | `100 %` des appels bibliographiques correspondent à `Weske (2024)`, `Vernadat et al. (2025)` ou `Huang (2025)` ; chaque identifiant de section `§X.Y` et chaque numéro de page `p. N` cité existe dans `atelier/index/corpus-index.json` ; `0` référence à un auteur/ouvrage externe hors corpus tripartite. |
-| **`CA-04`** | **Couverture exhaustive des ancrages PRD** | `100 %` des sections `§X.Y` assignées à chaque chapitre dans la Table des matières et les fiches figures de `Memoire/PRD.md` (Section 6.2) sont effectivement citées au moins une fois dans le chapitre correspondant. |
+| **`CA-04`** | **Couverture exhaustive des ancrages PRD** | `100 %` des sections `§X.Y` assignées à chaque chapitre dans la Table des matières et les fiches figures de `Sources/Memoire/PRD.md` (Section 6.2) sont effectivement citées au moins une fois dans le chapitre correspondant. |
 | **`CA-05`** | **Intégrité des 29 figures** | Les `29` fichiers rendus (`Fig-1.1` à `Fig-7.3`) existent, sont non vides et géométriquement valides ; chaque figure est insérée une seule fois à son emplacement prévu, appelée en prose avant son insertion (`Figure X.Y`), et listée dans la `Liste des figures` liminaire. |
 | **`CA-06`** | **Traçabilité `PC`/`SQD1`–`SQD3` & renvois** | `PC`, `SQD1`, `SQD2` et `SQD3` sont définies au Chapitre 1, résolues respectivement aux Chapitres 3, 4 et 5–6 et synthétisées au Chapitre 7 ; `100 %` des renvois internes (`Chapitre N`, `§X.Y`, `Figure X.Y`, `Annexe A–D`) pointent vers une cible existante. |
 | **`CA-07`** | **Qualité rédactionnelle `fr-CA` & densité** | Zéro marqueur résiduel (`TODO`, `TBD`, `FIXME`, `XXX`, `[À COMPLÉTER]`, `Lorem`) ; zéro expression cliché de `forbidden_prose_regexes` (*« Dans un monde en constante évolution »*, *« À l'ère du numérique »*, *« Il convient de souligner que »*, *« Force est de constater que »*, *« changement de paradigme révolutionnaire »*, *« synergie holistique »*, *« En conclusion, nous avons vu que »*) ; ratio de lignes à puces `≤ 25 %` dans les Chapitres 1 à 7. |
 | **`CA-08`** | **Non-recopie verbatim du corpus** | Hors citations courtes explicites entre guillemets munies de leur page exacte (`≤ 40` mots), aucun $n$-gramme consécutif `> 12` mots du manuscrit ne recopie verbatim le texte anglais des fichiers `corpus-texte/*.jsonl`. |
 | **`CA-09`** | **Recollation aveugle sur les 3 PDF** | Présence de `aq/echantillon-ca09.json` (`30` entrées, `seed=20261130`) et de `aq/recollation-aveugle.md` signé par `auditor_aveugle` attestant `30/30` assertions vérifiées, **`0` hallucination** et **`≥ 95 %` (`≥ 29/30`) de conformité directe**. |
 | **`CA-10`** | **Transparence et protection droits d'auteur** | Présence de la note méthodologique de transparence et de portée consultative (*non-avis*) dans l'Avant-propos ; vérification mécanique via `git status --porcelain` et `git ls-files` qu'aucun fichier de `corpus-pdf/`, `corpus-texte/` ou `build/` n'est suivi ni indexé par Git. |
-| **`CA-11`** | **Intégrité des livrables compilés** | `Memoire/Memoire.md` et `Memoire/Memoire.pdf` existent, sont à jour (plus récents que `manuscrit/*.md` et `figures/rendus/*`), `typst compile` s'exécute sans erreur, `Memoire.pdf` s'ouvre via `pymupdf` avec signets TOC présents, et `aq/rapport-visuel-pdf.md` atteste le contrôle visuel. |
-| **`CA-12`** | **Isolation stricte du dépôt** | `git diff --name-only HEAD` et `git status --porcelain` en dehors de `Memoire/` sont strictement vides (`Compendium/`, `Tomes/`, `Sources/` et `Memoire/PRD.md` intacts au bit près) ; la suite existante `Sources/gabarit-pdf/test_gabarit_pdf.py` passe à `19/19`. |
+| **`CA-11`** | **Intégrité des livrables compilés** | `Compendium/Memoire.md` et `Compendium/Memoire.pdf` existent, sont à jour (plus récents que `manuscrit/*.md` et `figures/rendus/*`), `typst compile` s'exécute sans erreur, `Compendium/Memoire.pdf` s'ouvre via `pymupdf` avec signets TOC présents, et `aq/rapport-visuel-pdf.md` atteste le contrôle visuel. |
+| **`CA-12`** | **Isolation stricte du dépôt** | `git diff --name-status HEAD` et `git status --porcelain` en dehors de `Sources/Memoire/` et des chemins explicitement autorisés (`Compendium/Memoire.{md,pdf}`, `README.md`, `Compendium/README.md`, `Sources/README.md`, `Sources/gabarit-pdf/README.md`) sont strictement vides (`Compendium/Compendium.*`, `Tomes/`, `Sources/Compendium/`, `Sources/Tomes/`, `Sources/Cartographie/`, les scripts/gabarits de `Sources/gabarit-pdf/` et `Sources/Memoire/PRD.md` intacts au bit près) ; la suite existante `Sources/gabarit-pdf/test_gabarit_pdf.py` passe à `19/19`. |
 
 ---
 
@@ -517,28 +522,28 @@ Aucun agent ne peut déclarer la mission terminée tant que la séquence complè
 
 ```powershell
 # 1. Intégrité du corpus local et des 29 figures compilées
-python -B Memoire/atelier/outils/ingere_corpus.py --verify
-python -B Memoire/atelier/outils/compile_figures.py --strict --check-only
+python -B Sources/Memoire/atelier/outils/ingere_corpus.py --verify
+python -B Sources/Memoire/atelier/outils/compile_figures.py --strict --check-only
 
-# 2. Assemblage intégral de Memoire/Memoire.md et Memoire/Memoire.pdf
-python -B Memoire/atelier/outils/assemble_memoire.py --all
+# 2. Assemblage intégral de Compendium/Memoire.md et Compendium/Memoire.pdf
+python -B Sources/Memoire/atelier/outils/assemble_memoire.py --all
 
 # 3. Contrôle mécanique complet CA-01 à CA-12
-python -B Memoire/atelier/outils/verifie_memoire.py --strict --check-deliverables
+python -B Sources/Memoire/atelier/outils/verifie_memoire.py --strict --check-deliverables
 
 # 4. Suites de tests unitaires (outillage du Mémoire + non-régression du gabarit partagé)
-python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q
+python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q
 python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q
 
 # 5. Vérification d'isolation et de protection des PDF sous droit d'auteur
-git status --porcelain Compendium Tomes Sources Memoire/PRD.md
-git status --short Memoire/
+git status --porcelain Tomes Sources/Compendium Sources/Tomes Sources/Cartographie Sources/gabarit-pdf Sources/Memoire/PRD.md
+git status --short Sources/Memoire/ Compendium/Memoire.md Compendium/Memoire.pdf
 ```
 
-Une fois ces cinq étapes validées par `victory_auditor`, `W-GIT-PUB` effectue un commit propre des artefacts versionnables de `Memoire/` et exécute `git push origin main`.
+Une fois ces cinq étapes validées par `victory_auditor`, `W-GIT-PUB` effectue un commit propre des artefacts versionnables de `Sources/Memoire/` et `Compendium/Memoire.{md,pdf}`, puis exécute `git push origin main`.
 
 ### 10.2 Invite recommandée pour lancer l'exécution avec Teamwork
 
-Après avoir déposé les trois PDF fondateurs dans `Memoire/atelier/corpus-pdf/` (ou indiqué leur dossier dans l'invite), lancer `/teamwork` avec la consigne suivante :
+Après avoir déposé les trois PDF fondateurs dans `Sources/Memoire/atelier/corpus-pdf/` (ou indiqué leur dossier dans l'invite), lancer `/teamwork` avec la consigne suivante :
 
-> `/teamwork Exécuter intégralement Memoire/PLAN.md fondé sur Memoire/PRD.md, depuis l'ingestion hors ligne des 3 PDF (situés dans <chemin_des_3_PDF>) jusqu'à la compilation de Memoire/Memoire.md et Memoire/Memoire.pdf, la recollation aveugle CA-09, la validation stricte CA-01..CA-12 et le git push origin main.`
+> `/teamwork Exécuter intégralement Sources/Memoire/PLAN.md fondé sur Sources/Memoire/PRD.md, depuis l'ingestion hors ligne des 3 PDF (situés dans <chemin_des_3_PDF>) jusqu'à la compilation de Compendium/Memoire.md et Compendium/Memoire.pdf, la recollation aveugle CA-09, la validation stricte CA-01..CA-12 et le git push origin main.`

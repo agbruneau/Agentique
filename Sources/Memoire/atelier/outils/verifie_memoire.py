@@ -59,6 +59,7 @@ ALLOWED_CA12_EXACT_PATHS = frozenset({
     "Compendium/Memoire.pdf",
     "Compendium/README.md",
     "Sources/README.md",
+    "Sources/gabarit-pdf/README.md",
     "README.md",
 })
 

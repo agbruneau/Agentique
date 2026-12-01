@@ -65,7 +65,7 @@ Reconstruction et vérification exécutées le 2026-12-01 après application des
 - Volumétrie : corps numéroté 35 856 mots, total 38 287 mots ; 145 pages PDF dont 133 numérotées (borne 135). Mots par unité : liminaire 2 431 ; ch01 3 777 ; ch02 4 925 ; ch03 4 918 ; ch04 6 081 ; ch05 4 832 ; ch06 4 837 ; ch07 3 164 ; bibliographie 882 ; annexes A–D 596 / 611 / 618 / 615.
 - Recomptage des citations inchangé : 62 / 128 / 117 / 125 / 112 / 103 / 57 par chapitre (Weske 202 / 125 sections, Vernadat et al. 162 / 106, Huang 340 / 266), soit les 704 citations et 497 sections annoncées par la bibliographie.
 - `pytest test_outillage.py` : 37 réussis ; `pytest test_gabarit_pdf.py` : 19/19.
-- Isolation : `git status --porcelain Compendium Tomes Sources Memoire/PRD.md` vide.
+- Isolation : `git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md` vide.
 - Contrôle visuel : voir `rapport-visuel-pdf.md`, section « Contrôle visuel post-audit de contenu ».
 
 ---
@@ -77,7 +77,7 @@ Reconstruction et vérification exécutées le 2026-12-01 après application des
 - Relecture intégrale des 13 unités du manuscrit (`atelier/manuscrit/`), sans exception.
 - Audit complet des 29 sources de figures (`atelier/figures/*.svg`, `*.puml`, `*.mmd`) et inspection visuelle des rendus PDF à `200 DPI` (`atelier/build/preview/`).
 - Vérification exhaustive des 335 entrées de `atelier/index/glossaire-sigles.json` (`294` sigles/acronymes, `27` entités nommées, `14` notations formelles) contre `corpus-texte/*.jsonl` et `corpus-index.json`.
-- Vérification de conformité typographique, structurelle et de pagination sur `Memoire/Memoire.pdf` (`pymupdf`) et de l'ensemble des 12 critères `CA-01` à `CA-12`.
+- Vérification de conformité typographique, structurelle et de pagination sur `Compendium/Memoire.pdf` (`pymupdf`) et de l'ensemble des 12 critères `CA-01` à `CA-12`.
 
 ### Synthèse Passe 2
 
@@ -132,5 +132,5 @@ Reconstruction complète et vérifications exécutées le 2026-12-01 après appl
 - `verifie_memoire.py --strict --check-deliverables` : **PASS 12/12** (`CA-01` à `CA-12`), `833` citations valides (`708` ch. 1–7 + `125` annexes), `611/611` ancrages PRD, `0` source externe, `0` collision 13-gramme verbatim.
 - Volumétrie finale : corps numéroté `35 964` mots (`[35 000 ; 44 000]`), total `38 403` mots (`[37 500 ; 47 000]`) ; **`147` pages PDF totales (`[115 ; 150]`) dont `135` pages numérotées (`[105 ; 135]`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` débordement hors `page.rect`. Mots par unité : liminaire `2 439` ; ch01 `3 777` ; ch02 `4 946` ; ch03 `4 932` ; ch04 `6 098` ; ch05 `4 836` ; ch06 `4 868` ; ch07 `3 164` ; bibliographie `903` ; annexes A–D `596` / `614` / `620` / `610`.
 - Recomptage des citations (ch. 1–7) : `62(53)` / `129(112)` / `118(108)` / `126(102)` / `112(93)` / `104(86)` / `57(55)` ; par ouvrage : Weske `202` (`125` sections), Vernadat et al. `165` (`108` sections), Huang `341` (`267` sections), soit `708` citations et `500` sections uniques concordant avec `08-bibliographie.md`.
-- `pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` : **37/37 PASS** ; `pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` : **19/19 PASS**.
+- `pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` : **37/37 PASS** ; `pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` : **19/19 PASS**.
 - Contrôle visuel : voir `rapport-visuel-pdf.md`, section « Contrôle visuel post-audit Passe 2 (2026-12-01) ».

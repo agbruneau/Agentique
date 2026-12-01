@@ -1,16 +1,16 @@
-# Rapport d'inspection visuelle PDF (`CA-11`) — `Memoire/Memoire.pdf`
+# Rapport d'inspection visuelle PDF (`CA-11`) — `Compendium/Memoire.pdf`
 
 **Date UTC :** `2026-12-01T11:49:56Z` *(re-vérification finale post-audit Passe 2 sur PDF réassemblé — `147` pages totales / `135` numérotées)*  
 **Opérateur :** `W-VISUEL`, `W-VISUEL_2`, `W-CH04-FIG45-FIX` & audit approfondi Passe 2 (Jalon M6 — AQ visuelle PDF)  
-**Livrable inspecté :** `Memoire/Memoire.pdf` (`4 833 321` octets, compilé via Pandoc + Typst sous `Sources/gabarit-pdf/gabarit-collection.typ`)  
-**Dossier des rendus inspectés (`200 DPI`) :** `Memoire/atelier/build/preview/` (`73` pages de la passe initiale M6 + `24` pages reconstruites et réinspectées à `200 DPI` après l'audit Passe 2, dont `final_p_027.png`, `final_p_091.png`, `final_p_147.png`)  
+**Livrable inspecté :** `Compendium/Memoire.pdf` (`4 833 321` octets, compilé via Pandoc + Typst sous `Sources/gabarit-pdf/gabarit-collection.typ`)  
+**Dossier des rendus inspectés (`200 DPI`) :** `Sources/Memoire/atelier/build/preview/` (`73` pages de la passe initiale M6 + `24` pages reconstruites et réinspectées à `200 DPI` après l'audit Passe 2, dont `final_p_027.png`, `final_p_091.png`, `final_p_147.png`)  
 **Verdict global :** **`PASS`** — Conforme `CA-11` (`0` chevauchement, `0` débordement hors page sur `147/147` pages, `0` artefact Typst/Pandoc, `29/29` figures et `21/21` pages à tableaux lisibles ; conformité confirmée après les 34 correctifs Passe 2).
 
 ---
 
 ## 1. Métriques mécaniques et structurelles vérifiées (`pymupdf`)
 
-L'inspection programmatique complète des `143` pages de `Memoire/Memoire.pdf` via `pymupdf` établit les valeurs suivantes :
+L'inspection programmatique complète des `143` pages de `Compendium/Memoire.pdf` via `pymupdf` établit les valeurs suivantes :
 
 | Indicateur | Valeur mesurée | Critère `CA-01` / `CA-11` | Statut |
 |---|---:|---|---|
@@ -30,7 +30,7 @@ L'inspection programmatique complète des `143` pages de `Memoire/Memoire.pdf` v
 
 ## 2. Inventaire exact des `73` pages rendues à `200 DPI` et inspectées visuellement (`read_file`)
 
-Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pixmap(dpi=200)`) dans `Memoire/atelier/build/preview/` et inspectée visuellement à l'écran au moyen de l'outil `read_file` *(les pages `103`, `104`, `105`, `106`, `107`, `108` et `143` ont été régénérées et réinspectées après la remédiation `CA-09`)* :
+Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pixmap(dpi=200)`) dans `Sources/Memoire/atelier/build/preview/` et inspectée visuellement à l'écran au moyen de l'outil `read_file` *(les pages `103`, `104`, `105`, `106`, `107`, `108` et `143` ont été régénérées et réinspectées après la remédiation `CA-09`)* :
 
 | Catégorie | Pages PDF (`libellé`) | Fichiers PNG inspectés | Couverture |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 
 ### 3.1 Couverture (`p. 1`) et page de titre intérieure (`p. 2`)
 - **`page_001.png` (`p. 1`)** : Fond pleine page bleu nuit `#132238`, surtitre jaune-ambre `#F59E0B` (`MÉMOIRE PROFESSIONNEL DE RÉFÉRENCE · ARCHITECTURE & SYSTÈMES MULTI-AGENTS`), filet horizontal or, titre principal en blanc sans césure maladroite, sous-titre en italique avec bloc insécable `(non-avis)`, pied de couverture séparé par un filet fin avec `André-Guy Bruneau, M.Sc IT`, `Parution : novembre 2026 · Gel des faits : 30 novembre 2026` et encadré `CC BY 4.0` aligné à droite. Aucun débordement ni troncature.
-- **`page_002.png` (`p. 2`)** : Titre principal centré (`20 pt`), sous-titre italique `(non-avis)`, filet centré, nom d'auteur, et encadré gris ardoise `#F8FAFC` à bordure gauche `#1B365D` en bas de page affichant l'édition, la date de gel des faits, le régime de diffusion (`CC BY 4.0` / `MIT`) et la note d'intégrité (`Memoire/PRD.md`, corpus tripartite, portée consultative `non-avis`). Équilibre vertical irréprochable.
+- **`page_002.png` (`p. 2`)** : Titre principal centré (`20 pt`), sous-titre italique `(non-avis)`, filet centré, nom d'auteur, et encadré gris ardoise `#F8FAFC` à bordure gauche `#1B365D` en bas de page affichant l'édition, la date de gel des faits, le régime de diffusion (`CC BY 4.0` / `MIT`) et la note d'intégrité (`Sources/Memoire/PRD.md`, corpus tripartite, portée consultative `non-avis`). Équilibre vertical irréprochable.
 
 ### 3.2 Table des matières romaine (`p. 3–12`, `i–x`)
 - **`page_003.png` (`i`)**, **`page_007.png` (`v`)**, **`page_012.png` (`x`)** : Titre `Table des matières` en `p. i`, hiérarchie à trois niveaux (`depth: 3`) proprement indentée, points de conduite alignés à droite jusqu'aux folios arabes (`1` à `130`), sans chevauchement entre libellés longs (ex. titres d'annexes en `p. x`) et numéros de page. Absence voulue d'en-tête et de pied de page sur les pages de TDM (`header: none`, `footer: none`), pagination romaine de `i` à `x` portée dans les métadonnées PDF.
@@ -58,7 +58,7 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 ### 3.3 Pages liminaires (`00-liminaire.md`, `p. 13–22` / `lbl 1–10`)
 - **`page_013.png` (`1`)** : `Fiche signalétique` en tableau à deux colonnes (`Champ`, `Spécification`), en-tête bleu `#1B365D` contrasté, alternance gris clair/blanc lisible, zéro débordement horizontal.
 - **`page_014.png` (`2`)** & **`page_016.png` (`4`)** : `Résumé` et `Abstract` en texte justifié (`Libertinus Serif` `10.6 pt`), balises inline `Consolas` sur fond gris pâle bien intégrées aux lignes sans collision verticale.
-- **`page_018.png` (`6`)** : `Avant-propos et portée du document` tenant sur une page complète équilibrée, incluant la déclaration de transparence (`Memoire/PRD.md`, processus multi-agents) et la clause `non-avis`.
+- **`page_018.png` (`6`)** : `Avant-propos et portée du document` tenant sur une page complète équilibrée, incluant la déclaration de transparence (`Sources/Memoire/PRD.md`, processus multi-agents) et la clause `non-avis`.
 - **`page_019.png` (`7`)** & **`page_020.png` (`8`)** : `Liste des figures` recensant `Figure 1.1` à `Figure 7.3` (`29/29`), avec répétition automatique de l'en-tête bleu sur la page `8` et aucune ligne coupée en milieu de cellule.
 - **`page_021.png` (`9`)** & **`page_022.png` (`10`)** : `Liste des sigles, acronymes et notations formelles` en double tableau `Sigles et acronymes` (`4` colonnes propres, répétition d'en-tête en `p. 10`) suivi de `Notations formelles` (`13` formules Typst avec flèches étiquetées, ensembles, indices et quantificateurs parfaitement rendus sans collision ni `Syntax Error`).
 
@@ -100,7 +100,7 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 
 ## 4. Re-vérification ciblée post-remédiation `CA-09` (`2026-12-01T02:11:00Z`)
 
-À la suite des deux retouches `CA-09` appliquées à `ch05` et `ch06` et du réassemblage complet de `Memoire/Memoire.pdf` (`4 861 464` octets, horodatage fichier `2026-12-01T02:08:48Z`), une passe complète `pymupdf` et une régénération/inspection visuelle (`read_file` à `200 DPI`) ont confirmé l'intégrité du document :
+À la suite des deux retouches `CA-09` appliquées à `ch05` et `ch06` et du réassemblage complet de `Compendium/Memoire.pdf` (`4 861 464` octets, horodatage fichier `2026-12-01T02:08:48Z`), une passe complète `pymupdf` et une régénération/inspection visuelle (`read_file` à `200 DPI`) ont confirmé l'intégrité du document :
 
 - **Métriques globales inchangées** : `143` pages totales (`442,08 × 663,12 pt`, soit `6,14 × 9,21 po`), `2` pages liminaires sans folio + `10` pages TDM `i–x` + `131` pages arabes `1–131`, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` bloc texte hors boîte, `0` dessin hors boîte (`p. 2–143`), `0` artefact `Syntax Error` / `\(` / `\)`, et les `29/29` figures maintenues sur leurs pages exactes.
 - **Zone retouchée `ch05` (`EIF v2.0` — `page_103.png` à `page_105.png`, `lbl 91–93`)** : en `p. 104` (`lbl 92`), la citation mise à jour `[Vernadat et al., 2025, §3.3.1, p. 91–94 ; Vernadat et al., 2025, §7.4.1, p. 215–216]` s'insère dans la justification sans provoquer de débordement ni de saut de page supplémentaire ; `Fig-5.4` et l'encadré `SQD3 (volet 1)` restent centrés et complets en `p. 105` (`lbl 93`).
@@ -111,7 +111,7 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 
 ## 5. Re-vérification ciblée post-remédiation `ch04` (`Figure 4.5` / `Tableau 4.1`) (`2026-12-01T02:21:30Z`)
 
-À la suite de la permutation minimale entre l'insertion `![Figure 4.5 — ...]` et le `Tableau 4.1` dans `Memoire/atelier/lots/m2-ch04.md` (appliquée via `lot_integrateur.py --apply`) et du réassemblage complet de `Memoire/Memoire.pdf` (`4 861 465` octets, horodatage fichier `2026-12-01T02:20:25Z`), une passe complète `pymupdf` ainsi que la régénération et l'inspection visuelle (`read_file` à `200 DPI`) des pages `86`, `87`, `88` et `143` ont confirmé l'intégrité du document :
+À la suite de la permutation minimale entre l'insertion `![Figure 4.5 — ...]` et le `Tableau 4.1` dans `Sources/Memoire/atelier/lots/m2-ch04.md` (appliquée via `lot_integrateur.py --apply`) et du réassemblage complet de `Compendium/Memoire.pdf` (`4 861 465` octets, horodatage fichier `2026-12-01T02:20:25Z`), une passe complète `pymupdf` ainsi que la régénération et l'inspection visuelle (`read_file` à `200 DPI`) des pages `86`, `87`, `88` et `143` ont confirmé l'intégrité du document :
 
 - **Métriques globales inchangées** : `143` pages totales (`442,08 × 663,12 pt`, soit `6,14 × 9,21 po`), `2` pages liminaires sans folio + `10` pages TDM `i–x` + `131` pages arabes `1–131`, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` bloc texte hors boîte, `0` dessin hors boîte (`p. 2–143`), `0` artefact `Syntax Error` / `\(` / `\)`, et les `29/29` figures maintenues sur leurs pages exactes.
 - **Zone remédiée `ch04` (`page_086.png` à `page_088.png`, `lbl 74–76`)** : en `p. 86` (`lbl 74`), la sous-section `4.5.2` démarre proprement et se poursuit sans décalage jusqu'à la fin de page ; en `p. 87` (`lbl 75`), la phrase finale d'appel (« La Figure 4.5 trace ce treillis hiérarchique complet. ») précède immédiatement `Fig-4.5.png`, suivie sur la même page du `Tableau 4.1` complet et de l'ouverture de `4.5.3` ; en `p. 88` (`lbl 76`), la suite de `4.5.3` conclut proprement sur l'appel à la `Figure 4.6`. Aucun chevauchement ni saut de page induit.
@@ -121,11 +121,11 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 
 ## 6. Conclusion de l'inspection visuelle (`CA-11`)
 
-Sur la base de la vérification géométrique intégrale des `143` pages (`pymupdf`) et de l'inspection visuelle directe des `73` rendus PNG à `200 DPI` dans `Memoire/atelier/build/preview/` (incluant les re-vérifications post-remédiation `CA-09` et post-remédiation `ch04` `Figure 4.5` / `Tableau 4.1`), **`Memoire/Memoire.pdf` (`4 861 465` octets) satisfait pleinement le contrôle `CA-11` (`PASS`)** : aucune anomalie typographique, aucun chevauchement texte/figure, aucun débordement de tableau ou de cadre et aucune erreur de compilation Typst/Pandoc n'ont été constatés.
+Sur la base de la vérification géométrique intégrale des `143` pages (`pymupdf`) et de l'inspection visuelle directe des `73` rendus PNG à `200 DPI` dans `Sources/Memoire/atelier/build/preview/` (incluant les re-vérifications post-remédiation `CA-09` et post-remédiation `ch04` `Figure 4.5` / `Tableau 4.1`), **`Compendium/Memoire.pdf` (`4 861 465` octets) satisfait pleinement le contrôle `CA-11` (`PASS`)** : aucune anomalie typographique, aucun chevauchement texte/figure, aucun débordement de tableau ou de cadre et aucune erreur de compilation Typst/Pandoc n'ont été constatés.
 
 ## Contrôle visuel post-audit de contenu — Passe 1 (2026-12-01)
 
-Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-contenu.md` (145 pages PDF, 133 numérotées). Rendus PNG à 100 DPI inspectés (`Memoire/atelier/build/preview/post_*.png`) :
+Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-contenu.md` (145 pages PDF, 133 numérotées). Rendus PNG à 100 DPI inspectés (`Sources/Memoire/atelier/build/preview/post_*.png`) :
 
 - **p. 9–10 (lbl 9–10)** : tableau des sigles réécrit, en-tête répété, aucun débordement ; ligne `M : P → ℕ` conforme dans les notations.
 - **lbl 22, 35, 46, 55, 76, 113** : légendes des Tableaux 1.1, 2.1, 3.1, 3.2, 4.1 et 7.1 lisibles, centrées au-dessus de chaque tableau, aucun tableau scindé de sa légende.
@@ -138,7 +138,7 @@ Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-c
 
 ## Contrôle visuel post-audit Passe 2 (`2026-12-01T11:49:56Z`)
 
-À la suite de l'application des 34 correctifs Passe 2 (`AUD-25` à `AUD-58` : `12` unités du manuscrit, `14` figures, `glossaire-sigles.json`), `Memoire/Memoire.pdf` (`4 833 321` octets) a été réassemblé et soumis à une passe géométrique intégrale `pymupdf` ainsi qu'à une inspection visuelle directe à `200 DPI` (`read_file`) de toutes les pages touchées :
+À la suite de l'application des 34 correctifs Passe 2 (`AUD-25` à `AUD-58` : `12` unités du manuscrit, `14` figures, `glossaire-sigles.json`), `Compendium/Memoire.pdf` (`4 833 321` octets) a été réassemblé et soumis à une passe géométrique intégrale `pymupdf` ainsi qu'à une inspection visuelle directe à `200 DPI` (`read_file`) de toutes les pages touchées :
 
 - **Métriques géométriques intégrales (`147/147` pages)** : `147` pages PDF totales (`[115 ; 150]`), dimensions uniformes `442,08 × 663,12 pt` (`6,14 × 9,21 po`), `2` pages liminaires sans numéro + `10` pages TDM romaines (`i–x`) + **`135` pages numérotées (`1–135`, dans `[105 ; 135]`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` bloc texte hors `page.rect`, `0` dessin hors `page.rect` (`p. 2–147`), `0` artefact `Syntax Error` / `\(` / `\)`.
 - **Pages inspectées à `200 DPI` (`post_p_*.png` et `final_p_*.png`)** :

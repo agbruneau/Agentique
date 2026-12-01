@@ -9,16 +9,16 @@
 
 ## 1. Résumé de la revue et vérification primaire indépendante
 
-L'audit contradictoire et indépendant des livrables du jalon `M3` — `Memoire/atelier/manuscrit/ch05-securite-gouvernance.md`, `Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, les huit figures `Fig-5.1` à `Fig-6.4` (sources `.svg`/`.puml`/`.mmd` et rendus sous `Memoire/atelier/figures/rendus/`) ainsi que `sub_orch_m3_worker_integrateur2/handoff.md` — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, à la couverture intégrale des deux volets de `SQD3`, à une **très haute fidélité factuelle, métrique et normative** envers le corpus tripartite (`Weske, 2024` ; `Vernadat et al., 2025` ; `Huang, 2025`), et à **l'absence totale de violation d'intégrité**. Tous les constats mineurs (terminologie, précision de plages de citation, typographie iconographique, densité et harmonisation `M5`) sont consignés exhaustivement ci-dessous sans omission.
+L'audit contradictoire et indépendant des livrables du jalon `M3` — `Sources/Memoire/atelier/manuscrit/ch05-securite-gouvernance.md`, `Sources/Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, les huit figures `Fig-5.1` à `Fig-6.4` (sources `.svg`/`.puml`/`.mmd` et rendus sous `Sources/Memoire/atelier/figures/rendus/`) ainsi que `sub_orch_m3_worker_integrateur2/handoff.md` — conclut à une **conformité complète** aux critères `CA-01` à `CA-08`, `CA-10` et `CA-12`, à la couverture intégrale des deux volets de `SQD3`, à une **très haute fidélité factuelle, métrique et normative** envers le corpus tripartite (`Weske, 2024` ; `Vernadat et al., 2025` ; `Huang, 2025`), et à **l'absence totale de violation d'intégrité**. Tous les constats mineurs (terminologie, précision de plages de citation, typographie iconographique, densité et harmonisation `M5`) sont consignés exhaustivement ci-dessous sans omission.
 
 ### Résultats des commandes officielles (exécutées indépendamment depuis `c:\Github\Agentique`)
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0`, `Memoire/atelier/aq/rapport-figures.json`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29038` : `ch05 = 4 813` mots, `ch06 = 4 807` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `642` citations valides, `0` source externe, `556/556` ancrages `PRD` couverts, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, isolation Git intacte).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 5.99s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0`, `Sources/Memoire/atelier/aq/rapport-figures.json`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29038` : `ch05 = 4 813` mots, `ch06 = 4 807` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `642` citations valides, `0` source externe, `556/556` ancrages `PRD` couverts, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, isolation Git intacte).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 5.99s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** (`19 passed in 11.27s`).
-6. Contrôle Git (`git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides.
+6. Contrôle Git (`git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides.
 7. Compilation Typst indépendante en répertoire temporaire (`ch01`–`ch06` combinés et pages de figures `ch05`–`ch06` à `220 DPI`) → **`total=108` p., `numbered=98` p.** (`ch05 = 16` p. `[68–83]`, `ch06 = 15` p. `[84–98]`), conforme aux mesures du handoff d'intégration.
 
 ---
@@ -29,22 +29,22 @@ L'audit contradictoire et indépendant des livrables du jalon `M3` — `Memoire/
 
 ### [Mineur] Constat 1 — Dénomination inexacte du rôle `*Process Responsible*` au lieu de `Process Owner` (`ch06` L13)
 - **Quoi** : `ch06 §6.1.1` (L13) énumère les huit rôles de `Weske, 2024, §1.2, p. 16` en écrivant `*Process Responsible*`. Or, dans `weske.jsonl` (`p. 16`), le sixième rôle est explicitement intitulé **`Process Owner`** (et le terme `Process Responsible` n'apparaît nulle part dans les trois ouvrages du corpus).
-- **Où** : `Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L13.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L13.
 - **Suggestion** : Remplacer `*Process Responsible*` par `*Process Owner*` lors du lissage `M5` (avant le tirage `CA-09`).
 
 ### [Mineur] Constat 2 — Attribution imprécise de la « couche dédiée de médiation sémantique » à `Vernadat §6.2` (`ch06` L39)
 - **Quoi** : `ch06 §6.2.1` (L39) indique que le couplage `SAP`–`Oracle ERP Cloud` via `MuleSoft` (`Vernadat et al., 2025, §6.2, p. 177–180`) s'accompagne « d'une couche dédiée de médiation sémantique [Vernadat et al., 2025, §6.2, p. 177–180] ». En réalité, `§6.2` couvre le médiateur `MuleSoft`, les `RESTful APIs`, les connecteurs sur mesure, le *Data Mapping and Transformation* (`ETL` hybride temps réel / *batch*) et la réingénierie `BPR` (`order-to-cash`, `procure-to-pay`), alors que la médiation sémantique par ontologies `RDF`/`OWL` et médiateur dédié est exposée aux sections `§6.3` (`p. 180–190`) et `§6.5` (`p. 198–202`).
-- **Où** : `Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L39.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L39.
 - **Suggestion** : Qualifier `§6.2` de « cartographie et transformation de données (`ETL` hybride temps réel et *batch*) » (ou renvoyer à `§6.3`/`§6.5` pour la médiation sémantique) en `M5`.
 
 ### [Mineur] Constat 3 — Regroupement d'attributs entre modèles `Unitree` `B2`/`B2-W` et `H1`/`G1` (`ch06` L55)
 - **Quoi** : `ch06 §6.2.3` (L55) écrit « `B2` et `B2-W` atteignant `6 m/s` et `40 kg` de charge utile » ainsi que « ses humanoïdes `H1` et `G1` (`23` à `43` degrés de liberté pilotés sous le modèle unifié `UnifoLM`) ». Dans `Huang, 2025, §11.7.3, p. 354–355`, `6 m/s` caractérise `B2` tandis que la variante roues-jambes `B2-W` (`B2W`) atteint jusqu'à `30 mph` et `40 kg` de charge utile ; de même, les `23–43` actionneurs (`joint motors`) et `UnifoLM` sont explicitement décrits pour `G1` (`p. 355`), non pour `H1`.
-- **Où** : `Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L55.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L55.
 - **Suggestion** : Dissocier explicitement `B2` (`6 m/s`) / `B2-W` (`30 mph`, `40 kg`) et rattacher `(23–43 degrés de liberté, UnifoLM)` à `G1` en `M5`.
 
 ### [Mineur] Constat 4 — Nuance sur les « douze référentiels nationaux (`GIFs`) » (`ch06` L81)
 - **Quoi** : `ch06 §6.3.3` (L81) juxtapose « le cadre `EIF`, douze référentiels nationaux (`GIFs`) » en citant `Vernadat et al., 2025, §7.10.5, p. 290–293`. La `Table 7.10` (`p. 292–293`) recense effectivement `12` entrées au total, mais l'une d'elles est l'`Union européenne` (`New EIF`) aux côtés de `11` États/territoires nationaux (`Australie`, `Brésil`, `Danemark`, `Allemagne`, `Hong Kong`, `Inde`, `Malaisie`, `Nouvelle-Zélande`, `Tanzanie`, `Royaume-Uni`, `Zambie`).
-- **Où** : `Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L81.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch06-evaluation-cas.md`, L81.
 - **Suggestion** : Écrire « onze référentiels nationaux (`GIFs`) recensés avec l'`EIF` » (ou « douze `GIFs` publics ») en `M5`.
 
 ### [Mineur] Constat 5 — Précisions terminologiques dans `ch05` (`concolique`, `EN ISO 11354`, états `work items`)
@@ -52,24 +52,24 @@ L'audit contradictoire et indépendant des livrables du jalon `M3` — `Memoire/
   1. `ch05 §5.1.1` (L11) décrit `DeepFuzz` (`angr` + `z3`) par « exécution symbolique et concolique », alors que `Huang, 2025, §6.5.2, p. 189–191` (`SymbolicExecutor`) ne parle que d'exécution symbolique (`Symbolic Execution Integration`).
   2. `ch05 §5.4.3` (L83) rattache le couple `FEI` + modèle de maturité à cinq niveaux sur six domaines à `FEI (EN ISO 11354-1)`, alors que `Vernadat et al., 2025, §7.4.1, p. 215` attribue cet ensemble à la série `EN ISO 11354` (`11354-1` désignant spécifiquement `FEI` en `§3.3.1, p. 94`).
   3. `ch05 §5.4.1` (L71) liste cinq états des *work items* (`created`, `offered`, `selected`, `suspended`, `completed`), en omettant `withdrawn` (et l'état terminal `done` de `Weske, 2024, §3.6.2, Fig. 3.27, p. 108`).
-- **Où** : `Memoire/atelier/manuscrit/ch05-securite-gouvernance.md`, L11, L71, L83.
+- **Où** : `Sources/Memoire/atelier/manuscrit/ch05-securite-gouvernance.md`, L11, L71, L83.
 - **Suggestion** : Ajustements lexicaux mineurs lors du lissage `M5`.
 
 ### [Mineur] Constat 6 — Numérotation `EIMM (0–4)` et césure de titre dans `Fig-6.1.png`
-- **Quoi** : Dans `Memoire/atelier/figures/rendus/Fig-6.1.png` (`Fig-6.1.mmd` L5, L9), le nœud `EIMM` affiche `EIMM (0–4) : Entreprise` sous l'en-tête `Maturité 0–4`. Si `LISI`, `LCIM` et `OIM` sont bien numérotés `0` à `4` dans `Vernadat et al., 2025, §3.3.2–3.3.3, p. 95–97`, l'ouvrage présente les cinq paliers d'`EIMM` (`performed, modeled, integrated, interoperable, optimizing`) sans numérotation `0–4` (`p. 97`, et la prose de `ch06` L11 s'abstient justement de les numéroter `0–4`). Par ailleurs, `Maturité 0–4 (Vernadat §3.3.2–3.3.3)` se coupe après le tiret demi-cadratin (`3.3.2–` / `3.3.3)`).
-- **Où** : `Memoire/atelier/figures/Fig-6.1.mmd` (`rendus/Fig-6.1.png`).
+- **Quoi** : Dans `Sources/Memoire/atelier/figures/rendus/Fig-6.1.png` (`Fig-6.1.mmd` L5, L9), le nœud `EIMM` affiche `EIMM (0–4) : Entreprise` sous l'en-tête `Maturité 0–4`. Si `LISI`, `LCIM` et `OIM` sont bien numérotés `0` à `4` dans `Vernadat et al., 2025, §3.3.2–3.3.3, p. 95–97`, l'ouvrage présente les cinq paliers d'`EIMM` (`performed, modeled, integrated, interoperable, optimizing`) sans numérotation `0–4` (`p. 97`, et la prose de `ch06` L11 s'abstient justement de les numéroter `0–4`). Par ailleurs, `Maturité 0–4 (Vernadat §3.3.2–3.3.3)` se coupe après le tiret demi-cadratin (`3.3.2–` / `3.3.3)`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-6.1.mmd` (`rendus/Fig-6.1.png`).
 - **Suggestion** : Remplacer `EIMM (0–4)` par `EIMM (5 niv.)` et forcer un saut de ligne propre avant `(Vernadat §3.3.2–3.3.3)` en `M5`.
 
 ### [Mineur] Constat 7 — Abréviation XML et accord français dans `Fig-6.2.svg` et `Fig-6.4.svg`
 - **Quoi** :
   1. Dans `Fig-6.2.svg` (`Fig-6.2.puml` L33), la balise `B2MML` `<SyncProductionSchedule>` (`Vernadat et al. §6.5, p. 198`) est contractée en `SyncProdSchedule`.
   2. Dans `Fig-6.4.svg` (`Fig-6.4.puml` L34), le titre de boîte `Normes Publics` présente une faute d'accord grammatical en français (`Normes publiques` ou `Normes sect. public`).
-- **Où** : `Memoire/atelier/figures/Fig-6.2.puml` (`rendus/Fig-6.2.svg`) et `Fig-6.4.puml` (`rendus/Fig-6.4.svg`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-6.2.puml` (`rendus/Fig-6.2.svg`) et `Fig-6.4.puml` (`rendus/Fig-6.4.svg`).
 - **Suggestion** : Corriger `Normes publiques` et, si l'emprise le permet, `SyncProductionSchedule` en `M5`.
 
 ### [Mineur] Constat 8 — Ratio de `Fig-6.3.svg` (`1.736`) légèrement sous la cible préférentielle `[1.75 ; 2.15]`
 - **Quoi** : Les 8 figures respectent les bornes bloquantes `[0.85 ; 2.20]` et la cible M3 `[1.65 ; 2.15]`, ainsi que la lisibilité minimale `>= 7,5 pt` à `4,46 po` (`7,57 pt` sur `Fig-5.1` à `8,36 pt` sur `Fig-6.3`, plus `Fig-6.1.png` `5352×2748`), sans aucun chevauchement de texte ni traversée de titre au rendu Typst `220 DPI`. Seule `Fig-6.3.svg` (`1536×885`, ratio `1.736`) reste à `-0,014` sous le plancher préférentiel `1.75` de `PROJECT.md`.
-- **Où** : `Memoire/atelier/figures/Fig-6.3.puml` (`rendus/Fig-6.3.svg`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-6.3.puml` (`rendus/Fig-6.3.svg`).
 - **Suggestion** : Accepter tel quel (déjà très propre et lisible) ou élargir marginalement `nodesep` en `M5`.
 
 ### [Mineur] Constat 9 — Densité des paragraphes (`PROJECT.md` `170–230` mots), harmonisation lexicale et `glossaire-sigles.json`
@@ -77,7 +77,7 @@ L'audit contradictoire et indépendant des livrables du jalon `M3` — `Memoire/
   1. Densité : `ch05` (`23` paragraphes, moy. `189,7` mots, `0 %` puces) ne compte que `4` paragraphes hors `[170 ; 230]` (`125`, `151`, `157`, `169` mots) ; `ch06` (`24` paragraphes, moy. `183,5` mots, `0 %` puces) en compte `16` hors bande (`12` entre `123` et `169` mots, et `4` entre `242` et `278` mots aux lignes `39`, `45`, `69`, `77`).
   2. Graphies à unifier en `M5` : `MITM` (`ch05` L31, L35, L63) contre `MitM` (`ch05` L17) ; `JPMorgan COiN` (`ch06` L63) face à `JP Morgan COiN` (`PRD.md`, `Fig-6.3.svg`) ; `CrewAI` (`ch06` L65, aligné sur `ch03`/`ch04`) face à `Crew.ai` (`ch01`/`ch02`).
   3. `glossaire-sigles.json` (`70` entrées initiales) devra intégrer en `M5` les sigles et acronymes introduits dans `ch05`–`ch06` (`GOAT`, `PyRIT`, `AART`, `SAIF`, `RBRs`, `SCA`, `C2`, `TEE`, `VLM`, `NHI`, `SMPC`, `DIDs`, `ISMS`, `MELT`, `SIEM`, `XDR`, `SOAR`, `MARL`, `HITL`, `GDPR`, `CCPA`, `DORA`, `KYC`, `KYB`, `AML`, `FCA`, `AISI`, `HIPAA`, `LISI`, `OIM`, `EIMM`, `LCIM`, `B2MML`, `PLIB`, `MTConnect`, `GTFS`, `DSRC`, `SWIFT`, `FIX`, `FIXML`, `FHIR`, `DICOM`, `NIEM`, `OGC`, `FNOL`, etc.).
-- **Où** : `ch05-securite-gouvernance.md`, `ch06-evaluation-cas.md`, `Memoire/atelier/index/glossaire-sigles.json`.
+- **Où** : `ch05-securite-gouvernance.md`, `ch06-evaluation-cas.md`, `Sources/Memoire/atelier/index/glossaire-sigles.json`.
 - **Suggestion** : Traiter lors de `W-LISSAGE` / `W-INTEGRATEUR` en `M5`.
 
 ### [Mineur] Constat 10 — Absence de légendes visibles sous les images dans le rendu Typst actuel (`gabarit` / `assemble_memoire.py`)
@@ -122,12 +122,12 @@ L'audit contradictoire et indépendant des livrables du jalon `M3` — `Memoire/
 
 Toutes les commandes officielles ont été exécutées indépendamment depuis `c:\Github\Agentique` après l'intégration d'Itération 2 (`sub_orch_m3_worker_integrateur_it2/handoff.md`) :
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0`, `rapport-figures.json` généré à `2026-11-30T23:56:18Z`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, **`646` citations valides**, `0` source externe, **`556/556` ancrages `PRD`**, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, isolation Git intacte).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 5.92s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0`, `rapport-figures.json` généré à `2026-11-30T23:56:18Z`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, **`646` citations valides**, `0` source externe, **`556/556` ancrages `PRD`**, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, isolation Git intacte).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 5.92s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** (`19 passed in 11.09s`).
-6. Isolation Git (`git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides ; `Memoire/atelier/build/` absent.
+6. Isolation Git (`git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides ; `Sources/Memoire/atelier/build/` absent.
 7. Compilation Typst temporaire (`ch01`–`ch06` combinés en répertoire probe supprimé ensuite) et inspection visuelle PNG `220 DPI` des 8 figures (`p. 82, 86, 89, 93, 98, 103, 106, 108`) → **`total=108` p., `numbered=98` p.** (`ch05 = 16` p. `[68–83]`, `ch06 = 15` p. `[84–98]`), `0` fuite Markdown/`$`/LaTeX brut, `0` chevauchement visuel, `0` texte coupé.
 
 ### 5.2 Audit contradictoire de résolution des 3 défis `Challenger` et des constats `1–8` + `9.2`
@@ -161,12 +161,12 @@ Toutes les commandes officielles ont été exécutées indépendamment depuis `c
 
 Toutes les commandes officielles et mesures géométriques/Typst ont été exécutées indépendamment depuis `c:\Github\Agentique` après le correctif `W-FIG-6-IT3` (`sub_orch_m3_worker_fig6_it3/handoff.md`) :
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, ok=8, échecs=0` ; `Fig-6.1.png` `5352×2709`, `ratio=1.976`, `sha256=2f752c12d6482830517c9b929d46ae15ac339f0def6451fd41f6ea2cd88ab5b9`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `646` citations valides, `0` source externe, `556/556` ancrages `PRD`, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, `CA-10`/`CA-12` conformes).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.02s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, ok=8, échecs=0` ; `Fig-6.1.png` `5352×2709`, `ratio=1.976`, `sha256=2f752c12d6482830517c9b929d46ae15ac339f0def6451fd41f6ea2cd88ab5b9`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `646` citations valides, `0` source externe, `556/556` ancrages `PRD`, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, `CA-10`/`CA-12` conformes).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py -q` → **`exit 0`** (`37 passed in 6.02s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` → **`exit 0`** (`19 passed in 10.86s`).
-6. Isolation Git (`git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides.
+6. Isolation Git (`git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides.
 7. Compilation SVG intermédiaire (`mmdc` sur `Fig-6.1.mmd`), mesure PNG et compilation Typst `ch01`–`ch06` (en répertoire probe temporaire supprimé après inspection `220 DPI`) :
    - SVG intermédiaire : `viewBox="0 0 2977.75 1507"` (`ratio = 1.976`), `#my-svg{font-family:Liberation Sans,Arial,sans-serif;font-size:74px;fill:#0F172A;}`, soit **`7,66 pt`** à `308,28 pt` (`>= 7,50 pt`), sans-serif vérifié.
    - PNG `Fig-6.1.png` : `5352×2709` (`ratio = 1.976` ∈ `[1.75 ; 2.15]`), hauteur de capitale `'L'` dans `LCIM` = `95 px` (`cap_pt = 5,47 pt`, `95 / 5352 = 0,0178`).
@@ -178,7 +178,7 @@ Toutes les commandes officielles et mesures géométriques/Typst ont été exéc
 
 #### [Majeur] Constat 3.1 — Flèches masquées par leurs propres étiquettes (`edgeLabel`) dans `Fig-6.1.png` à `220 DPI` sous Typst
 - **Quoi** : La combinaison de `fontSize: "74px"` avec un espacement très serré (`nodeSpacing: 4`, `rankSpacing: 12`) et le retour à la ligne de `Rétroaction §9.3.5` fait que les rectangles opaques `edgeLabelBackground: "#F8FAFC"` recouvrent la quasi-totalité des tracés de flèches entre les nœuds et sous-graphes.
-- **Où** : `Memoire/atelier/figures/Fig-6.1.mmd` (L14, L16–25, L45, L51, L53, L54, L57) et `Memoire/atelier/figures/rendus/Fig-6.1.png` (rendu Typst `PDF p. 98` / `lbl 88` à `220 DPI`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-6.1.mmd` (L14, L16–25, L45, L51, L53, L54, L57) et `Sources/Memoire/atelier/figures/rendus/Fig-6.1.png` (rendu Typst `PDF p. 98` / `lbl 88` à `220 DPI`).
 - **Preuve géométrique (SVG `2977,75×1507`) et visuelle (`220 DPI`)** :
   1. `L_P4_P1_0` (`4. Audit DFG -. "Rétroaction §9.3.5" .-> 1. Design & KPI`) : portée verticale `255,65` unités (`y = 502,5` → `758,15`), mais l'étiquette s'enveloppe sur 2 lignes (`h = 222` u., `y ≈ 521` → `743`), ne laissant que `18,5` u. en haut (`~1,9 pt`) et `15,1` u. en bas (`~1,56 pt`, soit la pointe seule). À `220 DPI`, le trait pointillé de rétroaction est masqué à `87 %` et visuellement indiscernable (réduit à un point noir contre la bordure de `1. Design & KPI`).
   2. `L_MAT_LOOP_0` (`MAT -- "Calibre" --> LOOP`) : portée horizontale `242,44` u. (`x = 1039,34` → `1281,78`), alors que l'étiquette `Calibre` mesure `234,44` u. de large, ne laissant que `4,0` u. (`~0,4 pt`) de chaque côté (`97 %` de la flèche masquée). À `220 DPI`, aucune hampe n'est visible entre `Maturité 0–4` et `LOOP`.
@@ -189,7 +189,7 @@ Toutes les commandes officielles et mesures géométriques/Typst ont été exéc
 
 #### [Mineur] Constat 3.2 — Marges internes très serrées (`padding: 4`) et libellé de groupe `Maturité 0–4`
 - **Quoi** : Avec `padding: 4` pour une police `74px`, les lignes les plus larges (`OIM (0–4) : Organisationnel`, `LISI 3–4 seul non discriminant`, `coordination MAS`) effleurent les bordures des boîtes (`~2–3 px` à l'échelle d'impression). De plus, le titre de groupe `Maturité 0–4 (§3.3.2–3.3.3)` chapeaute également `EIMM (5 niv.)` qui ne porte pas de numérotation `0–4`.
-- **Où** : `Memoire/atelier/figures/Fig-6.1.mmd` L25, L30–35 (`rendus/Fig-6.1.png`).
+- **Où** : `Sources/Memoire/atelier/figures/Fig-6.1.mmd` L25, L30–35 (`rendus/Fig-6.1.png`).
 - **Suggestion** : Porter `padding` à `8–12` (si compatible avec `>= 7,50 pt` et `numbered=98`) et, optionnellement, renommer l'en-tête en `Grilles de maturité (§3.3.2–3.3.3)` (ou `Maturité (§3.3.2–3.3.3)`).
 
 ### 6.3 Verdict final d'Itération 3
@@ -206,12 +206,12 @@ Toutes les commandes officielles et mesures géométriques/Typst ont été exéc
 
 Toutes les commandes officielles, mesures SVG/PNG et compilation Typst `ch01`–`ch06` ont été exécutées indépendamment depuis `c:\Github\Agentique` après le correctif `W-FIG-6-IT4` (`sub_orch_m3_worker_fig6_it4/handoff.md`) :
 
-1. `python -B Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0` ; `Fig-6.1.png` `5352×2595`, `aspect_ratio=2.062`, `sha256=40461db6378e41e7f8f1ee739fc73220ffc258a36c279c14e7a9495a541b1eb6`, `rapport-figures.json` horodaté `2026-12-01T00:35:32Z`).
-2. `python -B Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
-3. `python -B Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `646` citations valides, `0` source externe, `556/556` ancrages `PRD`, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, `CA-01`–`CA-08`, `CA-10`, `CA-12` `PASS`).
-4. `python -B -m pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py` → **`exit 0`** (`37 passed in 5.85s`).
+1. `python -B Sources/Memoire/atelier/outils/compile_figures.py --units ch05,ch06 --strict --check-only` → **`exit 0`** (`attendues=8, sources=8, compilées=0, copiées_svg=0, cache=0, ok=8, manquantes=0, échecs=0` ; `Fig-6.1.png` `5352×2595`, `aspect_ratio=2.062`, `sha256=40461db6378e41e7f8f1ee739fc73220ffc258a36c279c14e7a9495a541b1eb6`, `rapport-figures.json` horodaté `2026-12-01T00:35:32Z`).
+2. `python -B Sources/Memoire/atelier/outils/lot_integrateur.py --status` → **`exit 0`** (`applied=6/13, missing=7, drifted=0, mots=29047` : `ch05 = 4 825` mots, `ch06 = 4 804` mots).
+3. `python -B Sources/Memoire/atelier/outils/verifie_memoire.py --partiel --units ch01,ch02,ch03,ch04,ch05,ch06` → **`exit 0`** (`PASS`, `unités=6`, `646` citations valides, `0` source externe, `556/556` ancrages `PRD`, `26` figures valides/appelées/liées, `0` collision 13-gramme verbatim, ratios puces `<= 0.25`, `CA-01`–`CA-08`, `CA-10`, `CA-12` `PASS`).
+4. `python -B -m pytest -p no:cacheprovider Sources/Memoire/atelier/outils/test_outillage.py` → **`exit 0`** (`37 passed in 5.85s`).
 5. `python -B -m pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py` → **`exit 0`** (`19 passed in 10.93s`).
-6. Contrôle d'isolation Git (`git status --porcelain Compendium Tomes Sources Memoire/PRD.md Memoire/PLAN.md` et `git ls-files -- Memoire/atelier/corpus-pdf Memoire/atelier/corpus-texte Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides (`?? Memoire/.gitignore`, `?? Memoire/atelier/` uniquement).
+6. Contrôle d'isolation Git (`git status --porcelain Compendium Tomes Sources Sources/Memoire/PRD.md Sources/Memoire/PLAN.md` et `git ls-files -- Sources/Memoire/atelier/corpus-pdf Sources/Memoire/atelier/corpus-texte Sources/Memoire/atelier/build`) → **`exit 0`**, sorties strictement vides (`?? Sources/Memoire/.gitignore`, `?? Sources/Memoire/atelier/` uniquement).
 7. Compilation SVG indépendante (`mmdc` sur `Fig-6.1.mmd` en répertoire `%TEMP%` dédié supprimé ensuite) et mesures directes sur `Fig-6.1.png` :
    - SVG compilé : `viewBox="0 0 4314.046875 2090.6875"` (`ratio = 2,0635`), `#my-svg` `font-family: Liberation Sans, Arial, sans-serif`, `font-size: 108px` → **`7,7175 pt`** à `308,2752 pt` (`>= 7,50 pt`, sans-serif vérifié), **`0` double sélecteur `#my-svg #my-svg`**.
    - PNG `Fig-6.1.png` : `5352×2595` (`aspect_ratio = 2,062` ∈ `[1,75 ; 2,15]`), hauteur de capitale `'L'` dans la boîte `LCIM (0–4)` mesurée à `95 px` (`cap_ratio = 0,01775`, `cap_pt@308.28 = 5,472 pt` — écart de `1 px` d'anticrénelage par rapport aux `96 px` rapportés par `W-FIG-6-IT4`, sans impact sur la lisibilité).

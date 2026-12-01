@@ -14,8 +14,8 @@
 |---|---|---|---|
 | [**Compendium.pdf**](Compendium.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `869` pages · `25 729 113` octets · `408` signets TOC | Édition imprimable et navigable (`COLLECTION ARCHITECTURE & INTEROPÉRABILITÉ DES ÉCOSYSTÈMES D'ENTREPRISE · COMPENDIUM`) avec table des matières, `139` figures intégrées (`0` défaut bloquant) et clause opposable `(non-avis)` |
 | [**Compendium.md**](Compendium.md) | Markdown UTF-8 (`LF`) | `1 948 904` octets · `8 689` lignes · `250 633` mots (`184 892` mots de prose `CA-01` : `170 674` narratifs + `14 218` annexes, cible `180 000 ± 8 %`, `409` titres `H1–H4`, `42` unités) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, `37` bibliographies fermées (liminaire et `36` chapitres), `139/139` figures et `115/115` tableaux appelés en prose, et `5` annexes déterministes |
-| [**Memoire.pdf**](Memoire.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `147` pages (`135` numérotées) · `4 833 627` octets · `126` signets TOC · `29` figures | Mémoire professionnel de référence *Orchestration formelle et interopérabilité multidimensionnelle des systèmes multi-agents autonomes* (`7` chapitres, `4` annexes `A–D`, corpus tripartite Weske 2024 / Vernadat et al. 2025 / Huang 2025, `non-avis`) |
-| [**Memoire.md**](Memoire.md) | Markdown UTF-8 (`LF`) | `337 838` octets · `1 061` lignes · `38 403` mots (`35 964` mots de corps `CA-01`, `13` unités, `833` citations `CA-03`, `29` figures) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, bibliographie primaire, index croisé et `4` annexes techniques (`A–D`) ; fabrique source dans [`../Sources/Memoire/README.md`](../Sources/Memoire/README.md) |
+| [**Memoire.pdf**](Memoire.pdf) | PDF (`Typst 6,14 × 9,21 po`) | `147` pages (`135` numérotées) · `4 833 738` octets · `126` signets TOC · `29` figures | Mémoire professionnel de référence *Orchestration formelle et interopérabilité multidimensionnelle des systèmes multi-agents autonomes* (`7` chapitres, `4` annexes `A–D`, corpus tripartite Weske 2024 / Vernadat et al. 2025 / Huang 2025, `non-avis`) |
+| [**Memoire.md**](Memoire.md) | Markdown UTF-8 (`LF`) | `337 854` octets · `1 061` lignes · `38 403` mots (`35 964` mots de corps `CA-01`, `13` unités, `833` citations `CA-03`, `29` figures) | Édition Markdown intégrale synchronisée avec table des matières `GFM`, bibliographie primaire, index croisé et `4` annexes techniques (`A–D`) ; fabrique source dans [`../Sources/Memoire/README.md`](../Sources/Memoire/README.md) |
 
 ---
 
@@ -57,4 +57,4 @@
 
 ---
 
-*Portée et licences : traité consultatif (`non-avis`) figé au `2 décembre 2026`. Textes, registres et schémas sous licence `CC-BY-4.0` ; outillage déterministe et trousse logicielle compagnon sous licence `MIT`.*
+*Portée et licences : ouvrages consultatifs (`non-avis`) — Compendium figé au `2 décembre 2026`, Mémoire professionnel figé au `30 novembre 2026`. Textes, registres et figures sous licence `CC-BY-4.0` ; outillage déterministe et trousse logicielle compagnon sous licence `MIT`.*
