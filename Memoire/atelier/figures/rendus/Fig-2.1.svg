@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Cycle de vie BPM et comparaison topologique des architectures d'intégration d'entreprise">
+  <defs>
+    <marker id="arr-bpm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="540" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Cycle de vie BPM et topologies d'intégration (Weske 2024)</text>
+
+  <!-- Panneau gauche : Cycle de vie BPM -->
+  <rect x="10" y="56" width="466" height="472" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="243" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#132238">Cycle de vie BPM (§1.2)</text>
+
+  <!-- Flèches circulaires entre les 4 phases -->
+  <path d="M 358 148 Q 408 178 410 236" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-amb)"/>
+  <path d="M 410 350 Q 408 408 358 438" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-amb)"/>
+  <path d="M 128 438 Q 78 408 76 350" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-amb)"/>
+  <path d="M 76 236 Q 78 178 128 148" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#arr-amb)"/>
+
+  <!-- Moyeu central (r=78 sans chevauchement avec les boîtes latérales) -->
+  <circle cx="243" cy="292" r="78" fill="#132238" stroke="#F59E0B" stroke-width="3"/>
+  <text x="243" y="284" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Admin. &amp;</text>
+  <text x="243" y="314" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#F59E0B">Stakeholders</text>
+
+  <!-- Phase 1 : Haut -->
+  <rect x="125" y="104" width="236" height="62" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="243" y="143" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Design &amp; Analysis</text>
+
+  <!-- Phase 2 : Droite (x=338..468, gap 17px du cercle à x=321) -->
+  <rect x="338" y="254" width="130" height="76" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="403" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Configu-</text>
+  <text x="403" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">ration</text>
+
+  <!-- Phase 3 : Bas -->
+  <rect x="155" y="422" width="176" height="62" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="243" y="461" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Enactment</text>
+
+  <!-- Phase 4 : Gauche (x=18..148, gap 17px du cercle à x=165) -->
+  <rect x="18" y="254" width="130" height="76" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="83" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Evalua-</text>
+  <text x="83" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">tion</text>
+
+  <!-- Panneau droit : 5 vignettes topologiques (x=488..990, w=502) -->
+  <!-- 1. Point-to-Point -->
+  <rect x="488" y="56" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <g stroke="#991B1B" stroke-width="2">
+    <line x1="514" y1="76" x2="564" y2="76"/><line x1="514" y1="120" x2="564" y2="120"/>
+    <line x1="514" y1="76" x2="514" y2="120"/><line x1="564" y1="76" x2="564" y2="120"/>
+    <line x1="514" y1="76" x2="564" y2="120"/><line x1="564" y1="76" x2="514" y2="120"/>
+  </g>
+  <circle cx="514" cy="76" r="6" fill="#1B365D"/><circle cx="564" cy="76" r="6" fill="#1B365D"/>
+  <circle cx="514" cy="120" r="6" fill="#1B365D"/><circle cx="564" cy="120" r="6" fill="#1B365D"/>
+  <text x="590" y="92" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1. Point-to-Point</text>
+  <text x="590" y="124" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">½N(N-1) liants · couplage fort</text>
+
+  <!-- 2. EAI Hub-and-Spoke -->
+  <rect x="488" y="152" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <g stroke="#475569" stroke-width="2">
+    <line x1="514" y1="172" x2="539" y2="195"/><line x1="564" y1="172" x2="539" y2="195"/>
+    <line x1="514" y1="218" x2="539" y2="195"/><line x1="564" y1="218" x2="539" y2="195"/>
+  </g>
+  <circle cx="539" cy="195" r="9" fill="#F59E0B" stroke="#132238" stroke-width="2"/>
+  <circle cx="514" cy="172" r="5" fill="#1B365D"/><circle cx="564" cy="172" r="5" fill="#1B365D"/>
+  <circle cx="514" cy="218" r="5" fill="#1B365D"/><circle cx="564" cy="218" r="5" fill="#1B365D"/>
+  <text x="590" y="188" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">2. EAI Hub-and-Spoke</text>
+  <text x="590" y="220" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">N adaptateurs · logique enfouie</text>
+
+  <!-- 3. WfMS -->
+  <rect x="488" y="248" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <rect x="506" y="264" width="66" height="22" rx="4" fill="#1B365D"/>
+  <line x1="522" y1="286" x2="522" y2="302" stroke="#1B365D" stroke-width="2"/>
+  <line x1="556" y1="286" x2="556" y2="302" stroke="#1B365D" stroke-width="2"/>
+  <rect x="506" y="302" width="26" height="18" rx="3" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <rect x="546" y="302" width="26" height="18" rx="3" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="590" y="284" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">3. WfMS (Mono / Multi-app)</text>
+  <text x="590" y="316" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#1B365D">Modèle explicite · rigide si pur</text>
+
+  <!-- 4. RPA -->
+  <rect x="488" y="344" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <rect x="512" y="358" width="54" height="22" rx="4" fill="#F59E0B" stroke="#132238" stroke-width="2"/>
+  <line x1="539" y1="380" x2="539" y2="394" stroke="#991B1B" stroke-width="2.5"/>
+  <rect x="506" y="394" width="66" height="22" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="590" y="380" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">4. RPA sur GUI</text>
+  <text x="590" y="412" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">Mimétique · fragile aux UI</text>
+
+  <!-- 5. SOA / ESB -->
+  <rect x="488" y="440" width="502" height="88" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <rect x="504" y="476" width="70" height="16" rx="4" fill="#065F46"/>
+  <circle cx="516" cy="462" r="6" fill="#1B365D"/><circle cx="539" cy="462" r="6" fill="#1B365D"/><circle cx="562" cy="462" r="6" fill="#1B365D"/>
+  <line x1="516" y1="468" x2="516" y2="476" stroke="#065F46" stroke-width="2"/>
+  <line x1="539" y1="468" x2="539" y2="476" stroke="#065F46" stroke-width="2"/>
+  <line x1="562" y1="468" x2="562" y2="476" stroke="#065F46" stroke-width="2"/>
+  <rect x="518" y="498" width="42" height="16" rx="3" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
+  <line x1="539" y1="492" x2="539" y2="498" stroke="#065F46" stroke-width="2"/>
+  <text x="590" y="476" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">5. SOA / ESB</text>
+  <text x="590" y="508" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Services composables · BPEL</text>
+</svg>

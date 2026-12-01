@@ -1,0 +1,48 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 34
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 12
+skinparam ranksep 18
+skinparam padding 3
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package " " as P_CHOR #EFF6FF;line:1B365D {
+  rectangle "<b>1. Chorégraphie</b>\n<b>& Compatibility</b>\n(§6.3.3, §6.5–6.7)" as T1 #EFF6FF;line:EFF6FF;text:132238
+  rectangle "Module A\nInitiateur\n(Pᴺ_A, Pᴵ, Pᴼ)" as MOD_A #FFFFFF;line:1B365D
+  rectangle "BPMN / Let's Dance\nPrecedes · Inhibits\nCFP·Racing·Conting." as CHOR #FFFBEB;line:B45309
+  rectangle "Modules B₁..Bₙ\nRépondants\n(Pᴺ_B, Pᴵ, Pᴼ)" as MOD_B #FFFFFF;line:1B365D
+  rectangle "Compatibility : Struct. & Comport. (0 deadlock)" as COMP #ECFDF5;line:065F46
+}
+
+package " " as P_P2P #F1F5F9;line:132238 {
+  rectangle "<b>2. Raffinement</b>\n<b>Public-to-Private</b>\n(§6.4)" as T2 #F1F5F9;line:F1F5F9;text:132238
+  rectangle "Interface Publique\nComport. visible" as PUB #FFFFFF;line:1B365D
+  rectangle "3 Op. (0 delete)\nLoop·Detour·Concur" as OPS #FFFBEB;line:B45309
+  rectangle "Orch. Privée\nSilent activities" as PRIV #FFFFFF;line:065F46
+  rectangle "Branching Bisimulation : chorégraphie globale saine" as BISIM #132238;text:F8FAFC;line:F59E0B
+}
+
+T1 -[hidden]right-> MOD_A
+MOD_A <-right-> CHOR : "Pᴼ/Pᴵ"
+CHOR <-right-> MOD_B : "Pᴵ/Pᴼ"
+CHOR -down-> COMP
+
+T2 -[hidden]right-> PUB
+COMP -down-> OPS
+PUB -right-> OPS
+OPS -right-> PRIV
+PRIV -down-> BISIM
+@enduml

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "status": "PASS",
+  "timestamp_utc": "2026-11-30T21:07:39Z",
+  "pdf_dir": "Memoire/atelier/corpus-pdf",
+  "fiches_copied": 0,
+  "books": {
+    "WESKE": {
+      "pdf_pages": 464,
+      "jsonl_lines": 464,
+      "sha256": "038a44993e79eac8b9d542080993499f7c7b4aa9a37f72607d6fe6f537e00056",
+      "sections_indexed": 152,
+      "chapter_bibliographies": 8,
+      "page_label_coverage": 1.0,
+      "toc_parity": true
+    },
+    "VERNADAT": {
+      "pdf_pages": 343,
+      "jsonl_lines": 343,
+      "sha256": "d49f2afd236467adfdc69052e86a18c0742e30362fc9ed55eb4899f4f2ea3372",
+      "sections_indexed": 141,
+      "chapter_bibliographies": 6,
+      "page_label_coverage": 1.0,
+      "toc_parity": true
+    },
+    "HUANG": {
+      "pdf_pages": 438,
+      "jsonl_lines": 438,
+      "sha256": "f58f2d33db29544655e7b430786c20e6d24a669e6f1dd97e4e883a303f88001a",
+      "sections_indexed": 390,
+      "chapter_bibliographies": 12,
+      "page_label_coverage": 1.0,
+      "toc_parity": true
+    }
+  },
+  "copyright_leak_check": {
+    "checked": true,
+    "leaks_detected": 0
+  },
+  "errors": []
+}

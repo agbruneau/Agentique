@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Orchestration d'instances multiples dynamiques et de synchronisation partielle en BPMN et traduction formelle en Workflow Net / YAWL">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Orchestration BPMN (MI / sync.) &amp; traduction Workflow Net / YAWL</text>
+
+  <!-- Panneau gauche : BPMN (§4.7) -->
+  <rect x="10" y="56" width="478" height="492" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="249" y="86" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">1. Processus BPMN (§4.7.2)</text>
+
+  <!-- Black Box Pool partenaire -->
+  <rect x="22" y="102" width="454" height="44" rx="6" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="249" y="132" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Pool externe (Black Box Agents)</text>
+
+  <!-- Pool principal Orchestrateur -->
+  <rect x="22" y="176" width="454" height="270" rx="6" fill="#F8FAFC" stroke="#1B365D" stroke-width="2"/>
+  <text x="34" y="204" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">Orchestrateur</text>
+
+  <!-- Message Flows inter-pools (dégagés du titre) -->
+  <line x1="226" y1="248" x2="226" y2="152" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr-b)"/>
+  <circle cx="226" cy="248" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <line x1="260" y1="146" x2="260" y2="242" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr-b)"/>
+  <circle cx="260" cy="146" r="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+
+  <!-- Objet de données collection o[] -->
+  <rect x="78" y="212" width="76" height="32" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="116" y="236" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#B45309">o[]</text>
+  <line x1="154" y1="228" x2="178" y2="256" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-a)"/>
+
+  <!-- Start Event -->
+  <circle cx="48" cy="306" r="15" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <line x1="63" y1="306" x2="80" y2="306" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Tâche Prep -->
+  <rect x="84" y="276" width="68" height="60" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="118" y="314" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Prep</text>
+  <line x1="152" y1="306" x2="170" y2="306" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Tâche MI parallèle -->
+  <rect x="174" y="250" width="110" height="94" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="229" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Tâche MI</text>
+  <text x="229" y="314" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#1B365D">|||</text>
+  <!-- Boundary Interrupting Cancel -->
+  <circle cx="268" cy="344" r="14" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
+  <circle cx="268" cy="344" r="10" fill="none" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="268" y="352" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">×</text>
+  <path d="M 268 358 L 268 394 L 328 394" fill="none" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-r)"/>
+  <rect x="334" y="370" width="88" height="46" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="378" y="401" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">Purge</text>
+
+  <!-- Flèche vers Passerelle Complex -->
+  <line x1="284" y1="306" x2="300" y2="306" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <polygon points="328,280 354,306 328,332 302,306" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+  <text x="328" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#B45309">*</text>
+  <text x="328" y="268" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#B45309">N/M</text>
+
+  <!-- Flèche vers Synthèse -->
+  <line x1="354" y1="306" x2="368" y2="306" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <rect x="372" y="276" width="56" height="60" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="400" y="314" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Fin</text>
+
+  <!-- Flèche vers End Event -->
+  <line x1="428" y1="306" x2="440" y2="306" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <circle cx="456" cy="306" r="13" fill="#FEF2F2" stroke="#132238" stroke-width="4"/>
+
+  <!-- Cartouche synthétique BPMN -->
+  <rect x="22" y="458" width="454" height="76" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="249" y="488" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">MultiInstanceLoop : N = |o[]|</text>
+  <text x="249" y="520" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Gateway * : seuil N/M &amp; Cancel</text>
+
+  <!-- Panneau droit : Workflow Net / YAWL (§4.4–4.5) -->
+  <rect x="500" y="56" width="490" height="492" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="745" y="86" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">2. Workflow Net / YAWL (§4.4–4.5)</text>
+
+  <!-- Signature formelle YAWL -->
+  <text x="745" y="118" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#1B365D">(C,i,o,T,F,split,join,rem,nofi)</text>
+
+  <!-- Région d'annulation rem(T₂) -->
+  <rect x="702" y="138" width="136" height="148" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="770" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">rem(T₂)</text>
+
+  <!-- Place i -->
+  <circle cx="534" cy="222" r="18" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <circle cx="534" cy="222" r="6" fill="#0F172A"/>
+  <text x="534" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#065F46">i</text>
+  <line x1="552" y1="222" x2="574" y2="222" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Transition T1 -->
+  <rect x="578" y="192" width="52" height="60" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="604" y="230" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">T₁</text>
+  <line x1="630" y1="222" x2="648" y2="222" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Condition c1 -->
+  <circle cx="670" cy="222" r="18" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="670" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#1B365D">c₁</text>
+  <line x1="688" y1="222" x2="714" y2="222" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Tâche YAWL MI (double bordure) -->
+  <rect x="718" y="182" width="104" height="80" rx="4" fill="#FFFFFF" stroke="#132238" stroke-width="2.5"/>
+  <rect x="723" y="187" width="94" height="70" rx="2" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="770" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#132238">T_MI</text>
+  <text x="770" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#B45309">nofi</text>
+  <line x1="822" y1="222" x2="848" y2="222" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Tâche T2 (join N/M) -->
+  <rect x="852" y="184" width="76" height="76" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+  <text x="890" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">T₂</text>
+  <text x="890" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#B45309">N/M</text>
+  <line x1="928" y1="222" x2="942" y2="222" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Condition finale o -->
+  <circle cx="964" cy="222" r="18" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <circle cx="964" cy="222" r="13" fill="none" stroke="#065F46" stroke-width="1.5"/>
+  <text x="964" y="192" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#065F46">o</text>
+
+  <!-- Paramètres nofi & CPN -->
+  <text x="745" y="314" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">nofi=(min,max,th,d) · CPN: id</text>
+
+  <!-- Machine à états YAWL (Déf. 4.11-4.12) -->
+  <rect x="514" y="330" width="462" height="206" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="745" y="360" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">États tâche YAWL (Déf. 4.11–4.12)</text>
+
+  <!-- Rangée 1 : enable -> active -> exec -->
+  <rect x="528" y="380" width="108" height="46" rx="6" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="582" y="411" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">enable</text>
+  <line x1="636" y1="403" x2="672" y2="403" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <rect x="676" y="380" width="110" height="46" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="731" y="411" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#1B365D">active</text>
+  <!-- Boucle add vers le bas (zéro collision avec titre) -->
+  <path d="M 706 426 Q 731 458 756 428" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#arr-a)"/>
+  <text x="731" y="466" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#B45309">add</text>
+
+  <line x1="786" y1="403" x2="824" y2="403" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <rect x="828" y="380" width="110" height="46" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="883" y="411" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">exec</text>
+
+  <!-- Flèche exec -> completed -->
+  <line x1="883" y1="426" x2="883" y2="472" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Rangée 2 : completed -> exit (purge rem) -->
+  <rect x="794" y="476" width="166" height="46" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="877" y="507" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#065F46">completed</text>
+
+  <line x1="794" y1="499" x2="758" y2="499" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-r)"/>
+
+  <rect x="528" y="476" width="226" height="46" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="641" y="507" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">exit (purge rem)</text>
+</svg>

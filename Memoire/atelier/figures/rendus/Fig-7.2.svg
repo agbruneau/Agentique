@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 550" width="1080" height="550" role="img" aria-label="Quadriptyque des limites et frontières de compromis théoriques et opérationnels">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Fond -->
+  <rect x="0" y="0" width="1080" height="550" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1080" height="44" fill="#132238"/>
+  <text x="540" y="31" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Quadriptyque des limites et frontières de compromis (§7.2)</text>
+
+  <!-- ==================== Q1 : Test-time compute, coût & données ==================== -->
+  <rect x="10" y="52" width="522" height="242" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="271" y="81" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">1. Test-time compute &amp; coût</text>
+
+  <!-- Mini-graphique compromis Q1 -->
+  <rect x="18" y="92" width="246" height="192" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Zone cible verte et zone alerte rouge -->
+  <rect x="92" y="146" width="76" height="42" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="1.5"/>
+  <rect x="192" y="102" width="62" height="36" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <!-- Axes -->
+  <line x1="36" y1="242" x2="250" y2="242" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+  <line x1="36" y1="242" x2="36" y2="104" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+  <!-- Courbe de compromis -->
+  <path d="M 44 232 Q 110 146 240 120" fill="none" stroke="#F59E0B" stroke-width="4"/>
+  <circle cx="130" cy="167" r="7" fill="#065F46"/>
+  <circle cx="223" cy="121" r="7" fill="#991B1B"/>
+  <text x="48" y="124" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Fiabilité</text>
+  <text x="144" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Coût / Latence</text>
+
+  <!-- Cartouche synthèse Q1 -->
+  <rect x="272" y="92" width="250" height="192" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="397" y="122" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Routage hybride</text>
+  <text x="397" y="155" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Petits vs grands</text>
+  <text x="397" y="187" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">LLMs (§2.3.8)</text>
+  <text x="397" y="226" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">Qualité données</text>
+  <text x="397" y="260" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Silos (§2.3.6)</text>
+
+  <!-- ==================== Q2 : Compromis Soundness ==================== -->
+  <rect x="548" y="52" width="522" height="242" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="809" y="81" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">2. Rigueur vs Soundness (§7.6)</text>
+
+  <!-- 5 paliers ordonnés -->
+  <rect x="558" y="94" width="152" height="34" rx="6" fill="#065F46"/>
+  <text x="634" y="120" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Decision</text>
+  <text x="724" y="120" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1–P3 + DMN (§7.7)</text>
+
+  <rect x="558" y="132" width="152" height="34" rx="6" fill="#1B365D"/>
+  <text x="634" y="158" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Classical</text>
+  <text x="724" y="158" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1 ∧ P2 ∧ P3</text>
+
+  <rect x="558" y="170" width="152" height="34" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="634" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#1B365D">Weak</text>
+  <text x="724" y="196" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P1 ∧ P2 (trans. mortes)</text>
+
+  <rect x="558" y="208" width="152" height="34" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="634" y="234" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Relaxed</text>
+  <text x="724" y="234" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">P4 (⊥ Weak / Lazy)</text>
+
+  <rect x="558" y="246" width="152" height="34" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="634" y="272" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">Lazy</text>
+  <text x="724" y="272" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">M(o)≤1 (jetons résid.)</text>
+
+  <!-- ==================== Q3 : Pièges DFGs ==================== -->
+  <rect x="10" y="302" width="522" height="238" rx="10" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="271" y="331" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">3. Pièges des DFGs (§4.8.5)</text>
+
+  <rect x="20" y="344" width="502" height="88" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="271" y="376" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">Paths might not be Executions</text>
+  <text x="271" y="416" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">B→C ‖ D→E : A→B→C→F omet D,E</text>
+
+  <rect x="20" y="442" width="502" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="271" y="474" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Loops might not be Loops</text>
+  <text x="271" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">B‖D crée cycle → ABDBDCF illégal</text>
+
+  <!-- ==================== Q4 : Asymétrie de cadence ==================== -->
+  <rect x="548" y="302" width="522" height="238" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <text x="809" y="331" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">4. Asymétrie de cadence (§7.2.2)</text>
+
+  <!-- Piste 1 : Modèles IA -->
+  <rect x="558" y="344" width="502" height="54" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="1.5"/>
+  <rect x="564" y="350" width="194" height="42" rx="6" fill="#065F46"/>
+  <text x="661" y="380" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Modèles IA</text>
+  <text x="909" y="380" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Continue · §8.4.9</text>
+
+  <!-- Piste 2 : Gouvernance -->
+  <rect x="558" y="408" width="502" height="54" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <rect x="564" y="414" width="194" height="42" rx="6" fill="#1B365D"/>
+  <text x="661" y="444" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Gouvernance</text>
+  <text x="909" y="444" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">6 défis · §12.6.6</text>
+
+  <!-- Piste 3 : Legacy Systems -->
+  <rect x="558" y="472" width="502" height="54" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <rect x="564" y="478" width="194" height="42" rx="6" fill="#991B1B"/>
+  <text x="661" y="508" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Legacy Syst.</text>
+  <text x="909" y="508" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Rigide · §8.4.6</text>
+</svg>

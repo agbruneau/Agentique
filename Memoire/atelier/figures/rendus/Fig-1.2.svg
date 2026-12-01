@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-label="Matrice de mutation structurelle des flux de travaux et des organisations collaboratives en réseau">
+  <defs>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#132238"/>
+    </marker>
+    <marker id="arr-mig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="530" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Matrice de mutation : flux de travaux et collaboration en réseau</text>
+
+  <!-- Étiquettes d'axe Y (gauche) -->
+  <text x="68" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Systèmes</text>
+  <text x="68" y="165" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">I4.0/5.0</text>
+  <text x="68" y="195" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">&amp; CNO</text>
+
+  <text x="68" y="375" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#475569">Échanges</text>
+  <text x="68" y="405" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">intra-ent.</text>
+  <text x="68" y="435" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">(silos)</text>
+
+  <!-- Quadrants -->
+  <!-- Haut-Gauche : Structuré + Collaboratif -->
+  <rect x="148" y="62" width="388" height="196" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="342" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#1B365D">Chaînes B2B normées</text>
+  <text x="342" y="138" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">SOA · ESB · Chorégraphies</text>
+  <text x="342" y="174" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Workflows I4.0 rigides</text>
+  <text x="342" y="210" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">(faible adaptabilité)</text>
+
+  <!-- Haut-Droite : Dynamique + Collaboratif (CIBLE) -->
+  <rect x="556" y="62" width="424" height="196" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="3"/>
+  <text x="768" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#065F46">Écosystèmes agentiques</text>
+  <text x="768" y="134" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Flux prédictifs &amp; MAS</text>
+  <text x="768" y="168" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">I4.0/5.0 · Smart Mfg · CNO</text>
+  <text x="768" y="202" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Cobots · Humain–Agent</text>
+
+  <!-- Bas-Gauche : Structuré + Silos (ORIGINE) -->
+  <rect x="148" y="278" width="388" height="196" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="342" y="312" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#475569">Automatisation linéaire</text>
+  <text x="342" y="354" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">System Workflows · ERP</text>
+  <text x="342" y="390" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">RPA mimétique sur GUI</text>
+  <text x="342" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">(fragilité tâche-à-tâche)</text>
+
+  <!-- Bas-Droite : Dynamique + Silos -->
+  <rect x="556" y="278" width="424" height="196" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="768" y="312" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#1B365D">Agents locaux isolés</text>
+  <text x="768" y="354" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Process segments</text>
+  <text x="768" y="390" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Auto-optimisation locale</text>
+  <text x="768" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">(sans interop. réseau)</text>
+
+  <!-- Axes principaux -->
+  <line x1="138" y1="268" x2="988" y2="268" stroke="#132238" stroke-width="3" marker-end="url(#arr-axis)"/>
+  <line x1="546" y1="482" x2="546" y2="52" stroke="#132238" stroke-width="3" marker-end="url(#arr-axis)"/>
+
+  <!-- Vecteur de migration (s'arrête proprement avant le texte de Q2) -->
+  <line x1="472" y1="322" x2="624" y2="232" stroke="#F59E0B" stroke-width="6" marker-end="url(#arr-mig)"/>
+  <rect x="434" y="246" width="232" height="42" rx="21" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="550" y="275" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Migration agentique</text>
+
+  <!-- Étiquettes d'axe X (bas) -->
+  <text x="342" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#475569">Structuré · Linéaire · Réactif</text>
+  <text x="768" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Peu structuré · Prédictif · Adaptatif</text>
+</svg>

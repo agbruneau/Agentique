@@ -1,0 +1,62 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 42
+skinparam ArrowFontSize 42
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 32
+skinparam ranksep 18
+skinparam padding 4
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package " " as P_FIN #EFF6FF;line:1B365D {
+  rectangle "<b>1. Banque &</b>\n<b>Finance</b> (§8)" as T1 #EFF6FF;line:EFF6FF;text:132238
+  rectangle "<b>Normes fin.</b>\nISO 20022\nFIX · SWIFT" as FSTD #FFFFFF;line:1B365D
+  rectangle "<b>Crédit & Client</b>\nJP Morgan COiN\nKlarna · BofA Erica" as FOPS #FFFFFF;line:1B365D
+  rectangle "<b>Conformité</b>\nStripe · Norm AI\nHSBC AML · Danske" as FCOMP #FFFBEB;line:B45309
+}
+
+package " " as P_INS #FFFBEB;line:B45309 {
+  rectangle "<b>2. Sinistres</b>\n<b>BPMN/DMN</b>" as T2 #FFFBEB;line:FFFBEB;text:B45309
+  rectangle "<b>FNOL & Dommages</b>\nLemonade · IoT\nTractable (vision)" as FNOL #FFFFFF;line:B45309
+  rectangle "<b>DMN DRD + Fraude</b>\nHit Policy F (§5.3)\nShift FORCE · CCC" as DMN #132238;text:F8FAFC;line:F59E0B
+  rectangle "<b>Adjudic. & DFG</b>\nPaiement · Audit\n3 000 cas (≥200)" as ADJ #ECFDF5;line:065F46
+}
+
+package " " as P_GOV #F1F5F9;line:132238 {
+  rectangle "<b>3. 7 Couches</b>\n<b>& Oversight</b>" as T3 #F1F5F9;line:F1F5F9;text:132238
+  rectangle "<b>7 Couches L1–L7</b>\nLLM/RAG/MAS · K8s\nGDPR / EU AI Act" as L7 #FFFFFF;line:1B365D
+  rectangle "<b>Human Oversight</b>\nAutonomous Org.\n(Nominal)" as HOM #ECFDF5;line:065F46
+  rectangle "<b>Repli dynamique</b>\nRisque → Advisor\nRevue humaine" as FALL #FEF2F2;line:991B1B;text:991B1B
+}
+
+T1 -[hidden]right-> FSTD
+FSTD -right-> FOPS
+FOPS -right-> FCOMP
+
+T2 -[hidden]right-> FNOL
+FNOL -right-> DMN
+DMN -right-> ADJ
+
+T3 -[hidden]right-> L7
+L7 -right-> HOM
+HOM <-right-> FALL
+
+T1 -[hidden]down-> T2
+T2 -[hidden]down-> T3
+
+FCOMP -down-> DMN
+DMN -down-> FALL
+FNOL -down-> L7
+@enduml

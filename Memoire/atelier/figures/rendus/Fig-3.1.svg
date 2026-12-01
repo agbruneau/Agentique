@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Architecture fédérée Build Time / Runtime, couplage Case Handling–mémoire agentique et cycle d'ingénierie unifié">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+  </defs>
+
+  <!-- Fond -->
+  <rect x="0" y="0" width="1000" height="540" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Architecture fédérée Build Time / Runtime et cycle unifié</text>
+
+  <!-- Anneau périphérique : Cycle de vie unifié SE x BPM x MAS -->
+  <rect x="10" y="54" width="980" height="476" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Phase 1 : Haut -->
+  <rect x="186" y="64" width="628" height="44" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="500" y="94" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">1. Stratégie, Landscape &amp; Exigences (CPO)</text>
+
+  <!-- Phase 2 : Droite -->
+  <rect x="828" y="140" width="154" height="282" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+  <text x="905" y="176" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">2. Design</text>
+  <text x="905" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">&amp; Simu.</text>
+  <line x1="842" y1="220" x2="968" y2="220" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="905" y="254" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">SE · BPM</text>
+  <text x="905" y="290" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Corridor</text>
+  <text x="905" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">KPIs</text>
+  <text x="905" y="358" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Ontologies</text>
+  <text x="905" y="394" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#B45309">Vérif. pré.</text>
+
+  <!-- Phase 3 : Bas -->
+  <rect x="186" y="476" width="628" height="44" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="500" y="506" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">3. Implémentation, V&amp;V &amp; Déploiement MAS</text>
+
+  <!-- Phase 4 : Gauche -->
+  <rect x="18" y="140" width="154" height="282" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+  <text x="95" y="176" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">4. Contrôle</text>
+  <text x="95" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">&amp; Retrait</text>
+  <line x1="32" y1="220" x2="158" y2="220" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="95" y="254" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Heartbeats</text>
+  <text x="95" y="290" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Dérives &amp;</text>
+  <text x="95" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">bypassing</text>
+  <text x="95" y="358" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Versions</text>
+  <text x="95" y="394" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#B45309">Retrait sûr</text>
+
+  <!-- Flèches de boucle de l'anneau périphérique -->
+  <path d="M 814 86 Q 905 86 905 132" fill="none" stroke="#B45309" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+  <path d="M 905 422 Q 905 498 822 498" fill="none" stroke="#B45309" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+  <path d="M 186 498 Q 95 498 95 430" fill="none" stroke="#B45309" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+  <path d="M 95 140 Q 95 86 178 86" fill="none" stroke="#B45309" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Cœur bicéphale central : x=186..814 (largeur 628) -->
+  <!-- Bloc Haut : BUILD TIME -->
+  <rect x="186" y="122" width="628" height="148" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2.5"/>
+  <rect x="186" y="122" width="628" height="36" rx="10" fill="#1B365D"/>
+  <rect x="186" y="146" width="628" height="12" fill="#1B365D"/>
+  <text x="500" y="148" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">BUILD TIME — Conception fédérée (§8.1 · §5.2)</text>
+
+  <rect x="198" y="168" width="194" height="90" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="295" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Chorégraphies</text>
+  <text x="295" y="224" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Modèles B2B</text>
+  <text x="295" y="250" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#1B365D">observables</text>
+
+  <rect x="403" y="168" width="194" height="90" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="500" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Contrats &amp;</text>
+  <text x="500" y="224" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Ontologies</text>
+  <text x="500" y="250" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#1B365D">Late binding</text>
+
+  <rect x="608" y="168" width="194" height="90" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="705" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Rôles MAS &amp;</text>
+  <text x="705" y="224" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Case Def.</text>
+  <text x="705" y="250" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#1B365D">Spécialisés</text>
+
+  <!-- Séparation et passerelles Build Time <-> Runtime -->
+  <line x1="198" y1="291" x2="802" y2="291" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="295" y1="270" x2="295" y2="306" stroke="#1B365D" stroke-width="3" marker-end="url(#arr-navy)"/>
+  <line x1="705" y1="312" x2="705" y2="276" stroke="#065F46" stroke-width="3" marker-end="url(#arr-green)"/>
+  <rect x="336" y="275" width="328" height="32" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="500" y="299" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Instances isolées · Feedback</text>
+
+  <!-- Bloc Bas : RUNTIME -->
+  <rect x="186" y="312" width="628" height="152" rx="10" fill="#FFFFFF" stroke="#065F46" stroke-width="2.5"/>
+  <rect x="186" y="312" width="628" height="36" rx="10" fill="#065F46"/>
+  <rect x="186" y="336" width="628" height="12" fill="#065F46"/>
+  <text x="500" y="338" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">RUNTIME — Case Handling &amp; Mémoire (§8.4 · §2.1)</text>
+
+  <!-- Boîte gauche Runtime : Case Handling -->
+  <rect x="198" y="358" width="268" height="96" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="332" y="384" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Dossier (Weske §8.4)</text>
+  <text x="332" y="414" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Mand. · Restr. · Free</text>
+  <text x="332" y="442" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Execute · Skip · Redo</text>
+
+  <!-- Flèche bidirectionnelle centrale -->
+  <line x1="472" y1="406" x2="528" y2="406" stroke="#B45309" stroke-width="3.5" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+
+  <!-- Boîte droite Runtime : Mémoire agentique -->
+  <rect x="534" y="358" width="268" height="96" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="668" y="384" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Mémoire (Huang §2.1)</text>
+  <text x="668" y="414" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Courte : contexte actif</text>
+  <text x="668" y="442" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Longue : Letta · Vector</text>
+</svg>

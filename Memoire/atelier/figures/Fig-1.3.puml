@@ -1,0 +1,66 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 28
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 10
+skinparam ranksep 24
+skinparam padding 6
+skinparam roundcorner 10
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package "4 Verrous d'ingénierie" as P_VER #FEF2F2;line:991B1B;text:991B1B {
+  rectangle "V1: MAS vs\nBPM figé" as V1 #FFFFFF;line:991B1B
+  rectangle "V2: Legacy vs\nInterop. 4C" as V2 #FFFFFF;line:991B1B
+  rectangle "V3: Cyber &\nEmbodied AI" as V3 #FFFFFF;line:991B1B
+  rectangle "V4: Opacité vs\nHumain & Loi" as V4 #FFFFFF;line:991B1B
+}
+
+rectangle "Ch. 1 Intro &\nCorpus" as CH1 #EFF6FF;line:1B365D
+rectangle "PC: Architecture fédérée,\nsûre & gouvernée" as PC #132238;text:F8FAFC;line:F59E0B
+rectangle "Ch. 2 État\nde l'art" as CH2 #EFF6FF;line:1B365D
+
+rectangle "SQD1: 7-Layer ×\nWfMC × ISA-95" as SQD1 #FFFBEB;line:F59E0B
+rectangle "SQD2: Modèles,\nOnto. & Sound." as SQD2 #FFFBEB;line:F59E0B
+rectangle "SQD3: Zero-Trust\n& Évaluation" as SQD3 #FFFBEB;line:F59E0B
+
+rectangle "Ch. 3 Arch.\nfédérée" as CH3 #ECFDF5;line:065F46
+rectangle "Ch. 4 BPMN,\nDMN & DFGs" as CH4 #ECFDF5;line:065F46
+rectangle "Ch. 5 Sécurité\n& Gouvernance" as CH5 #ECFDF5;line:065F46
+rectangle "Ch. 6 Éval. &\nCas d'étude" as CH6 #ECFDF5;line:065F46
+
+rectangle "Ch. 7 Bilan &\nPerspectives" as CH7 #FFFFFF;line:132238
+rectangle "Annexes A–D\n(Tables, Audit)" as ANN #EFF6FF;line:1B365D
+
+V1 -down-> PC
+V2 -down-> PC
+V3 -down-> PC
+V4 -down-> PC
+
+CH1 -right-> PC
+PC -right-> CH2
+
+PC -down-> SQD1
+PC -down-> SQD2
+PC -down-> SQD3
+
+SQD1 -down-> CH3
+SQD2 -down-> CH4
+SQD3 -down-> CH5
+SQD3 -down-> CH6
+
+CH3 -down-> CH7
+CH4 -down-> CH7
+CH5 -down-> CH7
+CH6 -down-> CH7
+CH7 -right-> ANN
+@enduml

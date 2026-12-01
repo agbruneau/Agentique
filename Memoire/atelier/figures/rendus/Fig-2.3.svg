@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Seven-Layer AI Agent Architecture, taxonomie des huit archétypes et continuum Digital Workers → AI Agents → MAS">
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#132238"/>
+    </marker>
+    <marker id="arr-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="540" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Architecture 7 couches, 8 archétypes et continuum (Huang 2025)</text>
+
+  <!-- Zone gauche : 7 couches canoniques (§2.1 pp. 24-33) -->
+  <rect x="10" y="54" width="414" height="476" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="217" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Seven-Layer Arch. (§2.1)</text>
+
+  <!-- Couches horizontales L7, L5, L4, L3, L2, L1 -->
+  <rect x="20" y="98" width="314" height="60" rx="6" fill="#132238"/>
+  <text x="177" y="136" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L7 Agent Ecosystem</text>
+
+  <rect x="20" y="168" width="314" height="60" rx="6" fill="#1B365D"/>
+  <text x="177" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L5 Eval. &amp; Observability</text>
+
+  <rect x="20" y="238" width="314" height="60" rx="6" fill="#1B365D"/>
+  <text x="177" y="276" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L4 Deployment &amp; Infra.</text>
+
+  <rect x="20" y="308" width="314" height="60" rx="6" fill="#065F46"/>
+  <text x="177" y="346" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L3 Agent Frameworks</text>
+
+  <rect x="20" y="378" width="314" height="60" rx="6" fill="#475569"/>
+  <text x="177" y="416" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L2 Data Operations</text>
+
+  <rect x="20" y="448" width="314" height="60" rx="6" fill="#0F172A"/>
+  <text x="177" y="486" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F59E0B">L1 Foundation Models</text>
+
+  <!-- Couche verticale transversale L6 : Security & Compliance -->
+  <rect x="344" y="98" width="70" height="410" rx="6" fill="#991B1B"/>
+  <text x="379" y="303" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 379 303)" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">L6 Security &amp; Compliance</text>
+
+  <!-- Zone haut-droite : Roue des 8 archétypes (§1.3) -->
+  <rect x="436" y="54" width="554" height="266" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="713" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">8 Archétypes fonctionnels (§1.3)</text>
+
+  <!-- Rayons de la roue -->
+  <g stroke="#475569" stroke-width="2" stroke-dasharray="4 3">
+    <line x1="713" y1="202" x2="713" y2="122"/>
+    <line x1="713" y1="202" x2="713" y2="282"/>
+    <line x1="713" y1="202" x2="536" y2="202"/>
+    <line x1="713" y1="202" x2="890" y2="202"/>
+    <line x1="713" y1="202" x2="570" y2="142"/>
+    <line x1="713" y1="202" x2="856" y2="142"/>
+    <line x1="713" y1="202" x2="570" y2="262"/>
+    <line x1="713" y1="202" x2="856" y2="262"/>
+  </g>
+
+  <!-- Moyeu central -->
+  <ellipse cx="713" cy="202" rx="74" ry="28" fill="#132238" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="713" y="210" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">AI Agent</text>
+
+  <!-- 8 archétypes -->
+  <rect x="643" y="96" width="140" height="36" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="713" y="122" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Reactive</text>
+
+  <rect x="812" y="118" width="166" height="36" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="895" y="144" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Deliberative</text>
+
+  <rect x="836" y="184" width="142" height="36" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="907" y="210" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Hybrid</text>
+
+  <rect x="814" y="248" width="164" height="36" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="896" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Learning</text>
+
+  <rect x="641" y="272" width="144" height="36" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="713" y="298" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Cognitive</text>
+
+  <rect x="448" y="248" width="174" height="36" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="535" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Collaborative</text>
+
+  <rect x="448" y="184" width="168" height="36" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="532" y="210" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">Competitive</text>
+
+  <rect x="448" y="118" width="168" height="36" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="532" y="144" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Vertical</text>
+
+  <!-- Zone bas-droite : Continuum Capability Framework (§3.9 & §8.3.1) -->
+  <rect x="436" y="332" width="554" height="198" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
+  <text x="713" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Continuum &amp; Capability (§3.9, §8.3.1)</text>
+
+  <rect x="446" y="380" width="164" height="136" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="528" y="414" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Digital</text>
+  <text x="528" y="446" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Workers</text>
+  <text x="528" y="484" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Bout-en-bout</text>
+
+  <line x1="610" y1="448" x2="628" y2="448" stroke="#132238" stroke-width="2.5" marker-end="url(#arr-k)"/>
+
+  <rect x="630" y="380" width="164" height="136" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="712" y="414" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">AI Agents</text>
+  <text x="712" y="452" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">L1–L5</text>
+  <text x="712" y="484" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Outils · buts</text>
+
+  <line x1="794" y1="448" x2="812" y2="448" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-gr)"/>
+
+  <rect x="814" y="380" width="166" height="136" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="897" y="414" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">MAS (L6+)</text>
+  <text x="897" y="452" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Négociation</text>
+  <text x="897" y="484" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">FIPA-ACL</text>
+</svg>

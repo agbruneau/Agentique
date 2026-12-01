@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="Architecture d'ancrage ontologique et pontage bidirectionnel Model-Driven × Semantic-Driven contre le Representation Drift">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Ancrage ontologique &amp; pontage MDI × SDI anti-Representation Drift</text>
+
+  <!-- Panneau gauche : Pyramide d'enrichissement sémantique -->
+  <rect x="10" y="56" width="470" height="492" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="245" y="86" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">1. Enrichissement &amp; Ontologies</text>
+
+  <!-- Niveau 4 (Sommet) : Ontologies & Spatial 3D -->
+  <rect x="85" y="102" width="320" height="106" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="245" y="132" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">4. Ontologies &amp; 3D</text>
+  <text x="245" y="164" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">oⱼ = (C, is_a, R, σ)</text>
+  <text x="245" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">OWL 2 · CL · PSL · LWMs</text>
+
+  <!-- Flèche ascendante 3 -> 4 -->
+  <line x1="245" y1="224" x2="245" y2="210" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-g)"/>
+
+  <!-- Niveau 3 : Semantic Annotations -->
+  <rect x="55" y="226" width="380" height="106" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="245" y="256" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">3. Semantic Annotations (§5.4)</text>
+  <text x="245" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">SA = {M(E, P(O)), A}</text>
+  <text x="245" y="320" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#132238">m_~ · m_⊇ (gap) · m_⊆</text>
+
+  <!-- Flèche ascendante 2 -> 3 -->
+  <line x1="245" y1="348" x2="245" y2="334" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Niveau 2 : Thesauri -->
+  <rect x="36" y="350" width="418" height="82" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="245" y="382" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">2. Thesauri (§5.3)</text>
+  <text x="245" y="416" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">WordNet · MeSH · AAT (hiérarchie)</text>
+
+  <!-- Flèche ascendante 1 -> 2 -->
+  <line x1="245" y1="448" x2="245" y2="434" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Niveau 1 (Base) : Metadata -->
+  <rect x="20" y="450" width="450" height="86" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  <text x="245" y="484" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1. Metadata (§5.3)</text>
+  <text x="245" y="518" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Dublin Core (ISO 15836) · ISO 19115</text>
+
+  <!-- Panneau droit : Pontage MDI x SDI & Anti-Drift -->
+  <rect x="492" y="56" width="498" height="492" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="741" y="86" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">2. Pontage MDI × SDI &amp; Anti-Drift</text>
+
+  <!-- MDI -->
+  <rect x="504" y="106" width="194" height="142" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="601" y="136" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">MDI (Syntaxe)</text>
+  <text x="601" y="168" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">UML / BPMN</text>
+  <text x="601" y="200" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#1B365D">CIM·PIM·PSM</text>
+  <text x="601" y="232" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Horiz. &amp; Vert.</text>
+
+  <!-- SDI -->
+  <rect x="780" y="106" width="190" height="142" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="875" y="136" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">SDI (Sens)</text>
+  <text x="875" y="168" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Ontologies O</text>
+  <text x="875" y="200" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Pré/Postcond.</text>
+  <text x="875" y="232" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">MAS Semantic</text>
+
+  <!-- Double flèche MDI <-> SDI -->
+  <line x1="704" y1="178" x2="774" y2="178" stroke="#132238" stroke-width="3" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+  <text x="739" y="164" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">4 voies</text>
+
+  <!-- Bandeau 4 voies -->
+  <rect x="504" y="258" width="466" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="737" y="288" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Hybrid · Enrich. · Transf. · Frameworks</text>
+
+  <!-- Bloc bas : Anti-Representation Drift -->
+  <rect x="504" y="316" width="466" height="220" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="737" y="346" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">Representation Drift (Huang §12.2.3)</text>
+
+  <rect x="516" y="362" width="442" height="44" rx="6" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="737" y="392" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Concept · Feature · Abstraction Shift</text>
+
+  <line x1="737" y1="406" x2="737" y2="430" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-r)"/>
+
+  <!-- 4 Contre-mesures -->
+  <rect x="516" y="434" width="442" height="90" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="737" y="468" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Interprétabilité · Concepts humains</text>
+  <text x="737" y="504" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Apprentissage continu · Vérité terrain</text>
+
+  <!-- Boucle de recalibrage vers SDI -->
+  <path d="M 958 478 L 980 478 L 980 178 L 972 178" fill="none" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-g)"/>
+</svg>

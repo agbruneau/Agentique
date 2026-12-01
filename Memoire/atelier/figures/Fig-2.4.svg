@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-label="Diagramme de Venn des angles morts d'intersection BPM × Interopérabilité × MAS">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="530" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Angles morts d'intersection : BPM × Interopérabilité × MAS</text>
+
+  <!-- 3 Cercles de Venn -->
+  <!-- Cercle 1 : BPM (Haut-Gauche) -->
+  <circle cx="408" cy="246" r="134" fill="#1B365D" fill-opacity="0.10" stroke="#1B365D" stroke-width="3"/>
+  <text x="366" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#1B365D">BPM formel</text>
+  <text x="366" y="236" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Weske 2024</text>
+
+  <!-- Cercle 2 : Interopérabilité (Haut-Droite) -->
+  <circle cx="592" cy="246" r="134" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="3"/>
+  <text x="634" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#132238">Interopérabilité</text>
+  <text x="634" y="236" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Vernadat 2025</text>
+
+  <!-- Cercle 3 : MAS (Bas) -->
+  <circle cx="500" cy="378" r="134" fill="#065F46" fill-opacity="0.10" stroke="#065F46" stroke-width="3"/>
+  <text x="500" y="446" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#065F46">Agentic AI / MAS</text>
+  <text x="500" y="476" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Huang 2025</text>
+
+  <!-- Callout 1 : BPM ∩ Interop \ MAS (Haut) -->
+  <rect x="310" y="54" width="380" height="72" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="500" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">1. Rigidité sans agentivité</text>
+  <text x="500" y="114" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">RPA figée · knowledge workers</text>
+  <line x1="500" y1="126" x2="500" y2="192" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+  <!-- Callout 2 : BPM ∩ MAS \ Interop (Gauche) -->
+  <rect x="14" y="294" width="276" height="132" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="152" y="328" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">2. Silos &amp; dérive</text>
+  <text x="152" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Cadriciels fermés</text>
+  <text x="152" y="394" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Legacy · Rep. Drift</text>
+  <line x1="290" y1="348" x2="395" y2="322" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+  <!-- Callout 3 : Interop ∩ MAS \ BPM (Droite) -->
+  <rect x="710" y="294" width="276" height="132" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5"/>
+  <text x="848" y="328" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">3. Risque formel</text>
+  <text x="848" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Sans Soundness</text>
+  <text x="848" y="394" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Deadlock · Attaques</text>
+  <line x1="710" y1="348" x2="605" y2="322" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+  <!-- Noyau central triple : Cadre cible -->
+  <rect x="415" y="262" width="170" height="68" rx="10" fill="#065F46" stroke="#F59E0B" stroke-width="3"/>
+  <text x="500" y="292" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Cadre cible</text>
+  <text x="500" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#F59E0B">(Ch. 3 à 6)</text>
+</svg>

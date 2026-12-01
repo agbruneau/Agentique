@@ -1,0 +1,58 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 44
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 8
+skinparam ranksep 10
+skinparam padding 2
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package " " as P_THREATS #FEF2F2;line:991B1B {
+  rectangle "<b>1. Menaces</b>\n(§12.3.1–.2)" as T1 #FEF2F2;line:FEF2F2;text:991B1B
+  rectangle "5 Menaces :\nMITM · Spoofing · DoS\nExfiltration · Sybil" as MEN #FFFFFF;line:991B1B
+  rectangle "Défis inter-agents :\nSemantic Security\nLatence · Confiance" as DEF #FFFFFF;line:B45309
+}
+
+package " " as P_ZT #EFF6FF;line:1B365D {
+  rectangle "<b>2. Zero-Trust</b>\n(§12.3, §7)" as T2 #EFF6FF;line:EFF6FF;text:132238
+  rectangle "Zero-Trust (NIST 800-207)\nTLS mutuel · SMPC\nSandboxing · Isolation" as ZT #FFFFFF;line:1B365D
+  rectangle "Cyberdéfense (ISO 27001/02)\nSIEM-XDR-SOAR · MARL\nMELT · HITL" as CYB #132238;text:F8FAFC;line:F59E0B
+}
+
+package " " as P_AUTH #ECFDF5;line:065F46 {
+  rectangle "<b>3. Auth.</b>\n<b>MAS</b>\n(§12.4)" as T3 #ECFDF5;line:ECFDF5;text:065F46
+  rectangle "Distr. PKI\nAgent-CAs\nCross-cert." as PKI #FFFFFF;line:065F46
+  rectangle "Blockchain\nDIDs · Sharding\nSmart Contr." as BC #FFFFFF;line:065F46
+  rectangle "Comport.\nIsolationForest\nSeuils adapt." as BEH #FFFFFF;line:065F46
+  rectangle "Intégrateur (§12.4.4)\nIdentityMgr · SHA-256\nMFAOrchestrator" as INT #ECFDF5;line:065F46
+}
+
+T1 -[hidden]right-> MEN
+MEN <-right-> DEF : "Arbitrage"
+
+T2 -[hidden]right-> ZT
+MEN -down-> ZT : "Neutralise"
+DEF -down-> CYB : "Surveille"
+ZT <-right-> CYB : "Télémétrie"
+
+T3 -[hidden]right-> PKI
+PKI -[hidden]right-> BC
+BC -[hidden]right-> BEH
+BEH -[hidden]right-> INT
+ZT -down-> PKI
+ZT -down-> BC
+CYB -down-> BEH
+CYB -down-> INT
+@enduml

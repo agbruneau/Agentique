@@ -1,0 +1,92 @@
+---
+config:
+  theme: base
+  fontFamily: "Liberation Sans, Arial, sans-serif"
+  themeVariables:
+    fontFamily: "Liberation Sans, Arial, sans-serif"
+    fontSize: "108px"
+    primaryColor: "#EFF6FF"
+    primaryTextColor: "#0F172A"
+    primaryBorderColor: "#1B365D"
+    lineColor: "#1B365D"
+    secondaryColor: "#FFFBEB"
+    tertiaryColor: "#F8FAFC"
+    edgeLabelBackground: "transparent"
+  themeCSS: |
+    .node div { line-height: 1.30 !important; }
+    .edgeLabel div, .labelBkg { max-width: none !important; width: auto !important; white-space: nowrap !important; padding: 0 4px !important; background-color: transparent !important; }
+    .edgeLabel, .edgeLabel p, .edgeLabel span { line-height: 1.05 !important; white-space: nowrap !important; margin: 0 !important; background-color: transparent !important; letter-spacing: -0.015em; }
+    .edgeLabel rect { fill: transparent !important; opacity: 0 !important; }
+    foreignObject { overflow: visible !important; }
+    .label[data-id="L_MAT_LOOP_0"] .labelBkg,
+    .label[data-id="L_P1_P2_0"] .labelBkg,
+    .label[data-id="L_P3_P4_0"] .labelBkg {
+      transform: translateY(-0.84em);
+    }
+    .label[data-id="L_P2_P3_0"] .labelBkg {
+      transform: translateX(2.15em);
+    }
+    .label[data-id="L_P4_P1_0"] .labelBkg {
+      transform: translateX(4.04em);
+    }
+    .flowchart-link { stroke-width: 4.5px !important; }
+    .edge-pattern-dotted { stroke-dasharray: 14, 9 !important; }
+  flowchart:
+    nodeSpacing: 8
+    rankSpacing: 24
+    wrappingWidth: 2400
+    curve: linear
+    padding: 8
+---
+flowchart LR
+  subgraph MAT[" "]
+    direction TB
+    T_MAT["<b>Grilles de maturité</b><br/>(§3.3.2–3.3.3)"]
+    M_TECH["<b>LISI (0–4)</b> : Technique<br/>Isolated → Enterprise"]
+    M_CONC["<b>LCIM (0–4)</b> : Conceptuel<br/>System → Harmonized"]
+    M_ORG["<b>OIM (0–4)</b> : Organisationnel<br/>Independent → Unified"]
+    M_ENT["<b>EIMM (5 niv.)</b> : Entreprise<br/>Performed → Optimizing"]
+    M_LIM["<b>Couplage (§3.3.3, p. 98)</b><br/>LISI 3–4 seul non discriminant"]
+    T_MAT ~~~ M_TECH ~~~ M_CONC ~~~ M_ORG ~~~ M_ENT ~~~ M_LIM
+  end
+
+  subgraph LOOP[" "]
+    direction TB
+    subgraph ROW1[" "]
+      direction LR
+      P1["<b>1. Design & KPI</b><br/>§9.3.3 · §3.2.5<br/>90 % ≤ 2 j<br/>[84,6 % ; 93,6 %]<br/>6 critères de<br/>coordination MAS"]
+      P2["<b>2. Simulation</b><br/>pré-prod. §9.3.4<br/>CybORG / CAGE<br/>/ CyGIL (§7.6)<br/>Isaac Sim (§11.3)<br/>Red Team"]
+      P1 -- "Paramètre" --> P2
+    end
+    subgraph ROW2[" "]
+      direction RL
+      P3["<b>3. Benchmarking</b><br/><b>MAS</b> · Quant./qual.<br/>Charge, pannes &<br/>protocoles (§3.7)"]
+      P4["<b>4. Audit DFG</b><br/>§4.8.6 · 3 000 cas<br/>seuil 200 · §9.3.5<br/>GenAI (§8.4.14)"]
+      P3 -- "Déploie" --> P4
+    end
+    P2 -- "Qualifie" ----> P3
+    P4 -. "Rétroaction §9.3.5" ...-> P1
+  end
+
+  MAT -- "Calibre" --> LOOP
+
+  classDef titleNode fill:transparent,stroke:transparent,color:#132238;
+  classDef matNode fill:#FFFFFF,stroke:#1B365D,stroke-width:2px,color:#0F172A;
+  classDef lcimNode fill:#132238,stroke:#F59E0B,stroke-width:3px,color:#F8FAFC;
+  classDef warnNode fill:#FFFBEB,stroke:#B45309,stroke-width:2px,color:#0F172A;
+  classDef phaseNode fill:#EFF6FF,stroke:#1B365D,stroke-width:2.5px,color:#0F172A;
+  classDef simNode fill:#FFFBEB,stroke:#B45309,stroke-width:2.5px,color:#0F172A;
+  classDef dfgNode fill:#ECFDF5,stroke:#065F46,stroke-width:2.5px,color:#0F172A;
+
+  class T_MAT titleNode;
+  class M_TECH,M_ORG,M_ENT matNode;
+  class M_CONC lcimNode;
+  class M_LIM warnNode;
+  class P1,P3 phaseNode;
+  class P2 simNode;
+  class P4 dfgNode;
+
+  style MAT fill:#F1F5F9,stroke:#475569,stroke-width:2px;
+  style LOOP fill:#F8FAFC,stroke:#1B365D,stroke-width:2px;
+  style ROW1 fill:transparent,stroke:transparent;
+  style ROW2 fill:transparent,stroke:transparent;

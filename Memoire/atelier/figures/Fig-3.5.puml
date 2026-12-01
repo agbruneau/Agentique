@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 48
+skinparam packageFontSize 48
+skinparam ArrowFontSize 48
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 24
+skinparam ranksep 14
+skinparam padding 5
+skinparam roundcorner 10
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package "Persistance hybride\n(Weske §5 · Vernadat §6 · Huang §4)" as P_PERS #EFF6FF;line:1B365D;text:132238 {
+  rectangle "CDE (SQL · MDM · REST)\nData Object Lifecycles" as CDE #FFFFFF;line:1B365D
+  rectangle "Pont cryptographique\nEmpreintes · Smart Contracts" as PONT #FFFBEB;line:B45309
+  rectangle "Blockchain Layer 2\nIntégrité · Scalabilité" as L2BC #ECFDF5;line:065F46
+  rectangle "Blockchain Layer 1 (ETH)\nSécurité immuable" as L1BC #132238;text:F8FAFC;line:F59E0B
+  CDE <--> PONT
+  PONT <--> L2BC
+  L2BC <--> L1BC
+}
+
+package "Boucle d'incitatifs tokenisés\n(Huang §4.2–4.8)" as P_INC #FFFBEB;line:B45309;text:132238 {
+  rectangle "1. Staking\nAccès · IAO" as STK #FFFFFF;line:1B365D
+  rectangle "2. Exécution\nOutcome-based" as EXE #EFF6FF;line:1B365D
+  rectangle "3a. Incitatifs (+)\nBonus · Revenus\nLiquidity mining" as INC #ECFDF5;line:065F46;text:065F46
+  rectangle "3b. Désincitatifs (-)\nSlashing · Réputation\nCoûts dynamiques" as DES #FEF2F2;line:991B1B;text:991B1B
+  rectangle "4. DAO & Marchés\nVirtuals ($VIRTUAL)\nAI16z · ToT ($GOAT)" as DAO #132238;text:F8FAFC;line:F59E0B
+
+  STK -right-> EXE
+  EXE -down-> INC
+  EXE -down-> DES
+  INC -[hidden]right-> DES
+  INC -down-> DAO
+  DES -down-> DAO
+  DAO -up-> STK
+}
+
+P_PERS -[hidden]right-> P_INC
+DAO <.left.> L2BC : Preuve
+@enduml

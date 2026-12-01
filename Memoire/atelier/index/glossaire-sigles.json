@@ -1,0 +1,4637 @@
+{
+  "schema_version": "1.0",
+  "source": "Memoire/PRD.md + Memoire/PLAN.md (socle M0, synchronisé M5)",
+  "acronyms": [
+    {
+      "sigle": "4C",
+      "kind": "acronym",
+      "expansion_en": "Communication, Coordination, Cooperation, Collaboration",
+      "expansion_fr": "Modèle collaboratif 4C (Communication, Coordination, Coopération, Collaboration)",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.3.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "5G",
+      "kind": "acronym",
+      "expansion_en": "Fifth Generation Mobile Network",
+      "expansion_fr": "Réseaux mobiles de cinquième génération",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.1"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "AART",
+      "kind": "acronym",
+      "expansion_en": "AI-Assisted Red Teaming",
+      "expansion_fr": "Cadriciel d'équipe rouge assistée par IA (Google)",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "AAS",
+      "kind": "acronym",
+      "expansion_en": "Asset Administration Shell",
+      "expansion_fr": "Coquille d'administration d'actifs (RAMI 4.0)",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.6"
+      ],
+      "chapters": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "AAT",
+      "kind": "acronym",
+      "expansion_en": "Art and Architecture Thesaurus",
+      "expansion_fr": "Thésaurus d'art et d'architecture (Getty)",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "ABAC",
+      "kind": "acronym",
+      "expansion_en": "Attribute-Based Access Control",
+      "expansion_fr": "Contrôle d'accès fondé sur les attributs",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §3.10.2"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "ACID",
+      "kind": "acronym",
+      "expansion_en": "Atomicity, Consistency, Isolation, Durability",
+      "expansion_fr": "Propriétés ACID des transactions",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §1.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "ACLs",
+      "kind": "acronym",
+      "expansion_en": "Agent Communication Languages",
+      "expansion_fr": "Langages de communication entre agents",
+      "domain": "MAS",
+      "corpus_refs": [
+        "Huang, 2025, §3.3.2"
+      ],
+      "chapters": [
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "AD",
+      "kind": "acronym",
+      "expansion_en": "Architecture Description",
+      "expansion_fr": "Description d'architecture",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ADF",
+      "kind": "acronym",
+      "expansion_en": "Architecture Description Framework",
+      "expansion_fr": "Cadre de description d'architecture",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ADL",
+      "kind": "acronym",
+      "expansion_en": "Architecture Description Language",
+      "expansion_fr": "Langage de description d'architecture",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "AFNOR",
+      "kind": "acronym",
+      "expansion_en": "Association Française de NORmalisation",
+      "expansion_fr": "Association française de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.5"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "AGI",
+      "kind": "acronym",
+      "expansion_en": "Artificial General Intelligence",
+      "expansion_fr": "Intelligence artificielle générale",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §1.2"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "AI",
+      "kind": "acronym",
+      "expansion_en": "Artificial Intelligence",
+      "expansion_fr": "Intelligence artificielle",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §1.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "AISI",
+      "kind": "acronym",
+      "expansion_en": "AI Safety Institute",
+      "expansion_fr": "Institut pour la sûreté de l'IA (Royaume-Uni)",
+      "domain": "Gouvernance",
+      "corpus_refs": [
+        "Huang, 2025, §2.1",
+        "Huang, 2025, §2.3.5"
+      ],
+      "chapters": [
+        1,
+        5
+      ]
+    },
+    {
+      "sigle": "AML",
+      "kind": "acronym",
+      "expansion_en": "Anti-Money Laundering",
+      "expansion_fr": "Lutte contre le blanchiment d'argent",
+      "domain": "Finance / Conformité",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.8"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "AMQP",
+      "kind": "acronym",
+      "expansion_en": "Advanced Message Queuing Protocol",
+      "expansion_fr": "Protocole avancé de mise en file de messages",
+      "domain": "Réseaux / Intergiciels",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.2"
+      ],
+      "chapters": [
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "AMRs",
+      "kind": "acronym",
+      "expansion_en": "Autonomous Mobile Robots",
+      "expansion_fr": "Robots mobiles autonomes",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.6.1",
+        "Huang, 2025, §11.9.1"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "ANSI",
+      "kind": "acronym",
+      "expansion_en": "American National Standards Institute",
+      "expansion_fr": "Institut national américain de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.3"
+      ],
+      "chapters": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "API",
+      "kind": "acronym",
+      "expansion_en": "Application Programming Interface",
+      "expansion_fr": "Interface de programmation applicative",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Huang, 2025, §3.10",
+        "Vernadat et al., 2025, §6.4.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "APTs",
+      "kind": "acronym",
+      "expansion_en": "Advanced Persistent Threats",
+      "expansion_fr": "Menaces persistantes avancées",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "ARIS",
+      "kind": "acronym",
+      "expansion_en": "Architecture of Integrated Information Systems",
+      "expansion_fr": "Architecture des systèmes d'information intégrés",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.3"
+      ],
+      "chapters": [
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "ASCII",
+      "kind": "acronym",
+      "expansion_en": "American Standard Code for Information Interchange",
+      "expansion_fr": "Code américain normalisé pour l'échange d'information",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "ASN.1",
+      "kind": "acronym",
+      "expansion_en": "Abstract Syntax Notation One",
+      "expansion_fr": "Notation de syntaxe abstraite ASN.1",
+      "domain": "Transport / Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "ASR",
+      "kind": "acronym",
+      "expansion_en": "Attack Success Rate",
+      "expansion_fr": "Taux de succès d'attaque",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "ATHENA",
+      "kind": "acronym",
+      "expansion_en": "Advanced Technologies for Interoperability of Heterogeneous Enterprise Networks and their Applications",
+      "expansion_fr": "Projet européen ATHENA d'interopérabilité d'entreprise",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.1.1"
+      ],
+      "chapters": [
+        2,
+        6
+      ]
+    },
+    {
+      "sigle": "B2B",
+      "kind": "acronym",
+      "expansion_en": "Business-to-Business",
+      "expansion_fr": "Échanges inter-entreprises",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.9"
+      ],
+      "chapters": [
+        1,
+        3
+      ]
+    },
+    {
+      "sigle": "B2MML",
+      "kind": "acronym",
+      "expansion_en": "Business To Manufacturing Markup Language",
+      "expansion_fr": "Langage de balisage B2MML (ERP–MES)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "BAM",
+      "kind": "acronym",
+      "expansion_en": "Business Activity Monitoring",
+      "expansion_fr": "Surveillance de l'activité métier",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §1.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "BIC",
+      "kind": "acronym",
+      "expansion_en": "Bank Identification Code",
+      "expansion_fr": "Code d'identification bancaire",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "BPEL / WS-BPEL",
+      "kind": "acronym",
+      "expansion_en": "Business Process Execution Language (for Web Services)",
+      "expansion_fr": "Langage d'exécution de processus métier (services Web)",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.2",
+        "Vernadat et al., 2025, §4.4.1"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "BPEL4People",
+      "kind": "acronym",
+      "expansion_en": "WS-BPEL Extension for People",
+      "expansion_fr": "Extension BPEL pour les tâches humaines",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.1"
+      ],
+      "chapters": [
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "BPM",
+      "kind": "acronym",
+      "expansion_en": "Business Process Management",
+      "expansion_fr": "Gestion des processus d'affaires",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §1.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "BPMI",
+      "kind": "acronym",
+      "expansion_en": "Business Process Management Initiative",
+      "expansion_fr": "Initiative de gestion des processus d'affaires",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.7.1"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "BPMN",
+      "kind": "acronym",
+      "expansion_en": "Business Process Model and Notation",
+      "expansion_fr": "Modèle et notation des processus d'affaires",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.7"
+      ],
+      "chapters": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "BPMS",
+      "kind": "acronym",
+      "expansion_en": "Business Process Management System",
+      "expansion_fr": "Système de gestion des processus d'affaires",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §1.1"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "BPR",
+      "kind": "acronym",
+      "expansion_en": "Business Process Reengineering",
+      "expansion_fr": "Réingénierie des processus d'affaires",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "BSI",
+      "kind": "acronym",
+      "expansion_en": "British Standards Institution",
+      "expansion_fr": "Institut britannique de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.5"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "C2",
+      "kind": "acronym",
+      "expansion_en": "Command and Control",
+      "expansion_fr": "Serveur de commande et de contrôle",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.3.6"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "C4ISR",
+      "kind": "acronym",
+      "expansion_en": "Command, Control, Communications, Computers, Intelligence, Surveillance and Reconnaissance",
+      "expansion_fr": "Architecture C4ISR (cadre LISI)",
+      "domain": "Interopérabilité / Défense",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "CAD",
+      "kind": "acronym",
+      "expansion_en": "Computer-Aided Design",
+      "expansion_fr": "Conception assistée par ordinateur",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.3.3"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "CCAR",
+      "kind": "acronym",
+      "expansion_en": "Comprehensive Capital Analysis and Review",
+      "expansion_fr": "Examen et analyse complète du capital",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "CCITT",
+      "kind": "acronym",
+      "expansion_en": "Consultative Committee on International Telephone and Telegraph",
+      "expansion_fr": "Comité consultatif international télégraphique et téléphonique",
+      "domain": "Réseaux / Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "CCPA",
+      "kind": "acronym",
+      "expansion_en": "California Consumer Privacy Act",
+      "expansion_fr": "Loi californienne sur la protection des données personnelles",
+      "domain": "Gouvernance / Droit",
+      "corpus_refs": [
+        "Huang, 2025, §8.4.1"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "CDE",
+      "kind": "acronym",
+      "expansion_en": "Common Data Environment",
+      "expansion_fr": "Environnement de données partagé",
+      "domain": "Persistance et interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.4.3"
+      ],
+      "chapters": [
+        1,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "CEN",
+      "kind": "acronym",
+      "expansion_en": "European Committee for Standardization",
+      "expansion_fr": "Comité européen de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.5"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "CENELEC",
+      "kind": "acronym",
+      "expansion_en": "European Committee for Electrotechnical Standardization",
+      "expansion_fr": "Comité européen de normalisation électrotechnique",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "CFP",
+      "kind": "acronym",
+      "expansion_en": "Call for Proposals",
+      "expansion_fr": "Appel à propositions (Contract Net)",
+      "domain": "MAS",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "CI/CD",
+      "kind": "acronym",
+      "expansion_en": "Continuous Integration / Continuous Delivery",
+      "expansion_fr": "Intégration continue / Livraison continue",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.3.3"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "CIDX",
+      "kind": "acronym",
+      "expansion_en": "Chemical Industry Data eXchange",
+      "expansion_fr": "Standard d'échange de l'industrie chimique",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "CIM",
+      "kind": "acronym",
+      "expansion_en": "Computation Independent Model / Computer-Integrated Manufacturing",
+      "expansion_fr": "Modèle indépendant du calcul / Production intégrée par ordinateur",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.1"
+      ],
+      "chapters": [
+        2,
+        4
+      ]
+    },
+    {
+      "sigle": "CISA",
+      "kind": "acronym",
+      "expansion_en": "Cybersecurity and Infrastructure Security Agency",
+      "expansion_fr": "Agence de cybersécurité et de sécurité des infrastructures (É.-U.)",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "CNO",
+      "kind": "acronym",
+      "expansion_en": "Collaborative Networked Organizations",
+      "expansion_fr": "Organisations collaboratives en réseau",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.3.5"
+      ],
+      "chapters": [
+        1,
+        4
+      ]
+    },
+    {
+      "sigle": "CoAP",
+      "kind": "acronym",
+      "expansion_en": "Constrained Application Protocol",
+      "expansion_fr": "Protocole applicatif contraint (IoT)",
+      "domain": "Réseaux / IoT",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.7.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "COiN",
+      "kind": "acronym",
+      "expansion_en": "Contract Intelligence",
+      "expansion_fr": "Plateforme d'intelligence contractuelle JP Morgan COiN",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.3.2"
+      ],
+      "chapters": [
+        2,
+        6
+      ]
+    },
+    {
+      "sigle": "CORBA",
+      "kind": "acronym",
+      "expansion_en": "Common Object Request Broker Architecture",
+      "expansion_fr": "Architecture commune de courtage de requêtes objet",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "CoT",
+      "kind": "acronym",
+      "expansion_en": "Chain-of-Thought",
+      "expansion_fr": "Chaîne de pensée (raisonnement étape par étape)",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §1.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "CPO",
+      "kind": "acronym",
+      "expansion_en": "Chief Process Officer",
+      "expansion_fr": "Directeur des processus d'affaires",
+      "domain": "BPM / Gouvernance",
+      "corpus_refs": [
+        "Weske, 2024, §9.3.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "CPPS",
+      "kind": "acronym",
+      "expansion_en": "Cyber-Physical Production Systems",
+      "expansion_fr": "Systèmes de production cyber-physiques",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.4"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "CPS",
+      "kind": "acronym",
+      "expansion_en": "Cyber-Physical Systems",
+      "expansion_fr": "Systèmes cyber-physiques",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.4"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "CRM",
+      "kind": "acronym",
+      "expansion_en": "Customer Relationship Management",
+      "expansion_fr": "Gestion de la relation client",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §2.2.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "CSV",
+      "kind": "acronym",
+      "expansion_en": "Comma-Separated Values",
+      "expansion_fr": "Format de valeurs séparées par des virgules",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "DAO",
+      "kind": "acronym",
+      "expansion_en": "Decentralized Autonomous Organization",
+      "expansion_fr": "Organisation autonome décentralisée",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.2.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "DARPA",
+      "kind": "acronym",
+      "expansion_en": "Defense Advanced Research Projects Agency",
+      "expansion_fr": "Agence américaine des projets de recherche avancée de défense",
+      "domain": "Agentic AI / Recherche",
+      "corpus_refs": [
+        "Huang, 2025, §1.2",
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        1,
+        6
+      ]
+    },
+    {
+      "sigle": "DBMS",
+      "kind": "acronym",
+      "expansion_en": "Database Management System",
+      "expansion_fr": "Système de gestion de base de données",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Weske, 2024, §2.1"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "DFG / DFGs",
+      "kind": "acronym",
+      "expansion_en": "Directly Follows Graph(s)",
+      "expansion_fr": "Graphe(s) de succession directe",
+      "domain": "Process Mining",
+      "corpus_refs": [
+        "Weske, 2024, §4.8"
+      ],
+      "chapters": [
+        1,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "DICOM",
+      "kind": "acronym",
+      "expansion_en": "Digital Imaging and Communications in Medicine",
+      "expansion_fr": "Standard d'imagerie et de communication médicale",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "DIDs",
+      "kind": "acronym",
+      "expansion_en": "Decentralized Identifiers",
+      "expansion_fr": "Identifiants décentralisés",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.4.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "DIN",
+      "kind": "acronym",
+      "expansion_en": "Deutsches Institut für Normung",
+      "expansion_fr": "Institut allemand de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.5"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "DLT",
+      "kind": "acronym",
+      "expansion_en": "Distributed Ledger Technology",
+      "expansion_fr": "Technologie des registres distribués",
+      "domain": "Économie agentique / Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.6"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "DMN",
+      "kind": "acronym",
+      "expansion_en": "Decision Model and Notation",
+      "expansion_fr": "Modèle et notation de décision",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §5.2"
+      ],
+      "chapters": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "DNS",
+      "kind": "acronym",
+      "expansion_en": "Domain Name System",
+      "expansion_fr": "Système de noms de domaine",
+      "domain": "Réseaux / Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1",
+        "Huang, 2025, §6.3.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "DOI",
+      "kind": "acronym",
+      "expansion_en": "Digital Object Identifier",
+      "expansion_fr": "Identifiant d'objet numérique",
+      "domain": "Bibliographie / Outillage",
+      "corpus_refs": [
+        "Weske, 2024, Preface"
+      ],
+      "chapters": []
+    },
+    {
+      "sigle": "DORA",
+      "kind": "acronym",
+      "expansion_en": "Digital Operational Resilience Act",
+      "expansion_fr": "Règlement européen sur la résilience opérationnelle numérique",
+      "domain": "Gouvernance / Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.4.1"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "DoS",
+      "kind": "acronym",
+      "expansion_en": "Denial of Service",
+      "expansion_fr": "Déni de service",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.3.2"
+      ],
+      "chapters": [
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "DPE",
+      "kind": "acronym",
+      "expansion_en": "Dead Path Elimination",
+      "expansion_fr": "Élimination des chemins morts",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.6.2",
+        "Weske, 2024, §6.6"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "DRD",
+      "kind": "acronym",
+      "expansion_en": "Decision Requirements Diagram",
+      "expansion_fr": "Diagramme d'exigences décisionnelles",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §5.2.2"
+      ],
+      "chapters": [
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "DSRC",
+      "kind": "acronym",
+      "expansion_en": "Dedicated Short-Range Communications",
+      "expansion_fr": "Communications dédiées à courte portée (véhicules)",
+      "domain": "Transport",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "EAI",
+      "kind": "acronym",
+      "expansion_en": "Enterprise Application Integration",
+      "expansion_fr": "Intégration d'applications d'entreprise",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §2.2.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "EBCDIC",
+      "kind": "acronym",
+      "expansion_en": "Extended Binary Coded Decimal Interchange Code",
+      "expansion_fr": "Code d'échange décimal codé binaire étendu",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "ebXML",
+      "kind": "acronym",
+      "expansion_en": "Electronic Business using eXtensible Markup Language",
+      "expansion_fr": "Commerce électronique par langage XML",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.9"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ECMA",
+      "kind": "acronym",
+      "expansion_en": "ECMA International",
+      "expansion_fr": "Organisation internationale de normalisation ECMA",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "EDI / EDIFACT",
+      "kind": "acronym",
+      "expansion_en": "Electronic Data Interchange (for Administration, Commerce and Transport)",
+      "expansion_fr": "Échange de données informatisé",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3",
+        "Vernadat et al., 2025, §7.9"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "EDR",
+      "kind": "acronym",
+      "expansion_en": "Endpoint Detection and Response",
+      "expansion_fr": "Détection et réponse sur terminaux",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "EIF",
+      "kind": "acronym",
+      "expansion_en": "European Interoperability Framework",
+      "expansion_fr": "Cadre européen d'interopérabilité",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "EIMM",
+      "kind": "acronym",
+      "expansion_en": "Enterprise Interoperability Maturity Model",
+      "expansion_fr": "Modèle de maturité d'interopérabilité d'entreprise",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "EPC",
+      "kind": "acronym",
+      "expansion_en": "Event-driven Process Chains",
+      "expansion_fr": "Chaînes de processus événementielles",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.3"
+      ],
+      "chapters": [
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "ERP",
+      "kind": "acronym",
+      "expansion_en": "Enterprise Resource Planning",
+      "expansion_fr": "Progiciel de gestion intégré",
+      "domain": "BPM / Interopérabilité",
+      "corpus_refs": [
+        "Weske, 2024, §2.2.1",
+        "Vernadat et al., 2025, §6.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "ESB",
+      "kind": "acronym",
+      "expansion_en": "Enterprise Service Bus",
+      "expansion_fr": "Bus de services d'entreprise",
+      "domain": "BPM / Interopérabilité",
+      "corpus_refs": [
+        "Weske, 2024, §2.6.3",
+        "Vernadat et al., 2025, §4.4.2"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "ETL",
+      "kind": "acronym",
+      "expansion_en": "Extract, Transform, and Load",
+      "expansion_fr": "Extraction, transformation et chargement",
+      "domain": "Persistance et interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.1",
+        "Vernadat et al., 2025, §6.2"
+      ],
+      "chapters": [
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "F-Logic",
+      "kind": "acronym",
+      "expansion_en": "Frame Logic",
+      "expansion_fr": "Logique de cadres pour ontologies",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.5"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "FCA",
+      "kind": "acronym",
+      "expansion_en": "Financial Conduct Authority",
+      "expansion_fr": "Autorité de conduite financière (Royaume-Uni)",
+      "domain": "Gouvernance / Finance",
+      "corpus_refs": [
+        "Huang, 2025, §9.5.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "FEEL",
+      "kind": "acronym",
+      "expansion_en": "Friendly Enough Expression Language",
+      "expansion_fr": "Langage d'expressions décisionnelles DMN",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §5.2.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "FEI",
+      "kind": "acronym",
+      "expansion_en": "Framework for Enterprise Interoperability",
+      "expansion_fr": "Cadre d'interopérabilité d'entreprise (ISO 11354)",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "FHIR",
+      "kind": "acronym",
+      "expansion_en": "Fast Healthcare Interoperability Resources",
+      "expansion_fr": "Ressources rapides d'interopérabilité en santé (HL7)",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.1"
+      ],
+      "chapters": [
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "FIPA / FIPA-ACL",
+      "kind": "acronym",
+      "expansion_en": "Foundation for Intelligent Physical Agents (ACL)",
+      "expansion_fr": "Fondation FIPA et langage de communication FIPA-ACL",
+      "domain": "MAS",
+      "corpus_refs": [
+        "Huang, 2025, §3.3.2",
+        "Vernadat et al., 2025, §4.3.2"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "FIX / FIXML",
+      "kind": "acronym",
+      "expansion_en": "Financial Information eXchange (XML)",
+      "expansion_fr": "Protocole d'échange d'informations financières",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.2"
+      ],
+      "chapters": [
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "FNOL",
+      "kind": "acronym",
+      "expansion_en": "First Notice of Loss",
+      "expansion_fr": "Première déclaration de sinistre",
+      "domain": "Assurance",
+      "corpus_refs": [
+        "Huang, 2025, §9.3.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "GDPR",
+      "kind": "acronym",
+      "expansion_en": "General Data Protection Regulation",
+      "expansion_fr": "Règlement général sur la protection des données (RGPD)",
+      "domain": "Gouvernance / Droit",
+      "corpus_refs": [
+        "Huang, 2025, §2.1",
+        "Huang, 2025, §8.4.1"
+      ],
+      "chapters": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "GIFs",
+      "kind": "acronym",
+      "expansion_en": "Government Interoperability Frameworks",
+      "expansion_fr": "Référentiels nationaux d'interopérabilité publique",
+      "domain": "Secteur public",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "GNN",
+      "kind": "acronym",
+      "expansion_en": "Graph Neural Network",
+      "expansion_fr": "Réseau de neurones sur graphes",
+      "domain": "Agentic AI / Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.3.6",
+        "Huang, 2025, §11.4.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "GNS",
+      "kind": "acronym",
+      "expansion_en": "Geographic Names Server",
+      "expansion_fr": "Serveur de noms géographiques",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "GOAT",
+      "kind": "acronym",
+      "expansion_en": "GOAT Token / Generative Offensive Agent Tester",
+      "expansion_fr": "Jeton GOAT (Terminal of Truth) / Testeur d'agent offensif génératif (Meta)",
+      "domain": "Économie agentique / Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §4.2.1",
+        "Huang, 2025, §4.8.1",
+        "Huang, 2025, §6.1.1"
+      ],
+      "chapters": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "GPU",
+      "kind": "acronym",
+      "expansion_en": "Graphics Processing Unit",
+      "expansion_fr": "Processeur graphique",
+      "domain": "Infrastructure",
+      "corpus_refs": [
+        "Huang, 2025, §1.4",
+        "Huang, 2025, §2.1"
+      ],
+      "chapters": [
+        1,
+        6
+      ]
+    },
+    {
+      "sigle": "gRPC",
+      "kind": "acronym",
+      "expansion_en": "Google Remote Procedure Call",
+      "expansion_fr": "Appel de procédure distante haute performance gRPC",
+      "domain": "Réseaux / Intergiciels",
+      "corpus_refs": [
+        "Huang, 2025, §3.3.3"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "GTFS",
+      "kind": "acronym",
+      "expansion_en": "General Transit Feed Specification",
+      "expansion_fr": "Spécification ouverte des flux de transport en commun",
+      "domain": "Transport",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "GUI",
+      "kind": "acronym",
+      "expansion_en": "Graphical User Interface",
+      "expansion_fr": "Interface graphique utilisateur",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Weske, 2024, §2.1"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "HIPAA",
+      "kind": "acronym",
+      "expansion_en": "Health Insurance Portability and Accountability Act",
+      "expansion_fr": "Loi américaine sur la confidentialité des données de santé",
+      "domain": "Gouvernance / Santé",
+      "corpus_refs": [
+        "Huang, 2025, §2.1",
+        "Huang, 2025, §2.3.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "HITL",
+      "kind": "acronym",
+      "expansion_en": "Human-in-the-Loop",
+      "expansion_fr": "Humain dans la boucle",
+      "domain": "Gouvernance",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.2",
+        "Huang, 2025, §5.6.5"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "HL7",
+      "kind": "acronym",
+      "expansion_en": "Health Level Seven",
+      "expansion_fr": "Normes d'interopérabilité médicale HL7",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.1"
+      ],
+      "chapters": [
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "HNSW",
+      "kind": "acronym",
+      "expansion_en": "Hierarchical Navigable Small World",
+      "expansion_fr": "Graphe navigable hiérarchique pour recherche vectorielle",
+      "domain": "Persistance et interopérabilité",
+      "corpus_refs": [
+        "Huang, 2025, §2.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "HTML",
+      "kind": "acronym",
+      "expansion_en": "HyperText Markup Language",
+      "expansion_fr": "Langage de balisage hypertexte",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "HTTP / HTTPS",
+      "kind": "acronym",
+      "expansion_en": "Hypertext Transfer Protocol (Secure)",
+      "expansion_fr": "Protocole de transfert hypertexte (sécurisé)",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "IA",
+      "kind": "acronym",
+      "expansion_en": "Artificial Intelligence (French acronym)",
+      "expansion_fr": "Intelligence artificielle",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, Preface"
+      ],
+      "chapters": [
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "IaaS",
+      "kind": "acronym",
+      "expansion_en": "Interoperability-as-a-Service",
+      "expansion_fr": "Interopérabilité en tant que service (sens Vernadat §8.2.2)",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.2"
+      ],
+      "chapters": [
+        2,
+        7
+      ]
+    },
+    {
+      "sigle": "IAM",
+      "kind": "acronym",
+      "expansion_en": "Identity and Access Management",
+      "expansion_fr": "Gestion des identités et des accès",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.5.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "IAO",
+      "kind": "acronym",
+      "expansion_en": "Initial Agent Offering",
+      "expansion_fr": "Offre initiale d'agent tokenisé",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.4.6"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ICMP",
+      "kind": "acronym",
+      "expansion_en": "Internet Control Message Protocol",
+      "expansion_fr": "Protocole de messages de contrôle Internet",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "IDEF0 / IDEF3",
+      "kind": "acronym",
+      "expansion_en": "Integrated Definition Methods (0 / 3)",
+      "expansion_fr": "Méthodes de modélisation fonctionnelle et comportementale IDEF",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.5.1",
+        "Vernadat et al., 2025, §2.5.3"
+      ],
+      "chapters": [
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "IDS",
+      "kind": "acronym",
+      "expansion_en": "Intrusion Detection System",
+      "expansion_fr": "Système de détection d'intrusion",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.2"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "IEC",
+      "kind": "acronym",
+      "expansion_en": "International Electrotechnical Commission",
+      "expansion_fr": "Commission électrotechnique internationale",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "IEEE",
+      "kind": "acronym",
+      "expansion_en": "Institute of Electrical and Electronics Engineers",
+      "expansion_fr": "Institut des ingénieurs électriciens et électroniciens",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "IETF",
+      "kind": "acronym",
+      "expansion_en": "Internet Engineering Task Force",
+      "expansion_fr": "Groupe de travail sur l'ingénierie d'Internet",
+      "domain": "Normalisation / Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "IGES",
+      "kind": "acronym",
+      "expansion_en": "Initial Graphics Exchange Specification",
+      "expansion_fr": "Spécification initiale d'échange graphique",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "IIoT",
+      "kind": "acronym",
+      "expansion_en": "Industrial Internet of Things",
+      "expansion_fr": "Internet industriel des objets",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "IIRA",
+      "kind": "acronym",
+      "expansion_en": "Industrial Internet Reference Architecture",
+      "expansion_fr": "Architecture de référence de l'Internet industriel",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.7.1"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "IMU",
+      "kind": "acronym",
+      "expansion_en": "Inertial Measurement Unit",
+      "expansion_fr": "Centrale inertielle",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.7.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "INCOSE-MBSE",
+      "kind": "acronym",
+      "expansion_en": "International Council on Systems Engineering — Model-Based Systems Engineering",
+      "expansion_fr": "Ingénierie système basée sur les modèles INCOSE",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.5.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "INTEROP-NoE",
+      "kind": "acronym",
+      "expansion_en": "Interoperability Research for Networked Enterprises Applications and Software Network of Excellence",
+      "expansion_fr": "Réseau d'excellence européen INTEROP-NoE",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.1.1"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "IOF",
+      "kind": "acronym",
+      "expansion_en": "Industrial Ontologies Foundry",
+      "expansion_fr": "Fonderie d'ontologies industrielles",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "IoS",
+      "kind": "acronym",
+      "expansion_en": "Internet of Services",
+      "expansion_fr": "Internet des services",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.5"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "IoT",
+      "kind": "acronym",
+      "expansion_en": "Internet of Things",
+      "expansion_fr": "Internet des objets",
+      "domain": "Systèmes connectés",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.7.2",
+        "Huang, 2025, §10.2.1"
+      ],
+      "chapters": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "IP",
+      "kind": "acronym",
+      "expansion_en": "Internet Protocol",
+      "expansion_fr": "Protocole Internet",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "iPaaS",
+      "kind": "acronym",
+      "expansion_en": "Integration Platform as a Service",
+      "expansion_fr": "Plateforme d'intégration en tant que service",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.1",
+        "Vernadat et al., 2025, §8.2.4"
+      ],
+      "chapters": [
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "IPR",
+      "kind": "acronym",
+      "expansion_en": "Intellectual Property Rights",
+      "expansion_fr": "Droits de propriété intellectuelle",
+      "domain": "Gouvernance / Droit",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.4.4"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "IPS",
+      "kind": "acronym",
+      "expansion_en": "Intrusion Prevention System",
+      "expansion_fr": "Système de prévention d'intrusion",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.3.3"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "IPv4",
+      "kind": "acronym",
+      "expansion_en": "Internet Protocol version 4",
+      "expansion_fr": "Protocole Internet version 4",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "IPv6",
+      "kind": "acronym",
+      "expansion_en": "Internet Protocol version 6",
+      "expansion_fr": "Protocole Internet version 6",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ISA-95",
+      "kind": "acronym",
+      "expansion_en": "Enterprise-Control System Integration (IEC 62264)",
+      "expansion_fr": "Pyramide d'intégration entreprise–contrôle ISA-95",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.3"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "ISBN",
+      "kind": "acronym",
+      "expansion_en": "International Standard Book Number",
+      "expansion_fr": "Numéro international normalisé du livre",
+      "domain": "Bibliographie / Outillage",
+      "corpus_refs": [
+        "Weske, 2024, Preface"
+      ],
+      "chapters": []
+    },
+    {
+      "sigle": "ISMS",
+      "kind": "acronym",
+      "expansion_en": "Information Security Management System",
+      "expansion_fr": "Système de management de la sécurité de l'information",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "ISO",
+      "kind": "acronym",
+      "expansion_en": "International Organization for Standardization",
+      "expansion_fr": "Organisation internationale de normalisation",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.5"
+      ],
+      "chapters": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "ISO-OSI",
+      "kind": "acronym",
+      "expansion_en": "Open Systems Interconnection Reference Model",
+      "expansion_fr": "Modèle de référence d'interconnexion des systèmes ouverts",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "ISSN",
+      "kind": "acronym",
+      "expansion_en": "International Standard Serial Number",
+      "expansion_fr": "Numéro international normalisé des publications en série",
+      "domain": "Bibliographie / Outillage",
+      "corpus_refs": [
+        "Vernadat et al., 2025, Preface"
+      ],
+      "chapters": []
+    },
+    {
+      "sigle": "IT",
+      "kind": "acronym",
+      "expansion_en": "Information Technology",
+      "expansion_fr": "Technologies de l'information (TI)",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.6"
+      ],
+      "chapters": [
+        1,
+        5
+      ]
+    },
+    {
+      "sigle": "ITU",
+      "kind": "acronym",
+      "expansion_en": "International Telecommunication Union",
+      "expansion_fr": "Union internationale des télécommunications",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "JSON",
+      "kind": "acronym",
+      "expansion_en": "JavaScript Object Notation",
+      "expansion_fr": "Format d'échange léger JSON",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.3"
+      ],
+      "chapters": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "JTC",
+      "kind": "acronym",
+      "expansion_en": "Joint Technical Committee",
+      "expansion_fr": "Comité technique mixte ISO/IEC (JTC 1)",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "JWT",
+      "kind": "acronym",
+      "expansion_en": "JSON Web Token",
+      "expansion_fr": "Jeton Web JSON",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §3.10.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "KIF",
+      "kind": "acronym",
+      "expansion_en": "Knowledge Interchange Format",
+      "expansion_fr": "Format d'échange de connaissances",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.5"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "KPI / KPIs",
+      "kind": "acronym",
+      "expansion_en": "Key Performance Indicator(s)",
+      "expansion_fr": "Indicateur(s) clé(s) de performance",
+      "domain": "BPM / Évaluation",
+      "corpus_refs": [
+        "Weske, 2024, §9.3.3",
+        "Vernadat et al., 2025, §4.6.3"
+      ],
+      "chapters": [
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "KQML",
+      "kind": "acronym",
+      "expansion_en": "Knowledge Query and Manipulation Language",
+      "expansion_fr": "Langage de requête et de manipulation de connaissances",
+      "domain": "MAS",
+      "corpus_refs": [
+        "Huang, 2025, §3.3.2"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "KYB / KYC",
+      "kind": "acronym",
+      "expansion_en": "Know Your Business / Know Your Customer",
+      "expansion_fr": "Vérification d'identité entreprise / client",
+      "domain": "Finance / Conformité",
+      "corpus_refs": [
+        "Huang, 2025, §5.6.4",
+        "Huang, 2025, §8.2.8"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "LCIM",
+      "kind": "acronym",
+      "expansion_en": "Levels of Conceptual Interoperability Model",
+      "expansion_fr": "Modèle des niveaux d'interopérabilité conceptuelle",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.3"
+      ],
+      "chapters": [
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "LCR",
+      "kind": "acronym",
+      "expansion_en": "Liquidity Coverage Ratio",
+      "expansion_fr": "Ratio de couverture des liquidités (Bâle III)",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "LiDAR",
+      "kind": "acronym",
+      "expansion_en": "Light Detection and Ranging",
+      "expansion_fr": "Télédétection par laser",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.1.1"
+      ],
+      "chapters": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "LISI",
+      "kind": "acronym",
+      "expansion_en": "Levels of Information Systems Interoperability",
+      "expansion_fr": "Niveaux d'interopérabilité des systèmes d'information",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.2"
+      ],
+      "chapters": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "LLM / LLMs",
+      "kind": "acronym",
+      "expansion_en": "Large Language Model(s)",
+      "expansion_fr": "Grand(s) modèle(s) de langage",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §1.4",
+        "Vernadat et al., 2025, §8.2.2"
+      ],
+      "chapters": [
+        5,
+        7
+      ]
+    },
+    {
+      "sigle": "LWMs",
+      "kind": "acronym",
+      "expansion_en": "Large World Models",
+      "expansion_fr": "Grands modèles du monde",
+      "domain": "Robotique / Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §11.4.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "MANDATE",
+      "kind": "acronym",
+      "expansion_en": "Industrial Manufacturing Management Data",
+      "expansion_fr": "Norme de gestion des données de fabrication (ISO 15531)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.8.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "MARL",
+      "kind": "acronym",
+      "expansion_en": "Multi-Agent Reinforcement Learning",
+      "expansion_fr": "Apprentissage par renforcement multi-agents",
+      "domain": "MAS",
+      "corpus_refs": [
+        "Huang, 2025, §7.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "MAS",
+      "kind": "acronym",
+      "expansion_en": "Multi-Agent Systems",
+      "expansion_fr": "Systèmes multi-agents",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §3.1.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "MDA",
+      "kind": "acronym",
+      "expansion_en": "Model-Driven Architecture",
+      "expansion_fr": "Architecture pilotée par les modèles",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "MDI",
+      "kind": "acronym",
+      "expansion_en": "Model-Driven Interoperability",
+      "expansion_fr": "Interopérabilité pilotée par les modèles",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "MDM",
+      "kind": "acronym",
+      "expansion_en": "Master Data Management",
+      "expansion_fr": "Gestion des données maîtresses",
+      "domain": "Persistance et interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "MELT",
+      "kind": "acronym",
+      "expansion_en": "Metrics, Events, Logs, Traces",
+      "expansion_fr": "Cadre d'observabilité métriques, événements, journaux et traces",
+      "domain": "Observabilité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "MES",
+      "kind": "acronym",
+      "expansion_en": "Manufacturing Execution System",
+      "expansion_fr": "Système de pilotage de la production",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.4",
+        "Vernadat et al., 2025, §6.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "MESA",
+      "kind": "acronym",
+      "expansion_en": "Manufacturing Enterprise Solutions Association",
+      "expansion_fr": "Association internationale MESA (standards MES)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.7.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "MeSH",
+      "kind": "acronym",
+      "expansion_en": "Medical Subject Headings",
+      "expansion_fr": "Thésaurus biomédical MeSH",
+      "domain": "Sémantique / Santé",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "MFA",
+      "kind": "acronym",
+      "expansion_en": "Multi-Factor Authentication",
+      "expansion_fr": "Authentification multifacteur",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.4.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "MITM",
+      "kind": "acronym",
+      "expansion_en": "Man-in-the-Middle",
+      "expansion_fr": "Attaque de l'homme du milieu",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.3.2"
+      ],
+      "chapters": [
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "ML",
+      "kind": "acronym",
+      "expansion_en": "Machine Learning",
+      "expansion_fr": "Apprentissage automatique",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.7"
+      ],
+      "chapters": [
+        5,
+        7
+      ]
+    },
+    {
+      "sigle": "MMS",
+      "kind": "acronym",
+      "expansion_en": "Manufacturing Messaging Specification",
+      "expansion_fr": "Spécification de messagerie manufacturière (ISO 9506)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.8.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "MoE",
+      "kind": "acronym",
+      "expansion_en": "Mixture of Experts",
+      "expansion_fr": "Mélange d'experts",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §4.1.3"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "MOF",
+      "kind": "acronym",
+      "expansion_en": "Meta-Object Facility",
+      "expansion_fr": "Métamodèle de référence OMG MOF",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Weske, 2024, §3.4.1"
+      ],
+      "chapters": [
+        2,
+        4
+      ]
+    },
+    {
+      "sigle": "MOM",
+      "kind": "acronym",
+      "expansion_en": "Message-Oriented Middleware",
+      "expansion_fr": "Intergiciel orienté messages",
+      "domain": "Réseaux / Intergiciels",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.2"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "MQTT",
+      "kind": "acronym",
+      "expansion_en": "Message Queuing Telemetry Transport",
+      "expansion_fr": "Protocole de télémétrie par files de messages",
+      "domain": "Réseaux / IoT",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.2",
+        "Vernadat et al., 2025, §7.7.2"
+      ],
+      "chapters": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "MTConnect",
+      "kind": "acronym",
+      "expansion_en": "Manufacturing Technical Connect",
+      "expansion_fr": "Standard ouvert de collecte de données machine-outil",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.7.2",
+        "Vernadat et al., 2025, §7.8.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "NEMA",
+      "kind": "acronym",
+      "expansion_en": "National Electrical Manufacturers Association",
+      "expansion_fr": "Association américaine des fabricants d'équipements électriques",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "NFV",
+      "kind": "acronym",
+      "expansion_en": "Network Function Virtualization",
+      "expansion_fr": "Virtualisation des fonctions réseau",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.2"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "NHI",
+      "kind": "acronym",
+      "expansion_en": "Non-Human Identities",
+      "expansion_fr": "Identités non humaines",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "NIEM",
+      "kind": "acronym",
+      "expansion_en": "National Information Exchange Model",
+      "expansion_fr": "Modèle national d'échange d'informations",
+      "domain": "Secteur public",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "NIST",
+      "kind": "acronym",
+      "expansion_en": "National Institute of Standards and Technology",
+      "expansion_fr": "Institut national américain des normes et de la technologie",
+      "domain": "Normalisation / Sécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.1",
+        "Huang, 2025, §12.3.3"
+      ],
+      "chapters": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "OAGi",
+      "kind": "acronym",
+      "expansion_en": "Open Applications Group Inc.",
+      "expansion_fr": "Consortium OAGi d'intégration applicative",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "OASIS",
+      "kind": "acronym",
+      "expansion_en": "Organization for the Advancement of Structured Information Standards",
+      "expansion_fr": "Consortium de normalisation OASIS",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.2",
+        "Vernadat et al., 2025, §7.2"
+      ],
+      "chapters": [
+        2,
+        6
+      ]
+    },
+    {
+      "sigle": "OAuth",
+      "kind": "acronym",
+      "expansion_en": "Open Authorization",
+      "expansion_fr": "Protocole ouvert d'autorisation",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.4.2",
+        "Huang, 2025, §3.10.2"
+      ],
+      "chapters": [
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "OCR",
+      "kind": "acronym",
+      "expansion_en": "Optical Character Recognition",
+      "expansion_fr": "Reconnaissance optique de caractères",
+      "domain": "BPM / RPA",
+      "corpus_refs": [
+        "Weske, 2024, §2.5"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "OGC",
+      "kind": "acronym",
+      "expansion_en": "Open Geospatial Consortium",
+      "expansion_fr": "Consortium géospatial ouvert",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "OIDC",
+      "kind": "acronym",
+      "expansion_en": "OpenID Connect",
+      "expansion_fr": "Couche d'identité fédérée sur OAuth 2.0",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §3.10.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "OIM",
+      "kind": "acronym",
+      "expansion_en": "Organizational Interoperability Model",
+      "expansion_fr": "Modèle d'interopérabilité organisationnelle",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.2"
+      ],
+      "chapters": [
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "OMG",
+      "kind": "acronym",
+      "expansion_en": "Object Management Group",
+      "expansion_fr": "Consortium de normalisation OMG",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Weske, 2024, §4.7.1",
+        "Vernadat et al., 2025, §7.5.2"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "OPC UA",
+      "kind": "acronym",
+      "expansion_en": "Open Platform Communications Unified Architecture",
+      "expansion_fr": "Architecture unifiée OPC pour l'industrie",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.5.2",
+        "Vernadat et al., 2025, §7.7.1"
+      ],
+      "chapters": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "OSI",
+      "kind": "acronym",
+      "expansion_en": "Open Systems Interconnection",
+      "expansion_fr": "Modèle d'interconnexion des systèmes ouverts",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "OT",
+      "kind": "acronym",
+      "expansion_en": "Operational Technology",
+      "expansion_fr": "Technologies opérationnelles (atelier/terrain)",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.6"
+      ],
+      "chapters": [
+        1,
+        5
+      ]
+    },
+    {
+      "sigle": "OWASP",
+      "kind": "acronym",
+      "expansion_en": "Open Worldwide Application Security Project",
+      "expansion_fr": "Projet ouvert de sécurité applicative OWASP",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "OWASP Top 10 for AI Agents",
+      "kind": "acronym",
+      "expansion_en": "OWASP Top 10 for AI Agents",
+      "expansion_fr": "Référentiel des dix vulnérabilités critiques des agents d'IA",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.2"
+      ],
+      "chapters": [
+        2,
+        5
+      ]
+    },
+    {
+      "sigle": "OWL",
+      "kind": "acronym",
+      "expansion_en": "Web Ontology Language",
+      "expansion_fr": "Langage d'ontologies du Web",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.5",
+        "Vernadat et al., 2025, §7.6.6"
+      ],
+      "chapters": [
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "PC",
+      "kind": "acronym",
+      "expansion_en": "Central Research Problem",
+      "expansion_fr": "Problématique centrale",
+      "domain": "Méthodologie",
+      "corpus_refs": [
+        "Weske, 2024, §1.4",
+        "Vernadat et al., 2025, §1.7",
+        "Huang, 2025, Preface"
+      ],
+      "chapters": [
+        1,
+        7
+      ]
+    },
+    {
+      "sigle": "PDF",
+      "kind": "acronym",
+      "expansion_en": "Portable Document Format",
+      "expansion_fr": "Format de document portable",
+      "domain": "Bibliographie / Outillage",
+      "corpus_refs": [
+        "Weske, 2024, Preface"
+      ],
+      "chapters": []
+    },
+    {
+      "sigle": "PIM",
+      "kind": "acronym",
+      "expansion_en": "Platform Independent Model",
+      "expansion_fr": "Modèle indépendant de la plateforme",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.1"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "PKI",
+      "kind": "acronym",
+      "expansion_en": "Public Key Infrastructure",
+      "expansion_fr": "Infrastructure à clés publiques",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.4.1"
+      ],
+      "chapters": [
+        5,
+        7
+      ]
+    },
+    {
+      "sigle": "PLCs",
+      "kind": "acronym",
+      "expansion_en": "Programmable Logic Controllers",
+      "expansion_fr": "Automates programmables industriels",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "PLIB",
+      "kind": "acronym",
+      "expansion_en": "Parts Library",
+      "expansion_fr": "Bibliothèque normalisée de composants (ISO 13584)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.8.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "PLM",
+      "kind": "acronym",
+      "expansion_en": "Product Lifecycle Management",
+      "expansion_fr": "Gestion du cycle de vie des produits",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §6.4"
+      ],
+      "chapters": [
+        1,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "PME",
+      "kind": "acronym",
+      "expansion_en": "Small and Medium-sized Enterprises (SMEs)",
+      "expansion_fr": "Petites et moyennes entreprises",
+      "domain": "Économie / Interopérabilité",
+      "corpus_refs": [
+        "Huang, 2025, §4.1.2"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "PoC",
+      "kind": "acronym",
+      "expansion_en": "Proof of Concept",
+      "expansion_fr": "Preuve de concept",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.5"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "Protobuf",
+      "kind": "acronym",
+      "expansion_en": "Protocol Buffers",
+      "expansion_fr": "Sérialisation binaire structurée Protocol Buffers",
+      "domain": "Réseaux / Intergiciels",
+      "corpus_refs": [
+        "Huang, 2025, §3.3.3",
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "PSL",
+      "kind": "acronym",
+      "expansion_en": "Process Specification Language",
+      "expansion_fr": "Langage de spécification de processus (ISO 18629)",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.6"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "PSM",
+      "kind": "acronym",
+      "expansion_en": "Platform Specific Model",
+      "expansion_fr": "Modèle spécifique à une plateforme",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.1"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "PyRIT",
+      "kind": "acronym",
+      "expansion_en": "Python Risk Identification Tool for Generative AI",
+      "expansion_fr": "Outil d'identification des risques PyRIT (Microsoft)",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "QKD",
+      "kind": "acronym",
+      "expansion_en": "Quantum Key Distribution",
+      "expansion_fr": "Distribution quantique de clés",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.2"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "RAG",
+      "kind": "acronym",
+      "expansion_en": "Retrieval-Augmented Generation",
+      "expansion_fr": "Génération augmentée par récupération",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §2.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "RAMI4.0",
+      "kind": "acronym",
+      "expansion_en": "Reference Architectural Model Industrie 4.0",
+      "expansion_fr": "Modèle architectural de référence Industrie 4.0",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.6",
+        "Vernadat et al., 2025, §7.7.1"
+      ],
+      "chapters": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "RBAC",
+      "kind": "acronym",
+      "expansion_en": "Role-Based Access Control",
+      "expansion_fr": "Contrôle d'accès fondé sur les rôles",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §3.10.2"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "RBRs",
+      "kind": "acronym",
+      "expansion_en": "Rule-Based Rewards",
+      "expansion_fr": "Récompenses fondées sur des règles",
+      "domain": "Cybersécurité / Alignement",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.3"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "RCA",
+      "kind": "acronym",
+      "expansion_en": "Root Cause Analysis",
+      "expansion_fr": "Analyse des causes profondes",
+      "domain": "Observabilité",
+      "corpus_refs": [
+        "Huang, 2025, §2.1",
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "RDF",
+      "kind": "acronym",
+      "expansion_en": "Resource Description Framework",
+      "expansion_fr": "Cadre de description des ressources",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.6"
+      ],
+      "chapters": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "REST",
+      "kind": "acronym",
+      "expansion_en": "Representational State Transfer",
+      "expansion_fr": "Style architectural REST",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.5.1"
+      ],
+      "chapters": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "RGB-D",
+      "kind": "acronym",
+      "expansion_en": "Red Green Blue — Depth",
+      "expansion_fr": "Capteur couleur et profondeur RGB-D",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.7.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "RL",
+      "kind": "acronym",
+      "expansion_en": "Reinforcement Learning",
+      "expansion_fr": "Apprentissage par renforcement",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §7.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "RLHF",
+      "kind": "acronym",
+      "expansion_en": "Reinforcement Learning from Human Feedback",
+      "expansion_fr": "Apprentissage par renforcement avec rétroaction humaine",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §7.7.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "RM-ODP",
+      "kind": "acronym",
+      "expansion_en": "Reference Model of Open Distributed Processing",
+      "expansion_fr": "Modèle de référence du traitement distribué ouvert (ISO/IEC 10746)",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "RNIF",
+      "kind": "acronym",
+      "expansion_en": "RosettaNet Implementation Framework",
+      "expansion_fr": "Cadre d'implémentation RosettaNet",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "ROS",
+      "kind": "acronym",
+      "expansion_en": "Robot Operating System",
+      "expansion_fr": "Cadriciel logiciel robotique ROS",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.7.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "RPA",
+      "kind": "acronym",
+      "expansion_en": "Robotic Process Automation",
+      "expansion_fr": "Automatisation robotisée des processus",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §2.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "sigle": "RSA-2048",
+      "kind": "acronym",
+      "expansion_en": "Rivest–Shamir–Adleman 2048-bit Cryptography",
+      "expansion_fr": "Chiffrement asymétrique RSA à clé de 2048 bits",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.6"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "RWA",
+      "kind": "acronym",
+      "expansion_en": "Risk-Weighted Assets",
+      "expansion_fr": "Actifs pondérés en fonction des risques (Bâle III)",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "S-BPM",
+      "kind": "acronym",
+      "expansion_en": "Subject-oriented Business Process Management",
+      "expansion_fr": "Gestion de processus orientée sujet",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.2"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "SAE",
+      "kind": "acronym",
+      "expansion_en": "Society of Automotive Engineers",
+      "expansion_fr": "Organisme de normalisation automobile et aérospatiale SAE",
+      "domain": "Transport / Normalisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "SAIF",
+      "kind": "acronym",
+      "expansion_en": "Secure AI Framework",
+      "expansion_fr": "Cadre de sécurité IA de Google",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SASM",
+      "kind": "acronym",
+      "expansion_en": "Semantic Annotation Structure Model",
+      "expansion_fr": "Modèle structurel d'annotation sémantique",
+      "domain": "Sémantique / Ontologies",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.4"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "SCA",
+      "kind": "acronym",
+      "expansion_en": "Software Composition Analysis",
+      "expansion_fr": "Analyse de composition logicielle",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.3.5"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SCADA",
+      "kind": "acronym",
+      "expansion_en": "Supervisory Control and Data Acquisition",
+      "expansion_fr": "Contrôle de supervision et acquisition de données",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.3"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "SCM",
+      "kind": "acronym",
+      "expansion_en": "Supply Chain Management",
+      "expansion_fr": "Gestion de la chaîne d'approvisionnement",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §2.2.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "SDI",
+      "kind": "acronym",
+      "expansion_en": "Semantic-Driven Interoperability",
+      "expansion_fr": "Interopérabilité pilotée par la sémantique",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.1.3"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "SDK / SDKs",
+      "kind": "acronym",
+      "expansion_en": "Software Development Kit(s)",
+      "expansion_fr": "Trousse(s) de développement logiciel",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Huang, 2025, §3.10.2",
+        "Huang, 2025, §3.10.6"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "SDN",
+      "kind": "acronym",
+      "expansion_en": "Software-Defined Networking",
+      "expansion_fr": "Réseautique définie par logiciel",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.2"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "SET",
+      "kind": "acronym",
+      "expansion_en": "Standard for the Exchange of Technical Data",
+      "expansion_fr": "Standard d'échange et de transfert de données techniques",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §1.3"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "SHA-256",
+      "kind": "acronym",
+      "expansion_en": "Secure Hash Algorithm 256-bit",
+      "expansion_fr": "Fonction de hachage cryptographique SHA-256",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.4.4"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SIEM",
+      "kind": "acronym",
+      "expansion_en": "Security Information and Event Management",
+      "expansion_fr": "Gestion des informations et des événements de sécurité",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "SLAM",
+      "kind": "acronym",
+      "expansion_en": "Simultaneous Localization and Mapping",
+      "expansion_fr": "Localisation et cartographie simultanées",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.4.1"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "SLAs",
+      "kind": "acronym",
+      "expansion_en": "Service-Level Agreements",
+      "expansion_fr": "Accords de niveau de service",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §3.6.3"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "SMPC",
+      "kind": "acronym",
+      "expansion_en": "Secure Multi-party Computation",
+      "expansion_fr": "Calcul multipartite sécurisé",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.3.3"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SOA",
+      "kind": "acronym",
+      "expansion_en": "Service-Oriented Architecture",
+      "expansion_fr": "Architecture orientée services",
+      "domain": "BPM / Interopérabilité",
+      "corpus_refs": [
+        "Weske, 2024, §2.6.1",
+        "Vernadat et al., 2025, §7.6.5"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "SOAP",
+      "kind": "acronym",
+      "expansion_en": "Simple Object Access Protocol",
+      "expansion_fr": "Protocole d'échange structuré SOAP",
+      "domain": "Réseaux / Services Web",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.1",
+        "Vernadat et al., 2025, §7.6.4"
+      ],
+      "chapters": [
+        1,
+        3
+      ]
+    },
+    {
+      "sigle": "SOAR",
+      "kind": "acronym",
+      "expansion_en": "Security Orchestration, Automation, and Response",
+      "expansion_fr": "Orchestration, automatisation et réponse de sécurité",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SOC",
+      "kind": "acronym",
+      "expansion_en": "Security Operations Center",
+      "expansion_fr": "Centre des opérations de sécurité",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1",
+        "Huang, 2025, §7.5.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "SoS",
+      "kind": "acronym",
+      "expansion_en": "System of Systems",
+      "expansion_fr": "Système de systèmes",
+      "domain": "Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §2.2.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "SPICE",
+      "kind": "acronym",
+      "expansion_en": "Software Process Improvement and Capability Determination",
+      "expansion_fr": "Modèle d'évaluation SPICE (ISO/IEC 33001)",
+      "domain": "Interopérabilité / Qualité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "SPOF",
+      "kind": "acronym",
+      "expansion_en": "Single Point of Failure",
+      "expansion_fr": "Point unique de défaillance",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Huang, 2025, §3.5.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "SQD1",
+      "kind": "acronym",
+      "expansion_en": "Guiding Sub-Question 1",
+      "expansion_fr": "Sous-question directrice 1 (Architecture hybride fédérée)",
+      "domain": "Méthodologie",
+      "corpus_refs": [
+        "Weske, 2024, §8.1.3",
+        "Vernadat et al., 2025, §3.1.2",
+        "Huang, 2025, §2.1"
+      ],
+      "chapters": [
+        1,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "sigle": "SQD2",
+      "kind": "acronym",
+      "expansion_en": "Guiding Sub-Question 2",
+      "expansion_fr": "Sous-question directrice 2 (Modélisation formelle et Soundness)",
+      "domain": "Méthodologie",
+      "corpus_refs": [
+        "Weske, 2024, §4.4",
+        "Vernadat et al., 2025, §5.5",
+        "Huang, 2025, §3.2"
+      ],
+      "chapters": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "sigle": "SQD3",
+      "kind": "acronym",
+      "expansion_en": "Guiding Sub-Question 3",
+      "expansion_fr": "Sous-question directrice 3 (Sécurité, gouvernance et évaluation)",
+      "domain": "Méthodologie",
+      "corpus_refs": [
+        "Weske, 2024, §4.8.6",
+        "Vernadat et al., 2025, §3.3.3",
+        "Huang, 2025, §12.3"
+      ],
+      "chapters": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "sigle": "SQL",
+      "kind": "acronym",
+      "expansion_en": "Structured Query Language",
+      "expansion_fr": "Langage de requête structurée",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Weske, 2024, §2.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "STEP",
+      "kind": "acronym",
+      "expansion_en": "Standard for the Exchange of Product Model Data",
+      "expansion_fr": "Norme d'échange de données de produit (ISO 10303)",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.8.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "sigle": "SWIFT",
+      "kind": "acronym",
+      "expansion_en": "Society for Worldwide Interbank Financial Telecommunication",
+      "expansion_fr": "Réseau interbancaire international SWIFT",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "sigle": "TCP",
+      "kind": "acronym",
+      "expansion_en": "Transmission Control Protocol",
+      "expansion_fr": "Protocole de contrôle de transmission",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.3.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "TCP/IP",
+      "kind": "acronym",
+      "expansion_en": "Transmission Control Protocol / Internet Protocol",
+      "expansion_fr": "Suite protocolaire TCP/IP",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "TEE",
+      "kind": "acronym",
+      "expansion_en": "Trusted Execution Environment",
+      "expansion_fr": "Environnement d'exécution de confiance",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "TEVV",
+      "kind": "acronym",
+      "expansion_en": "Testing, Evaluation, Validation and Verification",
+      "expansion_fr": "Cadre de test, évaluation, validation et vérification (NIST)",
+      "domain": "Évaluation / Sécurité",
+      "corpus_refs": [
+        "Huang, 2025, §12.1.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "TFP",
+      "kind": "acronym",
+      "expansion_en": "Total Factor Productivity",
+      "expansion_fr": "Productivité totale des facteurs",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.1.1"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "TI",
+      "kind": "acronym",
+      "expansion_en": "Information Technology",
+      "expansion_fr": "Technologies de l'information",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.5.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "TLS",
+      "kind": "acronym",
+      "expansion_en": "Transport Layer Security",
+      "expansion_fr": "Protocole de sécurité de la couche transport",
+      "domain": "Réseaux / Cybersécurité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.1"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "TOGAF",
+      "kind": "acronym",
+      "expansion_en": "The Open Group Architecture Framework",
+      "expansion_fr": "Cadre d'architecture d'entreprise TOGAF",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.6.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "TOPS",
+      "kind": "acronym",
+      "expansion_en": "Tera Operations Per Second",
+      "expansion_fr": "Téra-opérations par seconde (puissance d'inférence)",
+      "domain": "Infrastructure / Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.7.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "ToT",
+      "kind": "acronym",
+      "expansion_en": "Terminal of Truth",
+      "expansion_fr": "Agent autonome Terminal of Truth (économie tokenisée)",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.8"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "TPU",
+      "kind": "acronym",
+      "expansion_en": "Tensor Processing Unit",
+      "expansion_fr": "Processeur tensoriel TPU",
+      "domain": "Infrastructure",
+      "corpus_refs": [
+        "Huang, 2025, §1.4",
+        "Huang, 2025, §2.1"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "TSDFs",
+      "kind": "acronym",
+      "expansion_en": "Truncated Signed Distance Functions",
+      "expansion_fr": "Champs de distance signés tronqués",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.4.1"
+      ],
+      "chapters": [
+        4
+      ]
+    },
+    {
+      "sigle": "TSN",
+      "kind": "acronym",
+      "expansion_en": "Time-Sensitive Networking",
+      "expansion_fr": "Réseautique sensible au temps (IEEE 802.1)",
+      "domain": "Réseaux / Automatisation",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.3.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "UDDI",
+      "kind": "acronym",
+      "expansion_en": "Universal Description, Discovery, and Integration",
+      "expansion_fr": "Annuaire universel de services Web",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "UDP",
+      "kind": "acronym",
+      "expansion_en": "User Datagram Protocol",
+      "expansion_fr": "Protocole de datagramme utilisateur",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.3.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "UML",
+      "kind": "acronym",
+      "expansion_en": "Unified Modeling Language",
+      "expansion_fr": "Langage de modélisation unifié",
+      "domain": "Modélisation",
+      "corpus_refs": [
+        "Weske, 2024, §1.4",
+        "Vernadat et al., 2025, §7.5.2"
+      ],
+      "chapters": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "UN/EDIFACT",
+      "kind": "acronym",
+      "expansion_en": "United Nations/EDIFACT",
+      "expansion_fr": "Norme onusienne d'échange EDI",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.9"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "V2X",
+      "kind": "acronym",
+      "expansion_en": "Vehicle-to-Everything",
+      "expansion_fr": "Communications véhicule-à-tout (SAE J2735 / DSRC)",
+      "domain": "Transport",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.10.4"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "VAA",
+      "kind": "acronym",
+      "expansion_en": "Virtual Agent Authorization",
+      "expansion_fr": "Autorisation virtuelle d'agent",
+      "domain": "Finance / Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "VAE",
+      "kind": "acronym",
+      "expansion_en": "Variational Autoencoder",
+      "expansion_fr": "Auto-encodeur variationnel",
+      "domain": "Agentic AI / Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.5.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "VIRTUAL",
+      "kind": "acronym",
+      "expansion_en": "Virtuals Protocol Native Token",
+      "expansion_fr": "Jeton natif VIRTUAL de l'écosystème Virtuals",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.4.6",
+        "Huang, 2025, §4.4.7"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "VLM",
+      "kind": "acronym",
+      "expansion_en": "Visual Language Model",
+      "expansion_fr": "Modèle vision–langage",
+      "domain": "Robotique / Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §11.1.1",
+        "Huang, 2025, §11.7.2"
+      ],
+      "chapters": [
+        3,
+        5
+      ]
+    },
+    {
+      "sigle": "W3C",
+      "kind": "acronym",
+      "expansion_en": "World Wide Web Consortium",
+      "expansion_fr": "Consortium W3C",
+      "domain": "Normalisation",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.1"
+      ],
+      "chapters": [
+        2,
+        3
+      ]
+    },
+    {
+      "sigle": "WAN",
+      "kind": "acronym",
+      "expansion_en": "Wide Area Network",
+      "expansion_fr": "Réseau étendu",
+      "domain": "Réseaux",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §8.2.5"
+      ],
+      "chapters": [
+        7
+      ]
+    },
+    {
+      "sigle": "WF-Nets",
+      "kind": "acronym",
+      "expansion_en": "Workflow Nets",
+      "expansion_fr": "Réseaux de Petri pour flux de travaux",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.4"
+      ],
+      "chapters": []
+    },
+    {
+      "sigle": "WfMC",
+      "kind": "acronym",
+      "expansion_en": "Workflow Management Coalition",
+      "expansion_fr": "Coalition de gestion des flux de travaux",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §8.1.3"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "WfMS",
+      "kind": "acronym",
+      "expansion_en": "Workflow Management Systems",
+      "expansion_fr": "Systèmes de gestion de flux de travaux",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §2.4",
+        "Weske, 2024, §8.1.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "sigle": "WS-I",
+      "kind": "acronym",
+      "expansion_en": "Web Services Interoperability Organization",
+      "expansion_fr": "Profil d'interopérabilité des services Web WS-I",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §7.6.5"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "WSDL",
+      "kind": "acronym",
+      "expansion_en": "Web Services Description Language",
+      "expansion_fr": "Langage de description de services Web",
+      "domain": "Architecture logicielle",
+      "corpus_refs": [
+        "Weske, 2024, §8.2.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "XAI",
+      "kind": "acronym",
+      "expansion_en": "Explainable Artificial Intelligence",
+      "expansion_fr": "Intelligence artificielle explicable",
+      "domain": "Agentic AI / Gouvernance",
+      "corpus_refs": [
+        "Huang, 2025, §7.7.2",
+        "Huang, 2025, §8.2.8"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "XDR",
+      "kind": "acronym",
+      "expansion_en": "Extended Detection and Response",
+      "expansion_fr": "Détection et réponse étendues",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "XML",
+      "kind": "acronym",
+      "expansion_en": "eXtensible Markup Language",
+      "expansion_fr": "Langage de balisage extensible",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Weske, 2024, §2.6.2"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "XML-STEP",
+      "kind": "acronym",
+      "expansion_en": "XML Representation of STEP (ISO 10303-28)",
+      "expansion_fr": "Représentation XML de la norme STEP",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.7"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "XOR",
+      "kind": "acronym",
+      "expansion_en": "Exclusive OR",
+      "expansion_fr": "Ou exclusif (passerelle ou opérateur logique)",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.1"
+      ],
+      "chapters": [
+        4,
+        7
+      ]
+    },
+    {
+      "sigle": "XPDL",
+      "kind": "acronym",
+      "expansion_en": "XML Process Definition Language",
+      "expansion_fr": "Langage XML de définition de processus (WfMC)",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §8.1.3"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "XSD",
+      "kind": "acronym",
+      "expansion_en": "XML Schema Definition",
+      "expansion_fr": "Définition de schéma XML",
+      "domain": "Interopérabilité",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.3.2"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "XVA",
+      "kind": "acronym",
+      "expansion_en": "Valuation Adjustments (Credit/Funding/Capital)",
+      "expansion_fr": "Ajustements de valorisation dérivés (XVA)",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "YAWL",
+      "kind": "acronym",
+      "expansion_en": "Yet Another Workflow Language",
+      "expansion_fr": "Langage formel de flux de travaux YAWL",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Weske, 2024, §4.5"
+      ],
+      "chapters": [
+        1,
+        4,
+        7
+      ]
+    }
+  ],
+  "named_entities": [
+    {
+      "sigle": "AI16z",
+      "kind": "entity",
+      "expansion_en": "AI16z Autonomous Investment Ecosystem",
+      "expansion_fr": "Écosystème d'investissement autonome AI16z",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.6"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "AlphaFold 3",
+      "kind": "entity",
+      "expansion_en": "AlphaFold 3 Biomolecular Structure Prediction System",
+      "expansion_fr": "Système de prédiction biomoléculaire AlphaFold 3",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Huang, 2025, §10.1.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "AutoGen",
+      "kind": "entity",
+      "expansion_en": "Microsoft AutoGen Multi-Agent Framework",
+      "expansion_fr": "Cadriciel conversationnel multi-agents AutoGen",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.1"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "AutoGPT",
+      "kind": "entity",
+      "expansion_en": "AutoGPT Autonomous Agent Framework",
+      "expansion_fr": "Cadriciel d'agent autonome par objectifs AutoGPT",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.2"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "Big Sleep",
+      "kind": "entity",
+      "expansion_en": "Google Project Zero / DeepMind Big Sleep",
+      "expansion_fr": "Agent de découverte de vulnérabilités Big Sleep (Google)",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.5.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "BlankBot",
+      "kind": "entity",
+      "expansion_en": "BlankBot Security Research Agent",
+      "expansion_fr": "Agent de recherche de failles web BlankBot",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.3.5"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "BountyAgent",
+      "kind": "entity",
+      "expansion_en": "BountyAgent Autonomous Bug-Bounty System",
+      "expansion_fr": "Système autonome de chasse aux bogues BountyAgent",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.4.1"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "Burpference",
+      "kind": "entity",
+      "expansion_en": "Burpference AI Red-Teaming Extension",
+      "expansion_fr": "Extension de red teaming agentique Burpference",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.1.5"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "Camunda",
+      "kind": "entity",
+      "expansion_en": "Camunda Process Orchestration Platform",
+      "expansion_fr": "Moteur d'orchestration BPMN Camunda",
+      "domain": "BPM",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §4.4.1"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "Composabl",
+      "kind": "entity",
+      "expansion_en": "Composabl Industrial Process Optimization Agents",
+      "expansion_fr": "Agents d'optimisation industrielle Composabl",
+      "domain": "Industrie manufacturière",
+      "corpus_refs": [
+        "Huang, 2025, §5.6.5"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "COMPOSER",
+      "kind": "entity",
+      "expansion_en": "Clinical Multimodal Oncology Decision Agent",
+      "expansion_fr": "Système décisionnel clinique multimodal COMPOSER",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Huang, 2025, §10.1.2"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "CrewAI",
+      "kind": "entity",
+      "expansion_en": "CrewAI Role-Based Multi-Agent Framework",
+      "expansion_fr": "Cadriciel multi-agents à délégation par rôles CrewAI",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.3",
+        "Huang, 2025, §3.2.6"
+      ],
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "sigle": "CybORG",
+      "kind": "entity",
+      "expansion_en": "Cyber Operations Research Gym",
+      "expansion_fr": "Environnement d'entraînement cyberdéfense CybORG",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.6"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "Darktrace",
+      "kind": "entity",
+      "expansion_en": "Darktrace Autonomous Cyber Defense Platform",
+      "expansion_fr": "Plateforme de cyberdéfense autonome Darktrace",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §7.5.1"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "DeepFuzz",
+      "kind": "entity",
+      "expansion_en": "DeepFuzz Vulnerability Discovery Agent",
+      "expansion_fr": "Agent de découverte de vulnérabilités DeepFuzz",
+      "domain": "Cybersécurité",
+      "corpus_refs": [
+        "Huang, 2025, §6.5.2"
+      ],
+      "chapters": [
+        5
+      ]
+    },
+    {
+      "sigle": "DeepSeek R1",
+      "kind": "entity",
+      "expansion_en": "DeepSeek R1 Reasoning Optimization Model",
+      "expansion_fr": "Modèle d'optimisation du raisonnement DeepSeek R1",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, §4.1.3"
+      ],
+      "chapters": [
+        1
+      ]
+    },
+    {
+      "sigle": "Isaac Sim",
+      "kind": "entity",
+      "expansion_en": "NVIDIA Isaac Sim Robotics Simulation Platform",
+      "expansion_fr": "Simulateur robotique physique NVIDIA Isaac Sim",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.3.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "Klarna",
+      "kind": "entity",
+      "expansion_en": "Klarna AI Customer Service Deployment",
+      "expansion_fr": "Déploiement d'agent de service client Klarna",
+      "domain": "Finance",
+      "corpus_refs": [
+        "Huang, 2025, §8.2.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "LangGraph",
+      "kind": "entity",
+      "expansion_en": "LangGraph Stateful Multi-Agent Framework",
+      "expansion_fr": "Cadriciel de graphes d'état multi-agents LangGraph",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.1"
+      ],
+      "chapters": [
+        1,
+        2
+      ]
+    },
+    {
+      "sigle": "Letta",
+      "kind": "entity",
+      "expansion_en": "Letta Stateful Agent Memory Platform",
+      "expansion_fr": "Plateforme de mémoire agentique persistante Letta (ex-MemGPT)",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.1",
+        "Huang, 2025, §3.2.2"
+      ],
+      "chapters": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sigle": "LlamaIndex",
+      "kind": "entity",
+      "expansion_en": "LlamaIndex Data & Agentic Query Framework",
+      "expansion_fr": "Cadriciel événementiel d'indexation et requêtes LlamaIndex",
+      "domain": "Cadriciels MAS",
+      "corpus_refs": [
+        "Huang, 2025, §2.2.2"
+      ],
+      "chapters": [
+        2
+      ]
+    },
+    {
+      "sigle": "Norm AI",
+      "kind": "entity",
+      "expansion_en": "Norm AI Regulatory Compliance Platform",
+      "expansion_fr": "Plateforme de conformité réglementaire Norm AI",
+      "domain": "Finance / Conformité",
+      "corpus_refs": [
+        "Huang, 2025, §5.6.4"
+      ],
+      "chapters": [
+        5,
+        6
+      ]
+    },
+    {
+      "sigle": "Ocean Protocol",
+      "kind": "entity",
+      "expansion_en": "Ocean Protocol Decentralized Data Exchange",
+      "expansion_fr": "Place de marché décentralisée de données Ocean Protocol",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.2.5"
+      ],
+      "chapters": [
+        3
+      ]
+    },
+    {
+      "sigle": "OpenAI o3",
+      "kind": "entity",
+      "expansion_en": "OpenAI o3 Reasoning Foundation Model",
+      "expansion_fr": "Modèle de fondation à raisonnement OpenAI o3",
+      "domain": "Agentic AI",
+      "corpus_refs": [
+        "Huang, 2025, Preface"
+      ],
+      "chapters": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "sigle": "TrialGPT",
+      "kind": "entity",
+      "expansion_en": "TrialGPT Clinical Trial Matching Agent",
+      "expansion_fr": "Agent d'appariement aux essais cliniques TrialGPT",
+      "domain": "Santé",
+      "corpus_refs": [
+        "Huang, 2025, §10.1.1"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "Unitree",
+      "kind": "entity",
+      "expansion_en": "Unitree Robotics Platform",
+      "expansion_fr": "Plateforme robotique Unitree Robotics",
+      "domain": "Robotique",
+      "corpus_refs": [
+        "Huang, 2025, §11.7.3"
+      ],
+      "chapters": [
+        6
+      ]
+    },
+    {
+      "sigle": "Virtuals",
+      "kind": "entity",
+      "expansion_en": "Virtuals Co-Ownership and Tokenized AI Agents",
+      "expansion_fr": "Écosystème d'agents tokenisés Virtuals",
+      "domain": "Économie agentique",
+      "corpus_refs": [
+        "Huang, 2025, §4.4.5"
+      ],
+      "chapters": [
+        1,
+        3
+      ]
+    }
+  ],
+  "formal_notations": [
+    {
+      "symbol": "N = (P, T, F)",
+      "meaning_fr": "Réseau de Petri / Workflow Net (places P, transitions T, relation de flux F)",
+      "latex": "$N = (P, T, F)$",
+      "corpus_refs": [
+        "Weske, 2024, §4.2",
+        "Weske, 2024, §4.4"
+      ]
+    },
+    {
+      "symbol": "M : P -> N_0",
+      "meaning_fr": "Marquage d'un réseau de Petri et places source i / puits o d'un Workflow Net",
+      "latex": "$M : P \\to \\mathbb{N}_0,\\; i,\\; o$",
+      "corpus_refs": [
+        "Weske, 2024, §4.2.2",
+        "Weske, 2024, §4.4.1"
+      ]
+    },
+    {
+      "symbol": "M_1 ->^t M_2",
+      "meaning_fr": "Franchissement d'une transition t et relation d'accessibilité dans un réseau de Petri",
+      "latex": "$M_1 \\xrightarrow{t} M_2,\\; M_1 \\xrightarrow{*} M_2$",
+      "corpus_refs": [
+        "Weske, 2024, §4.2.2",
+        "Weske, 2024, §7.4.2"
+      ]
+    },
+    {
+      "symbol": ">_L",
+      "meaning_fr": "Relation directly-follows (notée a -> a' dans Weske §4.8.4 plutôt que >_L) induite par un journal L dans un DFG",
+      "latex": "$>_L$ / $a \\to a'$",
+      "corpus_refs": [
+        "Weske, 2024, §4.8.4"
+      ]
+    },
+    {
+      "symbol": "PC, SQD_1..SQD_3",
+      "meaning_fr": "Problématique centrale et sous-questions directrices structurant le mémoire",
+      "latex": "$\\text{PC},\\; \\text{SQD}_1, \\text{SQD}_2, \\text{SQD}_3$",
+      "corpus_refs": [
+        "Weske, 2024, §1.4",
+        "Vernadat et al., 2025, §1.7",
+        "Huang, 2025, Preface"
+      ]
+    },
+    {
+      "symbol": "LCIM_0..LCIM_4",
+      "meaning_fr": "Cinq niveaux de maturité (0 à 4) du Levels of Conceptual Interoperability Model",
+      "latex": "$\\text{LCIM}_0\\text{–}\\text{LCIM}_4$",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §3.3.3"
+      ]
+    },
+    {
+      "symbol": "P = (N, E, type)",
+      "meaning_fr": "Modèle de processus événementiel composé de nœuds d'activité et de passerelles",
+      "latex": "$P = (N, E, \\text{type})$",
+      "corpus_refs": [
+        "Weske, 2024, §4.1"
+      ]
+    },
+    {
+      "symbol": "CPN = (Sigma, P, T, A, N, C, G, E, I)",
+      "meaning_fr": "Nonuplet d'un Coloured Petri Net (couleurs Sigma, gardes G, expressions d'arcs E)",
+      "latex": "$\\text{CPN} = (\\Sigma, P, T, A, N, C, G, E, I)$",
+      "corpus_refs": [
+        "Weske, 2024, §4.2.3"
+      ]
+    },
+    {
+      "symbol": "A = (E, F, V, m, C)",
+      "meaning_fr": "Graphe d'une Event-driven Process Chain (événements E, fonctions F, connecteurs C)",
+      "latex": "$A = (E, F, V, m, C)$",
+      "corpus_refs": [
+        "Weske, 2024, §4.3"
+      ]
+    },
+    {
+      "symbol": "W = (C, i, o, T, F, split, join, rem, nofi)",
+      "meaning_fr": "Nonuplet d'un réseau YAWL avec régions d'annulation rem et instances multiples nofi",
+      "latex": "$W = (C, i, o, T, F, \\text{split}, \\text{join}, \\text{rem}, \\text{nofi})$",
+      "corpus_refs": [
+        "Weske, 2024, §4.5.1"
+      ]
+    },
+    {
+      "symbol": "PN = (P, T, F), P = P^N u P^I u P^O",
+      "meaning_fr": "Workflow Module de compatibilité comportementale partitionné en places internes, entrantes et sortantes",
+      "latex": "$PN = (P, T, F),\\; P = P^N \\sqcup P^I \\sqcup P^O$",
+      "corpus_refs": [
+        "Weske, 2024, §6.3.3"
+      ]
+    },
+    {
+      "symbol": "SA = {M(E, P(O)), A}",
+      "meaning_fr": "Modèle d'annotation sémantique SASM reliant éléments d'application E et ontologies O",
+      "latex": "$SA = \\{\\mathcal{M}(\\mathcal{E}, \\mathcal{P}(\\mathcal{O})), \\mathcal{A}\\}$",
+      "corpus_refs": [
+        "Vernadat et al., 2025, §5.4"
+      ]
+    },
+    {
+      "symbol": "G = (N, O), f_l(a, a', l), f_{al}(A, l)",
+      "meaning_fr": "Directly Follows Graph (DFG) au seuil d dans N avec nœuds start, end dans N",
+      "latex": "$G = (N, O),\\; f_l(a, a', l),\\; f_{al}(A, l),\\; \\text{start}, \\text{end} \\in N$",
+      "corpus_refs": [
+        "Weske, 2024, §4.8.4"
+      ]
+    },
+    {
+      "symbol": "P1..P4",
+      "meaning_fr": "Propriétés de Soundness (achèvement, terminaison propre, zéro transition morte, participation) et garde [i] ->* M en Lazy Soundness",
+      "latex": "$\\text{P1..P4},\\; \\forall M([i] \\xrightarrow{*} M)\\exists M': M \\xrightarrow{*} M' \\land M'(o)=1$",
+      "corpus_refs": [
+        "Weske, 2024, §7.4.2",
+        "Weske, 2024, §7.6.2",
+        "Weske, 2024, §7.6.3"
+      ]
+    }
+  ]
+}

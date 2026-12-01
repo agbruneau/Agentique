@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-label="Frise de co-évolution des architectures d'entreprise, de l'interopérabilité système et de la loi d'échelle du test-time compute">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="530" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Co-évolution BPM, Interopérabilité et Test-Time Compute</text>
+
+  <!-- Axe chronologique -->
+  <line x1="148" y1="68" x2="695" y2="68" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="210" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1970–90</text>
+  <text x="348" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1990–00</text>
+  <text x="488" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">2000–17</text>
+  <text x="626" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">2024–25+</text>
+
+  <!-- Couloir 1 : BPM -->
+  <rect x="10" y="84" width="688" height="132" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <rect x="10" y="84" width="128" height="132" rx="8" fill="#1B365D"/>
+  <rect x="128" y="84" width="10" height="132" fill="#1B365D"/>
+  <text x="74" y="138" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">BPM &amp; TI</text>
+  <text x="74" y="172" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#F59E0B">(Weske)</text>
+
+  <rect x="148" y="102" width="124" height="96" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="210" y="140" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">OS · DB</text>
+  <text x="210" y="174" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">GUI</text>
+
+  <line x1="272" y1="150" x2="288" y2="150" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+
+  <rect x="290" y="102" width="118" height="96" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="349" y="140" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">ERP</text>
+  <text x="349" y="174" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">EAI P2P</text>
+
+  <line x1="408" y1="150" x2="424" y2="150" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+
+  <rect x="426" y="102" width="124" height="96" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="488" y="140" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">WfMS</text>
+  <text x="488" y="174" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">SOA · ESB</text>
+
+  <line x1="550" y1="150" x2="566" y2="150" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-navy)"/>
+
+  <rect x="568" y="102" width="120" height="96" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="628" y="140" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">RPA</text>
+  <text x="628" y="174" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">DFGs</text>
+
+  <!-- Couloir 2 : Interopérabilité -->
+  <rect x="10" y="230" width="688" height="132" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <rect x="10" y="230" width="128" height="132" rx="8" fill="#475569"/>
+  <rect x="128" y="230" width="10" height="132" fill="#475569"/>
+  <text x="74" y="284" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Interop.</text>
+  <text x="74" y="318" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#F59E0B">(Vernadat)</text>
+
+  <rect x="148" y="248" width="124" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">OSI vs</text>
+  <text x="210" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">TCP/IP</text>
+
+  <line x1="272" y1="296" x2="288" y2="296" stroke="#475569" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+
+  <rect x="290" y="248" width="118" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="349" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">STEP</text>
+  <text x="349" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">EDIFACT</text>
+
+  <line x1="408" y1="296" x2="424" y2="296" stroke="#475569" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+
+  <rect x="426" y="248" width="124" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="488" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">CIM → EI</text>
+  <text x="488" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">XML/HTTP</text>
+
+  <line x1="550" y1="296" x2="566" y2="296" stroke="#475569" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+
+  <rect x="568" y="248" width="120" height="96" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <text x="628" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">EIF · FEI</text>
+  <text x="628" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">I4.0/5.0</text>
+
+  <!-- Couloir 3 : IA Agentique -->
+  <rect x="10" y="376" width="688" height="136" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
+  <rect x="10" y="376" width="128" height="136" rx="8" fill="#065F46"/>
+  <rect x="128" y="376" width="10" height="136" fill="#065F46"/>
+  <text x="74" y="432" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">IA Agents</text>
+  <text x="74" y="466" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#F59E0B">(Huang)</text>
+
+  <rect x="148" y="396" width="124" height="96" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="210" y="434" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1956 IA</text>
+  <text x="210" y="468" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Actor 73</text>
+
+  <line x1="272" y1="444" x2="288" y2="444" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <rect x="290" y="396" width="118" height="96" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="349" y="434" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">UI Agents</text>
+  <text x="349" y="468" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">RL · CALO</text>
+
+  <line x1="408" y1="444" x2="424" y2="444" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <rect x="426" y="396" width="124" height="96" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="488" y="434" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Transf.</text>
+  <text x="488" y="468" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">LLMs</text>
+
+  <line x1="550" y1="444" x2="566" y2="444" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <rect x="568" y="396" width="120" height="96" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="3"/>
+  <text x="628" y="434" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">o3 · R1</text>
+  <text x="628" y="468" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">MAS 2025</text>
+
+  <!-- Flèche vers le graphe -->
+  <line x1="688" y1="444" x2="710" y2="444" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Panneau droit : Changement de régime d'échelle -->
+  <rect x="712" y="54" width="278" height="458" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="712" y="54" width="278" height="42" rx="8" fill="#132238"/>
+  <rect x="712" y="84" width="278" height="12" fill="#132238"/>
+  <text x="851" y="83" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F59E0B">Changement d'échelle</text>
+
+  <!-- Axes du graphe -->
+  <line x1="752" y1="312" x2="972" y2="312" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+  <line x1="752" y1="312" x2="752" y2="112" stroke="#0F172A" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+  <text x="738" y="218" text-anchor="middle" transform="rotate(-90 738 218)" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Capacité</text>
+  <text x="862" y="340" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Calcul / Données</text>
+
+  <!-- Courbe traditionnelle (rendements décroissants) -->
+  <path d="M 756 302 Q 825 232 965 224" fill="none" stroke="#475569" stroke-width="4" stroke-dasharray="8 5"/>
+  <text x="898" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Pré-entr. (o3)</text>
+
+  <!-- Courbe Test-time compute -->
+  <path d="M 812 252 Q 885 218 960 124" fill="none" stroke="#065F46" stroke-width="5" marker-end="url(#arr-green)"/>
+  <circle cx="812" cy="252" r="6" fill="#F59E0B" stroke="#132238" stroke-width="2"/>
+  <text x="838" y="150" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Test-time</text>
+  <text x="838" y="178" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">compute</text>
+
+  <!-- Leviers clés -->
+  <rect x="722" y="356" width="258" height="144" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="851" y="386" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Nouveaux leviers</text>
+  <text x="734" y="420" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">• Process rewards</text>
+  <text x="734" y="452" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">• Synth. data · R1</text>
+  <text x="734" y="484" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">• AI Agent Economy</text>
+</svg>

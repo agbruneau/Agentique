@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp": "2026-12-01T02:29:07Z",
+  "mode": "strict",
+  "check_deliverables": true,
+  "units_checked": [
+    "liminaire",
+    "ch01",
+    "ch02",
+    "ch03",
+    "ch04",
+    "ch05",
+    "ch06",
+    "ch07",
+    "biblio",
+    "annexe-a",
+    "annexe-b",
+    "annexe-c",
+    "annexe-d"
+  ],
+  "overall_status": "PASS",
+  "exit_code": 0,
+  "metrics": {
+    "word_counts_by_unit": {
+      "liminaire": 2218,
+      "ch01": 3696,
+      "ch02": 4895,
+      "ch03": 4854,
+      "ch04": 5998,
+      "ch05": 4825,
+      "ch06": 4804,
+      "ch07": 3087,
+      "biblio": 882,
+      "annexe-a": 593,
+      "annexe-b": 607,
+      "annexe-c": 618,
+      "annexe-d": 615
+    },
+    "body_words": 35474,
+    "total_words": 37692,
+    "pdf_total_pages": 143,
+    "pdf_numbered_pages": 131,
+    "bullet_ratios": {
+      "ch01": 0.0,
+      "ch02": 0.0,
+      "ch03": 0.0,
+      "ch04": 0.0,
+      "ch05": 0.0,
+      "ch06": 0.0,
+      "ch07": 0.0
+    },
+    "citations_total": 830
+  },
+  "checks": {
+    "CA-01": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "13/13 unités dans les bornes"
+    },
+    "CA-02": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "Structure PRD conforme sur 13 unité(s)"
+    },
+    "CA-03": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "830 citation(s) valide(s), 0 source externe"
+    },
+    "CA-04": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "611/611 ancrages PRD couverts"
+    },
+    "CA-05": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "29 figure(s) valides, appelées et liées"
+    },
+    "CA-06": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "Traçabilité PC/SQD1–3 et renvois internes conformes"
+    },
+    "CA-07": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "0 marqueur, 0 cliché, ratios puces <= 0.25"
+    },
+    "CA-08": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "0 collision 13-gramme verbatim"
+    },
+    "CA-09": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "Recollation aveugle 30/30 validée (0 hallucination, >= 95 % conforme)"
+    },
+    "CA-10": {
+      "status": "PASS",
+      "errors": [],
+      "summary": ".gitignore, isolation copyright Git et transparence conformes"
+    },
+    "CA-11": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "Livrables Memoire.md/.pdf à jour, signets présents et rapport visuel valide"
+    },
+    "CA-12": {
+      "status": "PASS",
+      "errors": [],
+      "summary": "Isolation Git intacte et test_gabarit_pdf.py 19/19 PASS"
+    }
+  }
+}

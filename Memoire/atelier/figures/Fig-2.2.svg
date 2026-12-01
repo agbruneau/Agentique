@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Opposition structurelle Integration Versus Interoperability et cube normatif EIF/FEI × ISA-95 × 4C">
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#132238"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="540" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="25" font-weight="bold" fill="#F8FAFC">Integration vs Interoperability et cube EIF/FEI × ISA-95 × 4C</text>
+
+  <!-- Panneau gauche : Integration vs Interoperability -->
+  <rect x="12" y="56" width="444" height="472" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="234" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Spectre de couplage (§3.1.2)</text>
+
+  <!-- 1. Isolated -->
+  <rect x="26" y="106" width="416" height="82" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+  <rect x="40" y="128" width="44" height="36" rx="4" fill="#475569"/>
+  <rect x="104" y="128" width="44" height="36" rx="4" fill="#475569"/>
+  <text x="166" y="142" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">1. Isolated Systems</text>
+  <text x="166" y="172" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Aucun échange</text>
+
+  <!-- 2. Loosely Coupled = Interoperability -->
+  <rect x="26" y="198" width="416" height="92" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="3"/>
+  <rect x="40" y="224" width="44" height="36" rx="4" fill="#065F46"/>
+  <line x1="84" y1="242" x2="104" y2="242" stroke="#F59E0B" stroke-width="4" stroke-dasharray="4 3"/>
+  <rect x="104" y="224" width="44" height="36" rx="4" fill="#065F46"/>
+  <text x="166" y="236" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">2. Loosely Coupled</text>
+  <text x="166" y="268" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">= Interop. (autonomie)</text>
+
+  <!-- 3. Tightly Coupled -->
+  <rect x="26" y="300" width="416" height="82" rx="6" fill="#F8FAFC" stroke="#1B365D" stroke-width="2"/>
+  <rect x="44" y="322" width="48" height="36" rx="4" fill="#1B365D"/>
+  <rect x="88" y="322" width="48" height="36" rx="4" fill="#132238" stroke="#F8FAFC" stroke-width="2"/>
+  <text x="166" y="336" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">3. Tightly Coupled</text>
+  <text x="166" y="366" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Dépendance forte</text>
+
+  <!-- 4. Full Integration -->
+  <rect x="26" y="392" width="416" height="88" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <rect x="42" y="416" width="98" height="38" rx="4" fill="#991B1B"/>
+  <text x="166" y="428" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">4. Full Integration</text>
+  <text x="166" y="460" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Fusion · sans autonomie</text>
+
+  <text x="234" y="512" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">Bus-oriented &gt; Star &gt; P2P</text>
+
+  <!-- Panneau droit : Cube normatif 3D -->
+  <rect x="468" y="56" width="520" height="472" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="728" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Cube EIF/FEI × ISA-95 × 4C</text>
+
+  <!-- Cube décalé vers la gauche : Face frontale (x=578..754, y=200..376), profondeur (+76, -64) -->
+  <!-- Face supérieure -->
+  <polygon points="578,200 654,136 830,136 754,200" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <!-- Face droite -->
+  <polygon points="754,200 830,136 830,312 754,376" fill="#FFFBEB" stroke="#1B365D" stroke-width="2.5"/>
+  <!-- Face frontale -->
+  <rect x="578" y="200" width="176" height="176" fill="#FFFFFF" stroke="#1B365D" stroke-width="2.5"/>
+
+  <!-- Grille interne du cube -->
+  <g stroke="#475569" stroke-width="1.2" stroke-opacity="0.6">
+    <line x1="578" y1="244" x2="754" y2="244"/>
+    <line x1="578" y1="288" x2="754" y2="288"/>
+    <line x1="578" y1="332" x2="754" y2="332"/>
+    <line x1="622" y1="200" x2="622" y2="376"/>
+    <line x1="666" y1="200" x2="666" y2="376"/>
+    <line x1="710" y1="200" x2="710" y2="376"/>
+    <line x1="622" y1="200" x2="698" y2="136"/>
+    <line x1="666" y1="200" x2="742" y2="136"/>
+    <line x1="710" y1="200" x2="786" y2="136"/>
+    <line x1="754" y1="244" x2="830" y2="180"/>
+    <line x1="754" y1="288" x2="830" y2="224"/>
+    <line x1="754" y1="332" x2="830" y2="268"/>
+    <line x1="597" y1="184" x2="773" y2="184"/>
+    <line x1="616" y1="168" x2="792" y2="168"/>
+    <line x1="635" y1="152" x2="811" y2="152"/>
+    <line x1="773" y1="184" x2="773" y2="360"/>
+    <line x1="792" y1="168" x2="792" y2="344"/>
+    <line x1="811" y1="152" x2="811" y2="328"/>
+  </g>
+
+  <!-- Noyau cible FEI -->
+  <rect x="626" y="248" width="80" height="36" rx="4" fill="#F59E0B" stroke="#132238" stroke-width="2"/>
+  <text x="666" y="275" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">FEI</text>
+
+  <!-- Axe Vertical (gauche) : ISA-95 -->
+  <line x1="564" y1="380" x2="564" y2="196" stroke="#065F46" stroke-width="3" marker-end="url(#arr-g)"/>
+  <text x="514" y="216" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">ISA-95</text>
+  <text x="514" y="248" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">L4 ERP</text>
+  <text x="514" y="282" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">L3 MES</text>
+  <text x="514" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">L2–L1</text>
+  <text x="514" y="350" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">L0 CPS</text>
+  <text x="514" y="382" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">+ IIoT</text>
+
+  <!-- Axe Profondeur (droite, bien dégagé du cube à x=830) : 4C -->
+  <line x1="762" y1="386" x2="842" y2="320" stroke="#F59E0B" stroke-width="3.5" marker-end="url(#arr-a)"/>
+  <text x="912" y="146" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">4C (§2.3)</text>
+  <text x="912" y="186" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Collab.</text>
+  <text x="912" y="222" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Coop.</text>
+  <text x="912" y="258" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Coord.</text>
+  <text x="912" y="294" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Comm.</text>
+
+  <!-- Axe Horizontal (bas) : EIF / FEI -->
+  <line x1="578" y1="394" x2="762" y2="394" stroke="#132238" stroke-width="3" marker-end="url(#arr-c)"/>
+  <text x="728" y="434" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">EIF (4 dim.) &amp; FEI (ISO 11354)</text>
+  <text x="728" y="472" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Tech · Semantic · Org · Legal</text>
+  <text x="728" y="510" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Unified | Integrated | Federated</text>
+</svg>

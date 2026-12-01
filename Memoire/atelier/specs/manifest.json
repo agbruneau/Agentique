@@ -1,0 +1,3787 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "title": "Orchestration formelle et interopérabilité multidimensionnelle des systèmes multi-agents autonomes : architecture de référence, vérification de sûreté et gouvernance des flux de travaux d'entreprise",
+    "short_title": "Orchestration formelle et interopérabilité multidimensionnelle des systèmes multi-agents autonomes",
+    "subtitle": "Architecture de référence, vérification de sûreté et gouvernance des flux de travaux d'entreprise (non-avis)",
+    "author": "André-Guy Bruneau, M.Sc IT",
+    "collection": "MÉMOIRE PROFESSIONNEL DE RÉFÉRENCE · ARCHITECTURE & SYSTÈMES MULTI-AGENTS",
+    "pub_date": "novembre 2026",
+    "freeze_date": "30 novembre 2026",
+    "license_badge": "CC BY 4.0",
+    "lang": "fr",
+    "region": "CA",
+    "typst_config": {
+      "toc_depth": 3,
+      "part_prefixes": [
+        "Partie ",
+        "Livre ",
+        "Annexes"
+      ],
+      "chapter_prefixes": [
+        "Chapitre ",
+        "Annexe "
+      ],
+      "numbered_h2_chapters": false,
+      "pandoc_from": "markdown+pipe_tables+backtick_code_blocks+tex_math_dollars",
+      "strip_manual_toc": true
+    }
+  },
+  "global_budgets": {
+    "numbered_body_words": {
+      "min": 35000,
+      "target": 40700,
+      "max": 44000
+    },
+    "total_document_words": {
+      "min": 37500,
+      "target": 43200,
+      "max": 47000
+    },
+    "numbered_pdf_pages": {
+      "min": 105,
+      "target": 117,
+      "max": 135
+    },
+    "total_pdf_pages": {
+      "min": 115,
+      "max": 150
+    },
+    "max_bullet_line_ratio": 0.25,
+    "max_verbatim_ngram_words": 12,
+    "max_quoted_citation_words": 40
+  },
+  "corpus_authors": {
+    "WESKE": {
+      "citation_prefix": "Weske",
+      "year": 2024
+    },
+    "VERNADAT": {
+      "citation_prefix": "Vernadat et al.",
+      "year": 2025
+    },
+    "HUANG": {
+      "citation_prefix": "Huang",
+      "year": 2025
+    }
+  },
+  "forbidden_prose_regexes": [
+    "dans un monde en constante évolution",
+    "à l'ère du numérique",
+    "il convient de souligner que",
+    "force est de constater que",
+    "changement de paradigme révolutionnaire",
+    "synergie holistique",
+    "en conclusion,? nous avons vu que"
+  ],
+  "residual_marker_regexes": [
+    "\\b(TODO|TBD|FIXME|XXX)\\b",
+    "\\[À COMPLÉTER\\]",
+    "\\bLorem\\b"
+  ],
+  "units": [
+    {
+      "unit_id": "liminaire",
+      "kind": "liminaire",
+      "milestone": "M5",
+      "target_file": "00-liminaire.md",
+      "file": "manuscrit/00-liminaire.md",
+      "min_words": 2100,
+      "target_words": 2500,
+      "max_words": 3000,
+      "words": {
+        "min": 2100,
+        "target": 2500,
+        "max": 3000
+      },
+      "figures": [],
+      "lead_h1_accepted": [
+        "Fiche signalétique",
+        "Liminaire — Fiche signalétique",
+        "Avant-propos, résumés et appareils liminaires"
+      ],
+      "required_h1": [
+        "Résumé",
+        "Abstract",
+        "Avant-propos et portée du document",
+        "Liste des figures",
+        "Liste des sigles, acronymes et notations formelles"
+      ]
+    },
+    {
+      "unit_id": "ch01",
+      "kind": "chapter",
+      "chapter_number": 1,
+      "milestone": "M1",
+      "target_file": "ch01-introduction.md",
+      "file": "manuscrit/ch01-introduction.md",
+      "min_words": 3600,
+      "target_words": 4200,
+      "max_words": 4800,
+      "words": {
+        "min": 3600,
+        "target": 4200,
+        "max": 4800
+      },
+      "figures": [
+        "Fig-1.1",
+        "Fig-1.2",
+        "Fig-1.3"
+      ],
+      "h1_title": "Chapitre 1 — Introduction générale : genèse agentique, mutation des processus interopérables et problématique d'ingénierie",
+      "h1_title_prd": "Chapitre 1 — Introduction générale : genèse agentique, mutation des processus interopérables et problématique d'ingénierie",
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "Trajectoire des architectures d'entreprise interopérables, bascule du test-time compute et économie agentique",
+          "title_prd": "Trajectoire des architectures d'entreprise interopérables, bascule du *test-time compute* et économie agentique",
+          "h2_heading": "1.1 Trajectoire des architectures d'entreprise interopérables, bascule du test-time compute et économie agentique",
+          "h2_heading_prd": "1.1 Trajectoire des architectures d'entreprise interopérables, bascule du *test-time compute* et économie agentique",
+          "subsections": [
+            {
+              "id": "1.1.1",
+              "title": "Évolution des architectures d'intégration d'entreprise (ERP, EAI, Workflow Management, SOA) et historique de l'interopérabilité en ingénierie des systèmes",
+              "title_prd": "Évolution des architectures d'intégration d'entreprise (`ERP`, `EAI`, `Workflow Management`, `SOA`) et historique de l'interopérabilité en ingénierie des systèmes",
+              "h3_heading": "1.1.1 Évolution des architectures d'intégration d'entreprise (ERP, EAI, Workflow Management, SOA) et historique de l'interopérabilité en ingénierie des systèmes",
+              "h3_heading_prd": "1.1.1 Évolution des architectures d'intégration d'entreprise (`ERP`, `EAI`, `Workflow Management`, `SOA`) et historique de l'interopérabilité en ingénierie des systèmes",
+              "required_anchors": {
+                "WESKE": [
+                  "2.1",
+                  "2.2.1",
+                  "2.2.2",
+                  "2.4",
+                  "2.6.1"
+                ],
+                "VERNADAT": [
+                  "1.1",
+                  "1.3"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "1.1.2",
+              "title": "Genèse et trajectoire des AI Agents, nouvelle loi d'échelle du test-time compute (OpenAI o3, DeepSeek / DeepSeek R1) et moteurs de la renaissance agentique",
+              "title_prd": "Genèse et trajectoire des `AI Agents`, nouvelle loi d'échelle du *test-time compute* (`OpenAI o3`, `DeepSeek` / `DeepSeek R1`) et moteurs de la renaissance agentique",
+              "h3_heading": "1.1.2 Genèse et trajectoire des AI Agents, nouvelle loi d'échelle du test-time compute (OpenAI o3, DeepSeek / DeepSeek R1) et moteurs de la renaissance agentique",
+              "h3_heading_prd": "1.1.2 Genèse et trajectoire des `AI Agents`, nouvelle loi d'échelle du *test-time compute* (`OpenAI o3`, `DeepSeek` / `DeepSeek R1`) et moteurs de la renaissance agentique",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "Preface",
+                  "1.1",
+                  "1.2",
+                  "1.4",
+                  "4.1.3"
+                ]
+              }
+            },
+            {
+              "id": "1.1.3",
+              "title": "Émergence de l'AI Agent Economy et reconfiguration économique de la création de valeur par les agents autonomes",
+              "title_prd": "Émergence de l'`AI Agent Economy` et reconfiguration économique de la création de valeur par les agents autonomes",
+              "h3_heading": "1.1.3 Émergence de l'AI Agent Economy et reconfiguration économique de la création de valeur par les agents autonomes",
+              "h3_heading_prd": "1.1.3 Émergence de l'`AI Agent Economy` et reconfiguration économique de la création de valeur par les agents autonomes",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "4.1.1",
+                  "4.1.2",
+                  "4.1.4",
+                  "4.2.1",
+                  "4.7.1"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.1",
+              "2.2.1",
+              "2.2.2",
+              "2.4",
+              "2.6.1"
+            ],
+            "VERNADAT": [
+              "1.1",
+              "1.3"
+            ],
+            "HUANG": [
+              "Preface",
+              "1.1",
+              "1.2",
+              "1.4",
+              "4.1.3",
+              "4.1.1",
+              "4.1.2",
+              "4.1.4",
+              "4.2.1",
+              "4.7.1"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-1.1",
+              "subsection": "1.1.2"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Mutation structurelle des processus d'affaires et des systèmes collaboratifs",
+          "title_prd": "Mutation structurelle des processus d'affaires et des systèmes collaboratifs",
+          "h2_heading": "1.2 Mutation structurelle des processus d'affaires et des systèmes collaboratifs",
+          "h2_heading_prd": "1.2 Mutation structurelle des processus d'affaires et des systèmes collaboratifs",
+          "subsections": [
+            {
+              "id": "1.2.1",
+              "title": "Des flux de travaux linéaires et de la Robotic Process Automation (RPA) aux flux de travaux dynamiques, prédictifs et auto-optimisants",
+              "title_prd": "Des flux de travaux linéaires et de la `Robotic Process Automation (RPA)` aux flux de travaux dynamiques, prédictifs et auto-optimisants",
+              "h3_heading": "1.2.1 Des flux de travaux linéaires et de la Robotic Process Automation (RPA) aux flux de travaux dynamiques, prédictifs et auto-optimisants",
+              "h3_heading_prd": "1.2.1 Des flux de travaux linéaires et de la `Robotic Process Automation (RPA)` aux flux de travaux dynamiques, prédictifs et auto-optimisants",
+              "required_anchors": {
+                "WESKE": [
+                  "Preface to Fourth Edition",
+                  "1.1",
+                  "1.3.2",
+                  "1.3.3",
+                  "2.4.4",
+                  "2.5"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "5.1.1",
+                  "5.1.2",
+                  "5.1.4",
+                  "5.1.6"
+                ]
+              }
+            },
+            {
+              "id": "1.2.2",
+              "title": "Du simple échange de données aux systèmes collaboratifs interopérables dans Industry 4.0/5.0, le Smart Manufacturing et les Collaborative Networked Organizations (CNO)",
+              "title_prd": "Du simple échange de données aux systèmes collaboratifs interopérables dans `Industry 4.0/5.0`, le `Smart Manufacturing` et les `Collaborative Networked Organizations (CNO)`",
+              "h3_heading": "1.2.2 Du simple échange de données aux systèmes collaboratifs interopérables dans Industry 4.0/5.0, le Smart Manufacturing et les Collaborative Networked Organizations (CNO)",
+              "h3_heading_prd": "1.2.2 Du simple échange de données aux systèmes collaboratifs interopérables dans `Industry 4.0/5.0`, le `Smart Manufacturing` et les `Collaborative Networked Organizations (CNO)`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "Preface",
+                  "1.2",
+                  "2.2.6",
+                  "2.3.3",
+                  "2.3.5"
+                ],
+                "HUANG": [
+                  "5.1.5",
+                  "5.1.7"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "Preface to Fourth Edition",
+              "1.1",
+              "1.3.2",
+              "1.3.3",
+              "2.4.4",
+              "2.5"
+            ],
+            "VERNADAT": [
+              "Preface",
+              "1.2",
+              "2.2.6",
+              "2.3.3",
+              "2.3.5"
+            ],
+            "HUANG": [
+              "5.1.1",
+              "5.1.2",
+              "5.1.4",
+              "5.1.6",
+              "5.1.5",
+              "5.1.7"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-1.2",
+              "subsection": "1.2.2"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Problématique, verrous d'ingénierie et structure du mémoire",
+          "title_prd": "Problématique, verrous d'ingénierie et structure du mémoire",
+          "h2_heading": "1.3 Problématique, verrous d'ingénierie et structure du mémoire",
+          "h2_heading_prd": "1.3 Problématique, verrous d'ingénierie et structure du mémoire",
+          "subsections": [
+            {
+              "id": "1.3.1",
+              "title": "Tensions fondamentales entre autonomie stochastique des MAS, déterminisme d'exécution BPM et intégration aux Legacy Systems",
+              "title_prd": "Tensions fondamentales entre autonomie stochastique des `MAS`, déterminisme d'exécution `BPM` et intégration aux `Legacy Systems`",
+              "h3_heading": "1.3.1 Tensions fondamentales entre autonomie stochastique des MAS, déterminisme d'exécution BPM et intégration aux Legacy Systems",
+              "h3_heading_prd": "1.3.1 Tensions fondamentales entre autonomie stochastique des `MAS`, déterminisme d'exécution `BPM` et intégration aux `Legacy Systems`",
+              "required_anchors": {
+                "WESKE": [
+                  "Preface",
+                  "2.4.4"
+                ],
+                "VERNADAT": [
+                  "2.4",
+                  "8.1.5"
+                ],
+                "HUANG": [
+                  "2.3.1",
+                  "2.3.2",
+                  "3.1.2",
+                  "8.4.6",
+                  "8.4.10",
+                  "8.4.12"
+                ]
+              }
+            },
+            {
+              "id": "1.3.2",
+              "title": "Défis transversaux de passage à l'échelle, de sécurité, de conformité légale et réglementaire, de qualité des données, de compétences humaines et de coûts",
+              "title_prd": "Défis transversaux de passage à l'échelle, de sécurité, de conformité légale et réglementaire, de qualité des données, de compétences humaines et de coûts",
+              "h3_heading": "1.3.2 Défis transversaux de passage à l'échelle, de sécurité, de conformité légale et réglementaire, de qualité des données, de compétences humaines et de coûts",
+              "h3_heading_prd": "1.3.2 Défis transversaux de passage à l'échelle, de sécurité, de conformité légale et réglementaire, de qualité des données, de compétences humaines et de coûts",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.4.3",
+                  "1.4.4"
+                ],
+                "HUANG": [
+                  "2.3.3",
+                  "2.3.4",
+                  "2.3.5",
+                  "2.3.6",
+                  "2.3.7",
+                  "2.3.8"
+                ]
+              }
+            },
+            {
+              "id": "1.3.3",
+              "title": "Postulats directeurs, périmètre analytique du corpus tripartite et organisation des chapitres",
+              "title_prd": "Postulats directeurs, périmètre analytique du corpus tripartite et organisation des chapitres",
+              "h3_heading": "1.3.3 Postulats directeurs, périmètre analytique du corpus tripartite et organisation des chapitres",
+              "h3_heading_prd": "1.3.3 Postulats directeurs, périmètre analytique du corpus tripartite et organisation des chapitres",
+              "required_anchors": {
+                "WESKE": [
+                  "Preface",
+                  "1.4"
+                ],
+                "VERNADAT": [
+                  "Preface",
+                  "1.7"
+                ],
+                "HUANG": [
+                  "Preface"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "Preface",
+              "2.4.4",
+              "1.4"
+            ],
+            "VERNADAT": [
+              "2.4",
+              "8.1.5",
+              "1.4.3",
+              "1.4.4",
+              "Preface",
+              "1.7"
+            ],
+            "HUANG": [
+              "2.3.1",
+              "2.3.2",
+              "3.1.2",
+              "8.4.6",
+              "8.4.10",
+              "8.4.12",
+              "2.3.3",
+              "2.3.4",
+              "2.3.5",
+              "2.3.6",
+              "2.3.7",
+              "2.3.8",
+              "Preface"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-1.3",
+              "subsection": "1.3.3"
+            }
+          ]
+        }
+      ],
+      "research_questions_defined": [
+        "PC",
+        "SQD1",
+        "SQD2",
+        "SQD3"
+      ]
+    },
+    {
+      "unit_id": "ch02",
+      "kind": "chapter",
+      "chapter_number": 2,
+      "milestone": "M1",
+      "target_file": "ch02-etat-de-lart.md",
+      "file": "manuscrit/ch02-etat-de-lart.md",
+      "min_words": 4800,
+      "target_words": 5600,
+      "max_words": 6400,
+      "words": {
+        "min": 4800,
+        "target": 5600,
+        "max": 6400
+      },
+      "figures": [
+        "Fig-2.1",
+        "Fig-2.2",
+        "Fig-2.3",
+        "Fig-2.4"
+      ],
+      "h1_title": "Chapitre 2 — État de l'art critique sur les trois piliers fondateurs",
+      "h1_title_prd": "Chapitre 2 — État de l'art critique sur les trois piliers fondateurs",
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "Gestion des processus d'affaires (BPM) : concepts, architectures et fondations de modélisation",
+          "title_prd": "Gestion des processus d'affaires (`BPM`) : concepts, architectures et fondations de modélisation",
+          "h2_heading": "2.1 Gestion des processus d'affaires (BPM) : concepts, architectures et fondations de modélisation",
+          "h2_heading_prd": "2.1 Gestion des processus d'affaires (`BPM`) : concepts, architectures et fondations de modélisation",
+          "subsections": [
+            {
+              "id": "2.1.1",
+              "title": "Cycle de vie BPM (Design and Analysis, Configuration, Enactment, Evaluation) et classification selon les niveaux, la structuration et l'automatisation",
+              "title_prd": "Cycle de vie `BPM` (`Design and Analysis`, `Configuration`, `Enactment`, `Evaluation`) et classification selon les niveaux, la structuration et l'automatisation",
+              "h3_heading": "2.1.1 Cycle de vie BPM (Design and Analysis, Configuration, Enactment, Evaluation) et classification selon les niveaux, la structuration et l'automatisation",
+              "h3_heading_prd": "2.1.1 Cycle de vie `BPM` (`Design and Analysis`, `Configuration`, `Enactment`, `Evaluation`) et classification selon les niveaux, la structuration et l'automatisation",
+              "required_anchors": {
+                "WESKE": [
+                  "1.1",
+                  "1.2",
+                  "1.3",
+                  "1.3.1",
+                  "1.3.2",
+                  "1.3.3"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "2.1.2",
+              "title": "Architectures d'intégration et modélisation orientée processus d'entreprise : systèmes ERP, EAI (Point-to-Point, Hub-and-Spoke), chaînes de valeur, processus organisationnels et Business-to-Business, Workflow Management, RPA et Enterprise Services Computing (SOA, ESB)",
+              "title_prd": "Architectures d'intégration et modélisation orientée processus d'entreprise : systèmes `ERP`, `EAI` (`Point-to-Point`, `Hub-and-Spoke`), chaînes de valeur, processus organisationnels et `Business-to-Business`, `Workflow Management`, `RPA` et `Enterprise Services Computing` (`SOA`, `ESB`)",
+              "h3_heading": "2.1.2 Architectures d'intégration et modélisation orientée processus d'entreprise : systèmes ERP, EAI (Point-to-Point, Hub-and-Spoke), chaînes de valeur, processus organisationnels et Business-to-Business, Workflow Management, RPA et Enterprise Services Computing (SOA, ESB)",
+              "h3_heading_prd": "2.1.2 Architectures d'intégration et modélisation orientée processus d'entreprise : systèmes `ERP`, `EAI` (`Point-to-Point`, `Hub-and-Spoke`), chaînes de valeur, processus organisationnels et `Business-to-Business`, `Workflow Management`, `RPA` et `Enterprise Services Computing` (`SOA`, `ESB`)",
+              "required_anchors": {
+                "WESKE": [
+                  "2.1",
+                  "2.2.1",
+                  "2.2.2",
+                  "2.3.1",
+                  "2.3.2",
+                  "2.3.3",
+                  "2.4.1",
+                  "2.4.2",
+                  "2.4.3",
+                  "2.5",
+                  "2.6.1",
+                  "2.6.2",
+                  "2.6.3",
+                  "2.6.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "2.1.3",
+              "title": "Fondations conceptuelles de la modélisation : abstractions horizontale et verticale, modèles et instances, données, allocations organisationnelles et flexibilité",
+              "title_prd": "Fondations conceptuelles de la modélisation : abstractions horizontale et verticale, modèles et instances, données, allocations organisationnelles et flexibilité",
+              "h3_heading": "2.1.3 Fondations conceptuelles de la modélisation : abstractions horizontale et verticale, modèles et instances, données, allocations organisationnelles et flexibilité",
+              "h3_heading_prd": "2.1.3 Fondations conceptuelles de la modélisation : abstractions horizontale et verticale, modèles et instances, données, allocations organisationnelles et flexibilité",
+              "required_anchors": {
+                "WESKE": [
+                  "3.1",
+                  "3.2.1",
+                  "3.2.2",
+                  "3.3",
+                  "3.4.1",
+                  "3.4.2",
+                  "3.5",
+                  "3.6.1",
+                  "3.6.2",
+                  "3.6.3",
+                  "3.7.1",
+                  "3.7.2",
+                  "3.7.3",
+                  "3.7.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "1.1",
+              "1.2",
+              "1.3",
+              "1.3.1",
+              "1.3.2",
+              "1.3.3",
+              "2.1",
+              "2.2.1",
+              "2.2.2",
+              "2.3.1",
+              "2.3.2",
+              "2.3.3",
+              "2.4.1",
+              "2.4.2",
+              "2.4.3",
+              "2.5",
+              "2.6.1",
+              "2.6.2",
+              "2.6.3",
+              "2.6.4",
+              "3.1",
+              "3.2.1",
+              "3.2.2",
+              "3.3",
+              "3.4.1",
+              "3.4.2",
+              "3.5",
+              "3.6.1",
+              "3.6.2",
+              "3.6.3",
+              "3.7.1",
+              "3.7.2",
+              "3.7.3",
+              "3.7.4"
+            ],
+            "VERNADAT": [],
+            "HUANG": []
+          },
+          "required_figures": [
+            {
+              "id": "Fig-2.1",
+              "subsection": "2.1.2"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Interopérabilité des systèmes collaboratifs et automatisés : principes, dimensions et normes",
+          "title_prd": "Interopérabilité des systèmes collaboratifs et automatisés : principes, dimensions et normes",
+          "h2_heading": "2.2 Interopérabilité des systèmes collaboratifs et automatisés : principes, dimensions et normes",
+          "h2_heading_prd": "2.2 Interopérabilité des systèmes collaboratifs et automatisés : principes, dimensions et normes",
+          "subsections": [
+            {
+              "id": "2.2.1",
+              "title": "Principes directeurs, définitions de référence et distinction structurelle Integration Versus Interoperability aux échelles système et entreprise",
+              "title_prd": "Principes directeurs, définitions de référence et distinction structurelle `Integration Versus Interoperability` aux échelles système et entreprise",
+              "h3_heading": "2.2.1 Principes directeurs, définitions de référence et distinction structurelle Integration Versus Interoperability aux échelles système et entreprise",
+              "h3_heading_prd": "2.2.1 Principes directeurs, définitions de référence et distinction structurelle `Integration Versus Interoperability` aux échelles système et entreprise",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.3",
+                  "3.1.1",
+                  "3.1.2",
+                  "3.1.3",
+                  "3.1.4",
+                  "3.2"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "2.2.2",
+              "title": "Les quatre dimensions fondamentales (Technical and Syntactic, Semantic, Organizational, Legal) et les cadres de référence EIF et FEI",
+              "title_prd": "Les quatre dimensions fondamentales (`Technical and Syntactic`, `Semantic`, `Organizational`, `Legal`) et les cadres de référence `EIF` et `FEI`",
+              "h3_heading": "2.2.2 Les quatre dimensions fondamentales (Technical and Syntactic, Semantic, Organizational, Legal) et les cadres de référence EIF et FEI",
+              "h3_heading_prd": "2.2.2 Les quatre dimensions fondamentales (`Technical and Syntactic`, `Semantic`, `Organizational`, `Legal`) et les cadres de référence `EIF` et `FEI`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.4.1",
+                  "1.4.2",
+                  "1.4.3",
+                  "1.4.4",
+                  "3.3.1",
+                  "7.4.1",
+                  "7.4.2"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "2.2.3",
+              "title": "Systèmes automatisés (ISA-95, CPS, IIoT), modèle collaboratif 4C (The 4C's) et taxonomie des organismes et standards internationaux",
+              "title_prd": "Systèmes automatisés (`ISA-95`, `CPS`, `IIoT`), modèle collaboratif `4C` (`The 4C's`) et taxonomie des organismes et standards internationaux",
+              "h3_heading": "2.2.3 Systèmes automatisés (ISA-95, CPS, IIoT), modèle collaboratif 4C (The 4C's) et taxonomie des organismes et standards internationaux",
+              "h3_heading_prd": "2.2.3 Systèmes automatisés (`ISA-95`, `CPS`, `IIoT`), modèle collaboratif `4C` (`The 4C's`) et taxonomie des organismes et standards internationaux",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.5",
+                  "2.1",
+                  "2.2.1",
+                  "2.2.2",
+                  "2.2.3",
+                  "2.2.4",
+                  "2.2.5",
+                  "2.3.1",
+                  "2.3.2",
+                  "2.3.4",
+                  "7.1",
+                  "7.2",
+                  "7.3"
+                ],
+                "HUANG": []
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [
+              "1.3",
+              "3.1.1",
+              "3.1.2",
+              "3.1.3",
+              "3.1.4",
+              "3.2",
+              "1.4.1",
+              "1.4.2",
+              "1.4.3",
+              "1.4.4",
+              "3.3.1",
+              "7.4.1",
+              "7.4.2",
+              "1.5",
+              "2.1",
+              "2.2.1",
+              "2.2.2",
+              "2.2.3",
+              "2.2.4",
+              "2.2.5",
+              "2.3.1",
+              "2.3.2",
+              "2.3.4",
+              "7.1",
+              "7.2",
+              "7.3"
+            ],
+            "HUANG": []
+          },
+          "required_figures": [
+            {
+              "id": "Fig-2.2",
+              "subsection": "2.2.3"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Systèmes d'IA agentique et écosystèmes multi-agents (MAS)",
+          "title_prd": "Systèmes d'IA agentique et écosystèmes multi-agents (`MAS`)",
+          "h2_heading": "2.3 Systèmes d'IA agentique et écosystèmes multi-agents (MAS)",
+          "h2_heading_prd": "2.3 Systèmes d'IA agentique et écosystèmes multi-agents (`MAS`)",
+          "subsections": [
+            {
+              "id": "2.3.1",
+              "title": "Taxonomie fonctionnelle des huit archétypes d'agents : Reactive, Deliberative, Hybrid, Learning, Cognitive, Collaborative, Competitive et Vertical",
+              "title_prd": "Taxonomie fonctionnelle des huit archétypes d'agents : `Reactive`, `Deliberative`, `Hybrid`, `Learning`, `Cognitive`, `Collaborative`, `Competitive` et `Vertical`",
+              "h3_heading": "2.3.1 Taxonomie fonctionnelle des huit archétypes d'agents : Reactive, Deliberative, Hybrid, Learning, Cognitive, Collaborative, Competitive et Vertical",
+              "h3_heading_prd": "2.3.1 Taxonomie fonctionnelle des huit archétypes d'agents : `Reactive`, `Deliberative`, `Hybrid`, `Learning`, `Cognitive`, `Collaborative`, `Competitive` et `Vertical`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "1.1",
+                  "1.3",
+                  "1.3.1",
+                  "1.3.2",
+                  "1.3.3",
+                  "1.3.4",
+                  "1.3.5",
+                  "1.3.6",
+                  "1.3.7",
+                  "1.3.8"
+                ]
+              }
+            },
+            {
+              "id": "2.3.2",
+              "title": "Architecture à sept couches, analyse comparative des AI Agent Frameworks, projets représentatifs et différenciation entre Digital Workers et AI Agents",
+              "title_prd": "Architecture à sept couches, analyse comparative des `AI Agent Frameworks`, projets représentatifs et différenciation entre `Digital Workers` et `AI Agents`",
+              "h3_heading": "2.3.2 Architecture à sept couches, analyse comparative des AI Agent Frameworks, projets représentatifs et différenciation entre Digital Workers et AI Agents",
+              "h3_heading_prd": "2.3.2 Architecture à sept couches, analyse comparative des `AI Agent Frameworks`, projets représentatifs et différenciation entre `Digital Workers` et `AI Agents`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "1.5",
+                  "2.1",
+                  "2.2",
+                  "2.2.1",
+                  "2.2.2",
+                  "2.2.3",
+                  "8.3",
+                  "8.3.1"
+                ]
+              }
+            },
+            {
+              "id": "2.3.3",
+              "title": "Coordination et communication dans les MAS : négociation, coopération, compétition, Agent Communication Languages (ACLs) et Capability Framework",
+              "title_prd": "Coordination et communication dans les `MAS` : négociation, coopération, compétition, `Agent Communication Languages (ACLs)` et `Capability Framework`",
+              "h3_heading": "2.3.3 Coordination et communication dans les MAS : négociation, coopération, compétition, Agent Communication Languages (ACLs) et Capability Framework",
+              "h3_heading_prd": "2.3.3 Coordination et communication dans les `MAS` : négociation, coopération, compétition, `Agent Communication Languages (ACLs)` et `Capability Framework`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.1.1",
+                  "3.2.1",
+                  "3.2.2",
+                  "3.2.3",
+                  "3.2.4",
+                  "3.2.6",
+                  "3.3.1",
+                  "3.3.2",
+                  "3.3.3",
+                  "3.3.5",
+                  "3.9"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [],
+            "HUANG": [
+              "1.1",
+              "1.3",
+              "1.3.1",
+              "1.3.2",
+              "1.3.3",
+              "1.3.4",
+              "1.3.5",
+              "1.3.6",
+              "1.3.7",
+              "1.3.8",
+              "1.5",
+              "2.1",
+              "2.2",
+              "2.2.1",
+              "2.2.2",
+              "2.2.3",
+              "8.3",
+              "8.3.1",
+              "3.1.1",
+              "3.2.1",
+              "3.2.2",
+              "3.2.3",
+              "3.2.4",
+              "3.2.6",
+              "3.3.1",
+              "3.3.2",
+              "3.3.3",
+              "3.3.5",
+              "3.9"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-2.3",
+              "subsection": "2.3.3"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Synthèse comparative et lacunes d'intégration BPM × Interopérabilité × MAS",
+          "title_prd": "Synthèse comparative et lacunes d'intégration `BPM` × Interopérabilité × `MAS`",
+          "h2_heading": "2.4 Synthèse comparative et lacunes d'intégration BPM × Interopérabilité × MAS",
+          "h2_heading_prd": "2.4 Synthèse comparative et lacunes d'intégration `BPM` × Interopérabilité × `MAS`",
+          "subsections": [
+            {
+              "id": "2.4.1",
+              "title": "Limites des flux de travaux prescriptifs, de la RPA et des Digital Workers face aux processus peu structurés et à l'autonomie adaptative des MAS",
+              "title_prd": "Limites des flux de travaux prescriptifs, de la `RPA` et des `Digital Workers` face aux processus peu structurés et à l'autonomie adaptative des `MAS`",
+              "h3_heading": "2.4.1 Limites des flux de travaux prescriptifs, de la RPA et des Digital Workers face aux processus peu structurés et à l'autonomie adaptative des MAS",
+              "h3_heading_prd": "2.4.1 Limites des flux de travaux prescriptifs, de la `RPA` et des `Digital Workers` face aux processus peu structurés et à l'autonomie adaptative des `MAS`",
+              "required_anchors": {
+                "WESKE": [
+                  "1.3.2",
+                  "2.4.4",
+                  "2.5",
+                  "2.7"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "5.1.1",
+                  "5.1.8",
+                  "8.3.1"
+                ]
+              }
+            },
+            {
+              "id": "2.4.2",
+              "title": "Angles morts d'interopérabilité syntaxique, sémantique et organisationnelle des AI Agent Frameworks vis-à-vis des standards d'entreprise",
+              "title_prd": "Angles morts d'interopérabilité syntaxique, sémantique et organisationnelle des `AI Agent Frameworks` vis-à-vis des standards d'entreprise",
+              "h3_heading": "2.4.2 Angles morts d'interopérabilité syntaxique, sémantique et organisationnelle des AI Agent Frameworks vis-à-vis des standards d'entreprise",
+              "h3_heading_prd": "2.4.2 Angles morts d'interopérabilité syntaxique, sémantique et organisationnelle des `AI Agent Frameworks` vis-à-vis des standards d'entreprise",
+              "required_anchors": {
+                "WESKE": [
+                  "3.5",
+                  "6.1"
+                ],
+                "VERNADAT": [
+                  "2.4",
+                  "3.4",
+                  "5.1",
+                  "8.1.5",
+                  "8.2.2"
+                ],
+                "HUANG": [
+                  "2.3.1",
+                  "2.3.2",
+                  "3.1.2"
+                ]
+              }
+            },
+            {
+              "id": "2.4.3",
+              "title": "Déficit de garanties formelles (Soundness), vulnérabilités inter-agents et positionnement du cadre intégrateur proposé",
+              "title_prd": "Déficit de garanties formelles (`Soundness`), vulnérabilités inter-agents et positionnement du cadre intégrateur proposé",
+              "h3_heading": "2.4.3 Déficit de garanties formelles (Soundness), vulnérabilités inter-agents et positionnement du cadre intégrateur proposé",
+              "h3_heading_prd": "2.4.3 Déficit de garanties formelles (`Soundness`), vulnérabilités inter-agents et positionnement du cadre intégrateur proposé",
+              "required_anchors": {
+                "WESKE": [
+                  "7.1",
+                  "7.4.1"
+                ],
+                "VERNADAT": [
+                  "3.2",
+                  "3.3"
+                ],
+                "HUANG": [
+                  "12.1",
+                  "12.2",
+                  "12.3",
+                  "12.6"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "1.3.2",
+              "2.4.4",
+              "2.5",
+              "2.7",
+              "3.5",
+              "6.1",
+              "7.1",
+              "7.4.1"
+            ],
+            "VERNADAT": [
+              "2.4",
+              "3.4",
+              "5.1",
+              "8.1.5",
+              "8.2.2",
+              "3.2",
+              "3.3"
+            ],
+            "HUANG": [
+              "5.1.1",
+              "5.1.8",
+              "8.3.1",
+              "2.3.1",
+              "2.3.2",
+              "3.1.2",
+              "12.1",
+              "12.2",
+              "12.3",
+              "12.6"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-2.4",
+              "subsection": "2.4.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit_id": "ch03",
+      "kind": "chapter",
+      "chapter_number": 3,
+      "milestone": "M2",
+      "target_file": "ch03-architecture.md",
+      "file": "manuscrit/ch03-architecture.md",
+      "min_words": 4700,
+      "target_words": 5500,
+      "max_words": 6300,
+      "words": {
+        "min": 4700,
+        "target": 5500,
+        "max": 6300
+      },
+      "figures": [
+        "Fig-3.1",
+        "Fig-3.2",
+        "Fig-3.3",
+        "Fig-3.4",
+        "Fig-3.5"
+      ],
+      "h1_title": "Chapitre 3 — Cadre conceptuel et architecture de référence hybride et fédérée",
+      "h1_title_prd": "Chapitre 3 — Cadre conceptuel et architecture de référence hybride et fédérée",
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "Principes directeurs d'une architecture fédérée orientée processus et agents",
+          "title_prd": "Principes directeurs d'une architecture fédérée orientée processus et agents",
+          "h2_heading": "3.1 Principes directeurs d'une architecture fédérée orientée processus et agents",
+          "h2_heading_prd": "3.1 Principes directeurs d'une architecture fédérée orientée processus et agents",
+          "subsections": [
+            {
+              "id": "3.1.1",
+              "title": "Arbitrage Federated Versus Integrated : préserver l'autonomie locale des agents tout en assurant la cohérence inter-organisationnelle",
+              "title_prd": "Arbitrage `Federated Versus Integrated` : préserver l'autonomie locale des agents tout en assurant la cohérence inter-organisationnelle",
+              "h3_heading": "3.1.1 Arbitrage Federated Versus Integrated : préserver l'autonomie locale des agents tout en assurant la cohérence inter-organisationnelle",
+              "h3_heading_prd": "3.1.1 Arbitrage `Federated Versus Integrated` : préserver l'autonomie locale des agents tout en assurant la cohérence inter-organisationnelle",
+              "required_anchors": {
+                "WESKE": [
+                  "2.3.3",
+                  "3.5"
+                ],
+                "VERNADAT": [
+                  "3.1.2",
+                  "3.1.4",
+                  "3.2",
+                  "5.2"
+                ],
+                "HUANG": [
+                  "3.5.1",
+                  "3.5.2",
+                  "3.5.3"
+                ]
+              }
+            },
+            {
+              "id": "3.1.2",
+              "title": "Séparation entre Build Time et Runtime et couplage de l'état contextuel orienté dossier (Case Handling) avec la mémoire agentique",
+              "title_prd": "Séparation entre `Build Time` et `Runtime` et couplage de l'état contextuel orienté dossier (`Case Handling`) avec la mémoire agentique",
+              "h3_heading": "3.1.2 Séparation entre Build Time et Runtime et couplage de l'état contextuel orienté dossier (Case Handling) avec la mémoire agentique",
+              "h3_heading_prd": "3.1.2 Séparation entre `Build Time` et `Runtime` et couplage de l'état contextuel orienté dossier (`Case Handling`) avec la mémoire agentique",
+              "required_anchors": {
+                "WESKE": [
+                  "3.8",
+                  "8.1.1",
+                  "8.4",
+                  "8.4.2"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "Preface",
+                  "2.1",
+                  "5.5.2"
+                ]
+              }
+            },
+            {
+              "id": "3.1.3",
+              "title": "Unification méthodologique du cycle de vie : Systems Engineering Life Cycle, méthodologie BPM et maintenance évolutive des MAS",
+              "title_prd": "Unification méthodologique du cycle de vie : `Systems Engineering Life Cycle`, méthodologie `BPM` et maintenance évolutive des `MAS`",
+              "h3_heading": "3.1.3 Unification méthodologique du cycle de vie : Systems Engineering Life Cycle, méthodologie BPM et maintenance évolutive des MAS",
+              "h3_heading_prd": "3.1.3 Unification méthodologique du cycle de vie : `Systems Engineering Life Cycle`, méthodologie `BPM` et maintenance évolutive des `MAS`",
+              "required_anchors": {
+                "WESKE": [
+                  "9.1",
+                  "9.2",
+                  "9.3.1",
+                  "9.3.2",
+                  "9.3.3",
+                  "9.3.4",
+                  "9.3.5"
+                ],
+                "VERNADAT": [
+                  "2.5.1",
+                  "2.5.2",
+                  "2.5.3"
+                ],
+                "HUANG": [
+                  "3.6.1",
+                  "3.6.2",
+                  "3.6.3",
+                  "3.6.4",
+                  "5.5.1",
+                  "5.5.4",
+                  "5.5.7"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.3.3",
+              "3.5",
+              "3.8",
+              "8.1.1",
+              "8.4",
+              "8.4.2",
+              "9.1",
+              "9.2",
+              "9.3.1",
+              "9.3.2",
+              "9.3.3",
+              "9.3.4",
+              "9.3.5"
+            ],
+            "VERNADAT": [
+              "3.1.2",
+              "3.1.4",
+              "3.2",
+              "5.2",
+              "2.5.1",
+              "2.5.2",
+              "2.5.3"
+            ],
+            "HUANG": [
+              "3.5.1",
+              "3.5.2",
+              "3.5.3",
+              "Preface",
+              "2.1",
+              "5.5.2",
+              "3.6.1",
+              "3.6.2",
+              "3.6.3",
+              "3.6.4",
+              "5.5.1",
+              "5.5.4",
+              "5.5.7"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-3.1",
+              "subsection": "3.1.3"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Matrice architecturale de référence : Seven-Layer AI Agent Architecture × WfMC/SOA × ISA-95",
+          "title_prd": "Matrice architecturale de référence : `Seven-Layer AI Agent Architecture` × `WfMC`/`SOA` × `ISA-95`",
+          "h2_heading": "3.2 Matrice architecturale de référence : Seven-Layer AI Agent Architecture × WfMC/SOA × ISA-95",
+          "h2_heading_prd": "3.2 Matrice architecturale de référence : `Seven-Layer AI Agent Architecture` × `WfMC`/`SOA` × `ISA-95`",
+          "subsections": [
+            {
+              "id": "3.2.1",
+              "title": "Mise en correspondance des sept couches agentiques avec l'architecture de référence WfMC et les moteurs d'orchestration de flux de travaux",
+              "title_prd": "Mise en correspondance des sept couches agentiques avec l'architecture de référence `WfMC` et les moteurs d'orchestration de flux de travaux",
+              "h3_heading": "3.2.1 Mise en correspondance des sept couches agentiques avec l'architecture de référence WfMC et les moteurs d'orchestration de flux de travaux",
+              "h3_heading_prd": "3.2.1 Mise en correspondance des sept couches agentiques avec l'architecture de référence `WfMC` et les moteurs d'orchestration de flux de travaux",
+              "required_anchors": {
+                "WESKE": [
+                  "3.8",
+                  "8.1.2",
+                  "8.1.3"
+                ],
+                "VERNADAT": [
+                  "7.5.1",
+                  "7.5.3"
+                ],
+                "HUANG": [
+                  "2.1",
+                  "9.1.2"
+                ]
+              }
+            },
+            {
+              "id": "3.2.2",
+              "title": "Ingénierie et gouvernance d'API pour agents dans les MAS, liaison statique/dynamique de services (Static and Dynamic Service Binding) et API Economy",
+              "title_prd": "Ingénierie et gouvernance d'`API` pour agents dans les `MAS`, liaison statique/dynamique de services (`Static and Dynamic Service Binding`) et `API Economy`",
+              "h3_heading": "3.2.2 Ingénierie et gouvernance d'API pour agents dans les MAS, liaison statique/dynamique de services (Static and Dynamic Service Binding) et API Economy",
+              "h3_heading_prd": "3.2.2 Ingénierie et gouvernance d'`API` pour agents dans les `MAS`, liaison statique/dynamique de services (`Static and Dynamic Service Binding`) et `API Economy`",
+              "required_anchors": {
+                "WESKE": [
+                  "3.7.4",
+                  "8.2.1",
+                  "8.2.2",
+                  "8.3.1"
+                ],
+                "VERNADAT": [
+                  "7.6.5",
+                  "8.2.4"
+                ],
+                "HUANG": [
+                  "3.10.1",
+                  "3.10.2",
+                  "3.10.3",
+                  "3.10.4",
+                  "3.10.5",
+                  "3.10.6"
+                ]
+              }
+            },
+            {
+              "id": "3.2.3",
+              "title": "Projection verticale sur la pyramide d'automatisation ISA-95, les Cyber-Physical Systems et les modules robotiques de perception, planification et contrôle hybride",
+              "title_prd": "Projection verticale sur la pyramide d'automatisation `ISA-95`, les `Cyber-Physical Systems` et les modules robotiques de perception, planification et contrôle hybride",
+              "h3_heading": "3.2.3 Projection verticale sur la pyramide d'automatisation ISA-95, les Cyber-Physical Systems et les modules robotiques de perception, planification et contrôle hybride",
+              "h3_heading_prd": "3.2.3 Projection verticale sur la pyramide d'automatisation `ISA-95`, les `Cyber-Physical Systems` et les modules robotiques de perception, planification et contrôle hybride",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "2.2.3",
+                  "2.2.4",
+                  "2.2.5",
+                  "4.2",
+                  "7.7.1",
+                  "7.7.2"
+                ],
+                "HUANG": [
+                  "11.1.1",
+                  "11.1.2",
+                  "11.1.3",
+                  "11.2.1",
+                  "11.2.3"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "3.8",
+              "8.1.2",
+              "8.1.3",
+              "3.7.4",
+              "8.2.1",
+              "8.2.2",
+              "8.3.1"
+            ],
+            "VERNADAT": [
+              "7.5.1",
+              "7.5.3",
+              "7.6.5",
+              "8.2.4",
+              "2.2.3",
+              "2.2.4",
+              "2.2.5",
+              "4.2",
+              "7.7.1",
+              "7.7.2"
+            ],
+            "HUANG": [
+              "2.1",
+              "9.1.2",
+              "3.10.1",
+              "3.10.2",
+              "3.10.3",
+              "3.10.4",
+              "3.10.5",
+              "3.10.6",
+              "11.1.1",
+              "11.1.2",
+              "11.1.3",
+              "11.2.1",
+              "11.2.3"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-3.2",
+              "subsection": "3.2.2"
+            },
+            {
+              "id": "Fig-3.3",
+              "subsection": "3.2.3"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Déclinaison technique et protocolaire selon le modèle collaboratif 4C",
+          "title_prd": "Déclinaison technique et protocolaire selon le modèle collaboratif `4C`",
+          "h2_heading": "3.3 Déclinaison technique et protocolaire selon le modèle collaboratif 4C",
+          "h2_heading_prd": "3.3 Déclinaison technique et protocolaire selon le modèle collaboratif `4C`",
+          "subsections": [
+            {
+              "id": "3.3.1",
+              "title": "Socle Communication : piles ISO-OSI et TCP/IP, Fieldbus/Real-Time Ethernet, transport/encodage de messages et routage ACLs",
+              "title_prd": "Socle `Communication` : piles `ISO-OSI` et `TCP/IP`, `Fieldbus`/`Real-Time Ethernet`, transport/encodage de messages et routage `ACLs`",
+              "h3_heading": "3.3.1 Socle Communication : piles ISO-OSI et TCP/IP, Fieldbus/Real-Time Ethernet, transport/encodage de messages et routage ACLs",
+              "h3_heading_prd": "3.3.1 Socle `Communication` : piles `ISO-OSI` et `TCP/IP`, `Fieldbus`/`Real-Time Ethernet`, transport/encodage de messages et routage `ACLs`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "4.1",
+                  "4.3.1",
+                  "4.3.2",
+                  "7.6.1",
+                  "7.6.2",
+                  "7.6.3",
+                  "7.6.4"
+                ],
+                "HUANG": [
+                  "3.3.2",
+                  "3.3.3"
+                ]
+              }
+            },
+            {
+              "id": "3.3.2",
+              "title": "Socle Coordination : articulation entre processus d'affaires exécutables, protocoles d'interaction et mécanismes d'allocation de ressources MAS",
+              "title_prd": "Socle `Coordination` : articulation entre processus d'affaires exécutables, protocoles d'interaction et mécanismes d'allocation de ressources `MAS`",
+              "h3_heading": "3.3.2 Socle Coordination : articulation entre processus d'affaires exécutables, protocoles d'interaction et mécanismes d'allocation de ressources MAS",
+              "h3_heading_prd": "3.3.2 Socle `Coordination` : articulation entre processus d'affaires exécutables, protocoles d'interaction et mécanismes d'allocation de ressources `MAS`",
+              "required_anchors": {
+                "WESKE": [
+                  "2.4.2",
+                  "6.5"
+                ],
+                "VERNADAT": [
+                  "4.4.1",
+                  "4.4.2"
+                ],
+                "HUANG": [
+                  "3.2.1",
+                  "3.2.4"
+                ]
+              }
+            },
+            {
+              "id": "3.3.3",
+              "title": "Socles Cooperation et Collaboration : architectures orientées services d'entreprise, processus techniques, modélisation collaborative et apprentissage organisationnel en réseau",
+              "title_prd": "Socles `Cooperation` et `Collaboration` : architectures orientées services d'entreprise, processus techniques, modélisation collaborative et apprentissage organisationnel en réseau",
+              "h3_heading": "3.3.3 Socles Cooperation et Collaboration : architectures orientées services d'entreprise, processus techniques, modélisation collaborative et apprentissage organisationnel en réseau",
+              "h3_heading_prd": "3.3.3 Socles `Cooperation` et `Collaboration` : architectures orientées services d'entreprise, processus techniques, modélisation collaborative et apprentissage organisationnel en réseau",
+              "required_anchors": {
+                "WESKE": [
+                  "2.6.1",
+                  "2.6.4",
+                  "8.2.2"
+                ],
+                "VERNADAT": [
+                  "2.3.2",
+                  "4.5.1",
+                  "4.5.2",
+                  "4.6.1",
+                  "4.6.2",
+                  "4.6.3",
+                  "7.9"
+                ],
+                "HUANG": [
+                  "1.3.6",
+                  "3.2.2",
+                  "5.1.7"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.4.2",
+              "6.5",
+              "2.6.1",
+              "2.6.4",
+              "8.2.2"
+            ],
+            "VERNADAT": [
+              "4.1",
+              "4.3.1",
+              "4.3.2",
+              "7.6.1",
+              "7.6.2",
+              "7.6.3",
+              "7.6.4",
+              "4.4.1",
+              "4.4.2",
+              "2.3.2",
+              "4.5.1",
+              "4.5.2",
+              "4.6.1",
+              "4.6.2",
+              "4.6.3",
+              "7.9"
+            ],
+            "HUANG": [
+              "3.3.2",
+              "3.3.3",
+              "3.2.1",
+              "3.2.4",
+              "1.3.6",
+              "3.2.2",
+              "5.1.7"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-3.4",
+              "subsection": "3.3.3"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Persistance d'état, registres distribués et mécanismes d'incitation des écosystèmes agentiques",
+          "title_prd": "Persistance d'état, registres distribués et mécanismes d'incitation des écosystèmes agentiques",
+          "h2_heading": "3.4 Persistance d'état, registres distribués et mécanismes d'incitation des écosystèmes agentiques",
+          "h2_heading_prd": "3.4 Persistance d'état, registres distribués et mécanismes d'incitation des écosystèmes agentiques",
+          "subsections": [
+            {
+              "id": "3.4.1",
+              "title": "Bases de données centralisées d'entreprise et environnements de données partagés (Common Data Environment — CDE) par opposition aux registres Blockchain Layer 1 (sécurité) et Layer 2 (intégrité des données)",
+              "title_prd": "Bases de données centralisées d'entreprise et environnements de données partagés (`Common Data Environment` — `CDE`) par opposition aux registres `Blockchain` `Layer 1` (sécurité) et `Layer 2` (intégrité des données)",
+              "h3_heading": "3.4.1 Bases de données centralisées d'entreprise et environnements de données partagés (Common Data Environment — CDE) par opposition aux registres Blockchain Layer 1 (sécurité) et Layer 2 (intégrité des données)",
+              "h3_heading_prd": "3.4.1 Bases de données centralisées d'entreprise et environnements de données partagés (`Common Data Environment` — `CDE`) par opposition aux registres `Blockchain` `Layer 1` (sécurité) et `Layer 2` (intégrité des données)",
+              "required_anchors": {
+                "WESKE": [
+                  "5.1"
+                ],
+                "VERNADAT": [
+                  "6.1",
+                  "6.4.3"
+                ],
+                "HUANG": [
+                  "4.2.5",
+                  "4.3.1",
+                  "4.3.2"
+                ]
+              }
+            },
+            {
+              "id": "3.4.2",
+              "title": "Conception d'incitatifs et de désincitatifs tokenisés, staking de responsabilité et places de marché d'agents (Virtuals, AI16z, Terminal of Truth)",
+              "title_prd": "Conception d'incitatifs et de désincitatifs tokenisés, *staking* de responsabilité et places de marché d'agents (`Virtuals`, `AI16z`, `Terminal of Truth`)",
+              "h3_heading": "3.4.2 Conception d'incitatifs et de désincitatifs tokenisés, staking de responsabilité et places de marché d'agents (Virtuals, AI16z, Terminal of Truth)",
+              "h3_heading_prd": "3.4.2 Conception d'incitatifs et de désincitatifs tokenisés, *staking* de responsabilité et places de marché d'agents (`Virtuals`, `AI16z`, `Terminal of Truth`)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "4.2.2",
+                  "4.2.3",
+                  "4.4",
+                  "4.4.5",
+                  "4.5.1",
+                  "4.5.2",
+                  "4.5.3",
+                  "4.6",
+                  "4.7.2",
+                  "4.8"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "5.1"
+            ],
+            "VERNADAT": [
+              "6.1",
+              "6.4.3"
+            ],
+            "HUANG": [
+              "4.2.5",
+              "4.3.1",
+              "4.3.2",
+              "4.2.2",
+              "4.2.3",
+              "4.4",
+              "4.4.5",
+              "4.5.1",
+              "4.5.2",
+              "4.5.3",
+              "4.6",
+              "4.7.2",
+              "4.8"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-3.5",
+              "subsection": "3.4.2"
+            }
+          ]
+        }
+      ],
+      "research_questions_addressed": [
+        "SQD1"
+      ]
+    },
+    {
+      "unit_id": "ch04",
+      "kind": "chapter",
+      "chapter_number": 4,
+      "milestone": "M2",
+      "target_file": "ch04-modelisation.md",
+      "file": "manuscrit/ch04-modelisation.md",
+      "min_words": 5900,
+      "target_words": 6900,
+      "max_words": 7900,
+      "words": {
+        "min": 5900,
+        "target": 6900,
+        "max": 7900
+      },
+      "figures": [
+        "Fig-4.1",
+        "Fig-4.2",
+        "Fig-4.3",
+        "Fig-4.4",
+        "Fig-4.5",
+        "Fig-4.6"
+      ],
+      "h1_title": "Chapitre 4 — Modélisation formelle, chorégraphies, interopérabilité sémantique et vérification",
+      "h1_title_prd": "Chapitre 4 — Modélisation formelle, chorégraphies, interopérabilité sémantique et vérification",
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "Langages impératifs de processus et patrons de contrôle pour l'orchestration d'agents",
+          "title_prd": "Langages impératifs de processus et patrons de contrôle pour l'orchestration d'agents",
+          "h2_heading": "4.1 Langages impératifs de processus et patrons de contrôle pour l'orchestration d'agents",
+          "h2_heading_prd": "4.1 Langages impératifs de processus et patrons de contrôle pour l'orchestration d'agents",
+          "subsections": [
+            {
+              "id": "4.1.1",
+              "title": "Formalisation du parallélisme, des synchronisations partielles (And Split/And Join, Discriminator, N-out-of-M Join) et des instances multiples dynamiques via les Control Flow Patterns",
+              "title_prd": "Formalisation du parallélisme, des synchronisations partielles (`And Split`/`And Join`, `Discriminator`, `N-out-of-M Join`) et des instances multiples dynamiques via les `Control Flow Patterns`",
+              "h3_heading": "4.1.1 Formalisation du parallélisme, des synchronisations partielles (And Split/And Join, Discriminator, N-out-of-M Join) et des instances multiples dynamiques via les Control Flow Patterns",
+              "h3_heading_prd": "4.1.1 Formalisation du parallélisme, des synchronisations partielles (`And Split`/`And Join`, `Discriminator`, `N-out-of-M Join`) et des instances multiples dynamiques via les `Control Flow Patterns`",
+              "required_anchors": {
+                "WESKE": [
+                  "4.1"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.2.4",
+                  "5.1.1"
+                ]
+              }
+            },
+            {
+              "id": "4.1.2",
+              "title": "Sémantique opérationnelle des Petri Nets (Condition Event, Place Transition, Coloured Petri Nets), des Workflow Nets, des Event-driven Process Chains (EPC), de YAWL et du Graph-Based Process Modelling Language",
+              "title_prd": "Sémantique opérationnelle des `Petri Nets` (`Condition Event`, `Place Transition`, `Coloured Petri Nets`), des `Workflow Nets`, des `Event-driven Process Chains (EPC)`, de `YAWL` et du `Graph-Based Process Modelling Language`",
+              "h3_heading": "4.1.2 Sémantique opérationnelle des Petri Nets (Condition Event, Place Transition, Coloured Petri Nets), des Workflow Nets, des Event-driven Process Chains (EPC), de YAWL et du Graph-Based Process Modelling Language",
+              "h3_heading_prd": "4.1.2 Sémantique opérationnelle des `Petri Nets` (`Condition Event`, `Place Transition`, `Coloured Petri Nets`), des `Workflow Nets`, des `Event-driven Process Chains (EPC)`, de `YAWL` et du `Graph-Based Process Modelling Language`",
+              "required_anchors": {
+                "WESKE": [
+                  "4.2.1",
+                  "4.2.2",
+                  "4.2.3",
+                  "4.3",
+                  "4.4.1",
+                  "4.4.2",
+                  "4.4.3",
+                  "4.4.4",
+                  "4.5.1",
+                  "4.5.2",
+                  "4.5.3",
+                  "4.5.4",
+                  "4.5.5",
+                  "4.6.1",
+                  "4.6.2",
+                  "4.6.3"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.1.3",
+              "title": "Modélisation diagrammatique, gestion des événements, passerelles, processus collaboratifs et formats d'échange exécutables en BPMN",
+              "title_prd": "Modélisation diagrammatique, gestion des événements, passerelles, processus collaboratifs et formats d'échange exécutables en `BPMN`",
+              "h3_heading": "4.1.3 Modélisation diagrammatique, gestion des événements, passerelles, processus collaboratifs et formats d'échange exécutables en BPMN",
+              "h3_heading_prd": "4.1.3 Modélisation diagrammatique, gestion des événements, passerelles, processus collaboratifs et formats d'échange exécutables en `BPMN`",
+              "required_anchors": {
+                "WESKE": [
+                  "4.7.1",
+                  "4.7.2",
+                  "4.7.3",
+                  "4.7.4"
+                ],
+                "VERNADAT": [
+                  "4.4.1",
+                  "7.5.2"
+                ],
+                "HUANG": []
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "4.1",
+              "4.2.1",
+              "4.2.2",
+              "4.2.3",
+              "4.3",
+              "4.4.1",
+              "4.4.2",
+              "4.4.3",
+              "4.4.4",
+              "4.5.1",
+              "4.5.2",
+              "4.5.3",
+              "4.5.4",
+              "4.5.5",
+              "4.6.1",
+              "4.6.2",
+              "4.6.3",
+              "4.7.1",
+              "4.7.2",
+              "4.7.3",
+              "4.7.4"
+            ],
+            "VERNADAT": [
+              "4.4.1",
+              "7.5.2"
+            ],
+            "HUANG": [
+              "3.2.4",
+              "5.1.1"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-4.1",
+              "subsection": "4.1.3"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Co-modélisation des données, ingénierie décisionnelle (DMN) et contraintes déclaratives",
+          "title_prd": "Co-modélisation des données, ingénierie décisionnelle (`DMN`) et contraintes déclaratives",
+          "h2_heading": "4.2 Co-modélisation des données, ingénierie décisionnelle (DMN) et contraintes déclaratives",
+          "h2_heading_prd": "4.2 Co-modélisation des données, ingénierie décisionnelle (`DMN`) et contraintes déclaratives",
+          "subsections": [
+            {
+              "id": "4.2.1",
+              "title": "Intégration données–processus : modèles objet, Data Object Lifecycles et spécification des Input/Output Sets",
+              "title_prd": "Intégration données–processus : modèles objet, `Data Object Lifecycles` et spécification des `Input/Output Sets`",
+              "h3_heading": "4.2.1 Intégration données–processus : modèles objet, Data Object Lifecycles et spécification des Input/Output Sets",
+              "h3_heading_prd": "4.2.1 Intégration données–processus : modèles objet, `Data Object Lifecycles` et spécification des `Input/Output Sets`",
+              "required_anchors": {
+                "WESKE": [
+                  "Preface to Fourth Edition",
+                  "3.6.1",
+                  "5.1.1",
+                  "5.1.2",
+                  "5.1.3",
+                  "5.1.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.2.2",
+              "title": "Couplage décisionnel hybride entre agents délibératifs/hybrides et DMN : Decision Requirements Diagram, logique de décision, tables et Hit Policies pour l'Autonomous Decision-Making",
+              "title_prd": "Couplage décisionnel hybride entre agents délibératifs/hybrides et `DMN` : `Decision Requirements Diagram`, logique de décision, tables et `Hit Policies` pour l'`Autonomous Decision-Making`",
+              "h3_heading": "4.2.2 Couplage décisionnel hybride entre agents délibératifs/hybrides et DMN : Decision Requirements Diagram, logique de décision, tables et Hit Policies pour l'Autonomous Decision-Making",
+              "h3_heading_prd": "4.2.2 Couplage décisionnel hybride entre agents délibératifs/hybrides et `DMN` : `Decision Requirements Diagram`, logique de décision, tables et `Hit Policies` pour l'`Autonomous Decision-Making`",
+              "required_anchors": {
+                "WESKE": [
+                  "5.2.1",
+                  "5.2.2",
+                  "5.2.3",
+                  "5.3",
+                  "5.4.1",
+                  "5.4.2"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "1.3.2",
+                  "1.3.3",
+                  "5.1.6"
+                ]
+              }
+            },
+            {
+              "id": "4.2.3",
+              "title": "Délimitation d'espaces d'action sûrs par règles déclaratives (Declarative Process Modelling) et métamodèle Case Handling",
+              "title_prd": "Délimitation d'espaces d'action sûrs par règles déclaratives (`Declarative Process Modelling`) et métamodèle `Case Handling`",
+              "h3_heading": "4.2.3 Délimitation d'espaces d'action sûrs par règles déclaratives (Declarative Process Modelling) et métamodèle Case Handling",
+              "h3_heading_prd": "4.2.3 Délimitation d'espaces d'action sûrs par règles déclaratives (`Declarative Process Modelling`) et métamodèle `Case Handling`",
+              "required_anchors": {
+                "WESKE": [
+                  "4.9.1",
+                  "4.9.2",
+                  "8.4.1",
+                  "8.4.2"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "5.1.1"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "Preface to Fourth Edition",
+              "3.6.1",
+              "5.1.1",
+              "5.1.2",
+              "5.1.3",
+              "5.1.4",
+              "5.2.1",
+              "5.2.2",
+              "5.2.3",
+              "5.3",
+              "5.4.1",
+              "5.4.2",
+              "4.9.1",
+              "4.9.2",
+              "8.4.1",
+              "8.4.2"
+            ],
+            "VERNADAT": [],
+            "HUANG": [
+              "1.3.2",
+              "1.3.3",
+              "5.1.6",
+              "5.1.1"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-4.2",
+              "subsection": "4.2.3"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Chorégraphies de processus inter-organisationnelles et protocoles multi-agents",
+          "title_prd": "Chorégraphies de processus inter-organisationnelles et protocoles multi-agents",
+          "h2_heading": "4.3 Chorégraphies de processus inter-organisationnelles et protocoles multi-agents",
+          "h2_heading_prd": "4.3 Chorégraphies de processus inter-organisationnelles et protocoles multi-agents",
+          "subsections": [
+            {
+              "id": "4.3.1",
+              "title": "Conception de Process Choreographies, scénarios de collaboration, vérification de Compatibility et critère de cohérence Public-to-Private",
+              "title_prd": "Conception de `Process Choreographies`, scénarios de collaboration, vérification de `Compatibility` et critère de cohérence `Public-to-Private`",
+              "h3_heading": "4.3.1 Conception de Process Choreographies, scénarios de collaboration, vérification de Compatibility et critère de cohérence Public-to-Private",
+              "h3_heading_prd": "4.3.1 Conception de `Process Choreographies`, scénarios de collaboration, vérification de `Compatibility` et critère de cohérence `Public-to-Private`",
+              "required_anchors": {
+                "WESKE": [
+                  "3.7.3",
+                  "6.1",
+                  "6.2",
+                  "6.3.1",
+                  "6.3.2",
+                  "6.3.3",
+                  "6.4"
+                ],
+                "VERNADAT": [
+                  "2.3.5",
+                  "5.2"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.3.2",
+              "title": "Modélisation des protocoles de négociation, de coopération et de compétition MAS au moyen des Service Interaction Patterns, de Let's Dance et des chorégraphies BPMN",
+              "title_prd": "Modélisation des protocoles de négociation, de coopération et de compétition `MAS` au moyen des `Service Interaction Patterns`, de `Let's Dance` et des chorégraphies `BPMN`",
+              "h3_heading": "4.3.2 Modélisation des protocoles de négociation, de coopération et de compétition MAS au moyen des Service Interaction Patterns, de Let's Dance et des chorégraphies BPMN",
+              "h3_heading_prd": "4.3.2 Modélisation des protocoles de négociation, de coopération et de compétition `MAS` au moyen des `Service Interaction Patterns`, de `Let's Dance` et des chorégraphies `BPMN`",
+              "required_anchors": {
+                "WESKE": [
+                  "6.5",
+                  "6.6",
+                  "6.7"
+                ],
+                "VERNADAT": [
+                  "4.4.2"
+                ],
+                "HUANG": [
+                  "3.2.1",
+                  "3.2.2",
+                  "3.2.3"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "3.7.3",
+              "6.1",
+              "6.2",
+              "6.3.1",
+              "6.3.2",
+              "6.3.3",
+              "6.4",
+              "6.5",
+              "6.6",
+              "6.7"
+            ],
+            "VERNADAT": [
+              "2.3.5",
+              "5.2",
+              "4.4.2"
+            ],
+            "HUANG": [
+              "3.2.1",
+              "3.2.2",
+              "3.2.3"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-4.3",
+              "subsection": "4.3.2"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Interopérabilité sémantique, ingénierie ontologique et ancrage représentationnel",
+          "title_prd": "Interopérabilité sémantique, ingénierie ontologique et ancrage représentationnel",
+          "h2_heading": "4.4 Interopérabilité sémantique, ingénierie ontologique et ancrage représentationnel",
+          "h2_heading_prd": "4.4 Interopérabilité sémantique, ingénierie ontologique et ancrage représentationnel",
+          "subsections": [
+            {
+              "id": "4.4.1",
+              "title": "Défis d'hétérogénéité sémantique et résolution par Metadata, Thesauri, Semantic Annotations et Ontological Approaches",
+              "title_prd": "Défis d'hétérogénéité sémantique et résolution par `Metadata`, `Thesauri`, `Semantic Annotations` et `Ontological Approaches`",
+              "h3_heading": "4.4.1 Défis d'hétérogénéité sémantique et résolution par Metadata, Thesauri, Semantic Annotations et Ontological Approaches",
+              "h3_heading_prd": "4.4.1 Défis d'hétérogénéité sémantique et résolution par `Metadata`, `Thesauri`, `Semantic Annotations` et `Ontological Approaches`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.4.2",
+                  "5.1",
+                  "5.3",
+                  "5.4",
+                  "5.5",
+                  "5.6",
+                  "7.6.6"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.4.2",
+              "title": "Correspondances ontologiques et contrats préconditions/postconditions pour la composition avancée de services, les Semantic Frameworks MAS et l'intelligence spatiale 3D",
+              "title_prd": "Correspondances ontologiques et contrats préconditions/postconditions pour la composition avancée de services, les `Semantic Frameworks` `MAS` et l'intelligence spatiale 3D",
+              "h3_heading": "4.4.2 Correspondances ontologiques et contrats préconditions/postconditions pour la composition avancée de services, les Semantic Frameworks MAS et l'intelligence spatiale 3D",
+              "h3_heading_prd": "4.4.2 Correspondances ontologiques et contrats préconditions/postconditions pour la composition avancée de services, les `Semantic Frameworks` `MAS` et l'intelligence spatiale 3D",
+              "required_anchors": {
+                "WESKE": [
+                  "8.3.2",
+                  "8.3.3",
+                  "8.3.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.3.4",
+                  "11.4.1",
+                  "11.4.2",
+                  "11.4.3",
+                  "11.4.4",
+                  "11.4.5",
+                  "11.4.6"
+                ]
+              }
+            },
+            {
+              "id": "4.4.3",
+              "title": "Articulation entre approches Model-Driven et Semantic-Driven (pontage horizontal/vertical des modèles) pour prévenir le Representation Drift",
+              "title_prd": "Articulation entre approches `Model-Driven` et `Semantic-Driven` (pontage horizontal/vertical des modèles) pour prévenir le `Representation Drift`",
+              "h3_heading": "4.4.3 Articulation entre approches Model-Driven et Semantic-Driven (pontage horizontal/vertical des modèles) pour prévenir le Representation Drift",
+              "h3_heading_prd": "4.4.3 Articulation entre approches `Model-Driven` et `Semantic-Driven` (pontage horizontal/vertical des modèles) pour prévenir le `Representation Drift`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "8.1.1",
+                  "8.1.2",
+                  "8.1.3"
+                ],
+                "HUANG": [
+                  "12.2.3"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "8.3.2",
+              "8.3.3",
+              "8.3.4"
+            ],
+            "VERNADAT": [
+              "1.4.2",
+              "5.1",
+              "5.3",
+              "5.4",
+              "5.5",
+              "5.6",
+              "7.6.6",
+              "8.1.1",
+              "8.1.2",
+              "8.1.3"
+            ],
+            "HUANG": [
+              "3.3.4",
+              "11.4.1",
+              "11.4.2",
+              "11.4.3",
+              "11.4.4",
+              "11.4.5",
+              "11.4.6",
+              "12.2.3"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-4.4",
+              "subsection": "4.4.3"
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "title": "Vérification formelle de Soundness, gestion des conflits MAS et rétro-analyse par DFGs",
+          "title_prd": "Vérification formelle de `Soundness`, gestion des conflits `MAS` et rétro-analyse par `DFGs`",
+          "h2_heading": "4.5 Vérification formelle de Soundness, gestion des conflits MAS et rétro-analyse par DFGs",
+          "h2_heading_prd": "4.5 Vérification formelle de `Soundness`, gestion des conflits `MAS` et rétro-analyse par `DFGs`",
+          "subsections": [
+            {
+              "id": "4.5.1",
+              "title": "Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la Structural Soundness des plans d'exécution",
+              "title_prd": "Vérification des `Data Dependencies`, de l'`Object Lifecycle Conformance` et de la `Structural Soundness` des plans d'exécution",
+              "h3_heading": "4.5.1 Vérification des Data Dependencies, de l'Object Lifecycle Conformance et de la Structural Soundness des plans d'exécution",
+              "h3_heading_prd": "4.5.1 Vérification des `Data Dependencies`, de l'`Object Lifecycle Conformance` et de la `Structural Soundness` des plans d'exécution",
+              "required_anchors": {
+                "WESKE": [
+                  "7.1",
+                  "7.2",
+                  "7.3"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.5.2",
+              "title": "Théorème de Soundness classique et variantes adaptatives (Relaxed Soundness, Weak Soundness, Lazy Soundness et Decision Soundness) pour les flux de travaux agentiques",
+              "title_prd": "Théorème de `Soundness` classique et variantes adaptatives (`Relaxed Soundness`, `Weak Soundness`, `Lazy Soundness` et `Decision Soundness`) pour les flux de travaux agentiques",
+              "h3_heading": "4.5.2 Théorème de Soundness classique et variantes adaptatives (Relaxed Soundness, Weak Soundness, Lazy Soundness et Decision Soundness) pour les flux de travaux agentiques",
+              "h3_heading_prd": "4.5.2 Théorème de `Soundness` classique et variantes adaptatives (`Relaxed Soundness`, `Weak Soundness`, `Lazy Soundness` et `Decision Soundness`) pour les flux de travaux agentiques",
+              "required_anchors": {
+                "WESKE": [
+                  "7.4.1",
+                  "7.4.2",
+                  "7.4.3",
+                  "7.5",
+                  "7.6.1",
+                  "7.6.2",
+                  "7.6.3",
+                  "7.7"
+                ],
+                "VERNADAT": [],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "4.5.3",
+              "title": "Typologie, détection et résolution des conflits MAS, et formalisation des traces d'exécution réelles en Directly Follows Graphs (DFGs)",
+              "title_prd": "Typologie, détection et résolution des conflits `MAS`, et formalisation des traces d'exécution réelles en `Directly Follows Graphs (DFGs)`",
+              "h3_heading": "4.5.3 Typologie, détection et résolution des conflits MAS, et formalisation des traces d'exécution réelles en Directly Follows Graphs (DFGs)",
+              "h3_heading_prd": "4.5.3 Typologie, détection et résolution des conflits `MAS`, et formalisation des traces d'exécution réelles en `Directly Follows Graphs (DFGs)`",
+              "required_anchors": {
+                "WESKE": [
+                  "4.8.1",
+                  "4.8.2",
+                  "4.8.3",
+                  "4.8.4",
+                  "4.8.5"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.4.1",
+                  "3.4.2",
+                  "3.4.3"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "7.1",
+              "7.2",
+              "7.3",
+              "7.4.1",
+              "7.4.2",
+              "7.4.3",
+              "7.5",
+              "7.6.1",
+              "7.6.2",
+              "7.6.3",
+              "7.7",
+              "4.8.1",
+              "4.8.2",
+              "4.8.3",
+              "4.8.4",
+              "4.8.5"
+            ],
+            "VERNADAT": [],
+            "HUANG": [
+              "3.4.1",
+              "3.4.2",
+              "3.4.3"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-4.5",
+              "subsection": "4.5.2"
+            },
+            {
+              "id": "Fig-4.6",
+              "subsection": "4.5.3"
+            }
+          ]
+        }
+      ],
+      "research_questions_addressed": [
+        "SQD2"
+      ]
+    },
+    {
+      "unit_id": "ch05",
+      "kind": "chapter",
+      "chapter_number": 5,
+      "milestone": "M3",
+      "target_file": "ch05-securite-gouvernance.md",
+      "file": "manuscrit/ch05-securite-gouvernance.md",
+      "min_words": 4800,
+      "target_words": 5600,
+      "max_words": 6400,
+      "words": {
+        "min": 4800,
+        "target": 5600,
+        "max": 6400
+      },
+      "figures": [
+        "Fig-5.1",
+        "Fig-5.2",
+        "Fig-5.3",
+        "Fig-5.4"
+      ],
+      "h1_title": "Chapitre 5 — Cybersécurité agentique, alignement, sûreté incarnée, supervision humaine et gouvernance légale",
+      "h1_title_prd": "Chapitre 5 — Cybersécurité agentique, alignement, sûreté incarnée, supervision humaine et gouvernance légale",
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "Sécurité offensive agentique et surfaces de vulnérabilité des AI Agents",
+          "title_prd": "Sécurité offensive agentique et surfaces de vulnérabilité des `AI Agents`",
+          "h2_heading": "5.1 Sécurité offensive agentique et surfaces de vulnérabilité des AI Agents",
+          "h2_heading_prd": "5.1 Sécurité offensive agentique et surfaces de vulnérabilité des `AI Agents`",
+          "subsections": [
+            {
+              "id": "5.1.1",
+              "title": "Opérations de Red Teaming par agents (GOAT, PyRIT, Burpference), chasse aux bogues (Bug Bounty) et découverte automatisée de vulnérabilités Zero-Day (Big Sleep, DeepFuzz)",
+              "title_prd": "Opérations de `Red Teaming` par agents (`GOAT`, `PyRIT`, `Burpference`), chasse aux bogues (`Bug Bounty`) et découverte automatisée de vulnérabilités `Zero-Day` (`Big Sleep`, `DeepFuzz`)",
+              "h3_heading": "5.1.1 Opérations de Red Teaming par agents (GOAT, PyRIT, Burpference), chasse aux bogues (Bug Bounty) et découverte automatisée de vulnérabilités Zero-Day (Big Sleep, DeepFuzz)",
+              "h3_heading_prd": "5.1.1 Opérations de `Red Teaming` par agents (`GOAT`, `PyRIT`, `Burpference`), chasse aux bogues (`Bug Bounty`) et découverte automatisée de vulnérabilités `Zero-Day` (`Big Sleep`, `DeepFuzz`)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "6.1.1",
+                  "6.1.2",
+                  "6.1.3",
+                  "6.1.4",
+                  "6.1.5",
+                  "6.4.1",
+                  "6.4.2",
+                  "6.5.1",
+                  "6.5.2",
+                  "6.6"
+                ]
+              }
+            },
+            {
+              "id": "5.1.2",
+              "title": "Ingénierie sociale pilotée par agents (Deepfake, Phishing, Vishing) et compromission de la Software Supply Chain (CI/CD, faux paquets, faux API Endpoints, Trojan Injection)",
+              "title_prd": "Ingénierie sociale pilotée par agents (`Deepfake`, `Phishing`, `Vishing`) et compromission de la `Software Supply Chain` (`CI/CD`, faux paquets, faux `API Endpoints`, `Trojan Injection`)",
+              "h3_heading": "5.1.2 Ingénierie sociale pilotée par agents (Deepfake, Phishing, Vishing) et compromission de la Software Supply Chain (CI/CD, faux paquets, faux API Endpoints, Trojan Injection)",
+              "h3_heading_prd": "5.1.2 Ingénierie sociale pilotée par agents (`Deepfake`, `Phishing`, `Vishing`) et compromission de la `Software Supply Chain` (`CI/CD`, faux paquets, faux `API Endpoints`, `Trojan Injection`)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "6.2.1",
+                  "6.2.2",
+                  "6.2.3",
+                  "6.2.4",
+                  "6.2.5",
+                  "6.3.1",
+                  "6.3.2",
+                  "6.3.3",
+                  "6.3.4",
+                  "6.3.5",
+                  "6.3.6",
+                  "6.3.7"
+                ]
+              }
+            },
+            {
+              "id": "5.1.3",
+              "title": "Défaillances accidentelles, attaques antagonistes (Adversarial Attacks, Data Poisoning, vol de modèles, fenêtres surgissantes sur agents vision-langage) et référentiel OWASP Top 10 for AI Agents",
+              "title_prd": "Défaillances accidentelles, attaques antagonistes (`Adversarial Attacks`, `Data Poisoning`, vol de modèles, fenêtres surgissantes sur agents vision-langage) et référentiel `OWASP Top 10 for AI Agents`",
+              "h3_heading": "5.1.3 Défaillances accidentelles, attaques antagonistes (Adversarial Attacks, Data Poisoning, vol de modèles, fenêtres surgissantes sur agents vision-langage) et référentiel OWASP Top 10 for AI Agents",
+              "h3_heading_prd": "5.1.3 Défaillances accidentelles, attaques antagonistes (`Adversarial Attacks`, `Data Poisoning`, vol de modèles, fenêtres surgissantes sur agents vision-langage) et référentiel `OWASP Top 10 for AI Agents`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "8.4.13",
+                  "12.1.1",
+                  "12.1.2"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [],
+            "HUANG": [
+              "6.1.1",
+              "6.1.2",
+              "6.1.3",
+              "6.1.4",
+              "6.1.5",
+              "6.4.1",
+              "6.4.2",
+              "6.5.1",
+              "6.5.2",
+              "6.6",
+              "6.2.1",
+              "6.2.2",
+              "6.2.3",
+              "6.2.4",
+              "6.2.5",
+              "6.3.1",
+              "6.3.2",
+              "6.3.3",
+              "6.3.4",
+              "6.3.5",
+              "6.3.6",
+              "6.3.7",
+              "8.4.13",
+              "12.1.1",
+              "12.1.2"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-5.1",
+              "subsection": "5.1.3"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Sécurité des communications inter-agents, identité distribuée et cyberdéfense",
+          "title_prd": "Sécurité des communications inter-agents, identité distribuée et cyberdéfense",
+          "h2_heading": "5.2 Sécurité des communications inter-agents, identité distribuée et cyberdéfense",
+          "h2_heading_prd": "5.2 Sécurité des communications inter-agents, identité distribuée et cyberdéfense",
+          "subsections": [
+            {
+              "id": "5.2.1",
+              "title": "Paysage des menaces inter-agents (MITM, Spoofing, DoS, exfiltration, Sybil) et arbitrage entre Semantic Security, modèles de confiance décentralisés, hétérogénéité et latence",
+              "title_prd": "Paysage des menaces inter-agents (`MITM`, `Spoofing`, `DoS`, exfiltration, `Sybil`) et arbitrage entre `Semantic Security`, modèles de confiance décentralisés, hétérogénéité et latence",
+              "h3_heading": "5.2.1 Paysage des menaces inter-agents (MITM, Spoofing, DoS, exfiltration, Sybil) et arbitrage entre Semantic Security, modèles de confiance décentralisés, hétérogénéité et latence",
+              "h3_heading_prd": "5.2.1 Paysage des menaces inter-agents (`MITM`, `Spoofing`, `DoS`, exfiltration, `Sybil`) et arbitrage entre `Semantic Security`, modèles de confiance décentralisés, hétérogénéité et latence",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "12.3.1",
+                  "12.3.2"
+                ]
+              }
+            },
+            {
+              "id": "5.2.2",
+              "title": "Zero-Trust Architecture, Secure Multi-party Computation, Sandboxing et cadre intégré d'authentification MAS (Distributed PKI, Blockchain, authentification comportementale)",
+              "title_prd": "`Zero-Trust Architecture`, `Secure Multi-party Computation`, `Sandboxing` et cadre intégré d'authentification `MAS` (`Distributed PKI`, `Blockchain`, authentification comportementale)",
+              "h3_heading": "5.2.2 Zero-Trust Architecture, Secure Multi-party Computation, Sandboxing et cadre intégré d'authentification MAS (Distributed PKI, Blockchain, authentification comportementale)",
+              "h3_heading_prd": "5.2.2 `Zero-Trust Architecture`, `Secure Multi-party Computation`, `Sandboxing` et cadre intégré d'authentification `MAS` (`Distributed PKI`, `Blockchain`, authentification comportementale)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "12.3.3",
+                  "12.4.1",
+                  "12.4.2",
+                  "12.4.3",
+                  "12.4.4"
+                ]
+              }
+            },
+            {
+              "id": "5.2.3",
+              "title": "Déploiement d'agents de sécurité défensive et alignement avec les standards internationaux de sécurité de l'information et de cybersécurité",
+              "title_prd": "Déploiement d'agents de sécurité défensive et alignement avec les standards internationaux de sécurité de l'information et de cybersécurité",
+              "h3_heading": "5.2.3 Déploiement d'agents de sécurité défensive et alignement avec les standards internationaux de sécurité de l'information et de cybersécurité",
+              "h3_heading_prd": "5.2.3 Déploiement d'agents de sécurité défensive et alignement avec les standards internationaux de sécurité de l'information et de cybersécurité",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "7.5.4"
+                ],
+                "HUANG": [
+                  "7.1",
+                  "7.2",
+                  "7.3",
+                  "7.4",
+                  "7.5.2",
+                  "7.7.1",
+                  "7.7.2"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [
+              "7.5.4"
+            ],
+            "HUANG": [
+              "12.3.1",
+              "12.3.2",
+              "12.3.3",
+              "12.4.1",
+              "12.4.2",
+              "12.4.3",
+              "12.4.4",
+              "7.1",
+              "7.2",
+              "7.3",
+              "7.4",
+              "7.5.2",
+              "7.7.1",
+              "7.7.2"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-5.2",
+              "subsection": "5.2.3"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Alignement des buts, contrôle des hallucinations et sûreté des agents incarnés (Embodied AI Agents)",
+          "title_prd": "Alignement des buts, contrôle des hallucinations et sûreté des agents incarnés (`Embodied AI Agents`)",
+          "h2_heading": "5.3 Alignement des buts, contrôle des hallucinations et sûreté des agents incarnés (Embodied AI Agents)",
+          "h2_heading_prd": "5.3 Alignement des buts, contrôle des hallucinations et sûreté des agents incarnés (`Embodied AI Agents`)",
+          "subsections": [
+            {
+              "id": "5.3.1",
+              "title": "Problème d'alignement (Alignment Problem), prévention du Motivation Drift et détection des comportements émergents non intentionnels",
+              "title_prd": "Problème d'alignement (`Alignment Problem`), prévention du `Motivation Drift` et détection des comportements émergents non intentionnels",
+              "h3_heading": "5.3.1 Problème d'alignement (Alignment Problem), prévention du Motivation Drift et détection des comportements émergents non intentionnels",
+              "h3_heading_prd": "5.3.1 Problème d'alignement (`Alignment Problem`), prévention du `Motivation Drift` et détection des comportements émergents non intentionnels",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "12.2.1",
+                  "12.2.2"
+                ]
+              }
+            },
+            {
+              "id": "5.3.2",
+              "title": "Contrôle des hallucinations (Taming Hallucinations), constance d'exécution, gestion des erreurs, transparence, explicabilité et imputabilité des décisions",
+              "title_prd": "Contrôle des hallucinations (`Taming Hallucinations`), constance d'exécution, gestion des erreurs, transparence, explicabilité et imputabilité des décisions",
+              "h3_heading": "5.3.2 Contrôle des hallucinations (Taming Hallucinations), constance d'exécution, gestion des erreurs, transparence, explicabilité et imputabilité des décisions",
+              "h3_heading_prd": "5.3.2 Contrôle des hallucinations (`Taming Hallucinations`), constance d'exécution, gestion des erreurs, transparence, explicabilité et imputabilité des décisions",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "8.4.5",
+                  "8.4.10",
+                  "8.4.11",
+                  "8.4.12",
+                  "11.8.2",
+                  "11.8.3"
+                ]
+              }
+            },
+            {
+              "id": "5.3.3",
+              "title": "Sûreté physique, cybersécurité des systèmes physiques, contraintes d'interaction humain–robot et robustesse environnementale des Embodied AI Agents",
+              "title_prd": "Sûreté physique, cybersécurité des systèmes physiques, contraintes d'interaction humain–robot et robustesse environnementale des `Embodied AI Agents`",
+              "h3_heading": "5.3.3 Sûreté physique, cybersécurité des systèmes physiques, contraintes d'interaction humain–robot et robustesse environnementale des Embodied AI Agents",
+              "h3_heading_prd": "5.3.3 Sûreté physique, cybersécurité des systèmes physiques, contraintes d'interaction humain–robot et robustesse environnementale des `Embodied AI Agents`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "2.2.6"
+                ],
+                "HUANG": [
+                  "11.8.1",
+                  "12.5.1",
+                  "12.5.2",
+                  "12.5.3",
+                  "12.5.4",
+                  "12.5.5"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [
+              "2.2.6"
+            ],
+            "HUANG": [
+              "12.2.1",
+              "12.2.2",
+              "8.4.5",
+              "8.4.10",
+              "8.4.11",
+              "8.4.12",
+              "11.8.2",
+              "11.8.3",
+              "11.8.1",
+              "12.5.1",
+              "12.5.2",
+              "12.5.3",
+              "12.5.4",
+              "12.5.5"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-5.3",
+              "subsection": "5.3.3"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Collaboration humain–agent, éthique algorithmique, interopérabilité légale et gouvernance",
+          "title_prd": "Collaboration humain–agent, éthique algorithmique, interopérabilité légale et gouvernance",
+          "h2_heading": "5.4 Collaboration humain–agent, éthique algorithmique, interopérabilité légale et gouvernance",
+          "h2_heading_prd": "5.4 Collaboration humain–agent, éthique algorithmique, interopérabilité légale et gouvernance",
+          "subsections": [
+            {
+              "id": "5.4.1",
+              "title": "Contrôle organisationnel (Authorization, Separation of Duties), collaboration entre humains, machines et systèmes cybernétiques dans Industry 4.0/5.0 et graduation Assistant → Advisor → Autonomous Worker → Autonomous Organization (Human Oversight Model)",
+              "title_prd": "Contrôle organisationnel (`Authorization`, `Separation of Duties`), collaboration entre humains, machines et systèmes cybernétiques dans `Industry 4.0/5.0` et graduation `Assistant` → `Advisor` → `Autonomous Worker` → `Autonomous Organization` (`Human Oversight Model`)",
+              "h3_heading": "5.4.1 Contrôle organisationnel (Authorization, Separation of Duties), collaboration entre humains, machines et systèmes cybernétiques dans Industry 4.0/5.0 et graduation Assistant → Advisor → Autonomous Worker → Autonomous Organization (Human Oversight Model)",
+              "h3_heading_prd": "5.4.1 Contrôle organisationnel (`Authorization`, `Separation of Duties`), collaboration entre humains, machines et systèmes cybernétiques dans `Industry 4.0/5.0` et graduation `Assistant` → `Advisor` → `Autonomous Worker` → `Autonomous Organization` (`Human Oversight Model`)",
+              "required_anchors": {
+                "WESKE": [
+                  "2.4.3",
+                  "3.6.2"
+                ],
+                "VERNADAT": [
+                  "2.2.6"
+                ],
+                "HUANG": [
+                  "3.11.2",
+                  "5.3.1",
+                  "5.3.2",
+                  "5.3.3",
+                  "5.3.4",
+                  "5.3.5",
+                  "8.4.4"
+                ]
+              }
+            },
+            {
+              "id": "5.4.2",
+              "title": "Irréductibilité du jugement moral et stratégique humain, droits et responsabilités des agents, protection des données personnelles et Algorithmic Fairness",
+              "title_prd": "Irréductibilité du jugement moral et stratégique humain, droits et responsabilités des agents, protection des données personnelles et `Algorithmic Fairness`",
+              "h3_heading": "5.4.2 Irréductibilité du jugement moral et stratégique humain, droits et responsabilités des agents, protection des données personnelles et Algorithmic Fairness",
+              "h3_heading_prd": "5.4.2 Irréductibilité du jugement moral et stratégique humain, droits et responsabilités des agents, protection des données personnelles et `Algorithmic Fairness`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "4.2.4",
+                  "5.4.1",
+                  "5.4.2",
+                  "5.4.3",
+                  "5.4.4",
+                  "5.4.5",
+                  "5.4.6",
+                  "5.4.7",
+                  "8.4.1",
+                  "8.4.2",
+                  "9.5.1",
+                  "9.5.2",
+                  "9.5.3",
+                  "10.2.6",
+                  "11.8"
+                ]
+              }
+            },
+            {
+              "id": "5.4.3",
+              "title": "Organizational et Legal Interoperability (EIF, FEI), conformité réglementaire sectorielle, Regulatory Sandboxes et cadre opérationnel d'Agentic AI Governance",
+              "title_prd": "`Organizational` et `Legal Interoperability` (`EIF`, `FEI`), conformité réglementaire sectorielle, `Regulatory Sandboxes` et cadre opérationnel d'`Agentic AI Governance`",
+              "h3_heading": "5.4.3 Organizational et Legal Interoperability (EIF, FEI), conformité réglementaire sectorielle, Regulatory Sandboxes et cadre opérationnel d'Agentic AI Governance",
+              "h3_heading_prd": "5.4.3 `Organizational` et `Legal Interoperability` (`EIF`, `FEI`), conformité réglementaire sectorielle, `Regulatory Sandboxes` et cadre opérationnel d'`Agentic AI Governance`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "1.4.3",
+                  "1.4.4",
+                  "3.3.1",
+                  "7.4.1"
+                ],
+                "HUANG": [
+                  "2.3.5",
+                  "5.5.6",
+                  "5.6.4",
+                  "8.2.8",
+                  "8.4.3",
+                  "9.5.4",
+                  "12.5.5",
+                  "12.6.1",
+                  "12.6.3",
+                  "12.6.5"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.4.3",
+              "3.6.2"
+            ],
+            "VERNADAT": [
+              "2.2.6",
+              "1.4.3",
+              "1.4.4",
+              "3.3.1",
+              "7.4.1"
+            ],
+            "HUANG": [
+              "3.11.2",
+              "5.3.1",
+              "5.3.2",
+              "5.3.3",
+              "5.3.4",
+              "5.3.5",
+              "8.4.4",
+              "4.2.4",
+              "5.4.1",
+              "5.4.2",
+              "5.4.3",
+              "5.4.4",
+              "5.4.5",
+              "5.4.6",
+              "5.4.7",
+              "8.4.1",
+              "8.4.2",
+              "9.5.1",
+              "9.5.2",
+              "9.5.3",
+              "10.2.6",
+              "11.8",
+              "2.3.5",
+              "5.5.6",
+              "5.6.4",
+              "8.2.8",
+              "8.4.3",
+              "9.5.4",
+              "12.5.5",
+              "12.6.1",
+              "12.6.3",
+              "12.6.5"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-5.4",
+              "subsection": "5.4.3"
+            }
+          ]
+        }
+      ],
+      "research_questions_addressed": [
+        "SQD3"
+      ]
+    },
+    {
+      "unit_id": "ch06",
+      "kind": "chapter",
+      "chapter_number": 6,
+      "milestone": "M3",
+      "target_file": "ch06-evaluation-cas.md",
+      "file": "manuscrit/ch06-evaluation-cas.md",
+      "min_words": 4800,
+      "target_words": 5600,
+      "max_words": 6400,
+      "words": {
+        "min": 4800,
+        "target": 5600,
+        "max": 6400
+      },
+      "figures": [
+        "Fig-6.1",
+        "Fig-6.2",
+        "Fig-6.3",
+        "Fig-6.4"
+      ],
+      "h1_title": "Chapitre 6 — Méthodologie d'évaluation et études de cas industrielles et sectorielles",
+      "h1_title_prd": "Chapitre 6 — Méthodologie d'évaluation et études de cas industrielles et sectorielles",
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "Protocole d'évaluation conjointe : maturité d'interopérabilité, Benchmarking MAS, simulation et Process Mining",
+          "title_prd": "Protocole d'évaluation conjointe : maturité d'interopérabilité, `Benchmarking` `MAS`, simulation et `Process Mining`",
+          "h2_heading": "6.1 Protocole d'évaluation conjointe : maturité d'interopérabilité, Benchmarking MAS, simulation et Process Mining",
+          "h2_heading_prd": "6.1 Protocole d'évaluation conjointe : maturité d'interopérabilité, `Benchmarking` `MAS`, simulation et `Process Mining`",
+          "subsections": [
+            {
+              "id": "6.1.1",
+              "title": "Grille de maturité d'interopérabilité (LISI, OIM, EIMM et Levels of Conceptual Interoperability Model — LCIM) articulée à la mesure de performance et au pilotage opérationnel BPM",
+              "title_prd": "Grille de maturité d'interopérabilité (`LISI`, `OIM`, `EIMM` et `Levels of Conceptual Interoperability Model — LCIM`) articulée à la mesure de performance et au pilotage opérationnel `BPM`",
+              "h3_heading": "6.1.1 Grille de maturité d'interopérabilité (LISI, OIM, EIMM et Levels of Conceptual Interoperability Model — LCIM) articulée à la mesure de performance et au pilotage opérationnel BPM",
+              "h3_heading_prd": "6.1.1 Grille de maturité d'interopérabilité (`LISI`, `OIM`, `EIMM` et `Levels of Conceptual Interoperability Model — LCIM`) articulée à la mesure de performance et au pilotage opérationnel `BPM`",
+              "required_anchors": {
+                "WESKE": [
+                  "1.2",
+                  "9.3.3",
+                  "9.3.4",
+                  "9.3.5"
+                ],
+                "VERNADAT": [
+                  "3.3.2",
+                  "3.3.3"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "6.1.2",
+              "title": "Cadres d'évaluation, méthodologies de Benchmarking, techniques d'analyse de performance et standardisation des MAS",
+              "title_prd": "Cadres d'évaluation, méthodologies de `Benchmarking`, techniques d'analyse de performance et standardisation des `MAS`",
+              "h3_heading": "6.1.2 Cadres d'évaluation, méthodologies de Benchmarking, techniques d'analyse de performance et standardisation des MAS",
+              "h3_heading_prd": "6.1.2 Cadres d'évaluation, méthodologies de `Benchmarking`, techniques d'analyse de performance et standardisation des `MAS`",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.2.5",
+                  "3.7.1",
+                  "3.7.2",
+                  "3.7.3",
+                  "3.7.4",
+                  "8.4.14"
+                ]
+              }
+            },
+            {
+              "id": "6.1.3",
+              "title": "Filtrage de journaux d'événements pour Directly Follows Graphs (DFGs) et protocoles de test et de validation en environnements de simulation haute fidélité",
+              "title_prd": "Filtrage de journaux d'événements pour `Directly Follows Graphs (DFGs)` et protocoles de test et de validation en environnements de simulation haute fidélité",
+              "h3_heading": "6.1.3 Filtrage de journaux d'événements pour Directly Follows Graphs (DFGs) et protocoles de test et de validation en environnements de simulation haute fidélité",
+              "h3_heading_prd": "6.1.3 Filtrage de journaux d'événements pour `Directly Follows Graphs (DFGs)` et protocoles de test et de validation en environnements de simulation haute fidélité",
+              "required_anchors": {
+                "WESKE": [
+                  "4.8.6",
+                  "9.3.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.11.5",
+                  "7.6",
+                  "11.3.1",
+                  "11.3.8",
+                  "12.6.4"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "1.2",
+              "9.3.3",
+              "9.3.4",
+              "9.3.5",
+              "4.8.6"
+            ],
+            "VERNADAT": [
+              "3.3.2",
+              "3.3.3"
+            ],
+            "HUANG": [
+              "3.2.5",
+              "3.7.1",
+              "3.7.2",
+              "3.7.3",
+              "3.7.4",
+              "8.4.14",
+              "3.11.5",
+              "7.6",
+              "11.3.1",
+              "11.3.8",
+              "12.6.4"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-6.1",
+              "subsection": "6.1.3"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Étude de cas I — Interopérabilité industrielle PLM–ERP–MES et robotique manufacturière",
+          "title_prd": "Étude de cas I — Interopérabilité industrielle `PLM`–`ERP`–`MES` et robotique manufacturière",
+          "h2_heading": "6.2 Étude de cas I — Interopérabilité industrielle PLM–ERP–MES et robotique manufacturière",
+          "h2_heading_prd": "6.2 Étude de cas I — Interopérabilité industrielle `PLM`–`ERP`–`MES` et robotique manufacturière",
+          "subsections": [
+            {
+              "id": "6.2.1",
+              "title": "Scénario manufacturier fil rouge et comparaison architecturale des approches Middleware, API-Based et Common Data Environment pour l'interopérabilité PLM, ERP et MES",
+              "title_prd": "Scénario manufacturier fil rouge et comparaison architecturale des approches `Middleware`, `API-Based` et `Common Data Environment` pour l'interopérabilité `PLM`, `ERP` et `MES`",
+              "h3_heading": "6.2.1 Scénario manufacturier fil rouge et comparaison architecturale des approches Middleware, API-Based et Common Data Environment pour l'interopérabilité PLM, ERP et MES",
+              "h3_heading_prd": "6.2.1 Scénario manufacturier fil rouge et comparaison architecturale des approches `Middleware`, `API-Based` et `Common Data Environment` pour l'interopérabilité `PLM`, `ERP` et `MES`",
+              "required_anchors": {
+                "WESKE": [
+                  "2.2.1",
+                  "2.2.2"
+                ],
+                "VERNADAT": [
+                  "1.6",
+                  "2.6",
+                  "4.7",
+                  "6.1",
+                  "6.2",
+                  "6.4.1",
+                  "6.4.2",
+                  "6.4.3"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "6.2.2",
+              "title": "Alignement ontologique inter-ERP (connexion, ordonnancement de commandes, spécification qualité) et interopérabilité ERP–MES par B2MML et standards industriels (incluant l'industrie chimique et le transport)",
+              "title_prd": "Alignement ontologique inter-`ERP` (connexion, ordonnancement de commandes, spécification qualité) et interopérabilité `ERP`–`MES` par `B2MML` et standards industriels (incluant l'industrie chimique et le transport)",
+              "h3_heading": "6.2.2 Alignement ontologique inter-ERP (connexion, ordonnancement de commandes, spécification qualité) et interopérabilité ERP–MES par B2MML et standards industriels (incluant l'industrie chimique et le transport)",
+              "h3_heading_prd": "6.2.2 Alignement ontologique inter-`ERP` (connexion, ordonnancement de commandes, spécification qualité) et interopérabilité `ERP`–`MES` par `B2MML` et standards industriels (incluant l'industrie chimique et le transport)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "6.3.1",
+                  "6.3.2",
+                  "6.3.3",
+                  "6.5",
+                  "7.8.1",
+                  "7.8.2",
+                  "7.10.3",
+                  "7.10.4"
+                ],
+                "HUANG": []
+              }
+            },
+            {
+              "id": "6.2.3",
+              "title": "Intégration d'agents d'optimisation industrielle (Composabl), de contrôle qualité, de maintenance prédictive et de Supply Chain, ainsi que de plateformes robotiques (NVIDIA, Google DeepMind, Unitree)",
+              "title_prd": "Intégration d'agents d'optimisation industrielle (`Composabl`), de contrôle qualité, de maintenance prédictive et de `Supply Chain`, ainsi que de plateformes robotiques (`NVIDIA`, `Google DeepMind`, `Unitree`)",
+              "h3_heading": "6.2.3 Intégration d'agents d'optimisation industrielle (Composabl), de contrôle qualité, de maintenance prédictive et de Supply Chain, ainsi que de plateformes robotiques (NVIDIA, Google DeepMind, Unitree)",
+              "h3_heading_prd": "6.2.3 Intégration d'agents d'optimisation industrielle (`Composabl`), de contrôle qualité, de maintenance prédictive et de `Supply Chain`, ainsi que de plateformes robotiques (`NVIDIA`, `Google DeepMind`, `Unitree`)",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [],
+                "HUANG": [
+                  "3.8.2",
+                  "5.2.3",
+                  "5.2.5",
+                  "5.2.6",
+                  "5.6.5",
+                  "11.6",
+                  "11.7.1",
+                  "11.7.2",
+                  "11.7.3"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.2.1",
+              "2.2.2"
+            ],
+            "VERNADAT": [
+              "1.6",
+              "2.6",
+              "4.7",
+              "6.1",
+              "6.2",
+              "6.4.1",
+              "6.4.2",
+              "6.4.3",
+              "6.3.1",
+              "6.3.2",
+              "6.3.3",
+              "6.5",
+              "7.8.1",
+              "7.8.2",
+              "7.10.3",
+              "7.10.4"
+            ],
+            "HUANG": [
+              "3.8.2",
+              "5.2.3",
+              "5.2.5",
+              "5.2.6",
+              "5.6.5",
+              "11.6",
+              "11.7.1",
+              "11.7.2",
+              "11.7.3"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-6.2",
+              "subsection": "6.2.3"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Étude de cas II — Flux de travaux critiques réglementés : banque, assurance, santé, services publics et cyberdéfense",
+          "title_prd": "Étude de cas II — Flux de travaux critiques réglementés : banque, assurance, santé, services publics et cyberdéfense",
+          "h2_heading": "6.3 Étude de cas II — Flux de travaux critiques réglementés : banque, assurance, santé, services publics et cyberdéfense",
+          "h2_heading_prd": "6.3 Étude de cas II — Flux de travaux critiques réglementés : banque, assurance, santé, services publics et cyberdéfense",
+          "subsections": [
+            {
+              "id": "6.3.1",
+              "title": "Flux de travaux bancaires et financiers : évaluation du risque de crédit, lutte antifraude, Trading, paiements, conformité (Norm AI), cas JP Morgan COiN, Klarna, Bank of America et standards financiers",
+              "title_prd": "Flux de travaux bancaires et financiers : évaluation du risque de crédit, lutte antifraude, `Trading`, paiements, conformité (`Norm AI`), cas `JP Morgan COiN`, `Klarna`, `Bank of America` et standards financiers",
+              "h3_heading": "6.3.1 Flux de travaux bancaires et financiers : évaluation du risque de crédit, lutte antifraude, Trading, paiements, conformité (Norm AI), cas JP Morgan COiN, Klarna, Bank of America et standards financiers",
+              "h3_heading_prd": "6.3.1 Flux de travaux bancaires et financiers : évaluation du risque de crédit, lutte antifraude, `Trading`, paiements, conformité (`Norm AI`), cas `JP Morgan COiN`, `Klarna`, `Bank of America` et standards financiers",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "7.10.2"
+                ],
+                "HUANG": [
+                  "5.6.4",
+                  "8.1",
+                  "8.2.1",
+                  "8.2.2",
+                  "8.2.3",
+                  "8.2.5",
+                  "8.2.6",
+                  "8.2.7",
+                  "8.2.8",
+                  "8.3.2",
+                  "8.5"
+                ]
+              }
+            },
+            {
+              "id": "6.3.2",
+              "title": "Flux de travaux d'assurance : instanciation de la Seven-Layer AI Agent Architecture, redéfinition et évaluation du risque, orchestration BPMN/DMN avec supervision humaine (Human Oversight Model), automatisation antifraude du traitement des sinistres (Claim Handling) et engagement de la clientèle assisté par IA",
+              "title_prd": "Flux de travaux d'assurance : instanciation de la `Seven-Layer AI Agent Architecture`, redéfinition et évaluation du risque, orchestration `BPMN`/`DMN` avec supervision humaine (`Human Oversight Model`), automatisation antifraude du traitement des sinistres (`Claim Handling`) et engagement de la clientèle assisté par IA",
+              "h3_heading": "6.3.2 Flux de travaux d'assurance : instanciation de la Seven-Layer AI Agent Architecture, redéfinition et évaluation du risque, orchestration BPMN/DMN avec supervision humaine (Human Oversight Model), automatisation antifraude du traitement des sinistres (Claim Handling) et engagement de la clientèle assisté par IA",
+              "h3_heading_prd": "6.3.2 Flux de travaux d'assurance : instanciation de la `Seven-Layer AI Agent Architecture`, redéfinition et évaluation du risque, orchestration `BPMN`/`DMN` avec supervision humaine (`Human Oversight Model`), automatisation antifraude du traitement des sinistres (`Claim Handling`) et engagement de la clientèle assisté par IA",
+              "required_anchors": {
+                "WESKE": [
+                  "4.7",
+                  "4.8.6",
+                  "5.2",
+                  "5.3",
+                  "5.4"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "5.3.5",
+                  "9.1.2",
+                  "9.2",
+                  "9.3.1",
+                  "9.3.2",
+                  "9.3.3",
+                  "9.4"
+                ]
+              }
+            },
+            {
+              "id": "6.3.3",
+              "title": "Santé, services publics, gestion d'urgences et cyberdéfense : aide à la décision clinique, découverte biomédicale (AlphaFold 3), appareils portables et Internet of Things (IoT), cycle de revenus hospitaliers, normes de santé et normes gouvernementales, et collaboration analystes–agents",
+              "title_prd": "Santé, services publics, gestion d'urgences et cyberdéfense : aide à la décision clinique, découverte biomédicale (`AlphaFold 3`), appareils portables et `Internet of Things (IoT)`, cycle de revenus hospitaliers, normes de santé et normes gouvernementales, et collaboration analystes–agents",
+              "h3_heading": "6.3.3 Santé, services publics, gestion d'urgences et cyberdéfense : aide à la décision clinique, découverte biomédicale (AlphaFold 3), appareils portables et Internet of Things (IoT), cycle de revenus hospitaliers, normes de santé et normes gouvernementales, et collaboration analystes–agents",
+              "h3_heading_prd": "6.3.3 Santé, services publics, gestion d'urgences et cyberdéfense : aide à la décision clinique, découverte biomédicale (`AlphaFold 3`), appareils portables et `Internet of Things (IoT)`, cycle de revenus hospitaliers, normes de santé et normes gouvernementales, et collaboration analystes–agents",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "7.10.1",
+                  "7.10.5"
+                ],
+                "HUANG": [
+                  "3.8.1",
+                  "3.8.3",
+                  "5.6.1",
+                  "7.5.1",
+                  "7.7.3",
+                  "10.1.1",
+                  "10.1.2",
+                  "10.1.3",
+                  "10.1.5",
+                  "10.2.1",
+                  "10.2.3",
+                  "11.5.1",
+                  "11.5.2"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "4.7",
+              "4.8.6",
+              "5.2",
+              "5.3",
+              "5.4"
+            ],
+            "VERNADAT": [
+              "7.10.2",
+              "7.10.1",
+              "7.10.5"
+            ],
+            "HUANG": [
+              "5.6.4",
+              "8.1",
+              "8.2.1",
+              "8.2.2",
+              "8.2.3",
+              "8.2.5",
+              "8.2.6",
+              "8.2.7",
+              "8.2.8",
+              "8.3.2",
+              "8.5",
+              "5.3.5",
+              "9.1.2",
+              "9.2",
+              "9.3.1",
+              "9.3.2",
+              "9.3.3",
+              "9.4",
+              "3.8.1",
+              "3.8.3",
+              "5.6.1",
+              "7.5.1",
+              "7.7.3",
+              "10.1.1",
+              "10.1.2",
+              "10.1.3",
+              "10.1.5",
+              "10.2.1",
+              "10.2.3",
+              "11.5.1",
+              "11.5.2"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-6.3",
+              "subsection": "6.3.2"
+            },
+            {
+              "id": "Fig-6.4",
+              "subsection": "6.3.3"
+            }
+          ]
+        }
+      ],
+      "research_questions_addressed": [
+        "SQD3"
+      ]
+    },
+    {
+      "unit_id": "ch07",
+      "kind": "chapter",
+      "chapter_number": 7,
+      "milestone": "M4",
+      "target_file": "ch07-conclusion.md",
+      "file": "manuscrit/ch07-conclusion.md",
+      "min_words": 3000,
+      "target_words": 3500,
+      "max_words": 4000,
+      "words": {
+        "min": 3000,
+        "target": 3500,
+        "max": 4000
+      },
+      "figures": [
+        "Fig-7.1",
+        "Fig-7.2",
+        "Fig-7.3"
+      ],
+      "h1_title": "Chapitre 7 — Conclusion générale, limites méthodologiques et perspectives d'évolution",
+      "h1_title_prd": "Chapitre 7 — Conclusion générale, limites méthodologiques et perspectives d'évolution",
+      "sections": [
+        {
+          "id": "7.1",
+          "title": "Synthèse des apports architecturaux et retombées socio-organisationnelles",
+          "title_prd": "Synthèse des apports architecturaux et retombées socio-organisationnelles",
+          "h2_heading": "7.1 Synthèse des apports architecturaux et retombées socio-organisationnelles",
+          "h2_heading_prd": "7.1 Synthèse des apports architecturaux et retombées socio-organisationnelles",
+          "subsections": [
+            {
+              "id": "7.1.1",
+              "title": "Bilan de la convergence entre Agentic AI, orchestration formelle BPM et normes d'interopérabilité au regard de la problématique centrale et des sous-questions directrices",
+              "title_prd": "Bilan de la convergence entre `Agentic AI`, orchestration formelle `BPM` et normes d'interopérabilité au regard de la problématique centrale et des sous-questions directrices",
+              "h3_heading": "7.1.1 Bilan de la convergence entre Agentic AI, orchestration formelle BPM et normes d'interopérabilité au regard de la problématique centrale et des sous-questions directrices",
+              "h3_heading_prd": "7.1.1 Bilan de la convergence entre `Agentic AI`, orchestration formelle `BPM` et normes d'interopérabilité au regard de la problématique centrale et des sous-questions directrices",
+              "required_anchors": {
+                "WESKE": [
+                  "2.7"
+                ],
+                "VERNADAT": [
+                  "3.4",
+                  "4.8",
+                  "5.6",
+                  "7.11",
+                  "8.3"
+                ],
+                "HUANG": [
+                  "1.6",
+                  "2.4",
+                  "3.12",
+                  "4.9",
+                  "5.7",
+                  "12.7"
+                ]
+              }
+            },
+            {
+              "id": "7.1.2",
+              "title": "Mutation des métiers, littératie en IA et stratégies d'adaptation de la main-d'œuvre face à l'automatisation agentique et robotique",
+              "title_prd": "Mutation des métiers, littératie en IA et stratégies d'adaptation de la main-d'œuvre face à l'automatisation agentique et robotique",
+              "h3_heading": "7.1.2 Mutation des métiers, littératie en IA et stratégies d'adaptation de la main-d'œuvre face à l'automatisation agentique et robotique",
+              "h3_heading_prd": "7.1.2 Mutation des métiers, littératie en IA et stratégies d'adaptation de la main-d'œuvre face à l'automatisation agentique et robotique",
+              "required_anchors": {
+                "WESKE": [
+                  "2.4.4",
+                  "9.3.5"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "2.3.7",
+                  "5.2.7",
+                  "5.5.3",
+                  "8.4.7",
+                  "11.9.1",
+                  "11.9.2",
+                  "11.9.3",
+                  "11.9.4",
+                  "11.9.5"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "2.7",
+              "2.4.4",
+              "9.3.5"
+            ],
+            "VERNADAT": [
+              "3.4",
+              "4.8",
+              "5.6",
+              "7.11",
+              "8.3"
+            ],
+            "HUANG": [
+              "1.6",
+              "2.4",
+              "3.12",
+              "4.9",
+              "5.7",
+              "12.7",
+              "2.3.7",
+              "5.2.7",
+              "5.5.3",
+              "8.4.7",
+              "11.9.1",
+              "11.9.2",
+              "11.9.3",
+              "11.9.4",
+              "11.9.5"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-7.1",
+              "subsection": "7.1.2"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Limites théoriques, techniques et opérationnelles du cadre proposé",
+          "title_prd": "Limites théoriques, techniques et opérationnelles du cadre proposé",
+          "h2_heading": "7.2 Limites théoriques, techniques et opérationnelles du cadre proposé",
+          "h2_heading_prd": "7.2 Limites théoriques, techniques et opérationnelles du cadre proposé",
+          "subsections": [
+            {
+              "id": "7.2.1",
+              "title": "Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de Soundness et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
+              "title_prd": "Coûts de calcul liés au *test-time compute*, disponibilité de sources de données de haute qualité, compromis des critères de `Soundness` et limites d'interprétation des `DFGs` (`Paths might not be Executions`, `Loops might not be Loops`)",
+              "h3_heading": "7.2.1 Coûts de calcul liés au test-time compute, disponibilité de sources de données de haute qualité, compromis des critères de Soundness et limites d'interprétation des DFGs (Paths might not be Executions, Loops might not be Loops)",
+              "h3_heading_prd": "7.2.1 Coûts de calcul liés au *test-time compute*, disponibilité de sources de données de haute qualité, compromis des critères de `Soundness` et limites d'interprétation des `DFGs` (`Paths might not be Executions`, `Loops might not be Loops`)",
+              "required_anchors": {
+                "WESKE": [
+                  "4.8.5",
+                  "7.6.3"
+                ],
+                "VERNADAT": [],
+                "HUANG": [
+                  "Preface",
+                  "2.3.6",
+                  "2.3.8",
+                  "8.4.14"
+                ]
+              }
+            },
+            {
+              "id": "7.2.2",
+              "title": "Asymétrie de cadence entre l'actualisation continue des modèles d'IA, l'intégration aux Legacy Systems et l'opérationnalisation de la gouvernance",
+              "title_prd": "Asymétrie de cadence entre l'actualisation continue des modèles d'IA, l'intégration aux `Legacy Systems` et l'opérationnalisation de la gouvernance",
+              "h3_heading": "7.2.2 Asymétrie de cadence entre l'actualisation continue des modèles d'IA, l'intégration aux Legacy Systems et l'opérationnalisation de la gouvernance",
+              "h3_heading_prd": "7.2.2 Asymétrie de cadence entre l'actualisation continue des modèles d'IA, l'intégration aux `Legacy Systems` et l'opérationnalisation de la gouvernance",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "8.1.5"
+                ],
+                "HUANG": [
+                  "8.4.6",
+                  "8.4.9",
+                  "8.4.11",
+                  "12.6.2",
+                  "12.6.6"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [
+              "4.8.5",
+              "7.6.3"
+            ],
+            "VERNADAT": [
+              "8.1.5"
+            ],
+            "HUANG": [
+              "Preface",
+              "2.3.6",
+              "2.3.8",
+              "8.4.14",
+              "8.4.6",
+              "8.4.9",
+              "8.4.11",
+              "12.6.2",
+              "12.6.6"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-7.2",
+              "subsection": "7.2.2"
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "Perspectives d'évolution et horizons technologiques",
+          "title_prd": "Perspectives d'évolution et horizons technologiques",
+          "h2_heading": "7.3 Perspectives d'évolution et horizons technologiques",
+          "h2_heading_prd": "7.3 Perspectives d'évolution et horizons technologiques",
+          "subsections": [
+            {
+              "id": "7.3.1",
+              "title": "Convergence Edge Computing / Cloud Computing, réseaux futurs, API Economy, IA interopérable et passage à l'échelle des grands MAS auto-adaptatifs",
+              "title_prd": "Convergence `Edge Computing` / `Cloud Computing`, réseaux futurs, `API Economy`, IA interopérable et passage à l'échelle des grands `MAS` auto-adaptatifs",
+              "h3_heading": "7.3.1 Convergence Edge Computing / Cloud Computing, réseaux futurs, API Economy, IA interopérable et passage à l'échelle des grands MAS auto-adaptatifs",
+              "h3_heading_prd": "7.3.1 Convergence `Edge Computing` / `Cloud Computing`, réseaux futurs, `API Economy`, IA interopérable et passage à l'échelle des grands `MAS` auto-adaptatifs",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "8.2.1",
+                  "8.2.2",
+                  "8.2.3",
+                  "8.2.4",
+                  "8.2.5"
+                ],
+                "HUANG": [
+                  "3.11.1",
+                  "3.11.3",
+                  "3.11.4",
+                  "3.11.6",
+                  "11.5.4",
+                  "11.10.1",
+                  "11.10.2",
+                  "11.10.3",
+                  "11.10.4"
+                ]
+              }
+            },
+            {
+              "id": "7.3.2",
+              "title": "Diachronic Versus Synchronic Interoperability : gestion des versions, pérennisation des connaissances et évolution des modèles à travers le temps",
+              "title_prd": "`Diachronic Versus Synchronic Interoperability` : gestion des versions, pérennisation des connaissances et évolution des modèles à travers le temps",
+              "h3_heading": "7.3.2 Diachronic Versus Synchronic Interoperability : gestion des versions, pérennisation des connaissances et évolution des modèles à travers le temps",
+              "h3_heading_prd": "7.3.2 `Diachronic Versus Synchronic Interoperability` : gestion des versions, pérennisation des connaissances et évolution des modèles à travers le temps",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "8.1.4"
+                ],
+                "HUANG": [
+                  "3.6.3",
+                  "3.6.4"
+                ]
+              }
+            },
+            {
+              "id": "7.3.3",
+              "title": "Quantum Computing, cryptographie post-quantique (Quantum-Resistant Cryptography), sécurité bio-inspirée et futurs standards d'interopérabilité",
+              "title_prd": "`Quantum Computing`, cryptographie post-quantique (`Quantum-Resistant Cryptography`), sécurité bio-inspirée et futurs standards d'interopérabilité",
+              "h3_heading": "7.3.3 Quantum Computing, cryptographie post-quantique (Quantum-Resistant Cryptography), sécurité bio-inspirée et futurs standards d'interopérabilité",
+              "h3_heading_prd": "7.3.3 `Quantum Computing`, cryptographie post-quantique (`Quantum-Resistant Cryptography`), sécurité bio-inspirée et futurs standards d'interopérabilité",
+              "required_anchors": {
+                "WESKE": [],
+                "VERNADAT": [
+                  "8.2.6",
+                  "8.2.7"
+                ],
+                "HUANG": [
+                  "12.3.4"
+                ]
+              }
+            }
+          ],
+          "required_anchors": {
+            "WESKE": [],
+            "VERNADAT": [
+              "8.2.1",
+              "8.2.2",
+              "8.2.3",
+              "8.2.4",
+              "8.2.5",
+              "8.1.4",
+              "8.2.6",
+              "8.2.7"
+            ],
+            "HUANG": [
+              "3.11.1",
+              "3.11.3",
+              "3.11.4",
+              "3.11.6",
+              "11.5.4",
+              "11.10.1",
+              "11.10.2",
+              "11.10.3",
+              "11.10.4",
+              "3.6.3",
+              "3.6.4",
+              "12.3.4"
+            ]
+          },
+          "required_figures": [
+            {
+              "id": "Fig-7.3",
+              "subsection": "7.3.3"
+            }
+          ]
+        }
+      ],
+      "research_questions_synthesized": [
+        "PC",
+        "SQD1",
+        "SQD2",
+        "SQD3"
+      ]
+    },
+    {
+      "unit_id": "biblio",
+      "kind": "biblio",
+      "milestone": "M4",
+      "target_file": "08-bibliographie.md",
+      "file": "manuscrit/08-bibliographie.md",
+      "min_words": 800,
+      "target_words": 1000,
+      "max_words": 1400,
+      "words": {
+        "min": 800,
+        "target": 1000,
+        "max": 1400
+      },
+      "figures": [],
+      "h1_title": "Références du corpus et bibliographie primaire",
+      "h1_title_prd": "Références du corpus et bibliographie primaire",
+      "sections_h2": [
+        "Corpus fondateur",
+        "Index croisé des chapitres et notes bibliographiques du corpus"
+      ]
+    },
+    {
+      "unit_id": "annexe-a",
+      "kind": "annexe",
+      "annex_letter": "A",
+      "milestone": "M4",
+      "target_file": "annexe-a-correspondance.md",
+      "file": "manuscrit/annexe-a-correspondance.md",
+      "min_words": 550,
+      "target_words": 700,
+      "max_words": 950,
+      "words": {
+        "min": 550,
+        "target": 700,
+        "max": 950
+      },
+      "figures": [],
+      "sections_h2": [
+        "Annexe A — Table de correspondance détaillée entre la Seven-Layer AI Agent Architecture, l'architecture de référence WfMC, la composition SOA, la pyramide ISA-95 et le modèle 4C"
+      ],
+      "sections_h2_prd": [
+        "Annexe A — Table de correspondance détaillée entre la `Seven-Layer AI Agent Architecture`, l'architecture de référence `WfMC`, la composition `SOA`, la pyramide `ISA-95` et le modèle `4C`"
+      ],
+      "inject_part_divider_before": "# Annexes techniques"
+    },
+    {
+      "unit_id": "annexe-b",
+      "kind": "annexe",
+      "annex_letter": "B",
+      "milestone": "M4",
+      "target_file": "annexe-b-patrons-soundness.md",
+      "file": "manuscrit/annexe-b-patrons-soundness.md",
+      "min_words": 550,
+      "target_words": 700,
+      "max_words": 950,
+      "words": {
+        "min": 550,
+        "target": 700,
+        "max": 950
+      },
+      "figures": [],
+      "sections_h2": [
+        "Annexe B — Synthèse formelle des patrons de contrôle (Control Flow Patterns), des Service Interaction Patterns et de la hiérarchie des critères de Soundness"
+      ],
+      "sections_h2_prd": [
+        "Annexe B — Synthèse formelle des patrons de contrôle (`Control Flow Patterns`), des `Service Interaction Patterns` et de la hiérarchie des critères de `Soundness`"
+      ]
+    },
+    {
+      "unit_id": "annexe-c",
+      "kind": "annexe",
+      "annex_letter": "C",
+      "milestone": "M4",
+      "target_file": "annexe-c-normes.md",
+      "file": "manuscrit/annexe-c-normes.md",
+      "min_words": 550,
+      "target_words": 700,
+      "max_words": 950,
+      "words": {
+        "min": 550,
+        "target": 700,
+        "max": 950
+      },
+      "figures": [],
+      "sections_h2": [
+        "Annexe C — Référentiel consolidé des normes d'interopérabilité et de cybersécurité citées par domaine (ISO-OSI, TCP/IP, ISA-95, BPMN, DMN, B2MML, EIF, FEI, LCIM, EIMM, OWASP Top 10 for AI Agents)"
+      ],
+      "sections_h2_prd": [
+        "Annexe C — Référentiel consolidé des normes d'interopérabilité et de cybersécurité citées par domaine (`ISO-OSI`, `TCP/IP`, `ISA-95`, `BPMN`, `DMN`, `B2MML`, `EIF`, `FEI`, `LCIM`, `EIMM`, `OWASP Top 10 for AI Agents`)"
+      ]
+    },
+    {
+      "unit_id": "annexe-d",
+      "kind": "annexe",
+      "annex_letter": "D",
+      "milestone": "M4",
+      "target_file": "annexe-d-grille-audit.md",
+      "file": "manuscrit/annexe-d-grille-audit.md",
+      "min_words": 550,
+      "target_words": 700,
+      "max_words": 950,
+      "words": {
+        "min": 550,
+        "target": 700,
+        "max": 950
+      },
+      "figures": [],
+      "sections_h2": [
+        "Annexe D — Grille d'audit opérationnel combinant les niveaux LCIM, le Human Oversight Model et les contrôles Zero-Trust pour le déploiement de flux de travaux agentiques"
+      ],
+      "sections_h2_prd": [
+        "Annexe D — Grille d'audit opérationnel combinant les niveaux `LCIM`, le `Human Oversight Model` et les contrôles `Zero-Trust` pour le déploiement de flux de travaux agentiques"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "Fig-1.1",
+      "label": "Figure 1.1",
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "call_section": "1.1.2",
+      "title": "Frise de co-évolution des architectures d'entreprise, de l'interopérabilité système et de la loi d'échelle du test-time compute",
+      "title_prd": "Frise de co-évolution des architectures d'entreprise, de l'interopérabilité système et de la loi d'échelle du _test-time compute_",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-1.1.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-1.1.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-1.2",
+      "label": "Figure 1.2",
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "call_section": "1.2.2",
+      "title": "Matrice de mutation structurelle des flux de travaux et des organisations collaboratives en réseau",
+      "title_prd": "Matrice de mutation structurelle des flux de travaux et des organisations collaboratives en réseau",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-1.2.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-1.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-1.3",
+      "label": "Figure 1.3",
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "call_section": "1.3.3",
+      "title": "Cartographie systémique des quatre verrous d'ingénierie, des questions directrices (PC, SQD1–SQD3) et du plan du mémoire",
+      "title_prd": "Cartographie systémique des quatre verrous d'ingénierie, des questions directrices (`PC`, `SQD1`–`SQD3`) et du plan du mémoire",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-1.3.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-1.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-2.1",
+      "label": "Figure 2.1",
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "call_section": "2.1.2",
+      "title": "Cycle de vie BPM et comparaison topologique des architectures d'intégration d'entreprise",
+      "title_prd": "Cycle de vie `BPM` et comparaison topologique des architectures d'intégration d'entreprise",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-2.1.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-2.1.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-2.2",
+      "label": "Figure 2.2",
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "call_section": "2.2.3",
+      "title": "Opposition structurelle Integration Versus Interoperability et cube normatif EIF/FEI × ISA-95 × 4C",
+      "title_prd": "Opposition structurelle `Integration Versus Interoperability` et cube normatif `EIF`/`FEI` × `ISA-95` × `4C`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-2.2.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-2.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-2.3",
+      "label": "Figure 2.3",
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "call_section": "2.3.3",
+      "title": "Seven-Layer AI Agent Architecture, taxonomie des huit archétypes et continuum Digital Workers → AI Agents → MAS",
+      "title_prd": "`Seven-Layer AI Agent Architecture`, taxonomie des huit archétypes et continuum `Digital Workers` → `AI Agents` → `MAS`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-2.3.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-2.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-2.4",
+      "label": "Figure 2.4",
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "call_section": "2.4.3",
+      "title": "Diagramme de Venn des angles morts d'intersection BPM × Interopérabilité × MAS",
+      "title_prd": "Diagramme de Venn des angles morts d'intersection `BPM` × Interopérabilité × `MAS`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-2.4.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-2.4.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.1",
+      "label": "Figure 3.1",
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "call_section": "3.1.3",
+      "title": "Architecture fédérée Build Time / Runtime, couplage Case Handling–mémoire agentique et cycle d'ingénierie unifié",
+      "title_prd": "Architecture fédérée `Build Time` / `Runtime`, couplage `Case Handling`–mémoire agentique et cycle d'ingénierie unifié",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.1.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.1.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.2",
+      "label": "Figure 3.2",
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "call_section": "3.2.2",
+      "title": "Architecture de référence hybride : alignement Seven-Layer AI Agent Architecture × WfMC Reference Architecture × composition SOA",
+      "title_prd": "Architecture de référence hybride : alignement `Seven-Layer AI Agent Architecture` × `WfMC Reference Architecture` × composition `SOA`",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.2.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.3",
+      "label": "Figure 3.3",
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "call_section": "3.2.3",
+      "title": "Projection verticale sur la pyramide d'automatisation ISA-95, les CPS et les modules de contrôle robotique hybride",
+      "title_prd": "Projection verticale sur la pyramide d'automatisation `ISA-95`, les `CPS` et les modules de contrôle robotique hybride",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.3.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.4",
+      "label": "Figure 3.4",
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "call_section": "3.3.3",
+      "title": "Pile protocolaire et fonctionnelle des quatre paliers du modèle 4C pour l'orchestration multi-agents",
+      "title_prd": "Pile protocolaire et fonctionnelle des quatre paliers du modèle `4C` pour l'orchestration multi-agents",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.4.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.4.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.5",
+      "label": "Figure 3.5",
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "call_section": "3.4.2",
+      "title": "Architecture hybride de persistance (Common Data Environment par opposition à Blockchain Layer 1 / Layer 2) et boucle d'incitatifs tokenisés",
+      "title_prd": "Architecture hybride de persistance (`Common Data Environment` par opposition à `Blockchain` `Layer 1` / `Layer 2`) et boucle d'incitatifs tokenisés",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.5.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.5.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.1",
+      "label": "Figure 4.1",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.1.3",
+      "title": "Orchestration d'instances multiples dynamiques et de synchronisation partielle en BPMN et traduction formelle en Workflow Net / YAWL",
+      "title_prd": "Orchestration d'instances multiples dynamiques et de synchronisation partielle en `BPMN` et traduction formelle en `Workflow Net` / `YAWL`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-4.1.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.1.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.2",
+      "label": "Figure 4.2",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.2.3",
+      "title": "Architecture de co-modélisation hybride : Data Object Lifecycles, Decision Requirements Diagram (DRD) DMN et garde-fous déclaratifs",
+      "title_prd": "Architecture de co-modélisation hybride : `Data Object Lifecycles`, `Decision Requirements Diagram (DRD)` `DMN` et garde-fous déclaratifs",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-4.2.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.3",
+      "label": "Figure 4.3",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.3.2",
+      "title": "Chorégraphie multi-agents de négociation et de compétition, et critère de raffinement Public-to-Private",
+      "title_prd": "Chorégraphie multi-agents de négociation et de compétition, et critère de raffinement `Public-to-Private`",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-4.3.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.4",
+      "label": "Figure 4.4",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.4.3",
+      "title": "Architecture d'ancrage ontologique et pontage bidirectionnel Model-Driven × Semantic-Driven contre le Representation Drift",
+      "title_prd": "Architecture d'ancrage ontologique et pontage bidirectionnel `Model-Driven` × `Semantic-Driven` contre le `Representation Drift`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-4.4.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.4.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.5",
+      "label": "Figure 4.5",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.5.2",
+      "title": "Treillis hiérarchique des critères de Soundness et de conformité données–décisions pour les flux de travaux agentiques",
+      "title_prd": "Treillis hiérarchique des critères de `Soundness` et de conformité données–décisions pour les flux de travaux agentiques",
+      "source_ext": ".mmd",
+      "render_ext": ".png",
+      "source_path": "Memoire/atelier/figures/Fig-4.5.mmd",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.5.png",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-4.6",
+      "label": "Figure 4.6",
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "call_section": "4.5.3",
+      "title": "Boucle de résolution des conflits MAS et rétro-analyse des traces d'exécution en Directly Follows Graphs (DFGs)",
+      "title_prd": "Boucle de résolution des conflits `MAS` et rétro-analyse des traces d'exécution en `Directly Follows Graphs (DFGs)`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-4.6.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-4.6.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-5.1",
+      "label": "Figure 5.1",
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "call_section": "5.1.3",
+      "title": "Cartographie de la surface d'attaque agentique : chaîne offensive, Software Supply Chain et OWASP Top 10 for AI Agents",
+      "title_prd": "Cartographie de la surface d'attaque agentique : chaîne offensive, `Software Supply Chain` et `OWASP Top 10 for AI Agents`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-5.1.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-5.1.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-5.2",
+      "label": "Figure 5.2",
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "call_section": "5.2.3",
+      "title": "Architecture de communication inter-agents Zero-Trust et cadre intégré d'authentification MAS",
+      "title_prd": "Architecture de communication inter-agents `Zero-Trust` et cadre intégré d'authentification `MAS`",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-5.2.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-5.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-5.3",
+      "label": "Figure 5.3",
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "call_section": "5.3.3",
+      "title": "Défense en profondeur pour l'alignement téléologique, le contrôle des hallucinations et la sûreté des Embodied AI Agents",
+      "title_prd": "Défense en profondeur pour l'alignement téléologique, le contrôle des hallucinations et la sûreté des `Embodied AI Agents`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-5.3.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-5.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-5.4",
+      "label": "Figure 5.4",
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "call_section": "5.4.3",
+      "title": "Matrice de gouvernance articulant le Human Oversight Model, la séparation des tâches BPM et la Legal Interoperability",
+      "title_prd": "Matrice de gouvernance articulant le `Human Oversight Model`, la séparation des tâches `BPM` et la `Legal Interoperability`",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-5.4.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-5.4.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-6.1",
+      "label": "Figure 6.1",
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "call_section": "6.1.3",
+      "title": "Protocole d'évaluation en boucle fermée : maturité (LCIM/EIMM/LISI/OIM), Benchmarking MAS, simulation et audit DFG",
+      "title_prd": "Protocole d'évaluation en boucle fermée : maturité (`LCIM`/`EIMM`/`LISI`/`OIM`), `Benchmarking` `MAS`, simulation et audit `DFG`",
+      "source_ext": ".mmd",
+      "render_ext": ".png",
+      "source_path": "Memoire/atelier/figures/Fig-6.1.mmd",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-6.1.png",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-6.2",
+      "label": "Figure 6.2",
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "call_section": "6.2.3",
+      "title": "Architecture manufacturière PLM–ERP–MES (B2MML, ontologies inter-ERP) et intégration d'agents industriels et robotiques",
+      "title_prd": "Architecture manufacturière `PLM`–`ERP`–`MES` (`B2MML`, ontologies inter-`ERP`) et intégration d'agents industriels et robotiques",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-6.2.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-6.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-6.3",
+      "label": "Figure 6.3",
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "call_section": "6.3.2",
+      "title": "Instanciation en banque et assurance : flux de travaux BPMN/DMN de conformité et de traitement antifraude des sinistres (Claim Handling)",
+      "title_prd": "Instanciation en banque et assurance : flux de travaux `BPMN`/`DMN` de conformité et de traitement antifraude des sinistres (`Claim Handling`)",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-6.3.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-6.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-6.4",
+      "label": "Figure 6.4",
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "call_section": "6.3.3",
+      "title": "Architecture collaborative multi-agents en santé clinique, services publics et opérations de cyberdéfense (Defensive Security)",
+      "title_prd": "Architecture collaborative multi-agents en santé clinique, services publics et opérations de cyberdéfense (`Defensive Security`)",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-6.4.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-6.4.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-7.1",
+      "label": "Figure 7.1",
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "call_section": "7.1.2",
+      "title": "Matrice de synthèse intégrative : traçabilité PC/SQD1–SQD3, apports architecturaux et adaptation de la main-d'œuvre",
+      "title_prd": "Matrice de synthèse intégrative : traçabilité `PC`/`SQD1`–`SQD3`, apports architecturaux et adaptation de la main-d'œuvre",
+      "source_ext": ".mmd",
+      "render_ext": ".png",
+      "source_path": "Memoire/atelier/figures/Fig-7.1.mmd",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-7.1.png",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-7.2",
+      "label": "Figure 7.2",
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "call_section": "7.2.2",
+      "title": "Quadriptyque des limites et frontières de compromis théoriques et opérationnels",
+      "title_prd": "Quadriptyque des limites et frontières de compromis théoriques et opérationnels",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-7.2.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-7.2.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-7.3",
+      "label": "Figure 7.3",
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "call_section": "7.3.3",
+      "title": "Feuille de route technologique et normative : continuum Edge–Cloud, Diachronic Interoperability et ère post-quantique",
+      "title_prd": "Feuille de route technologique et normative : continuum `Edge–Cloud`, `Diachronic Interoperability` et ère post-quantique",
+      "source_ext": ".svg",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-7.3.svg",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-7.3.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    }
+  ]
+}

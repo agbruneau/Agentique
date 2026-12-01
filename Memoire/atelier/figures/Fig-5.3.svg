@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 550" width="1080" height="550" role="img" aria-label="Défense en profondeur pour l'alignement téléologique, le contrôle des hallucinations et la sûreté des Embodied AI Agents">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+  </defs>
+
+  <!-- Fond -->
+  <rect x="0" y="0" width="1080" height="550" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1080" height="44" fill="#132238"/>
+  <text x="540" y="31" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Défense en profondeur : alignement, constance et sûreté incarnée (§5.3)</text>
+
+  <!-- Anneau 3 (externe) : Sûreté cyber-physique Embodied AI Agents -->
+  <rect x="10" y="52" width="1060" height="486" rx="14" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="540" y="82" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">3. Anneau externe — Sûreté cyber-physique Embodied AI (§12.5 · RAMI4.0 / AAS)</text>
+
+  <!-- Cartes flanc gauche Anneau 3 -->
+  <rect x="16" y="96" width="220" height="174" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="1.8"/>
+  <text x="126" y="126" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Sûreté physique</text>
+  <text x="126" y="160" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Évitement coll.</text>
+  <text x="126" y="192" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Contrôle force</text>
+  <text x="126" y="224" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Arrêt d'urgence</text>
+  <text x="126" y="255" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Modes fail-safe</text>
+
+  <rect x="16" y="282" width="220" height="174" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="1.8"/>
+  <text x="126" y="312" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Cyberséc. OT</text>
+  <text x="126" y="346" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Secure Boot</text>
+  <text x="126" y="378" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">IDS embarqués</text>
+  <text x="126" y="410" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Canaux chiffrés</text>
+  <text x="126" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">OPC UA · RBAC</text>
+
+  <!-- Cartes flanc droit Anneau 3 -->
+  <rect x="844" y="96" width="220" height="174" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="1.8"/>
+  <text x="954" y="126" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Interaction H–R</text>
+  <text x="954" y="160" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Gestes prévis.</text>
+  <text x="954" y="192" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Consc. sociale</text>
+  <text x="954" y="224" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Verrous comm.</text>
+  <text x="954" y="255" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Industry 4.0/5.0</text>
+
+  <rect x="844" y="282" width="220" height="174" rx="8" fill="#FFFFFF" stroke="#065F46" stroke-width="1.8"/>
+  <text x="954" y="312" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Robust. &amp; Audit</text>
+  <text x="954" y="346" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">LiDAR · Radar</text>
+  <text x="954" y="378" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Contrôle adapt.</text>
+  <text x="954" y="410" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Boîte noire</text>
+  <text x="954" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Certif. sector.</text>
+
+  <!-- Bandeau bas Anneau 3 -->
+  <rect x="16" y="470" width="1048" height="52" rx="8" fill="#132238" stroke="#065F46" stroke-width="1.5"/>
+  <text x="540" y="505" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Safety Constraints (NL → politiques exécutables, §11.8.1) &amp; IIRA</text>
+
+  <!-- Anneau 2 (médian) : Constance logicielle & Error Management -->
+  <rect x="254" y="96" width="572" height="360" rx="12" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
+  <text x="540" y="128" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">2. Anneau médian — Constance &amp; erreurs</text>
+
+  <rect x="262" y="142" width="556" height="48" rx="6" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="540" y="175" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Constance · Adapt. domaine (§8.4.10–.11)</text>
+
+  <rect x="262" y="394" width="556" height="48" rx="6" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="540" y="427" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Error Mgmt (§11.8.2) · XAI (§8.4.5, §11.8.3)</text>
+
+  <!-- Anneau 1 (interne) : Alignement téléologique & Taming Hallucinations -->
+  <rect x="262" y="200" width="556" height="184" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5"/>
+  <text x="540" y="230" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">1. Noyau — Alignement &amp; Hallucinations</text>
+
+  <rect x="270" y="241" width="262" height="133" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <text x="401" y="273" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">Alignement (§12.2)</text>
+  <text x="401" y="306" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#991B1B">Anti-Drift (§12.2.2)</text>
+  <text x="401" y="336" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">IRL · Vérif. form.</text>
+  <text x="401" y="365" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Contrôles périod.</text>
+
+  <rect x="548" y="241" width="262" height="133" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <text x="679" y="273" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">Hallucinations</text>
+  <text x="679" y="306" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#065F46">Taming (§8.4.12)</text>
+  <text x="679" y="336" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">RAG + CoT (faits)</text>
+  <text x="679" y="365" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Vérif. factuelle</text>
+
+  <!-- Flèches couplage inter-anneaux avec espace net -->
+  <line x1="238" y1="276" x2="252" y2="276" stroke="#065F46" stroke-width="3" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+  <line x1="828" y1="276" x2="842" y2="276" stroke="#065F46" stroke-width="3" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
+</svg>

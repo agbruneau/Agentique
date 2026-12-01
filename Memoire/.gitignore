@@ -1,0 +1,6 @@
+atelier/corpus-pdf/
+atelier/corpus-texte/
+atelier/build/
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 550" width="1080" height="550" role="img" aria-label="Feuille de route technologique et normative : continuum Edge–Cloud, Diachronic Interoperability et ère post-quantique">
+  <!-- Fond -->
+  <rect x="0" y="0" width="1080" height="550" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1080" height="44" fill="#132238"/>
+  <text x="540" y="31" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Feuille de route : Edge–Cloud, Diachronic &amp; Post-quantique (§7.3)</text>
+
+  <!-- Bandeau Horizons -->
+  <rect x="10" y="52" width="174" height="38" rx="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <text x="97" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">Axes</text>
+
+  <rect x="200" y="52" width="262" height="38" rx="8" fill="#F1F5F9" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="331" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">1. Court terme</text>
+
+  <rect x="498" y="52" width="262" height="38" rx="8" fill="#F1F5F9" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="629" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">2. Moyen terme</text>
+
+  <rect x="796" y="52" width="274" height="38" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="933" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F59E0B">3. Long terme</text>
+
+  <!-- ==================== AXE 1 : SPATIAL ==================== -->
+  <rect x="10" y="100" width="174" height="128" rx="10" fill="#1B365D"/>
+  <text x="97" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">1. Spatial</text>
+  <text x="97" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#EFF6FF">Edge–Cloud</text>
+  <text x="97" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#F59E0B">(§7.3.1)</text>
+
+  <rect x="200" y="100" width="262" height="128" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="331" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">API Economy</text>
+  <text x="331" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">iPaaS · Gateways</text>
+  <text x="331" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Edge AI (§8.2.3)</text>
+
+  <line x1="464" y1="164" x2="484" y2="164" stroke="#1B365D" stroke-width="3.5"/>
+  <polygon points="484,156 496,164 484,172" fill="#1B365D"/>
+
+  <rect x="498" y="100" width="262" height="128" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="629" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">5G+ · SDN / NFV</text>
+  <text x="629" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">RL &amp; FL fédérés</text>
+  <text x="629" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Temps réel (§3.11)</text>
+
+  <line x1="762" y1="164" x2="782" y2="164" stroke="#1B365D" stroke-width="3.5"/>
+  <polygon points="782,156 794,164 782,172" fill="#1B365D"/>
+
+  <rect x="796" y="100" width="274" height="128" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="933" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F59E0B">Grands MAS</text>
+  <text x="933" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#F8FAFC">Essaims · Sat.</text>
+  <text x="933" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#CBD5E1">Auto-adaptatifs</text>
+
+  <!-- ==================== AXE 2 : TEMPOREL ==================== -->
+  <rect x="10" y="252" width="174" height="128" rx="10" fill="#B45309"/>
+  <text x="97" y="287" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">2. Temporel</text>
+  <text x="97" y="323" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#FFFBEB">Diachronic</text>
+  <text x="97" y="359" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#FEF2F2">(§7.3.2)</text>
+
+  <rect x="200" y="252" width="262" height="128" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="331" y="287" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Synchronic (§8.1)</text>
+  <text x="331" y="323" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Versions · Config.</text>
+  <text x="331" y="359" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Rollbacks (§3.6.3)</text>
+
+  <line x1="464" y1="316" x2="484" y2="316" stroke="#B45309" stroke-width="3.5"/>
+  <polygon points="484,308 496,316 484,324" fill="#B45309"/>
+
+  <rect x="498" y="252" width="262" height="128" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="629" y="287" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Mémoire &amp; RAG</text>
+  <text x="629" y="323" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Ontologies IA</text>
+  <text x="629" y="359" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Médiateurs (§8.2.2)</text>
+
+  <line x1="762" y1="316" x2="782" y2="316" stroke="#B45309" stroke-width="3.5"/>
+  <polygon points="782,308 794,316 782,324" fill="#B45309"/>
+
+  <rect x="796" y="252" width="274" height="128" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="933" y="287" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F59E0B">Diachronic (§8.1)</text>
+  <text x="933" y="323" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#F8FAFC">Pérennité savoirs</text>
+  <text x="933" y="359" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#CBD5E1">Cycle vie · Modèles</text>
+
+  <!-- ==================== AXE 3 : SÉCURITAIRE & NORMATIF ==================== -->
+  <rect x="10" y="404" width="174" height="134" rx="10" fill="#065F46"/>
+  <text x="97" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">3. Sécurité</text>
+  <text x="97" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#ECFDF5">&amp; Normes</text>
+  <text x="97" y="515" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#F59E0B">(§7.3.3)</text>
+
+  <rect x="200" y="404" width="262" height="134" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="331" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Zero-Trust · Audit</text>
+  <text x="331" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">12 normes (§8.2.7)</text>
+  <text x="331" y="515" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Open APIs · DLT</text>
+
+  <line x1="464" y1="471" x2="484" y2="471" stroke="#065F46" stroke-width="3.5"/>
+  <polygon points="484,463 496,471 484,479" fill="#065F46"/>
+
+  <rect x="498" y="404" width="262" height="134" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="629" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Hybride Quant.</text>
+  <text x="629" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Séc. bio-inspirée</text>
+  <text x="629" y="515" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Essaims (§12.3.4)</text>
+
+  <line x1="762" y1="471" x2="782" y2="471" stroke="#065F46" stroke-width="3.5"/>
+  <polygon points="782,463 794,471 782,479" fill="#065F46"/>
+
+  <rect x="796" y="404" width="274" height="134" rx="8" fill="#132238" stroke="#F59E0B" stroke-width="2"/>
+  <text x="933" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F59E0B">Post-quantique</text>
+  <text x="933" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#F8FAFC">QKD (§8.2.6)</text>
+  <text x="933" y="515" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#CBD5E1">Normes globales</text>
+
+  <!-- Flèches de convergence verticale à l'horizon Long terme -->
+  <polygon points="926,238 933,229 940,238" fill="#F59E0B"/>
+  <line x1="933" y1="237" x2="933" y2="243" stroke="#F59E0B" stroke-width="3.5"/>
+  <polygon points="926,242 933,251 940,242" fill="#F59E0B"/>
+
+  <polygon points="926,390 933,381 940,390" fill="#F59E0B"/>
+  <line x1="933" y1="389" x2="933" y2="395" stroke="#F59E0B" stroke-width="3.5"/>
+  <polygon points="926,394 933,403 940,394" fill="#F59E0B"/>
+</svg>

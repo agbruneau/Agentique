@@ -1,0 +1,38 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Segoe UI, Arial, sans-serif', 'fontSize': '32px', 'primaryColor': '#EFF6FF', 'primaryTextColor': '#0F172A', 'primaryBorderColor': '#1B365D', 'lineColor': '#1B365D', 'secondaryColor': '#EFF6FF', 'tertiaryColor': '#F8FAFC', 'edgeLabelBackground': '#F8FAFC'}, 'flowchart': {'nodeSpacing': 22, 'rankSpacing': 72, 'wrappingWidth': 580, 'curve': 'linear', 'padding': 7}}}%%
+flowchart TB
+  DATA["Données (§7.1–§7.2)<br/>Control Flow Follows Data Flow<br/>Object Lifecycle Conformance"]
+  SS["Structural Soundness (§7.3)<br/>Unique i, unique o<br/>Chemin i → o"]
+  DS["Decision Soundness (§7.7)<br/>Complétude · Couverture<br/>Zéro branche morte"]
+
+  CS["Classical Soundness (§7.4)<br/>P1 ∧ P2 ∧ P3 ⟺ PN' vivant & borné"]
+
+  subgraph MID[" "]
+    direction LR
+    WS["Weak Soundness (§7.6.1)<br/>P1 ∧ P2 (mortes OK)"]
+    RS["Relaxed Soundness (§7.5)<br/>P4 : ∀t sur i→*o (deadlocks OK)"]
+    WS <-. "Incomparables" .-> RS
+  end
+
+  LS["Lazy Soundness (§7.6.2)<br/>M→*M', M'(o)=1, M(o)≤1"]
+
+  DATA -. "cohérence" .-> CS
+  SS -. "prérequis" .-> CS
+  DS == "⟹ (déf.)" ==> CS
+  CS == "⟹ P1∧P2" ==> WS
+  CS == "⟹ P1∧P3⇒P4" ==> RS
+  WS == "⟹ M(o)≤1" ==> LS
+  RS <-. "Incomparables" .-> LS
+
+  classDef socle fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#0F172A;
+  classDef strict fill:#132238,stroke:#F59E0B,stroke-width:3px,color:#F8FAFC;
+  classDef core fill:#EFF6FF,stroke:#1B365D,stroke-width:2.5px,color:#0F172A;
+  classDef weak fill:#ECFDF5,stroke:#065F46,stroke-width:2px,color:#0F172A;
+  classDef relaxed fill:#FFFBEB,stroke:#B45309,stroke-width:2px,color:#0F172A;
+
+  class DATA,SS socle;
+  class DS strict;
+  class CS core;
+  class WS,LS weak;
+  class RS relaxed;
+  style MID fill:#F8FAFC,stroke:#CBD5E1,stroke-dasharray:4 4;
+  linkStyle 0,7 stroke:#475569,stroke-width:2.5px,stroke-dasharray:6 5;

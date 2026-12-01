@@ -1,0 +1,62 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 34
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 12
+skinparam ranksep 10
+skinparam padding 3
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package " " as P_DATA #EFF6FF;line:1B365D {
+  rectangle "<b>1. Data Lifecycles</b>\n(§5.1)" as T1 #EFF6FF;line:EFF6FF;text:132238
+  rectangle "Lifecycle :\nd[init] → d[eval] → d[valid]" as DOL #FFFFFF;line:1B365D
+  rectangle "I/O Sets : d[s] → d[s']\n(act. A, ctrl+data)" as IOS #FFFFFF;line:1B365D
+}
+
+package " " as P_DMN #FFFBEB;line:B45309 {
+  rectangle "<b>2. DRD DMN & Agent</b>\n(§5.2–5.4)" as T2 #FFFBEB;line:FFFBEB;text:B45309
+  rectangle "Input Data\nd[eval], état" as INP #FFFFFF;line:B45309
+  rectangle "Business Know.\nTables règles" as BK #FFFFFF;line:B45309
+  rectangle "Know. Source\ndecisionOwner" as KS #FFFFFF;line:B45309
+  rectangle "Decision DMN\nHit Policy U · FEEL" as DEC #132238;text:F8FAFC;line:F59E0B
+  rectangle "Agent Hybride\nRéactif + Délib. (§5.1.6)" as AGT #FFFFFF;line:132238
+}
+
+package " " as P_DECL #ECFDF5;line:065F46 {
+  rectangle "<b>3. Garde-fous</b>\n<b>& Case</b>\n(§4.9, §8.4)" as T3 #ECFDF5;line:ECFDF5;text:065F46
+  rectangle "Declare : Response(A,B)\nPrecedence · Not-coex." as DECL #FFFFFF;line:065F46
+  rectangle "Case : mandatory | restricted |\nfree · Exec / Skip / Redo" as CASE #FFFFFF;line:065F46
+}
+
+T1 -[hidden]right-> DOL
+DOL -right-> IOS
+
+T2 -[hidden]right-> KS
+KS -[hidden]right-> INP
+INP -[hidden]right-> BK
+T2 -[hidden]down-> DEC
+
+DOL -down-> INP
+IOS -down-> BK
+INP -down-> DEC : "Info"
+BK -down-> DEC : "Know"
+KS -down-> DEC : "Auth"
+DEC <-right-> AGT : "Borne"
+
+T3 -[hidden]right-> DECL
+DEC -down-> DECL
+AGT -down-> CASE
+DECL -right-> CASE : "Enveloppe"
+@enduml

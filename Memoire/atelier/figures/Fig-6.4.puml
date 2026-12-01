@@ -1,0 +1,62 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 44
+skinparam ArrowFontSize 44
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 32
+skinparam ranksep 12
+skinparam padding 4
+skinparam roundcorner 10
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2.5
+  FontColor #0F172A
+}
+
+package " " as P_SANTE #EFF6FF;line:1B365D {
+  rectangle "<b>1. Santé</b>\n(§7.10.1\nHuang §10)" as T1 #EFF6FF;line:EFF6FF;text:132238
+  rectangle "<b>IoT & Clinique</b>\nEmpatica · Dexcom\nTrialGPT ·\nCOMPOSER" as SIOT #FFFFFF;line:1B365D
+  rectangle "<b>Bio & RCM</b>\nAlphaFold 3 ·\nda Vinci\nVennaro · Échec Olive" as SCLIN #FEF2F2;line:991B1B;text:991B1B
+  rectangle "<b>Normes Santé</b>\nHL7 FHIR (REST)\nDICOM (22 part.)" as SSTD #ECFDF5;line:065F46
+}
+
+package " " as P_PUB #FFFBEB;line:B45309 {
+  rectangle "<b>2. Public</b>\n<b>& SOC</b>\n(§7.10.5 ·\n§7)" as T2 #FFFBEB;line:FFFBEB;text:B45309
+  rectangle "<b>Villes & Urgences</b>\nDARPA LORELEI\nUN HDX · Spot" as PURG #FFFFFF;line:B45309
+  rectangle "<b>Defensive Sec.</b>\nDropzone AI\nDarktrace · Morpheus\nSec. Copilot" as PDEF #FFFFFF;line:1B365D
+  rectangle "<b>Normes publiques</b>\nNIEM Open v6 · EIF\nOGC / ISO 19115" as PSTD #ECFDF5;line:065F46
+}
+
+package " " as P_CORE #F1F5F9;line:132238 {
+  rectangle "<b>3. Noyau</b>\n<b>commun</b>" as T3 #F1F5F9;line:F1F5F9;text:132238
+  rectangle "<b>Socle d'interopérabilité</b>\nStandards · Audit · Traçabilité" as NCORE #132238;text:F8FAFC;line:F59E0B
+  rectangle "<b>Supervision non délégable</b>\nPraticien (Santé) · RLHF/XAI (SOC)" as NHUM #ECFDF5;line:065F46
+}
+
+T1 -[hidden]right-> SIOT
+SIOT -right-> SCLIN
+SCLIN -right-> SSTD
+
+T2 -[hidden]right-> PURG
+PURG -right-> PDEF
+PDEF -right-> PSTD
+
+T3 -[hidden]right-> NHUM
+NHUM <-right-> NCORE
+
+T1 -[hidden]down-> T2
+T2 -[hidden]down-> T3
+
+SIOT -down-> PURG
+SCLIN -down-> PDEF
+SSTD -down-> PSTD
+PDEF -down-> NHUM
+PSTD -down-> NCORE
+@enduml

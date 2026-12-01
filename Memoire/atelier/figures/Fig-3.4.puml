@@ -1,0 +1,68 @@
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 42
+skinparam packageFontSize 42
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 3
+skinparam nodesep 12
+skinparam ranksep 4
+skinparam padding 2
+skinparam roundcorner 8
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2
+  FontColor #0F172A
+}
+
+package "4. Collaboration — Buts communs & responsabilités partagées" as P4 #132238;line:F59E0B;text:F8FAFC {
+  rectangle "4. Collaboration\nVernadat §4.6 · Huang §5.1" as C4A #FFFBEB;line:F59E0B;text:132238
+  rectangle "ArchiMate 3.2 · TOGAF\nebXML · Open-EDI (ISO 15000)" as C4B #FFFFFF;line:1B365D
+  rectangle "Modél. collab. · SUddEN\nRéseaux d'entreprises B2B" as C4C #FFFFFF;line:065F46
+}
+
+package "3. Cooperation — Partage de ressources & compatibilité" as P3 #EFF6FF;line:1B365D;text:132238 {
+  rectangle "3. Cooperation\nVernadat §4.5 · Huang §3.2" as C3A #EFF6FF;line:1B365D;text:132238
+  rectangle "SOA · Microservices · REST\nWSDL · OPC UA · IEC 61499" as C3B #FFFFFF;line:1B365D
+  rectangle "WS-BPEL · Letta\nAutoGen · CrewAI" as C3C #FFFFFF;line:065F46
+}
+
+package "2. Coordination — Synchronisation & allocation" as P2 #ECFDF5;line:065F46;text:065F46 {
+  rectangle "2. Coordination\nWeske §6.5 · Vernadat §4.4" as C2A #ECFDF5;line:065F46;text:065F46
+  rectangle "ESB · MOM · AMQP · MQTT\nWS-BPEL · BPEL4People" as C2B #FFFFFF;line:1B365D
+  rectangle "Service Inter. Patterns\nContract Net · Enchères" as C2C #FFFFFF;line:065F46
+}
+
+package "1. Communication — Transport, encodage & routage" as P1 #F1F5F9;line:475569;text:0F172A {
+  rectangle "1. Communication\nVernadat §4.3 · Huang §3.3" as C1A #F8FAFC;line:475569;text:0F172A
+  rectangle "ISO-OSI · TCP/IP · UDP · TSN\nFieldbus · XML/JSON/Proto" as C1B #FFFFFF;line:475569
+  rectangle "Kafka · RabbitMQ · gRPC\nWebSockets · FIPA-ACL" as C1C #FFFFFF;line:065F46
+}
+
+C4A -[hidden]right-> C4B
+C4B -[hidden]right-> C4C
+C3A -[hidden]right-> C3B
+C3B -[hidden]right-> C3C
+C2A -[hidden]right-> C2B
+C2B -[hidden]right-> C2C
+C1A -[hidden]right-> C1B
+C1B -[hidden]right-> C1C
+
+C1A -[hidden]up-> C2A
+C2A -[hidden]up-> C3A
+C3A -[hidden]up-> C4A
+C1B -[hidden]up-> C2B
+C2B -[hidden]up-> C3B
+C3B -[hidden]up-> C4B
+C1C -[hidden]up-> C2C
+C2C -[hidden]up-> C3C
+C3C -[hidden]up-> C4C
+
+P1 -up-> P2
+P2 -up-> P3
+P3 -up-> P4
+@enduml

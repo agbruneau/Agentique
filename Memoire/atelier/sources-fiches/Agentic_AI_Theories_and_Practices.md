@@ -1,0 +1,533 @@
+# Agentic AI: Theories and Practices
+
+- **Fichier source** : `Agentic_AI_Theories_and_Practices.pdf`
+- **Éditeur** : Ken Huang *(avant-propos par Matthew R. Versaggi et Yang Wang)*
+- **Collection** : *Progress in IS* (ISSN 2196-8705 / 2196-8713)
+- **Maison d'édition** : Springer Nature Switzerland AG
+- **Année** : 2025
+- **ISBN** : 978-3-031-90025-9 (imprimé) / 978-3-031-90026-6 (eBook)
+- **DOI** : https://doi.org/10.1007/978-3-031-90026-6
+- **Pages (PDF)** : 438
+
+## Abstract
+
+> *Note : Ce PDF ne contient pas de section « Abstract » formelle (ni pour l'ouvrage, ni en tête de chapitre). Les paragraphes ci-dessous sont extraits de la section `Preface` (p. xi–xii) qui présente l'objet, la thèse et le périmètre du livre.*
+
+This book began as an exploration into the burgeoning field of AI agents, at a time when the world was only just beginning to grasp the potential of generative models. When I first put pen to paper in the middle of 2023, the frenzy surrounding generative AI agents that we see in early 2025 was but a distant glimmer on the horizon. Now, many believe 2025 will be remembered as the year of the Agent, and for good reasons.
+
+The capabilities of agentic AI are proving to be truly transformative. Their ability to plan, utilize tools, take actions, reflect on their performance, and manage both short and long-term memory has unlocked a new era of intelligent automation. Crucially, multi-agent systems are extending the reach of foundation models by integrating external knowledge, mitigating hallucinations, and enhancing security. These advancements are not merely incremental; they represent a fundamental shift in how we interact with and leverage artificial intelligence.
+
+Even if the capabilities of foundational models remain static at the level of OpenAI’s o3 model, which is widely recognized as the state-of-the-art as of early 2025, AI agents offer a powerful pathway to mine the full potential of this intelligence. We are at the cusp of a new scaling law for AI, one that goes beyond the traditional focus on scaling training data, model size, and computational power—a paradigm that is beginning to show diminishing returns. This new scaling law prioritizes test-time compute, process-based reward functions, and improved synthetic data generation algorithms, improved training optimization as demonstrated by DeepSeek, all aimed at fundamentally enhancing model capabilities while reducing cost.
+
+It’s important to note that this evolution in foundational models does not diminish the importance of AI agents. In fact, it strengthens their role. Agents can dynamically leverage real-time external data sources, providing a crucial link between the abstract knowledge of foundational models and the dynamic complexities of the real world.
+
+This book delves into both the theoretical underpinnings and practical applications of AI agents. We explore agentic tools, frameworks, the emerging multi-agent landscape, and the nascent agentic economy. We also examine how AI agents are poised to revolutionize a range of practical domains, from business workflows to cybersecurity, banking, insurance, healthcare, and robotics.
+
+A critical thread woven throughout the book is the paramount importance of AI agent security and safety. We cannot afford to treat these concerns as afterthoughts. Chapter 12 is dedicated to this vital area, offering a deep dive into the challenges and considerations necessary to ensure the responsible development and deployment of these powerful technologies.
+
+Due to the constraints of space, we were unable to cover every fascinating application of AI agents. For instance, the potential for AI agents to innovate education, or to revolutionize coding as seen in the emergence of tools like Cognition’s Devin, Codium’s Windsurf, and Cursor, deserve entire volumes in their own right. We have instead chosen to focus on areas where we possess deep expertise, allowing us to offer a more focused and insightful analysis.
+
+The chapters that follow offer a comprehensive journey into the world of AI agents:
+
+- Chapter 1: The Genesis and Evolution of AI Agents
+- Chapter 2: AI Agent Tools and Frameworks
+- Chapter 3: AI Agent Ecosystem—Multi-agent Coordination
+- Chapter 4: AI Agent Economics
+- Chapter 5: AI Agents and Business Workflow
+- Chapter 6: AI Agents in Offensive Security
+- Chapter 7: AI Agents in Cyber Defense
+- Chapter 8: AI Agents in Banking
+- Chapter 9: AI Agents in Insurance
+- Chapter 10: AI Agents in Healthcare Practices
+- Chapter 11: AI Agents in Robotics
+- Chapter 12: AI Agent Safety and Security Considerations
+
+## Table des matières
+
+- Foreword *(p. vii)*
+- Foreword *(p. ix)*
+- Preface *(p. xi)*
+- Short Recommendations *(p. xv)*
+  - By Jim Reavis *(p. xv)*
+  - By Melan Xu *(p. xv)*
+  - By Professor Andy Chun *(p. xvi)*
+  - By Professor Yale Li *(p. xvi)*
+  - By Sze Wong *(p. xvii)*
+  - By Chiru Bhavansikar *(p. xvii)*
+  - By Bhavin P. Kapadia *(p. xvii)*
+  - By Akram Sheriff *(p. xviii)*
+  - By Aditya Rana *(p. xviii)*
+  - By Dr. Tal Shapira *(p. xviii)*
+  - By Steve Wilson *(p. xviii)*
+- Acknowledgements *(p. xxi)*
+- Contents *(p. xxv)*
+- About the Editor *(p. xxxvii)*
+- Chapter 1: The Genesis and Evolution of AI Agents *(p. 1)*
+  - 1.1 Defining AI Agent *(p. 2)*
+  - 1.2 The Historical Trajectory of AI Agents *(p. 5)*
+  - 1.3 Taxonomy of AI Agents *(p. 8)*
+    - 1.3.1 Reactive Agents *(p. 8)*
+    - 1.3.2 Deliberative Agents *(p. 9)*
+    - 1.3.3 Hybrid Agents *(p. 10)*
+    - 1.3.4 Learning Agents *(p. 10)*
+    - 1.3.5 Cognitive Agents *(p. 11)*
+    - 1.3.6 Collaborative Agents *(p. 11)*
+    - 1.3.7 Competitive or Adversarial Agents *(p. 12)*
+    - 1.3.8 Vertical Agent or Domain-Specific Agents *(p. 12)*
+  - 1.4 Technological Drivers of the AI Agent Renaissance *(p. 14)*
+  - 1.5 Example Projects on AI Agent *(p. 15)*
+  - 1.6 Summary *(p. 18)*
+  - 1.7 Questions *(p. 19)*
+  - References *(p. 21)*
+- Chapter 2: AI Agent Tools and Frameworks *(p. 23)*
+  - 2.1 The Seven-Layer AI Agent Architecture *(p. 24)*
+  - 2.2 Features and Comparison of AI Agent Framework *(p. 34)*
+    - 2.2.1 Main Features of Some Sample Agent Frameworks *(p. 34)*
+    - 2.2.2 Comparative Analysis of AI Agent Frameworks *(p. 37)*
+    - 2.2.3 Other Top Agent Frameworks *(p. 39)*
+  - 2.3 Challenges You May Face When Using AI Agent Framework *(p. 42)*
+    - 2.3.1 Framework and Tooling Challenges *(p. 42)*
+    - 2.3.2 Integration Challenges *(p. 43)*
+    - 2.3.3 Scalability Challenges *(p. 43)*
+    - 2.3.4 Security Challenges *(p. 44)*
+    - 2.3.5 Compliance Challenges *(p. 44)*
+    - 2.3.6 Higher-Quality Data Source Challenges *(p. 44)*
+    - 2.3.7 Skilled Workforce Availability Challenges *(p. 45)*
+    - 2.3.8 Cost Challenges *(p. 45)*
+  - 2.4 Summary *(p. 46)*
+  - 2.5 Questions *(p. 47)*
+  - References *(p. 49)*
+- Chapter 3: Multi-Agent Coordination *(p. 51)*
+  - 3.1 Introduction to MASs *(p. 51)*
+    - 3.1.1 Defining MASs *(p. 52)*
+    - 3.1.2 Benefits and Challenges of Multi-Agent Coordination *(p. 53)*
+  - 3.2 Coordination Techniques in MASs *(p. 54)*
+    - 3.2.1 Negotiation Protocols *(p. 54)*
+    - 3.2.2 Cooperation Mechanisms *(p. 55)*
+    - 3.2.3 Competition Strategies *(p. 56)*
+    - 3.2.4 Task Allocation and Resource Sharing *(p. 57)*
+    - 3.2.5 Criteria for Evaluating Multi-Agent Coordination *(p. 59)*
+    - 3.2.6 Evaluation of Some Multi-Agent Coordination Frameworks *(p. 60)*
+  - 3.3 Communication in MASs *(p. 63)*
+    - 3.3.1 Fundamentals of Agent Communication *(p. 63)*
+    - 3.3.2 Agent Communication Languages (ACLs) *(p. 64)*
+    - 3.3.3 Message Transport and Routing *(p. 65)*
+    - 3.3.4 Semantic Frameworks *(p. 66)*
+    - 3.3.5 Implementation Best Practices *(p. 67)*
+  - 3.4 Conflict Resolution in Multi-Agent Environments *(p. 68)*
+    - 3.4.1 Types of Conflicts in AI Ecosystems *(p. 68)*
+    - 3.4.2 Conflict Detection Mechanisms *(p. 69)*
+    - 3.4.3 Resolution Strategies *(p. 70)*
+  - 3.5 Designing Multi-Agent Environments *(p. 72)*
+    - 3.5.1 Architectural Considerations *(p. 72)*
+    - 3.5.2 Agent Roles and Specializations *(p. 73)*
+    - 3.5.3 Scalability and Flexibility *(p. 73)*
+  - 3.6 System Maintenance and Evolution *(p. 74)*
+    - 3.6.1 Agent Deployment and Retirement *(p. 74)*
+    - 3.6.2 System Health Monitoring and Diagnostics *(p. 75)*
+    - 3.6.3 Configuration and Version Management *(p. 77)*
+    - 3.6.4 Documentation and Knowledge Management *(p. 77)*
+  - 3.7 Evaluation and Benchmarking of MASs *(p. 77)*
+    - 3.7.1 Evaluation Frameworks *(p. 78)*
+    - 3.7.2 Benchmarking Methodologies *(p. 78)*
+    - 3.7.3 Performance Analysis Techniques *(p. 79)*
+    - 3.7.4 Standardization and Best Practices *(p. 79)*
+  - 3.8 Real-World Applications of MASs *(p. 80)*
+    - 3.8.1 Smart Cities and Urban Management *(p. 80)*
+    - 3.8.2 Supply Chain and Logistics *(p. 80)*
+    - 3.8.3 Disaster Response and Emergency Management *(p. 81)*
+  - 3.9 AI Agents to Multi-Agent Systems: A Capability Framework *(p. 82)*
+  - 3.10 Build API for AI Agents in Multi-Agent Systems *(p. 83)*
+    - 3.10.1 Why Expose an AI Agent as an API? *(p. 84)*
+    - 3.10.2 Key Components of an Effective API Specification for AI Agents *(p. 85)*
+    - 3.10.3 Example API Endpoints *(p. 86)*
+    - 3.10.4 When to Expose an Agent as an API *(p. 89)*
+    - 3.10.5 When Not to Expose an Agent as an API *(p. 89)*
+    - 3.10.6 Alternatives to Full API Exposure *(p. 90)*
+  - 3.11 Future Directions in MAS *(p. 90)*
+    - 3.11.1 Integration of MAS with Emerging Technologies *(p. 90)*
+    - 3.11.2 Human-Agent Collaboration *(p. 91)*
+    - 3.11.3 Scalability and Robustness in Large-Scale MAS *(p. 92)*
+    - 3.11.4 Learning and Adaptation *(p. 92)*
+    - 3.11.5 Multi-Agent Simulation for Complex Systems *(p. 93)*
+    - 3.11.6 Beyond Traditional Paradigms *(p. 93)*
+  - 3.12 Summary *(p. 94)*
+  - 3.13 Questions *(p. 94)*
+  - References *(p. 96)*
+- Chapter 4: The AI Agent Economy *(p. 99)*
+  - 4.1 A Primer: AI Agent Impact on Economic Theory *(p. 99)*
+    - 4.1.1 The Foundational Shift: AI Agents and Economic Theory *(p. 100)*
+    - 4.1.2 The OpenAI “Economic Blueprint” and the Agentic Economy *(p. 104)*
+    - 4.1.3 DeepSeek R1’s Technical Innovations and Transformative Impact on the Agentic AI Economy *(p. 106)*
+    - 4.1.4 Shaping the Future: Research Imperatives for the Agentic AI Economy *(p. 107)*
+  - 4.2 The Agentic Economy on Blockchain *(p. 108)*
+    - 4.2.1 A New Economic Actor *(p. 108)*
+    - 4.2.2 New Market Dynamics and Structures *(p. 109)*
+      - AI Agent Marketplaces *(p. 110)*
+      - Competition and Collaboration among Agents *(p. 110)*
+      - Decentralized Agent Valuation in a Tokenized Economy *(p. 112)*
+    - 4.2.3 Decentralized Agent Lifecycle Management and Tokenized Incentives *(p. 113)*
+    - 4.2.4 Agent Rights, Responsibilities, and the Emergence of Agent-Centric Economics *(p. 113)*
+    - 4.2.5 The Role of Data as a Key Resource *(p. 114)*
+  - 4.3 How Blockchain Layer 1 (Security) and Layer 2 (Data Integrity) Enable AI Agent Ecosystems *(p. 115)*
+    - 4.3.1 Blockchain Layers in Action *(p. 116)*
+    - 4.3.2 Blockchain as an Alternative to Centralized Database *(p. 116)*
+  - 4.4 The Role of Tokens in the Agentic Economy *(p. 117)*
+    - 4.4.1 Incentivizing Work and Maintaining the System *(p. 117)*
+    - 4.4.2 A Medium of Exchange for Seamless Transactions *(p. 117)*
+    - 4.4.3 How Tokens Facilitate Agentic Economies at Scale *(p. 118)*
+    - 4.4.4 An Integrated Example *(p. 118)*
+    - 4.4.5 Case Study: Virtuals—Co-Ownership and Tokenized AI Agents *(p. 119)*
+    - 4.4.6 The Virtuals Token Ecosystem *(p. 119)*
+    - 4.4.7 How Virtuals Redefines Value Creation *(p. 121)*
+    - 4.4.8 Virtuals and the Agentic Economy *(p. 121)*
+  - 4.5 Designing Token Incentives for AI Agents *(p. 122)*
+    - 4.5.1 How Blockchain Aligns Incentives for Decentralized AI Agents *(p. 122)*
+      - Incentivizing the Right Economic Agents *(p. 122)*
+      - Reducing Congestion with Optimized Transactions *(p. 122)*
+      - Token-Based Rewards *(p. 123)*
+      - Staking for Responsibility and Access *(p. 123)*
+      - Decentralized Governance *(p. 123)*
+    - 4.5.2 Examples of Incentive Mechanisms for AI Agents *(p. 123)*
+    - 4.5.3 Examples of Disincentive Mechanisms for AI Agents *(p. 124)*
+  - 4.6 Case Study: AI16z—Incentives in an Autonomous Investment Ecosystem *(p. 125)*
+    - 4.6.1 Incentives at Work in AI16z *(p. 125)*
+    - 4.6.2 Impact of Incentive Design on AI16z’s Success *(p. 126)*
+  - 4.7 Creating and Exchanging Value: What AI Agents Do Best *(p. 126)*
+    - 4.7.1 How AI Agents Generate Value *(p. 126)*
+    - 4.7.2 Decentralized Collaboration, Efficiency, and Scale *(p. 127)*
+    - 4.7.3 Key Features Driving Value Creation in Blockchain Ecosystems *(p. 128)*
+  - 4.8 Case Study: Terminal of Truth (ToT)—Value Creation Through Innovation and Memes *(p. 128)*
+    - 4.8.1 How ToT Generates Value *(p. 129)*
+    - 4.8.2 Decentralized Collaboration and Efficiency *(p. 129)*
+    - 4.8.3 Scaling and Sustaining Value *(p. 130)*
+  - 4.9 Summary *(p. 130)*
+  - 4.10 Questions *(p. 131)*
+  - References *(p. 132)*
+- Chapter 5: AI Agents and Business Workflow *(p. 135)*
+  - 5.1 Reimagining Business Workflows with AI Agents *(p. 136)*
+    - 5.1.1 From Linear to Dynamic Workflows *(p. 137)*
+    - 5.1.2 Predictive Instead of Reactive Processes *(p. 137)*
+    - 5.1.3 Personalization at Scale *(p. 137)*
+    - 5.1.4 Continuous Learning and Optimization *(p. 138)*
+    - 5.1.5 Breaking Departmental Silos *(p. 138)*
+    - 5.1.6 Autonomous Decision-Making in Critical Processes *(p. 138)*
+    - 5.1.7 Ecosystem Integration *(p. 139)*
+    - 5.1.8 Three Key Factors to Consider *(p. 139)*
+  - 5.2 AI Agent Enabled Full Automation *(p. 142)*
+    - 5.2.1 Data Processing and Analysis *(p. 142)*
+    - 5.2.2 Language Translation and Localization *(p. 142)*
+    - 5.2.3 Quality Control and Inspection *(p. 143)*
+    - 5.2.4 Customer Service and Support *(p. 144)*
+    - 5.2.5 Predictive Maintenance *(p. 145)*
+    - 5.2.6 Supply Chain Optimization *(p. 146)*
+    - 5.2.7 Implications for the Workforce *(p. 146)*
+  - 5.3 Human-AI Collaboration *(p. 147)*
+    - 5.3.1 The Agent as Assistant Framework *(p. 147)*
+    - 5.3.2 The Agent as Advisor Framework *(p. 147)*
+    - 5.3.3 The Agent as Autonomous Worker Framework *(p. 148)*
+    - 5.3.4 The Agent as Autonomous Organization *(p. 148)*
+    - 5.3.5 Human Oversight Model *(p. 149)*
+  - 5.4 What AI Agent Cannot Replace? *(p. 151)*
+    - 5.4.1 High-Stakes Negotiations *(p. 152)*
+    - 5.4.2 Strategic Leadership and Vision Setting *(p. 152)*
+    - 5.4.3 Creative Conceptualization and Innovation *(p. 152)*
+    - 5.4.4 Ethical Decision-Making and Moral Judgments *(p. 153)*
+    - 5.4.5 Complex Problem-Solving in Ambiguous Situations *(p. 153)*
+    - 5.4.6 Empathetic Customer Relations and Conflict Resolution *(p. 154)*
+    - 5.4.7 Adapting to Unprecedented Situations *(p. 154)*
+  - 5.5 Preparing for the AI-Integrated Workplace *(p. 155)*
+    - 5.5.1 Assessing Integration Opportunities *(p. 155)*
+    - 5.5.2 Establishing a Scalable Data Infrastructure *(p. 155)*
+    - 5.5.3 Enhancing Workforce Skills and AI Literacy *(p. 155)*
+    - 5.5.4 Redesigning Workflows for Collaboration *(p. 156)*
+    - 5.5.5 Managing Cultural and Organizational Change *(p. 156)*
+    - 5.5.6 Establishing Ethical Guidelines and Governance *(p. 156)*
+    - 5.5.7 Preparing for Continuous Evolution *(p. 156)*
+  - 5.6 Real-World Case Studies of AI Agents in Business Workflows *(p. 157)*
+    - 5.6.1 Healthcare Revenue Cycle Management *(p. 157)*
+    - 5.6.2 Sales Development Automation with 11xAI *(p. 158)*
+    - 5.6.3 Multifunction Workflow Automation with Ema *(p. 158)*
+    - 5.6.4 Compliance Workflows in Financial Services with Norm AI *(p. 159)*
+    - 5.6.5 Industrial Process Optimization with Composabl *(p. 160)*
+    - 5.6.6 AI Agents in Leading Tech Companies *(p. 160)*
+  - 5.7 Summary *(p. 164)*
+  - 5.8 Questions *(p. 165)*
+  - References *(p. 165)*
+- Chapter 6: AI Agents in Offensive Security *(p. 167)*
+  - 6.1 AI Agent in Red Team Operations *(p. 167)*
+    - 6.1.1 Meta’s Generative Offensive Agent Tester (GOAT) *(p. 168)*
+    - 6.1.2 Google’s AI-Assisted Red Teaming *(p. 170)*
+    - 6.1.3 Openai’s Red Teaming Using AI Agents *(p. 171)*
+    - 6.1.4 PyRIT: Microsoft’s AI Agent Tool for Red Teaming *(p. 172)*
+    - 6.1.5 Burpference for Dreadnode *(p. 173)*
+  - 6.2 AI Agent–Driven Social Engineering *(p. 174)*
+    - 6.2.1 What Is Social Engineering? *(p. 174)*
+    - 6.2.2 Deepfake Video Calls *(p. 174)*
+    - 6.2.3 AI Agent–Powered Phishing Emails *(p. 176)*
+    - 6.2.4 Voice Cloning for Vishing *(p. 177)*
+    - 6.2.5 Implications and Countermeasures *(p. 178)*
+  - 6.3 AI Agent in Software Supply Chain Attacks *(p. 178)*
+    - 6.3.1 False Code Package Generation *(p. 178)*
+    - 6.3.2 False API Endpoint Creation *(p. 179)*
+    - 6.3.3 CI/CD Pipeline Attacks *(p. 179)*
+    - 6.3.4 Runtime Environment Attacks *(p. 179)*
+    - 6.3.5 AI-Driven Software Composition Analysis *(p. 180)*
+    - 6.3.6 Intelligent Trojan Injection *(p. 180)*
+    - 6.3.7 Defensive Countermeasures *(p. 181)*
+  - 6.4 AI Agent Used for Bug Bounty *(p. 181)*
+    - 6.4.1 AI-Assisted Vulnerability Discovery *(p. 182)*
+    - 6.4.2 Code Example *(p. 182)*
+  - 6.5 AI Agent in Vulnerability Discovery and Zero-Day Discovery *(p. 188)*
+    - 6.5.1 Google’s Big Sleep Project *(p. 188)*
+    - 6.5.2 Design “DeepFuzz” Agent *(p. 188)*
+  - 6.6 Architectural Considerations for AI-Enhanced Offensive Platforms *(p. 201)*
+  - 6.7 Summary *(p. 202)*
+  - 6.8 Questions *(p. 203)*
+  - References *(p. 203)*
+- Chapter 7: AI Agents in Defensive Security *(p. 207)*
+  - 7.1 Core Functions of AI Agents in Defensive Security *(p. 207)*
+  - 7.2 Architectural Considerations for Defensive AI Agents *(p. 213)*
+  - 7.3 Capabilities and Benefits of AI Agents in Defensive Security *(p. 218)*
+  - 7.4 Architectural Considerations in Deploying AI Agents *(p. 220)*
+  - 7.5 Case Studies and Applications *(p. 223)*
+    - 7.5.1 Real-World Implementations *(p. 223)*
+    - 7.5.2 Tips for Successful Deployments *(p. 225)*
+  - 7.6 Training and Testing Environments for Defensive AI Agents *(p. 226)*
+  - 7.7 Future Trends and Developments *(p. 228)*
+    - 7.7.1 Emerging Techniques in Defensive AI *(p. 228)*
+    - 7.7.2 Potential Innovations *(p. 229)*
+    - 7.7.3 Collaboration between Human Analysts and AI *(p. 231)*
+  - 7.8 Summary *(p. 233)*
+  - 7.9 Questions *(p. 233)*
+  - References *(p. 234)*
+- Chapter 8: AI Agents in Banking *(p. 237)*
+  - 8.1 Key Drivers of AI Agent Adoption in Banking *(p. 238)*
+  - 8.2 Applications of AI Agents in Banking *(p. 241)*
+    - 8.2.1 Credit Risk Assessment *(p. 242)*
+    - 8.2.2 Fraud Detection and Prevention *(p. 244)*
+    - 8.2.3 Customer Service and Chatbots *(p. 248)*
+      - Benefits of AI Chatbots in Banking *(p. 249)*
+      - Case Studies *(p. 249)*
+        - Klarna *(p. 249)*
+        - Bank of America *(p. 250)*
+    - 8.2.4 AI Agent in Personalized Banking *(p. 251)*
+    - 8.2.5 AI Agent in Risk Management *(p. 253)*
+      - Market Risk Management *(p. 253)*
+      - Liquidity Risk Management *(p. 254)*
+      - Operational Risk Management *(p. 254)*
+      - Compliance Monitoring *(p. 255)*
+    - 8.2.6 Trading and Securities *(p. 255)*
+    - 8.2.7 Payment *(p. 257)*
+    - 8.2.8 AI Agent for Regulatory Compliance *(p. 258)*
+  - 8.3 Digital Workers: The Next Frontier in Banking AI *(p. 260)*
+    - 8.3.1 Digital Workers vs. AI Agent *(p. 260)*
+    - 8.3.2 Examples of Digital Workers in Action *(p. 263)*
+      - 1. JP Morgan’s Contract Intelligence (COiN) Platform *(p. 263)*
+      - 2. AI-Powered Financial Advisors *(p. 264)*
+  - 8.4 Challenges and Considerations *(p. 264)*
+    - 8.4.1 Data Privacy and Security *(p. 264)*
+    - 8.4.2 Ethical Considerations *(p. 265)*
+    - 8.4.3 Regulatory Compliance *(p. 265)*
+    - 8.4.4 Human–AI Collaboration *(p. 265)*
+    - 8.4.5 Explainability and Transparency *(p. 266)*
+    - 8.4.6 Integration with Legacy Systems *(p. 266)*
+    - 8.4.7 Skill Gap and Talent Acquisition *(p. 266)*
+    - 8.4.8 Customer Trust and Acceptance *(p. 266)*
+    - 8.4.9 Continuous Monitoring and Model Updating *(p. 267)*
+    - 8.4.10 The Balancing Act of Consistency *(p. 267)*
+    - 8.4.11 Keeping Knowledge Current and Relevant *(p. 267)*
+    - 8.4.12 Taming Hallucinations *(p. 267)*
+    - 8.4.13 Safeguarding Against Toxicity and Security Threats *(p. 268)*
+    - 8.4.14 Navigating the Labyrinth of Evaluation *(p. 268)*
+  - 8.5 Preparing for the AI-Driven Future of Banking *(p. 268)*
+  - 8.6 Summary *(p. 271)*
+  - 8.7 Questions *(p. 272)*
+  - References *(p. 274)*
+- Chapter 9: AI Agents in Insurance *(p. 279)*
+  - 9.1 The Eve of Agentic Insurance *(p. 280)*
+    - 9.1.1 Why Now? The Convergence of Forces *(p. 280)*
+    - 9.1.2 The Seven-Layer Architecture: A Blueprint for Intelligent Agents in Insurance *(p. 281)*
+  - 9.2 Redefining Risk: AI Agents as the New Oracles *(p. 283)*
+    - 9.2.1 The Data *(p. 284)*
+    - 9.2.2 A New Era of Risk Understanding *(p. 285)*
+    - 9.2.3 Real-World Impact: Case Studies *(p. 287)*
+  - 9.3 Claims Processing: From Burden to Breeze *(p. 287)*
+    - 9.3.1 Automating the Claims Journey: Efficiency Unleashed *(p. 288)*
+    - 9.3.2 Fraud Detection: AI Agents as the New Sheriffs in Town *(p. 290)*
+    - 9.3.3 Case Studies: AI Agents Delivering Real Results in Claims *(p. 292)*
+  - 9.4 AI-Powered Customer Engagement *(p. 293)*
+    - 9.4.1 Personalized Interactions *(p. 293)*
+    - 9.4.2 24/7 Availability *(p. 294)*
+    - 9.4.3 Enhancing Customer Support *(p. 294)*
+    - 9.4.4 Improving Customer Onboarding *(p. 295)*
+    - 9.4.5 Supporting Multichannel Communication *(p. 295)*
+    - 9.4.6 Case Studies of AI in Customer Engagement *(p. 295)*
+  - 9.5 Responsible Agentic AI in Insurance *(p. 296)*
+    - 9.5.1 Data Privacy *(p. 296)*
+    - 9.5.2 Algorithmic Fairness *(p. 297)*
+    - 9.5.3 Transparency and Explainability *(p. 297)*
+    - 9.5.4 Regulatory Sandboxes *(p. 298)*
+  - 9.6 Summary *(p. 299)*
+  - 9.7 Questions *(p. 299)*
+  - References *(p. 301)*
+- Chapter 10: AI Agents in Healthcare *(p. 303)*
+  - 10.1 Applications of AI Agents in Healthcare *(p. 304)*
+    - 10.1.1 Clinical Decision Support *(p. 304)*
+    - 10.1.2 Diagnostics and Predictive Analytics *(p. 306)*
+      - Diagnostics *(p. 306)*
+      - Predictive Analytics *(p. 307)*
+    - 10.1.3 Drug Discovery *(p. 308)*
+      - AlphaFold 3 *(p. 308)*
+    - 10.1.4 Gene Editing *(p. 308)*
+    - 10.1.5 Administrative Workflows *(p. 310)*
+    - 10.1.6 Enhancing Patient Engagement *(p. 311)*
+    - 10.1.7 Preventive Healthcare and Longevity Research *(p. 312)*
+  - 10.2 Future Directions *(p. 312)*
+    - 10.2.1 Wearable Devices and IoT Integration *(p. 312)*
+    - 10.2.2 Robotic Surgery *(p. 314)*
+    - 10.2.3 Multi-agent Collaboration in Healthcare *(p. 314)*
+    - 10.2.4 AI Agents in Genomics and Multi-omics Integration *(p. 315)*
+    - 10.2.5 AI Agent in Mental Healthcare *(p. 315)*
+    - 10.2.6 Ethical and Regulatory Frameworks *(p. 316)*
+    - 10.2.7 The Role of AI in Global Health *(p. 317)*
+  - 10.3 Summary *(p. 317)*
+  - 10.4 Questions *(p. 318)*
+  - References *(p. 319)*
+- Chapter 11: AI Agents in Robotics *(p. 323)*
+  - 11.1 Agentic Framework for Robotics *(p. 323)*
+    - 11.1.1 Perception Modules *(p. 324)*
+    - 11.1.2 Interaction Modules *(p. 325)*
+    - 11.1.3 Reasoning and Planning Modules *(p. 325)*
+  - 11.2 Advanced Modules for Humanoid Robots *(p. 326)*
+    - 11.2.1 Embodiment and Physical Interaction Module *(p. 327)*
+    - 11.2.2 Social Interaction and Emotional Intelligence Module *(p. 327)*
+    - 11.2.3 Hybrid Control Module *(p. 327)*
+  - 11.3 Simulation and Training *(p. 328)*
+    - 11.3.1 Simulation Platforms: Architecture and Capabilities *(p. 328)*
+    - 11.3.2 Synthetic Data Generation and Annotation Pipelines *(p. 329)*
+    - 11.3.3 Reinforcement Learning in Simulated Environments *(p. 330)*
+    - 11.3.4 Imitation Learning and Behavioral Cloning *(p. 331)*
+    - 11.3.5 Optimization Techniques for Robotic Learning *(p. 331)*
+    - 11.3.6 Tools for Continuous Learning and Adaptation *(p. 332)*
+    - 11.3.7 High-Performance Computing for Simulation Scaling *(p. 332)*
+    - 11.3.8 Simulation Fidelity and Realism *(p. 333)*
+  - 11.4 Spatial Intelligence and 3D *(p. 333)*
+    - 11.4.1 Spatial Reasoning and Contextual Awareness *(p. 333)*
+    - 11.4.2 Object Manipulation and Interaction *(p. 334)*
+    - 11.4.3 Spatial Intelligence Lab’s Contributions to 3D Understanding *(p. 335)*
+    - 11.4.4 Enhancements in Spatial Intelligence for Robotics *(p. 335)*
+    - 11.4.5 Integration of Vision and Spatial Perception *(p. 336)*
+    - 11.4.6 Semantic and Functional Understanding of 3D Spaces *(p. 336)*
+  - 11.5 Applications of AI Agents in Robotics *(p. 337)*
+    - 11.5.1 Healthcare Robotics *(p. 337)*
+    - 11.5.2 Disaster Response Robotics *(p. 337)*
+    - 11.5.3 Underwater Exploration and Robotics *(p. 338)*
+    - 11.5.4 Emerging Trends and Future Applications *(p. 338)*
+  - 11.6 Competitive Landscape and Global Market Dynamics *(p. 338)*
+    - 11.6.1 Major Global Players *(p. 339)*
+    - 11.6.2 Regional Trends *(p. 341)*
+    - 11.6.3 Competitive Strategies *(p. 341)*
+  - 11.7 Research and Technological Innovations *(p. 342)*
+    - 11.7.1 NVIDIA’s Robotics Strategies, Platforms, and Technology *(p. 342)*
+      - NVIDIA’s Robotics Strategy *(p. 342)*
+      - NVIDIA’s Vision for the Future of Robotics *(p. 343)*
+      - NVIDIA’s Robotics Platforms *(p. 344)*
+      - NVIDIA’s Robotics Technology *(p. 345)*
+      - Case Studies *(p. 346)*
+      - Partnerships and Collaborations *(p. 347)*
+    - 11.7.2 Google DeepMind’s Robotics Strategies, Platforms, and Technology *(p. 347)*
+      - DeepMind’s Approach to Robotics Research and Development *(p. 347)*
+      - Robotics Platforms Developed or Utilized by DeepMind *(p. 349)*
+        - DeepMind’s Robotics Technologies *(p. 350)*
+      - Learning from Human Preferences *(p. 351)*
+      - DeepMind’s Collaborations and Partnerships in Robotics *(p. 351)*
+      - Recent News and Announcements on DeepMind’s Progress in Robotics *(p. 352)*
+    - 11.7.3 Unitree Robotics: Strategies, Platforms, and Technology *(p. 352)*
+      - Unitree Robotics Strategies *(p. 353)*
+      - Unitree Robotics Platforms and Products *(p. 354)*
+      - Unitree Robotics Technology *(p. 356)*
+      - Partnerships and Collaborations *(p. 356)*
+  - 11.8 Governance and Ethical Considerations *(p. 357)*
+    - 11.8.1 Safety Constraints *(p. 358)*
+    - 11.8.2 Error Management *(p. 358)*
+    - 11.8.3 Transparency and Explainability *(p. 358)*
+  - 11.9 Impact on the Workforce *(p. 358)*
+    - 11.9.1 Industries Facing Significant Disruption *(p. 358)*
+    - 11.9.2 Economic Implications: Job Creation vs. Displacement *(p. 359)*
+    - 11.9.3 Workforce Adaptation Strategies *(p. 359)*
+    - 11.9.4 Case Studies in Workforce Transition *(p. 360)*
+    - 11.9.5 Broader Economic Impacts *(p. 360)*
+  - 11.10 Future Outlook *(p. 361)*
+    - 11.10.1 Emerging Economic Trends and Global Market Dynamics *(p. 361)*
+    - 11.10.2 Strategic Shifts in Industry Focus *(p. 361)*
+    - 11.10.3 Advances in Cognitive and Emotional AI for Robotics *(p. 362)*
+    - 11.10.4 Scenarios for Technological and Societal Impact *(p. 362)*
+  - 11.11 Summary *(p. 362)*
+  - 11.12 Questions *(p. 363)*
+  - References *(p. 364)*
+- Chapter 12: AI Agent Safety and Security Considerations *(p. 369)*
+  - 12.1 Potential Vulnerabilities in AI Agent Systems *(p. 369)*
+    - 12.1.1 Accidental Failures *(p. 370)*
+      - Software Bugs and Logical Errors *(p. 370)*
+      - Hardware Malfunctions *(p. 371)*
+      - Data Quality Issues and Biases *(p. 372)*
+    - 12.1.2 Deliberate Attacks *(p. 373)*
+      - Adversarial Attacks on Machine Learning Models *(p. 373)*
+      - Data Poisoning Attacks *(p. 374)*
+      - Model Theft and Reverse Engineering *(p. 375)*
+      - Attacking Vision–Language Computer Agents via Pop-Ups *(p. 375)*
+      - OWASP Top 10 for AI Agents *(p. 376)*
+  - 12.2 Goal Alignment and Unintended Behaviors *(p. 379)*
+    - 12.2.1 The Alignment Problem *(p. 379)*
+    - 12.2.2 Motivation Drift *(p. 380)*
+    - 12.2.3 Representation Drift *(p. 380)*
+  - 12.3 Inter-agent Communication Security *(p. 381)*
+    - 12.3.1 Unique Challenges in Inter-agent Communication Security *(p. 382)*
+      - Dynamic and Adaptive Communication Patterns *(p. 382)*
+      - Semantic Security *(p. 382)*
+      - Balancing Security with Efficiency *(p. 382)*
+      - Decentralized Trust Models *(p. 383)*
+      - Heterogeneity of Agents *(p. 383)*
+    - 12.3.2 Threat Landscape in Inter-agent Communication *(p. 383)*
+      - Man-in-the-Middle (MITM) Attacks *(p. 383)*
+      - Impersonation and Spoofing *(p. 383)*
+      - Denial of Service (DoS) Attacks *(p. 383)*
+      - Data Exfiltration *(p. 384)*
+      - Sybil Attacks *(p. 384)*
+    - 12.3.3 Security Measures and Best Practices *(p. 384)*
+      - MITM Mitigation *(p. 384)*
+      - Impersonation and Spoofing Mitigation *(p. 384)*
+      - DoS Attack Mitigation *(p. 384)*
+      - Data Exfiltration Mitigation *(p. 385)*
+      - Sybil Attacks Mitigation *(p. 385)*
+      - Encryption and Secure Protocols *(p. 385)*
+      - Secure Multi-party Computation *(p. 385)*
+      - Anomaly Detection and Behavioral Analysis *(p. 385)*
+      - Zero-Trust Architecture *(p. 386)*
+      - Sandboxing and Isolation *(p. 387)*
+    - 12.3.4 Future Directions and Research Opportunities *(p. 387)*
+      - Quantum-Resistant Cryptography *(p. 387)*
+      - Bio-Inspired Security Mechanisms *(p. 387)*
+      - AI-Driven Security Optimization *(p. 387)*
+  - 12.4 Authentication and Identity Management in Multi-agent Systems *(p. 387)*
+    - 12.4.1 Distributed PKI in Multi-agent Systems *(p. 388)*
+    - 12.4.2 Blockchain-Based Identity in Multi-agent Systems *(p. 388)*
+    - 12.4.3 Behavior-Based Authentication in Multi-agent Systems *(p. 389)*
+    - 12.4.4 Integrated Multi-agent Authentication Framework *(p. 392)*
+  - 12.5 Securing Embodied AI Agents *(p. 397)*
+    - 12.5.1 Physical Safety Considerations *(p. 397)*
+    - 12.5.2 Cybersecurity for Physical Systems *(p. 398)*
+    - 12.5.3 Human–Robot Interaction Safety *(p. 398)*
+    - 12.5.4 Environmental Adaptation and Robustness *(p. 399)*
+    - 12.5.5 Regulatory Compliance and Standards *(p. 399)*
+  - 12.6 Agentic AI Governance *(p. 400)*
+    - 12.6.1 Proactive Monitoring and Transparency *(p. 400)*
+    - 12.6.2 Anticipating and Preparing for Change *(p. 400)*
+    - 12.6.3 Safety in Development Processes *(p. 401)*
+    - 12.6.4 Testing and Validation *(p. 401)*
+    - 12.6.5 Governance Practices Integrated into Operations *(p. 402)*
+    - 12.6.6 Challenges in Implementation *(p. 403)*
+  - 12.7 Summary *(p. 404)*
+  - 12.8 Questions *(p. 404)*
+  - References *(p. 405)*

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" width="1000" height="570" role="img" aria-label="Boucle de résolution des conflits MAS et rétro-analyse des traces d'exécution en Directly Follows Graphs (DFGs)">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065F46"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="570" fill="#F8FAFC"/>
+
+  <!-- En-tête (sans glyphes déclenchant fallback serif) -->
+  <rect x="0" y="0" width="1000" height="44" fill="#132238"/>
+  <text x="500" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#F8FAFC">Conflits MAS, journal d'événements L &amp; rétro-analyse DFG (§4.5.3)</text>
+
+  <!-- Bande haute : Pipeline fermé 4 étapes -->
+  <rect x="10" y="54" width="980" height="214" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+
+  <!-- Étape 1 : Conflits MAS -->
+  <rect x="20" y="66" width="196" height="146" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="118" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">1. Conflits MAS</text>
+  <text x="118" y="130" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Resource · Goal</text>
+  <text x="118" y="162" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Belief (§3.4.1)</text>
+  <text x="118" y="194" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">5 stratégies rés.</text>
+
+  <line x1="216" y1="139" x2="232" y2="139" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Étape 2 : Journal l in L -->
+  <rect x="234" y="66" width="224" height="146" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="346" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">2. Journal l dans L</text>
+  <text x="346" y="130" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">Traces t ∈ A*</text>
+  <text x="346" y="162" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#1B365D">Multi-ens. l(t)</text>
+  <text x="346" y="194" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Détect. runtime</text>
+
+  <line x1="458" y1="139" x2="474" y2="139" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Étape 3 : DFG G = (N, O) -->
+  <rect x="476" y="66" width="262" height="146" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="607" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">3. DFG G = (N, O)</text>
+  <text x="607" y="130" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">(A,B)∈O ⇔ fₗ ≥ d</text>
+  <text x="607" y="162" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">Nœuds : fₐₗ(A,l)</text>
+  <text x="607" y="194" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Seuil d (filtre)</text>
+
+  <line x1="738" y1="139" x2="754" y2="139" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>
+
+  <!-- Étape 4 : Filtre critique -->
+  <rect x="756" y="66" width="224" height="146" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
+  <text x="868" y="96" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">4. Filtre critique</text>
+  <text x="868" y="130" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Conception BPMN</text>
+  <text x="868" y="162" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Re-planif. MAS</text>
+  <text x="868" y="194" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">Évite faux biais</text>
+
+  <!-- Arc de rétroaction 4 -> 1 avec cartouche élargi -->
+  <path d="M 868 212 L 868 244 L 118 244 L 118 218" fill="none" stroke="#065F46" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <rect x="285" y="226" width="430" height="32" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="1"/>
+  <text x="500" y="250" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Rétroaction conception / règles</text>
+
+  <!-- Panneau bas-gauche : Contre-exemple 1 -->
+  <rect x="10" y="278" width="482" height="282" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="251" y="308" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">1. Paths might not be Executions</text>
+
+  <!-- Modèle AND vrai -->
+  <rect x="20" y="322" width="224" height="176" rx="6" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="132" y="348" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Modèle AND (+)</text>
+  <circle cx="38" cy="418" r="14" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="38" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">A</text>
+  <line x1="52" y1="418" x2="60" y2="418" stroke="#1B365D" stroke-width="2"/>
+  <polygon points="75,403 90,418 75,433 60,418" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="75" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">+</text>
+
+  <path d="M 75 403 L 75 380 L 94 380" fill="none" stroke="#1B365D" stroke-width="2"/>
+  <rect x="94" y="363" width="28" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="108" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">B</text>
+  <line x1="122" y1="380" x2="130" y2="380" stroke="#1B365D" stroke-width="2"/>
+  <rect x="130" y="363" width="28" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="144" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">C</text>
+  <path d="M 158 380 L 177 380 L 177 403" fill="none" stroke="#1B365D" stroke-width="2"/>
+
+  <path d="M 75 433 L 75 456 L 94 456" fill="none" stroke="#1B365D" stroke-width="2"/>
+  <rect x="94" y="439" width="28" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="108" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">D</text>
+  <line x1="122" y1="456" x2="130" y2="456" stroke="#1B365D" stroke-width="2"/>
+  <rect x="130" y="439" width="28" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="144" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">E</text>
+  <path d="M 158 456 L 177 456 L 177 433" fill="none" stroke="#1B365D" stroke-width="2"/>
+
+  <polygon points="177,403 192,418 177,433 162,418" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="177" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">+</text>
+  <line x1="192" y1="418" x2="205" y2="418" stroke="#1B365D" stroke-width="2"/>
+  <circle cx="219" cy="418" r="14" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="219" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#065F46">F</text>
+
+  <!-- DFG trompeur (tous arcs orientés) -->
+  <rect x="254" y="322" width="228" height="176" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="368" y="348" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">DFG (perte de +)</text>
+  <circle cx="274" cy="418" r="15" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="274" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">A</text>
+  <line x1="286" y1="408" x2="314" y2="386" stroke="#991B1B" stroke-width="3" marker-end="url(#arr-r)"/>
+  <line x1="286" y1="428" x2="314" y2="450" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <rect x="318" y="363" width="32" height="34" rx="4" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="334" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#991B1B">B</text>
+  <line x1="350" y1="380" x2="366" y2="380" stroke="#991B1B" stroke-width="3" marker-end="url(#arr-r)"/>
+  <rect x="370" y="363" width="32" height="34" rx="4" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="386" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#991B1B">C</text>
+  <line x1="402" y1="386" x2="438" y2="412" stroke="#991B1B" stroke-width="3" marker-end="url(#arr-r)"/>
+
+  <rect x="318" y="439" width="32" height="34" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="334" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#475569">D</text>
+  <line x1="350" y1="456" x2="366" y2="456" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <rect x="370" y="439" width="32" height="34" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="386" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#475569">E</text>
+  <line x1="402" y1="450" x2="438" y2="424" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <circle cx="456" cy="418" r="15" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="456" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">F</text>
+
+  <!-- Cartouche bas-gauche -->
+  <text x="251" y="536" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">⟨A,B,C,F⟩ ∈ DFG : omet D,E !</text>
+
+  <!-- Panneau bas-droite : Contre-exemple 2 -->
+  <rect x="508" y="278" width="482" height="282" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="749" y="308" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">2. Loops might not be Loops</text>
+
+  <!-- Modèle acyclique -->
+  <rect x="518" y="322" width="224" height="176" rx="6" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="630" y="348" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">Modèle acyclique</text>
+  <circle cx="536" cy="418" r="14" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="536" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">A</text>
+  <line x1="550" y1="418" x2="562" y2="418" stroke="#1B365D" stroke-width="2"/>
+  <polygon points="578,402 594,418 578,434 562,418" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="578" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">+</text>
+  <path d="M 578 402 L 578 380 L 610 380" fill="none" stroke="#1B365D" stroke-width="2"/>
+  <rect x="610" y="363" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="627" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">B</text>
+  <path d="M 644 380 L 674 380 L 674 402" fill="none" stroke="#1B365D" stroke-width="2"/>
+
+  <path d="M 578 434 L 578 456 L 610 456" fill="none" stroke="#1B365D" stroke-width="2"/>
+  <rect x="610" y="439" width="34" height="34" rx="4" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
+  <text x="627" y="464" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">D</text>
+  <path d="M 644 456 L 674 456 L 674 434" fill="none" stroke="#1B365D" stroke-width="2"/>
+
+  <polygon points="674,402 690,418 674,434 658,418" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="674" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#B45309">+</text>
+  <line x1="690" y1="418" x2="700" y2="418" stroke="#1B365D" stroke-width="2"/>
+  <rect x="700" y="401" width="36" height="34" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
+  <text x="718" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#065F46">CF</text>
+
+  <!-- DFG faux cycle (tous arcs orientés) -->
+  <rect x="752" y="322" width="228" height="176" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+  <text x="866" y="348" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#991B1B">DFG (faux cycle)</text>
+  <circle cx="774" cy="418" r="15" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="774" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">A</text>
+  <line x1="788" y1="410" x2="834" y2="384" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <line x1="788" y1="426" x2="834" y2="452" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+
+  <rect x="838" y="362" width="36" height="34" rx="4" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="856" y="387" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">B</text>
+
+  <rect x="838" y="442" width="36" height="34" rx="4" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="856" y="467" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">D</text>
+
+  <!-- Cycle B <-> D -->
+  <path d="M 848 396 L 848 438" fill="none" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-r)"/>
+  <path d="M 864 442 L 864 400" fill="none" stroke="#991B1B" stroke-width="2.5" marker-end="url(#arr-r)"/>
+
+  <line x1="874" y1="384" x2="926" y2="412" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <line x1="874" y1="452" x2="926" y2="424" stroke="#475569" stroke-width="2" marker-end="url(#arr-s)"/>
+  <rect x="930" y="401" width="38" height="34" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <text x="949" y="426" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#0F172A">CF</text>
+
+  <!-- Cartouche bas-droite -->
+  <text x="749" y="536" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#991B1B">Cycle B↔D : admet ⟨A,B,D,B,D,CF⟩</text>
+</svg>

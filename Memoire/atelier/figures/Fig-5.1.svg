@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 540" width="1060" height="540" role="img" aria-label="Cartographie de la surface d'attaque agentique : chaîne offensive, Software Supply Chain et OWASP Top 10 for AI Agents">
+  <defs>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D"/>
+    </marker>
+  </defs>
+
+  <!-- Fond -->
+  <rect x="0" y="0" width="1060" height="540" fill="#F8FAFC"/>
+
+  <!-- En-tête -->
+  <rect x="0" y="0" width="1060" height="44" fill="#132238"/>
+  <text x="530" y="31" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Surface d'attaque agentique, Supply Chain et OWASP (§5.1)</text>
+
+  <!-- Colonne 1 : Chaîne offensive et ingénierie sociale -->
+  <rect x="10" y="54" width="328" height="474" rx="10" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
+  <text x="174" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#991B1B">1. Chaîne offensive</text>
+
+  <!-- Boîte 1A : Red Teaming -->
+  <rect x="18" y="98" width="312" height="132" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="174" y="128" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#132238">Red Teaming (§6.1)</text>
+  <text x="174" y="160" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">GOAT (97% / 88% ASR)</text>
+  <text x="174" y="190" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">AART · OpenAI RL</text>
+  <text x="174" y="218" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#475569">PyRIT · Burpference</text>
+
+  <!-- Boîte 1B : Bug Bounty & Zero-Day -->
+  <rect x="18" y="242" width="312" height="132" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="174" y="272" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#132238">Bug Bounty · 0-Day</text>
+  <text x="174" y="304" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">BountyAgent (scope)</text>
+  <text x="174" y="334" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Big Sleep (SQLite)</text>
+  <text x="174" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#475569">DeepFuzz (VAE · angr)</text>
+
+  <!-- Boîte 1C : Ingénierie sociale -->
+  <rect x="18" y="386" width="312" height="130" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+  <text x="174" y="416" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#B45309">Ing. sociale (§6.2)</text>
+  <text x="174" y="448" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Deepfake Arup (25,6M)</text>
+  <text x="174" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Phishing adaptatif</text>
+  <text x="174" y="506" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#475569">Vishing (3 s · MGM)</text>
+
+  <!-- Colonne 2 : Supply Chain + Cœur AI Agent + Attaques modèles -->
+  <rect x="356" y="54" width="328" height="164" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  <text x="520" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#B45309">2. Supply Chain (§6.3)</text>
+  <text x="520" y="116" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Faux paquets · APIs</text>
+  <text x="520" y="146" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">CI/CD · Runtime · SCA</text>
+  <text x="520" y="176" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#991B1B">Trojan BlankBot (C2)</text>
+  <text x="520" y="206" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#065F46">Parade : GNN · ML</text>
+
+  <!-- Cible centrale : Cœur AI Agent -->
+  <rect x="356" y="242" width="328" height="96" rx="10" fill="#132238" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="520" y="280" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#F8FAFC">Cœur AI Agent</text>
+  <text x="520" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#F59E0B">Modèle · Mémoire · NHI</text>
+
+  <!-- Bas : Défaillances & Modèles/VLM -->
+  <rect x="356" y="362" width="328" height="166" rx="10" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+  <text x="520" y="392" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#991B1B">Modèles &amp; VLM (§12.1)</text>
+  <text x="520" y="424" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Data Poisoning · Vol</text>
+  <text x="520" y="454" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Pop-ups VLM (86 %)</text>
+  <text x="520" y="484" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#475569">Bogues · Pannes · Biais</text>
+  <text x="520" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#065F46">NIST TEVV · TEE</text>
+
+  <!-- Colonne 3 : OWASP Top 10 for AI Agents -->
+  <rect x="702" y="54" width="348" height="474" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
+  <text x="876" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#132238">3. OWASP Agentic Top 10</text>
+
+  <rect x="710" y="98" width="332" height="62" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="876" y="126" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">1. Auth Hijack</text>
+  <text x="876" y="152" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">2. Critical Systems</text>
+
+  <rect x="710" y="168" width="332" height="62" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="876" y="196" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">3. Goal Manipulation</text>
+  <text x="876" y="222" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">4. Hallucination Expl.</text>
+
+  <rect x="710" y="238" width="332" height="62" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="876" y="266" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">5. Blast Radius</text>
+  <text x="876" y="292" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">6. Memory Manipul.</text>
+
+  <rect x="710" y="308" width="332" height="62" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="876" y="336" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">7. Orchestration MAS</text>
+  <text x="876" y="362" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">8. Resource Exhaust.</text>
+
+  <rect x="710" y="378" width="332" height="62" rx="6" fill="#EFF6FF" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="876" y="406" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">9. Supply Chain</text>
+  <text x="876" y="432" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">10. KB Poisoning</text>
+
+  <rect x="710" y="450" width="332" height="66" rx="6" fill="#ECFDF5" stroke="#065F46" stroke-width="1.8"/>
+  <text x="876" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#065F46">OWASP LLM + NHI</text>
+  <text x="876" y="506" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Instr. Hierarchy · RBAC</text>
+
+  <!-- Flèches convergentes -->
+  <line x1="338" y1="290" x2="353" y2="290" stroke="#991B1B" stroke-width="3" marker-end="url(#arr-red)"/>
+  <line x1="520" y1="218" x2="520" y2="238" stroke="#B45309" stroke-width="3" marker-end="url(#arr-amber)"/>
+  <line x1="520" y1="362" x2="520" y2="342" stroke="#991B1B" stroke-width="3" marker-end="url(#arr-red)"/>
+  <line x1="684" y1="290" x2="699" y2="290" stroke="#1B365D" stroke-width="3" marker-end="url(#arr-navy)"/>
+</svg>

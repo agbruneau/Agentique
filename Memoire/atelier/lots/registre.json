@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-01T02:20:11Z",
+  "units": {
+    "ch01": {
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch01.md",
+      "target_file": "atelier/manuscrit/ch01-introduction.md",
+      "author_worker": "W-CH01",
+      "figures": [
+        "Fig-1.1",
+        "Fig-1.2",
+        "Fig-1.3"
+      ],
+      "sha256_lot": "3df1d49b512ed01625732f9ba606eed7da9f6615549db8d8031f3c680d0abf11",
+      "sha256_manuscrit": "96ed4ddd9df82721a5b56de198fd82a572c95ce017d70d25c4e74a8cb2e31786",
+      "word_count": 3696,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    "ch02": {
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch02.md",
+      "target_file": "atelier/manuscrit/ch02-etat-de-lart.md",
+      "author_worker": "W-CH02",
+      "figures": [
+        "Fig-2.1",
+        "Fig-2.2",
+        "Fig-2.3",
+        "Fig-2.4"
+      ],
+      "sha256_lot": "5d98debae107041ea8cb93a150934656c84f683807520bebe6531671bf976e60",
+      "sha256_manuscrit": "e41dab49cb750c83cb4f5ea3fab8da9e78e8b67bf035479e8ce4dc747e1de92c",
+      "word_count": 4895,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    "ch03": {
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch03.md",
+      "target_file": "atelier/manuscrit/ch03-architecture.md",
+      "author_worker": "W-CH03",
+      "figures": [
+        "Fig-3.1",
+        "Fig-3.2",
+        "Fig-3.3",
+        "Fig-3.4",
+        "Fig-3.5"
+      ],
+      "sha256_lot": "1fc3661abff874def8b734bbb3d3e56e00e2e5cd267ade40248039e51d7138c3",
+      "sha256_manuscrit": "23550d35bc5fdf71e1777df3719dd1001cebd98d34f0546dcd60b43bf76b43be",
+      "word_count": 4854,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    "ch04": {
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch04.md",
+      "target_file": "atelier/manuscrit/ch04-modelisation.md",
+      "author_worker": "W-CH04",
+      "figures": [
+        "Fig-4.1",
+        "Fig-4.2",
+        "Fig-4.3",
+        "Fig-4.4",
+        "Fig-4.5",
+        "Fig-4.6"
+      ],
+      "sha256_lot": "df6ec04b9915f6ed88592bc1648af7981296c9e749b997e3412360f3d8c4aa84",
+      "sha256_manuscrit": "d7303f2c09a4ccbdf2892384fdb9f2a2910f72fddb7131f0f22b2648c123e36d",
+      "word_count": 5998,
+      "applied_at": "2026-12-01T02:20:11Z"
+    },
+    "ch05": {
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch05.md",
+      "target_file": "atelier/manuscrit/ch05-securite-gouvernance.md",
+      "author_worker": "W-CH05",
+      "figures": [
+        "Fig-5.1",
+        "Fig-5.2",
+        "Fig-5.3",
+        "Fig-5.4"
+      ],
+      "sha256_lot": "cdc0b0f812a5ebd5913aa29cdbc00f469a38b0fc6fc12ae7aecc8e9b5f036db9",
+      "sha256_manuscrit": "031400a9aa2e9ea24b843fbd73e7d82d3c8a2c5713ccc3ab8f9291ef1998d508",
+      "word_count": 4825,
+      "applied_at": "2026-12-01T02:08:33Z"
+    },
+    "ch06": {
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch06.md",
+      "target_file": "atelier/manuscrit/ch06-evaluation-cas.md",
+      "author_worker": "W-CH06",
+      "figures": [
+        "Fig-6.1",
+        "Fig-6.2",
+        "Fig-6.3",
+        "Fig-6.4"
+      ],
+      "sha256_lot": "bd97781bebf7142966cd5bca1f73082f2e362af747665db635e1c1744d456b74",
+      "sha256_manuscrit": "ed1d69cee1e377492c8b9193c586db6a233a66285a6d4dc861abedf8d62c24be",
+      "word_count": 4804,
+      "applied_at": "2026-12-01T02:08:33Z"
+    },
+    "ch07": {
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-ch07.md",
+      "target_file": "atelier/manuscrit/ch07-conclusion.md",
+      "author_worker": "W-CH07",
+      "figures": [
+        "Fig-7.1",
+        "Fig-7.2",
+        "Fig-7.3"
+      ],
+      "sha256_lot": "3a303e958dab0e27646184fd13ed37b846a3bc13a30c60f5d3e89591ad8206d0",
+      "sha256_manuscrit": "a9b4757df6ac106475019bf6dc1139e26a288ae392466da03cb63595ebb7d0de",
+      "word_count": 3087,
+      "applied_at": "2026-12-01T01:30:04Z"
+    },
+    "biblio": {
+      "unit_id": "biblio",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-biblio.md",
+      "target_file": "atelier/manuscrit/08-bibliographie.md",
+      "author_worker": "W-BIBLIO",
+      "figures": [],
+      "sha256_lot": "828e50fc8bda7f5287367760352da66bfa4b29eecfbf7489ca0526278aad0ef2",
+      "sha256_manuscrit": "6668f9d5b31379b1b41754f4d39fcafc8f67994e6afd0027356be3ef1ef7c7f2",
+      "word_count": 882,
+      "applied_at": "2026-12-01T01:30:04Z"
+    },
+    "annexe-a": {
+      "unit_id": "annexe-a",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-a.md",
+      "target_file": "atelier/manuscrit/annexe-a-correspondance.md",
+      "author_worker": "W-ANN-AB",
+      "figures": [],
+      "sha256_lot": "ea7f5878370548fb6166aad337ee05f9fa67a79745c6d47af7ce6c459f718ef7",
+      "sha256_manuscrit": "965735a9a09bdf12d8633cfe9980589741dcca6c83e6cb956941775908214f1c",
+      "word_count": 593,
+      "applied_at": "2026-12-01T00:56:34Z"
+    },
+    "annexe-b": {
+      "unit_id": "annexe-b",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-b.md",
+      "target_file": "atelier/manuscrit/annexe-b-patrons-soundness.md",
+      "author_worker": "W-ANN-AB",
+      "figures": [],
+      "sha256_lot": "075e57da224b97554fa2fa77611120d18dcc7b421b25dc4cb797b4ebb09478f2",
+      "sha256_manuscrit": "079cd4d366a0a4bd1929d299d3d052c27eedf4c21e1b81c8ea6f2726f99189d5",
+      "word_count": 607,
+      "applied_at": "2026-12-01T01:12:32Z"
+    },
+    "annexe-c": {
+      "unit_id": "annexe-c",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-c.md",
+      "target_file": "atelier/manuscrit/annexe-c-normes.md",
+      "author_worker": "W-ANN-CD",
+      "figures": [],
+      "sha256_lot": "18f7d9fc158a966c74fdca28e5e2017dbd71e9dd2bddbbd106191408a76aea1a",
+      "sha256_manuscrit": "570543be3097b0661757b7412992e3273462d3f0fd9da93dac45eef379fcc98d",
+      "word_count": 618,
+      "applied_at": "2026-12-01T01:12:35Z"
+    },
+    "annexe-d": {
+      "unit_id": "annexe-d",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-d.md",
+      "target_file": "atelier/manuscrit/annexe-d-grille-audit.md",
+      "author_worker": "W-ANN-CD",
+      "figures": [],
+      "sha256_lot": "3fbbd25a321034a6fe674d670011a1a4c94e534e88980d0962a0e49884e397f3",
+      "sha256_manuscrit": "a5f7b8e158bdff417f59d0cf6c109be86a001403f80afc268b16a48c36eabf69",
+      "word_count": 615,
+      "applied_at": "2026-12-01T01:12:40Z"
+    },
+    "liminaire": {
+      "unit_id": "liminaire",
+      "milestone": "M5",
+      "lot_file": "atelier/lots/m5-liminaire.md",
+      "target_file": "atelier/manuscrit/00-liminaire.md",
+      "author_worker": "W-LIMINAIRE",
+      "figures": [],
+      "sha256_lot": "d9a82dcd70203a4e4b8cf80762658953f03395e2235e9bbfea767cc3d527014d",
+      "sha256_manuscrit": "abb67a35c86983f821d0c07e7588531b1325279d438b532f92a8a373c7ac55f4",
+      "word_count": 2218,
+      "applied_at": "2026-12-01T01:52:21Z"
+    }
+  },
+  "history": [
+    {
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch01.md",
+      "author_worker": "W-CH01",
+      "sha256_manuscrit": "e695a4a971d72b6d9f180d21d9df44fe950de17c01a1a3d882b61d5ff082ad49",
+      "word_count": 3696,
+      "applied_at": "2026-11-30T22:13:11Z"
+    },
+    {
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch02.md",
+      "author_worker": "W-CH02",
+      "sha256_manuscrit": "e1aea915c48bab810e426ae4a8d7188f2e1098456733ab21860e0610ae909c0a",
+      "word_count": 4895,
+      "applied_at": "2026-11-30T22:13:17Z"
+    },
+    {
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch03.md",
+      "author_worker": "W-CH03",
+      "sha256_manuscrit": "b9dff77ec8fffe0883a7cdc1315034a5610c6228022eb0e2b98e5b7873842592",
+      "word_count": 4847,
+      "applied_at": "2026-11-30T22:38:34Z"
+    },
+    {
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch04.md",
+      "author_worker": "W-CH04",
+      "sha256_manuscrit": "9525633dac76e469e118791f116160e68bd9252fd578f8b37ca3a12adc828eea",
+      "word_count": 5980,
+      "applied_at": "2026-11-30T22:38:37Z"
+    },
+    {
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch05.md",
+      "author_worker": "W-CH05",
+      "sha256_manuscrit": "b50331bd35ef01476a72625ec4b1aab1afac363abba98fb84483f4cd4cf4ff2a",
+      "word_count": 4894,
+      "applied_at": "2026-11-30T23:15:40Z"
+    },
+    {
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch06.md",
+      "author_worker": "W-CH06",
+      "sha256_manuscrit": "2f8d5082f7102bb0647688ef92517adca2839d3ecc7c0e3e5d32140b7f23c0ce",
+      "word_count": 4852,
+      "applied_at": "2026-11-30T23:15:40Z"
+    },
+    {
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch05.md",
+      "author_worker": "W-CH05",
+      "sha256_manuscrit": "d3e0a4f4ae5aba7728da380888da8ab3a6cfc8ec077e39333f921a56edce1e10",
+      "word_count": 4813,
+      "applied_at": "2026-11-30T23:36:08Z"
+    },
+    {
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch06.md",
+      "author_worker": "W-CH06",
+      "sha256_manuscrit": "048b96a9081e150d9b3a4e1009639255d3b67d74247e2dabd14e217ea4856865",
+      "word_count": 4807,
+      "applied_at": "2026-11-30T23:36:09Z"
+    },
+    {
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch05.md",
+      "author_worker": "W-CH05",
+      "sha256_manuscrit": "0ed1c232e986be25bb28ad0c38ea0caffae87ca449f9643b14fd3d50d56119cc",
+      "word_count": 4825,
+      "applied_at": "2026-11-30T23:54:06Z"
+    },
+    {
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch06.md",
+      "author_worker": "W-CH06",
+      "sha256_manuscrit": "61c578fe21c6ac1eca39d385940c9509c7ac16d101c7cff72d19bf1130b9631b",
+      "word_count": 4804,
+      "applied_at": "2026-11-30T23:54:06Z"
+    },
+    {
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-ch07.md",
+      "author_worker": "W-CH07",
+      "sha256_manuscrit": "653ae5ce59602790dfc70eb4940fe1f5ebf8d5e5554f2a80125400ccbd57aa84",
+      "word_count": 3087,
+      "applied_at": "2026-12-01T00:56:34Z"
+    },
+    {
+      "unit_id": "biblio",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-biblio.md",
+      "author_worker": "W-BIBLIO",
+      "sha256_manuscrit": "40fcec1a414036024b15a68dff1f66b1519bcae28343d1928699f86d8079ba5d",
+      "word_count": 897,
+      "applied_at": "2026-12-01T00:56:34Z"
+    },
+    {
+      "unit_id": "annexe-a",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-a.md",
+      "author_worker": "W-ANN-AB",
+      "sha256_manuscrit": "965735a9a09bdf12d8633cfe9980589741dcca6c83e6cb956941775908214f1c",
+      "word_count": 593,
+      "applied_at": "2026-12-01T00:56:34Z"
+    },
+    {
+      "unit_id": "annexe-b",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-b.md",
+      "author_worker": "W-ANN-AB",
+      "sha256_manuscrit": "da6ae931978f5aa3bcd2bc1b9fc5452597249f55dafe5e7b60f308cbd76a19e2",
+      "word_count": 594,
+      "applied_at": "2026-12-01T00:56:35Z"
+    },
+    {
+      "unit_id": "annexe-c",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-c.md",
+      "author_worker": "W-ANN-CD",
+      "sha256_manuscrit": "052a8c0435d3fa1fa3ded36c7f119c0afe7c91c2a8632b68eba0c125d6ae8821",
+      "word_count": 611,
+      "applied_at": "2026-12-01T00:56:35Z"
+    },
+    {
+      "unit_id": "annexe-d",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-d.md",
+      "author_worker": "W-ANN-CD",
+      "sha256_manuscrit": "a054f2574c0e45c0e4cfe391e109ce65bb0dc7007dcf335fbccd7f3c28730d17",
+      "word_count": 609,
+      "applied_at": "2026-12-01T00:56:35Z"
+    },
+    {
+      "unit_id": "biblio",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-biblio.md",
+      "author_worker": "W-BIBLIO",
+      "sha256_manuscrit": "0895cb590cb975452fbf16e3f34b6cc1caf40b431a40d3724760adc0a0ef1620",
+      "word_count": 899,
+      "applied_at": "2026-12-01T01:12:28Z"
+    },
+    {
+      "unit_id": "annexe-b",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-b.md",
+      "author_worker": "W-ANN-AB",
+      "sha256_manuscrit": "079cd4d366a0a4bd1929d299d3d052c27eedf4c21e1b81c8ea6f2726f99189d5",
+      "word_count": 607,
+      "applied_at": "2026-12-01T01:12:32Z"
+    },
+    {
+      "unit_id": "annexe-c",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-c.md",
+      "author_worker": "W-ANN-CD",
+      "sha256_manuscrit": "570543be3097b0661757b7412992e3273462d3f0fd9da93dac45eef379fcc98d",
+      "word_count": 618,
+      "applied_at": "2026-12-01T01:12:35Z"
+    },
+    {
+      "unit_id": "annexe-d",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-annexe-d.md",
+      "author_worker": "W-ANN-CD",
+      "sha256_manuscrit": "a5f7b8e158bdff417f59d0cf6c109be86a001403f80afc268b16a48c36eabf69",
+      "word_count": 615,
+      "applied_at": "2026-12-01T01:12:40Z"
+    },
+    {
+      "unit_id": "ch01",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch01.md",
+      "author_worker": "W-CH01",
+      "sha256_manuscrit": "96ed4ddd9df82721a5b56de198fd82a572c95ce017d70d25c4e74a8cb2e31786",
+      "word_count": 3696,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    {
+      "unit_id": "ch02",
+      "milestone": "M1",
+      "lot_file": "atelier/lots/m1-ch02.md",
+      "author_worker": "W-CH02",
+      "sha256_manuscrit": "e41dab49cb750c83cb4f5ea3fab8da9e78e8b67bf035479e8ce4dc747e1de92c",
+      "word_count": 4895,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    {
+      "unit_id": "ch03",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch03.md",
+      "author_worker": "W-CH03",
+      "sha256_manuscrit": "23550d35bc5fdf71e1777df3719dd1001cebd98d34f0546dcd60b43bf76b43be",
+      "word_count": 4854,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    {
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch04.md",
+      "author_worker": "W-CH04",
+      "sha256_manuscrit": "27c8957557b2fa36cbdf4f8787271e2833c2d0848b96f0631a4614670c20be58",
+      "word_count": 5998,
+      "applied_at": "2026-12-01T01:30:03Z"
+    },
+    {
+      "unit_id": "ch07",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-ch07.md",
+      "author_worker": "W-CH07",
+      "sha256_manuscrit": "a9b4757df6ac106475019bf6dc1139e26a288ae392466da03cb63595ebb7d0de",
+      "word_count": 3087,
+      "applied_at": "2026-12-01T01:30:04Z"
+    },
+    {
+      "unit_id": "biblio",
+      "milestone": "M4",
+      "lot_file": "atelier/lots/m4-biblio.md",
+      "author_worker": "W-BIBLIO",
+      "sha256_manuscrit": "6668f9d5b31379b1b41754f4d39fcafc8f67994e6afd0027356be3ef1ef7c7f2",
+      "word_count": 882,
+      "applied_at": "2026-12-01T01:30:04Z"
+    },
+    {
+      "unit_id": "liminaire",
+      "milestone": "M5",
+      "lot_file": "atelier/lots/m5-liminaire.md",
+      "author_worker": "W-LIMINAIRE",
+      "sha256_manuscrit": "72522958d2b571c43b809523d1c8d9d025ec81d8ad6d076aefe945e2f8ceec9a",
+      "word_count": 2211,
+      "applied_at": "2026-12-01T01:44:02Z"
+    },
+    {
+      "unit_id": "liminaire",
+      "milestone": "M5",
+      "lot_file": "atelier/lots/m5-liminaire.md",
+      "author_worker": "W-LIMINAIRE",
+      "sha256_manuscrit": "abb67a35c86983f821d0c07e7588531b1325279d438b532f92a8a373c7ac55f4",
+      "word_count": 2218,
+      "applied_at": "2026-12-01T01:52:21Z"
+    },
+    {
+      "unit_id": "ch05",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch05.md",
+      "author_worker": "W-CH05",
+      "sha256_manuscrit": "031400a9aa2e9ea24b843fbd73e7d82d3c8a2c5713ccc3ab8f9291ef1998d508",
+      "word_count": 4825,
+      "applied_at": "2026-12-01T02:08:33Z"
+    },
+    {
+      "unit_id": "ch06",
+      "milestone": "M3",
+      "lot_file": "atelier/lots/m3-ch06.md",
+      "author_worker": "W-CH06",
+      "sha256_manuscrit": "ed1d69cee1e377492c8b9193c586db6a233a66285a6d4dc861abedf8d62c24be",
+      "word_count": 4804,
+      "applied_at": "2026-12-01T02:08:33Z"
+    },
+    {
+      "unit_id": "ch04",
+      "milestone": "M2",
+      "lot_file": "atelier/lots/m2-ch04.md",
+      "author_worker": "W-CH04",
+      "sha256_manuscrit": "d7303f2c09a4ccbdf2892384fdb9f2a2910f72fddb7131f0f22b2648c123e36d",
+      "word_count": 5998,
+      "applied_at": "2026-12-01T02:20:11Z"
+    }
+  ]
+}

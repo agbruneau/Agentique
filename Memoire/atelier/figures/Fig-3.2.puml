@@ -1,0 +1,67 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Liberation Sans"
+skinparam defaultFontSize 32
+skinparam packageFontSize 32
+skinparam ArrowColor #1B365D
+skinparam ArrowThickness 2.5
+skinparam nodesep 8
+skinparam ranksep 24
+skinparam padding 5
+skinparam roundcorner 10
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B365D
+  BorderThickness 2
+  FontColor #0F172A
+}
+skinparam package {
+  BackgroundColor #F1F5F9
+  BorderColor #475569
+  BorderThickness 2
+  FontColor #132238
+  FontStyle bold
+}
+
+package "Seven-Layer\n(Huang §2.1)" as P_SL #EFF6FF;line:1B365D;text:132238 {
+  rectangle "L7 Agent Ecosystem" as L7 #FFFFFF;line:1B365D
+  rectangle "L5 Eval & Observ." as L5 #FFFFFF;line:1B365D
+  rectangle "L4 Deploy (Letta, K8s)" as L4 #FFFFFF;line:1B365D
+  rectangle "L3 Agent Frameworks" as L3 #FFFFFF;line:1B365D
+  rectangle "L2 Data Ops (RAG)" as L2 #FFFFFF;line:1B365D
+  rectangle "L1 Foundation Models" as L1 #FFFFFF;line:1B365D
+  rectangle "L6 Security & Compliance\n(Strate transversale)" as L6 #FEF2F2;line:991B1B;text:991B1B
+}
+
+package "WfMC RA\n(Weske §8.1.3)" as P_WF #FFFBEB;line:B45309;text:132238 {
+  rectangle "If. 2 Clients /\nIf. 4 Inter-moteurs" as WF24 #FFFFFF;line:B45309
+  rectangle "If. 5 Admin & Monit." as WF5 #FFFFFF;line:B45309
+  rectangle "If. 1 Déf. (XPDL)" as WF1 #FFFFFF;line:B45309
+  rectangle "Workflow Enactment\nService (Moteur)" as WFE #132238;text:F8FAFC;line:F59E0B
+  rectangle "If. 3 Invoked Apps" as WF3 #FFFFFF;line:B45309
+}
+
+package "SOA & API\n(Weske · Vernadat · Huang)" as P_SOA #ECFDF5;line:065F46;text:065F46 {
+  rectangle "API Gateway (/agents,\n/tasks) · Hooks · SDK" as API #FFFFFF;line:065F46
+  rectangle "OAuth2 · OIDC · JWT\nRBAC & ABAC" as SEC #FEF2F2;line:991B1B;text:991B1B
+  rectangle "Composition SOA/ESB\nWS-BPEL · WSDL · WS-*" as SOA #FFFFFF;line:065F46
+  rectangle "Binding : Static (Build)\nvs Dynamic (Onto.)" as BIND #FFFBEB;line:B45309
+}
+
+L7 <--> WF24
+L5 <--> WF5
+L4 <--> WF1
+L3 <--> WFE
+L2 <--> WF3
+L1 -[hidden]-> WF3
+L6 <--> SEC
+
+WF24 <--> API
+WF5 <--> API
+WF1 <--> SOA
+WFE <--> SOA
+WF3 <--> BIND
+@enduml
