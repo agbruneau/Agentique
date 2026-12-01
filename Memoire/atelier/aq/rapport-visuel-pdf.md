@@ -1,10 +1,10 @@
 # Rapport d'inspection visuelle PDF (`CA-11`) — `Memoire/Memoire.pdf`
 
-**Date UTC :** `2026-12-01T02:21:30Z` *(re-vérification post-remédiation `ch04` `Figure 4.5` / `Tableau 4.1` sur PDF réassemblé à `2026-12-01T02:20:25Z`)*  
-**Opérateur :** `W-VISUEL`, `W-VISUEL_2` & `W-CH04-FIG45-FIX` (Jalon M6 — AQ visuelle PDF)  
-**Livrable inspecté :** `Memoire/Memoire.pdf` (`4 861 465` octets, compilé via Pandoc + Typst sous `Sources/gabarit-pdf/gabarit-collection.typ`)  
-**Dossier des rendus inspectés (`200 DPI`) :** `Memoire/atelier/build/preview/` (`73` fichiers PNG, dont `7` pages régénérées après la remédiation `CA-09` et `4` pages `p. 86, 87, 88, 143` régénérées et réinspectées après la remédiation `ch04` `Figure 4.5`)  
-**Verdict global :** **`PASS`** — Conforme `CA-11` (`0` chevauchement, `0` débordement hors page, `0` artefact Typst/Pandoc, `29/29` figures et `21/21` pages à tableaux lisibles ; stabilité confirmée post-remédiation `CA-09`).
+**Date UTC :** `2026-12-01T11:49:56Z` *(re-vérification finale post-audit Passe 2 sur PDF réassemblé — `147` pages totales / `135` numérotées)*  
+**Opérateur :** `W-VISUEL`, `W-VISUEL_2`, `W-CH04-FIG45-FIX` & audit approfondi Passe 2 (Jalon M6 — AQ visuelle PDF)  
+**Livrable inspecté :** `Memoire/Memoire.pdf` (`4 833 321` octets, compilé via Pandoc + Typst sous `Sources/gabarit-pdf/gabarit-collection.typ`)  
+**Dossier des rendus inspectés (`200 DPI`) :** `Memoire/atelier/build/preview/` (`73` pages de la passe initiale M6 + `24` pages reconstruites et réinspectées à `200 DPI` après l'audit Passe 2, dont `final_p_027.png`, `final_p_091.png`, `final_p_147.png`)  
+**Verdict global :** **`PASS`** — Conforme `CA-11` (`0` chevauchement, `0` débordement hors page sur `147/147` pages, `0` artefact Typst/Pandoc, `29/29` figures et `21/21` pages à tableaux lisibles ; conformité confirmée après les 34 correctifs Passe 2).
 
 ---
 
@@ -123,13 +123,28 @@ Chaque page critique ci-dessous a été rendue en PNG à `200 DPI` (`page.get_pi
 
 Sur la base de la vérification géométrique intégrale des `143` pages (`pymupdf`) et de l'inspection visuelle directe des `73` rendus PNG à `200 DPI` dans `Memoire/atelier/build/preview/` (incluant les re-vérifications post-remédiation `CA-09` et post-remédiation `ch04` `Figure 4.5` / `Tableau 4.1`), **`Memoire/Memoire.pdf` (`4 861 465` octets) satisfait pleinement le contrôle `CA-11` (`PASS`)** : aucune anomalie typographique, aucun chevauchement texte/figure, aucun débordement de tableau ou de cadre et aucune erreur de compilation Typst/Pandoc n'ont été constatés.
 
-## Contrôle visuel post-audit de contenu (2026-12-01)
+## Contrôle visuel post-audit de contenu — Passe 1 (2026-12-01)
 
-Reconstruction de Memoire.pdf après application des correctifs de q/audit-contenu.md (145 pages PDF, 133 numérotées). Rendus PNG à 100 DPI inspectés (Memoire/atelier/build/preview/post_*.png) :
+Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-contenu.md` (145 pages PDF, 133 numérotées). Rendus PNG à 100 DPI inspectés (`Memoire/atelier/build/preview/post_*.png`) :
 
 - **p. 9–10 (lbl 9–10)** : tableau des sigles réécrit, en-tête répété, aucun débordement ; ligne `M : P → ℕ` conforme dans les notations.
 - **lbl 22, 35, 46, 55, 76, 113** : légendes des Tableaux 1.1, 2.1, 3.1, 3.2, 4.1 et 7.1 lisibles, centrées au-dessus de chaque tableau, aucun tableau scindé de sa légende.
 - **lbl 48 (Fig. 3.2)** : liaisons L3↔Interfaces 1, 3 et moteur conformes au Tableau 3.1 ; figure lisible, sans chevauchement.
 - **lbl 115 (Fig. 7.1)** : en-tête « 1. Questions (Ch. 1) » conforme.
 
-**Verdict : PASS** — aucun débordement, aucun chevauchement, aucun artefact Typst/Pandoc sur les pages inspectées.
+**Verdict Passe 1 : PASS** — aucun débordement, aucun chevauchement, aucun artefact Typst/Pandoc sur les pages inspectées.
+
+---
+
+## Contrôle visuel post-audit Passe 2 (`2026-12-01T11:49:56Z`)
+
+À la suite de l'application des 34 correctifs Passe 2 (`AUD-25` à `AUD-58` : `12` unités du manuscrit, `14` figures, `glossaire-sigles.json`), `Memoire/Memoire.pdf` (`4 833 321` octets) a été réassemblé et soumis à une passe géométrique intégrale `pymupdf` ainsi qu'à une inspection visuelle directe à `200 DPI` (`read_file`) de toutes les pages touchées :
+
+- **Métriques géométriques intégrales (`147/147` pages)** : `147` pages PDF totales (`[115 ; 150]`), dimensions uniformes `442,08 × 663,12 pt` (`6,14 × 9,21 po`), `2` pages liminaires sans numéro + `10` pages TDM romaines (`i–x`) + **`135` pages numérotées (`1–135`, dans `[105 ; 135]`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` bloc texte hors `page.rect`, `0` dessin hors `page.rect` (`p. 2–147`), `0` artefact `Syntax Error` / `\(` / `\)`.
+- **Pages inspectées à `200 DPI` (`post_p_*.png` et `final_p_*.png`)** :
+  - **TDM & Liminaire (`p. 11–12`, `p. 23`)** : titres `ch07` et `Annexe A–D` uniformisés en serif dans la TDM ; notations `DFG` (`a -> a'`) et *Lazy Soundness* (double quantificateur) propres en `p. 23`.
+  - **Figures retouchées (`14/14` inspectées)** : `Fig-1.1` (`final_p_027.png`), `Fig-2.3` (`p. 49`), `Fig-3.3` (`p. 63`), `Fig-3.4` (`p. 67`), `Fig-4.1` (`p. 76`), `Fig-4.4` (`p. 87`), `Fig-4.6` (`final_p_091.png`), `Fig-5.1` (`p. 96`), `Fig-5.4` (`p. 107`), `Fig-6.2` (`p. 117`), `Fig-6.4` (`p. 122`), `Fig-7.1` (`p. 128`), `Fig-7.2` (`p. 131`), `Fig-7.3` (`p. 134`).
+  - **Micro-retouches finales vérifiées (`final_p_027.png`, `final_p_091.png`)** : dans `Fig-1.1.svg`, `Test-time / compute / (o3 · R1)` et `Pré-entr. / (saturation)` se dégagent nettement des courbes et du point de bifurcation ; dans `Fig-4.6.svg`, la boîte `3. DFG G = (N, O)` élargie (`w=304`) encadre `(A,B) ∈ O ⇔ fₗ ≥ d` avec des marges franches, et `Cycle B↔D : ⟨A,B,D,B,D,C,F⟩` est centré sans effleurer le cadre.
+  - **Bibliographie & Annexes A–D (`p. 136`, `p. 140`, `p. 144`, `p. 146`, `final_p_147.png`)** : titres `H2` uniformisés en serif, tableau bibliographique synchronisé (`708` citations / `500` sections), et page finale `p. 147` (`lbl 135`) équilibrée avec répétition d'en-tête et paragraphe de clôture complet.
+
+**Verdict final Passe 2 : `PASS`** — `CA-11` entièrement validé (`0` débordement, `0` collision, `0` artefact Typst/Pandoc).

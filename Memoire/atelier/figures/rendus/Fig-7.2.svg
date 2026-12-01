@@ -77,7 +77,7 @@
 
   <rect x="20" y="442" width="502" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
   <text x="271" y="474" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">Loops might not be Loops</text>
-  <text x="271" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">B‖D crée cycle → ABDBDCF illégal</text>
+  <text x="271" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">B→C ‖ D→E : cycle B↔D → ABDBDCF</text>
 
   <!-- ==================== Q4 : Asymétrie de cadence ==================== -->
   <rect x="548" y="302" width="522" height="238" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>

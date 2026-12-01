@@ -67,3 +67,70 @@ Reconstruction et vérification exécutées le 2026-12-01 après application des
 - `pytest test_outillage.py` : 37 réussis ; `pytest test_gabarit_pdf.py` : 19/19.
 - Isolation : `git status --porcelain Compendium Tomes Sources Memoire/PRD.md` vide.
 - Contrôle visuel : voir `rapport-visuel-pdf.md`, section « Contrôle visuel post-audit de contenu ».
+
+---
+
+## Audit approfondi — Passe 2 (2026-12-01)
+
+### Périmètre et méthode
+
+- Relecture intégrale des 13 unités du manuscrit (`atelier/manuscrit/`), sans exception.
+- Audit complet des 29 sources de figures (`atelier/figures/*.svg`, `*.puml`, `*.mmd`) et inspection visuelle des rendus PDF à `200 DPI` (`atelier/build/preview/`).
+- Vérification exhaustive des 335 entrées de `atelier/index/glossaire-sigles.json` (`294` sigles/acronymes, `27` entités nommées, `14` notations formelles) contre `corpus-texte/*.jsonl` et `corpus-index.json`.
+- Vérification de conformité typographique, structurelle et de pagination sur `Memoire/Memoire.pdf` (`pymupdf`) et de l'ensemble des 12 critères `CA-01` à `CA-12`.
+
+### Synthèse Passe 2
+
+**34 constats additionnels (`AUD-25` à `AUD-58`) : 8 majeurs, 13 moyens, 13 mineurs — tous corrigés (`34/34`).** Les anomalies majeures concernaient une confusion auteur/produit (`Vennaro`), 3 hallucinations de définition dans `glossaire-sigles.json` (`BlankBot`, `COMPOSER`, `VAA`) et 4 erreurs factuelles ou formelles dans les figures (`Fig-1.1`, `Fig-2.3`, `Fig-4.1`, `Fig-4.6`/`Fig-7.2`). Par ailleurs, `Composabl` (`Fig-6.2.puml`) a été vérifié conforme au nom propre de la plateforme (`Huang, 2025, §5.6.5, p. 160`).
+
+### Constats Passe 2 (`AUD-25` à `AUD-58`)
+
+| ID | Gravité | Localisation | Constat | Preuve corpus / vérification | Correctif appliqué | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| AUD-25 | Majeure | `ch06` (§6.3.3), `Fig-6.4.puml` | `Vennaro` présenté comme un produit concurrent d'Olive. | Huang §10.1.5 p. 311 : Nicholas Vennaro est un auteur cité à propos des cobots administratifs. | Reformulé dans `ch06` (« cobots administratifs examinée par Vennaro ») et `Fig-6.4.puml` (`Cobots admin. · Olive`). | Corrigé |
+| AUD-26 | Majeure | `glossaire-sigles.json` (`BlankBot`) | Défini comme « Security Research Agent » (`§6.3.5`). | Huang §6.3.6 p. 180–181 : cheval de Troie bancaire Android. | Remplacé par `Android Banking Trojan` (`§6.3.6`). | Corrigé |
+| AUD-27 | Majeure | `glossaire-sigles.json` (`COMPOSER`) | Défini comme « Oncology Decision Agent ». | Huang §10.1.2 p. 307 : système prédictif de sepsis à UC San Diego. | Remplacé par `Sepsis Prediction System (UC San Diego)`. | Corrigé |
+| AUD-28 | Majeure | `glossaire-sigles.json` (`VAA`) | Défini comme « Virtual Agent Authorization ». | Huang §8.2.2 p. 245 : *Visa's Advanced Authorization*. | Remplacé par `Visa Advanced Authorization` et explicité en `ch06`. | Corrigé |
+| AUD-29 | Majeure | `Fig-1.1.svg` | Courbe de saturation du pré-entraînement étiquetée `Pré-entr. (o3)` alors qu'`o3`/`R1` illustrent `Test-time compute`. | Huang Preface p. xi, §4.1.3 p. 106–107. | Étiquettes rétablies (`Pré-entr. (saturation)` et `Test-time compute (o3 · R1)`), placement ajusté et vérifié à 200 DPI. | Corrigé |
+| AUD-30 | Majeure | `Fig-2.3.svg`, `ch02` (§2.3.2) | Hiérarchie inversée `Digital Workers → AI Agents` et collision notationnelle `L1–L5`/`L6+` avec les couches `L1–L7`. | Huang §8.3.1 p. 260–263 : `AI Agents (1–5) → Digital Workers → Multi-Agent Ecosystems (6–11)`. | Axe et paliers corrigés dans `Fig-2.3.svg` (`Niv. 1–5` / `Niv. 6–11`) et `ch02:L78` ; légende `![Figure 2.3 — ...]` maintenue (gelée par `PRD.md` pour `CA-05`). | Corrigé |
+| AUD-31 | Majeure | `Fig-4.1.svg` | Diagramme d'états YAWL omettant `enabled`, traitant `enable` comme état et rattachant `rem` à `exit`. | Weske Fig. 4.58–4.59 p. 193–194, Déf. 4.12 p. 197. | 4 états exacts (`init`, `enabled`, `running`, `terminated`) et transitions conformes. | Corrigé |
+| AUD-32 | Majeure | `Fig-4.6.svg`, `Fig-7.2.svg` | `Fig-4.6` inventait un nœud `CF` inexistant (`ABDBDCF`) ; `Fig-7.2` réduisait `B→C ‖ D→E` à `B‖D`. | Weske Fig. 4.114 & §4.8.5 p. 255. | Graphe acyclique `B→C ‖ D→E`, cycle `B↔D`, arc `D→C` et trace `⟨A,B,D,B,D,C,F⟩` corrigés dans `Fig-4.6` et `Fig-7.2`. | Corrigé |
+| AUD-33 | Moyenne | `ch05` (§5.4.1), `Fig-5.4.svg`, `annexe-d` | « audits de code » (faux-sens), « coupe-circuits auto », `24/7` attribué à `Autonomous Worker`, abréviation `Disj.`. | Huang §5.3.3–5.3.5 p. 148–151 (`24/7` relève d'`Autonomous Organization` ; *algorithmic audits and bias checks*). | Corrigé en `en continu` / `Action cont. bornée` / `exécution continue bornée`, `audits algorithmiques et vérifications de biais`, `6 gardes · Kill sw.`. | Corrigé |
+| AUD-34 | Moyenne | `ch06` (§6.1.2) | *Domain randomization* rattaché à `§11.3.1` ; mentions `RGB-D` et latence absentes de `§11.3.8`. | Huang §11.3.1–11.3.2 p. 329, §11.3.8 p. 333 (LiDAR, caméras, IMU). | Citations séparées (`§11.3.1` / `§11.3.2, p. 329` / `§11.3.8, p. 333`) et capteurs recalés sur la source. | Corrigé |
+| AUD-35 | Moyenne | `Fig-3.4.puml` | `ISO 15000` rattachée à `Open-EDI` au lieu d'`ebXML`. | Vernadat et al. §7.7.1 p. 262. | `ISO 15000` déplacée sous `ebXML`. | Corrigé |
+| AUD-36 | Moyenne | `Fig-6.2.puml` | `GTFS` (transport en commun) dans les normes manufacturières et `O(N²)` attribué à Vernadat `§6.4.2`. | Vernadat et al. §6.4.2, §7.8. | Remplacé par `MTConnect · MMS` et `REST/OAuth (direct)`. | Corrigé |
+| AUD-37 | Moyenne | `00-liminaire.md`, `annexe-b`, `glossaire-sigles.json` | Divergence `>_L` vs `a -> a'`, omission du second quantificateur de *Lazy Soundness*, `\mathbb{N}_0` résiduel et inversion `V`/`C` en EPC. | Weske Déf. 4.2, Déf. 4.7, Déf. 7.8 p. 374. | Notations DFG, EPC (`V` connecteurs, `C` arêtes), `\mathbb{N}` et *Lazy Soundness* ($\forall M([i]\xrightarrow{*}M): M(o)\le 1$) harmonisés. | Corrigé |
+| AUD-38 | Moyenne | `glossaire-sigles.json` | 16 références de sections ou développements erronés/imprécis (`AD/ADF/ADL`, `CSV`, `DLT`, `EIMM`, `iPaaS`, `MESA`, `MTConnect`, `NFV`, `OIM`, `QKD`, `RLHF`, `RSA-2048`, `S-BPM`, `SDN`, `V2X`, `XAI`). | Vérification directe contre `corpus-index.json` et `corpus-texte/*.jsonl`. | Les 16 entrées corrigées dans `glossaire-sigles.json`. | Corrigé |
+| AUD-39 | Moyenne | `annexe-c` | Identifiant interne `` (`ch06`) `` exposé dans le tableau public et anglicisme `régulation IA`. | Relecture éditoriale et normes fr-CA. | Remplacé par `Normes sectorielles (Chapitre 6)` et `réglementation de l'IA`. | Corrigé |
+| AUD-40 | Moyenne | `08-bibliographie.md` | Assertion inexacte sur les pages biographiques finales de Huang et compteurs à resynchroniser. | Inspection directe des 12 fins de chapitres de Huang ; recomptage exact post-correctifs. | Formulation corrigée (notices s'amorçant sur la dernière page de *References* des 12 chapitres et s'y achevant aux ch. 5 et 10) ; compteurs mis à jour à `708` citations / `500` sections uniques. | Corrigé |
+| AUD-41 | Moyenne | `ch07`, `annexe-a..d` | Backticks et italiques dans des titres `H2`/`H3` créant des pastilles monospace en rupture avec `ch01`–`ch06` (corps et TDM). | Inspection visuelle PDF (`200 DPI`). | Titres uniformisés en police serif standard. | Corrigé |
+| AUD-42 | Moyenne | `Fig-4.4.svg` | Underscores littéraux `m_~ · m_⊇ · m_⊆` non rendus en indices. | Inspection visuelle `Fig-4.4` à 200 DPI. | Remplacés par de vrais indices SVG `<tspan>` (`m~ · m⊇ (gap) · m⊆`). | Corrigé |
+| AUD-43 | Moyenne | `Fig-7.3.svg` | Pléonasme `RL & FL fédérés` et erreur `12 normes (§8.2.7)`. | Huang §8.2.7 (12 axes thématiques de normalisation). | Corrigé en `RL & Fed. Learning` et `12 axes (§8.2.7)`. | Corrigé |
+| AUD-44 | Moyenne | `rapport-visuel-pdf.md` | Caractère `\a` mangé en L128 (` q/audit-contenu.md`) et métriques antérieures à la Passe 2. | Lecture directe de `rapport-visuel-pdf.md`. | Chemin réparé (`aq/audit-contenu.md`) et section Passe 2 ajoutée. | Corrigé |
+| AUD-45 | Moyenne | `ch04` (§4.2.2) | Exemple DMN/déclaratif de Weske qualifié de « remboursement » au lieu de « traitement de sinistre ». | Weske §4.9.2 p. 261–264 (*claim handling*). | Remplacé par « huit règles de traitement de sinistre ». | Corrigé |
+| AUD-46 | Mineure | `ch02` (§2.2.1) | Citation des 4 dimensions EIF sans ancrage de page d'ouverture. | Vernadat et al. §1.4 p. 9–10. | Citation précisée à `§1.4, p. 9–10`. | Corrigé |
+| AUD-47 | Mineure | `ch02` (§2.2.1) | `ISO 11354-2` sans référence à Table 7.1. | Vernadat et al. §7.4 p. 212 (Table 7.1). | Ancrage `§7.4, p. 212` ajouté. | Corrigé |
+| AUD-48 | Mineure | `ch03` (§3.2.2), `annexe-a` | `OIDC` non développé à l'apparition ; gabarits `{id}` hétérogènes en Annexe A. | Cohérence interne et sigles. | `OpenID Connect (OIDC)` explicité ; `{agent_id}` et `{tool_id}` uniformisés. | Corrigé |
+| AUD-49 | Mineure | `ch03` (§3.3.2) | Liaison `TOGAF`/`ISO 15704` imprécise ; `ArchiMate 3.2` sans citation dédiée. | Vernadat et al. §7.5.2 p. 227. | Formulation précisée et `[Vernadat et al., 2025, §7.5.2, p. 227]` ajouté. | Corrigé |
+| AUD-50 | Mineure | `ch04` (§4.1.3) | Dénombrement imprécis des types d'événements BPMN. | Weske Fig. 4.85 p. 221 (1 non typé `None` + 12 déclencheurs). | Précisé « Treize types d'événements ». | Corrigé |
+| AUD-51 | Mineure | `ch04` (§4.4.1) | 15 descripteurs du `Dublin Core` sans citation de sous-section dédiée. | Vernadat et al. §7.6.6 p. 258. | `[Vernadat et al., 2025, §7.6.6, p. 258]` ajouté. | Corrigé |
+| AUD-52 | Mineure | `ch06` (§6.2.1) | `Protégé` non rattaché à sa sous-section dédiée. | Vernadat et al. §6.3.3 p. 188–190. | Ancrage `§6.3.3, p. 188–190` ajouté. | Corrigé |
+| AUD-53 | Mineure | `ch06` (§6.2.1, §6.2.3) | `V2X` peu explicité ; « 23 à 43 moteurs » imprécis pour Unitree G1. | Huang §11.1 / §11.2. | Précisé `V2X` (V2V/V2I) et `23 à 43 moteurs d'articulation (joint motors)`. | Corrigé |
+| AUD-54 | Mineure | `ch06` (§6.3.1, §6.3.3) | Imprécisions quantitatives : « plus de 70 pays » (`ISO 20022`), profit `Klarna`, formulation `Erica` et mortalité `COMPOSER`. | Vernadat et al. §7.10.2 ; Huang §8.2.2, §10.1.2. | Recalé : `70 pays`, « amélioration de profit estimée à 40 millions de dollars en 2024 », « totalise 2 milliards d'interactions », « baisse relative de 17 % de la mortalité hospitalière par sepsis à UC San Diego ». | Corrigé |
+| AUD-55 | Mineure | `annexe-d` | Citation des 7 domaines humains non délégables limitée à `§5.4.1` et `§5.4.7`. | Huang §5.4 p. 151–155. | Remplacée par `[Huang, 2025, §5.4, p. 151–155]`. | Corrigé |
+| AUD-56 | Mineure | `Fig-3.3.svg`, `Fig-5.1.svg`, `Fig-7.1.mmd` | Écarts mineurs de notation (`ISO 62264`, `$25.6M`, `LCIM`). | Cohérence typographique fr-CA et normative. | Harmonisé en `ISO/IEC 62264`, `25,6 M$` et `LCIM 0–4`. | Corrigé |
+| AUD-57 | Mineure | `Fig-4.6.svg` | Formule `(A,B) ∈ O ⇔ fₗ ≥ d` trop serrée dans la boîte 3 et cartouche bas-droite frôlant le cadre. | Inspection visuelle `200 DPI` post-recompilation. | Boîte 3 élargie (`w=304`), opérateurs espacés et cartouche ramenée à `Cycle B↔D : ⟨A,B,D,B,D,C,F⟩` (vérifié à 200 DPI). | Corrigé |
+| AUD-58 | Mineure | `Fig-5.4.svg` | Libellés normatifs/juridiques raccourcis. | Cohérence avec `ch05` (§5.4.2). | Harmonisé en `EIF (Legal) · 5 niv. ISO` et `EU AI Act · GDPR · DORA`. | Corrigé |
+
+### Validation finale Passe 2
+
+Reconstruction complète et vérifications exécutées le 2026-12-01 après application des 34 correctifs Passe 2 (`12` unités du manuscrit, `14` figures, `glossaire-sigles.json` et `2` rapports AQ) :
+
+- `ingere_corpus.py --verify` : 3/3 PDF indexés, JSONL et glossaire conformes, 0 fuite de texte protégé (code 0).
+- `compile_figures.py --strict` : 29/29 figures valides, 0 manquante, 0 échec (code 0).
+- `assemble_memoire.py --all` : `Memoire.md` (`337 287` octets) et `Memoire.pdf` (`4 833 321` octets) régénérés (code 0).
+- `verifie_memoire.py --strict --check-deliverables` : **PASS 12/12** (`CA-01` à `CA-12`), `833` citations valides (`708` ch. 1–7 + `125` annexes), `611/611` ancrages PRD, `0` source externe, `0` collision 13-gramme verbatim.
+- Volumétrie finale : corps numéroté `35 964` mots (`[35 000 ; 44 000]`), total `38 403` mots (`[37 500 ; 47 000]`) ; **`147` pages PDF totales (`[115 ; 150]`) dont `135` pages numérotées (`[105 ; 135]`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `0` débordement hors `page.rect`. Mots par unité : liminaire `2 439` ; ch01 `3 777` ; ch02 `4 946` ; ch03 `4 932` ; ch04 `6 098` ; ch05 `4 836` ; ch06 `4 868` ; ch07 `3 164` ; bibliographie `903` ; annexes A–D `596` / `614` / `620` / `610`.
+- Recomptage des citations (ch. 1–7) : `62(53)` / `129(112)` / `118(108)` / `126(102)` / `112(93)` / `104(86)` / `57(55)` ; par ouvrage : Weske `202` (`125` sections), Vernadat et al. `165` (`108` sections), Huang `341` (`267` sections), soit `708` citations et `500` sections uniques concordant avec `08-bibliographie.md`.
+- `pytest -p no:cacheprovider Memoire/atelier/outils/test_outillage.py -q` : **37/37 PASS** ; `pytest -p no:cacheprovider Sources/gabarit-pdf/test_gabarit_pdf.py -q` : **19/19 PASS**.
+- Contrôle visuel : voir `rapport-visuel-pdf.md`, section « Contrôle visuel post-audit Passe 2 (2026-12-01) ».

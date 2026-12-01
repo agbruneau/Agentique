@@ -21,7 +21,7 @@ skinparam rectangle {
 
 package "4. Collaboration — Buts communs & responsabilités partagées" as P4 #132238;line:F59E0B;text:F8FAFC {
   rectangle "4. Collaboration\nVernadat §4.6 · Huang §5.1" as C4A #FFFBEB;line:F59E0B;text:132238
-  rectangle "ArchiMate 3.2 · TOGAF\nebXML · Open-EDI (ISO 15000)" as C4B #FFFFFF;line:1B365D
+  rectangle "ArchiMate 3.2 · TOGAF\nOpen-EDI · ebXML (ISO 15000)" as C4B #FFFFFF;line:1B365D
   rectangle "Modél. collab. · SUddEN\nRéseaux d'entreprises B2B" as C4C #FFFFFF;line:065F46
 }
 

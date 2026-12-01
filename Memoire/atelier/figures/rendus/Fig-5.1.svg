@@ -39,7 +39,7 @@
   <!-- Boîte 1C : Ingénierie sociale -->
   <rect x="18" y="386" width="312" height="130" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
   <text x="174" y="416" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#B45309">Ing. sociale (§6.2)</text>
-  <text x="174" y="448" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Deepfake Arup (25,6M)</text>
+  <text x="174" y="448" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Deepfake Arup (25,6 M$)</text>
   <text x="174" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#0F172A">Phishing adaptatif</text>
   <text x="174" y="506" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="26" fill="#475569">Vishing (3 s · MGM)</text>
 

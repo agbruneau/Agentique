@@ -20,7 +20,7 @@
 
   <!-- Volet gauche : Pyramide ISA-95 + bascule CPS / IIoT -->
   <rect x="10" y="54" width="510" height="476" rx="10" fill="#FFFFFF" stroke="#1B365D" stroke-width="2"/>
-  <text x="265" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">ISA-95 (ISO 62264) &amp; CPS/IIoT (Vernadat)</text>
+  <text x="265" y="84" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#132238">ISA-95 (ISO/IEC 62264) &amp; CPS (Vernadat)</text>
 
   <!-- L5/6 Cloud / Multi-Entreprises -->
   <rect x="95" y="98" width="250" height="52" rx="6" fill="#132238" stroke="#F59E0B" stroke-width="2"/>

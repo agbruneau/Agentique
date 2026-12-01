@@ -38,7 +38,7 @@
   <!-- Palier 3 : Autonomous Worker -->
   <rect x="546" y="92" width="242" height="106" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
   <text x="667" y="122" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#B45309">3. Auton. Worker</text>
-  <text x="667" y="155" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Action 24/7 bornée</text>
+  <text x="667" y="155" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Action cont. bornée</text>
   <text x="667" y="185" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Escalade &amp; except.</text>
 
   <line x1="788" y1="145" x2="806" y2="145" stroke="#1B365D" stroke-width="3" marker-end="url(#arr-n)"/>
@@ -47,7 +47,7 @@
   <rect x="810" y="92" width="252" height="106" rx="8" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
   <text x="936" y="122" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#991B1B">4. Auton. Org.</text>
   <text x="936" y="155" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">MAS en réseau</text>
-  <text x="936" y="185" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">6 contrôles · Disj.</text>
+  <text x="936" y="185" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">6 gardes · Kill sw.</text>
 
   <!-- Flèche de repli adaptatif (cartouche élargi) -->
   <path d="M 936 198 L 936 223 L 403 223 L 403 202" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#arr-a)"/>
@@ -73,11 +73,11 @@
 
   <rect x="20" y="440" width="336" height="88" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
   <text x="188" y="470" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">EIF v2.0 &amp; FEI (11354)</text>
-  <text x="188" y="505" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">4 dim. (Legal) · 5 niv.</text>
+  <text x="188" y="505" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">EIF (Legal) · 5 niv. ISO</text>
 
   <rect x="372" y="440" width="336" height="88" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.8"/>
-  <text x="540" y="470" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">GDPR · CCPA · DORA</text>
-  <text x="540" y="505" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">Fairness · Model Cards</text>
+  <text x="540" y="470" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">EU AI Act · GDPR · DORA</text>
+  <text x="540" y="505" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">CCPA · Fairness · Cards</text>
 
   <rect x="724" y="440" width="336" height="88" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="1.8"/>
   <text x="892" y="470" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Sandboxes &amp; Gov.</text>

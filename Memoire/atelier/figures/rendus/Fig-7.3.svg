@@ -35,7 +35,7 @@
 
   <rect x="498" y="100" width="262" height="128" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
   <text x="629" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#132238">5G+ · SDN / NFV</text>
-  <text x="629" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">RL &amp; FL fédérés</text>
+  <text x="629" y="171" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">RL &amp; Fed. Learning</text>
   <text x="629" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Temps réel (§3.11)</text>
 
   <line x1="762" y1="164" x2="782" y2="164" stroke="#1B365D" stroke-width="3.5"/>
@@ -81,7 +81,7 @@
 
   <rect x="200" y="404" width="262" height="134" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2"/>
   <text x="331" y="441" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#065F46">Zero-Trust · Audit</text>
-  <text x="331" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">12 normes (§8.2.7)</text>
+  <text x="331" y="478" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#0F172A">12 axes (§8.2.7)</text>
   <text x="331" y="515" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="27" fill="#475569">Open APIs · DLT</text>
 
   <line x1="464" y1="471" x2="484" y2="471" stroke="#065F46" stroke-width="3.5"/>

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-01T11:11:18Z",
+  "timestamp": "2026-12-01T11:53:59Z",
   "mode": "strict",
   "check_deliverables": true,
   "units_checked": [
@@ -22,24 +22,24 @@
   "exit_code": 0,
   "metrics": {
     "word_counts_by_unit": {
-      "liminaire": 2431,
+      "liminaire": 2439,
       "ch01": 3777,
-      "ch02": 4925,
-      "ch03": 4918,
-      "ch04": 6081,
-      "ch05": 4832,
-      "ch06": 4837,
+      "ch02": 4946,
+      "ch03": 4932,
+      "ch04": 6098,
+      "ch05": 4836,
+      "ch06": 4868,
       "ch07": 3164,
-      "biblio": 882,
+      "biblio": 903,
       "annexe-a": 596,
-      "annexe-b": 611,
-      "annexe-c": 618,
-      "annexe-d": 615
+      "annexe-b": 614,
+      "annexe-c": 620,
+      "annexe-d": 610
     },
-    "body_words": 35856,
-    "total_words": 38287,
-    "pdf_total_pages": 145,
-    "pdf_numbered_pages": 133,
+    "body_words": 35964,
+    "total_words": 38403,
+    "pdf_total_pages": 147,
+    "pdf_numbered_pages": 135,
     "bullet_ratios": {
       "ch01": 0.0,
       "ch02": 0.0,
@@ -49,7 +49,7 @@
       "ch06": 0.0,
       "ch07": 0.0
     },
-    "citations_total": 830
+    "citations_total": 833
   },
   "checks": {
     "CA-01": {
@@ -65,7 +65,7 @@
     "CA-03": {
       "status": "PASS",
       "errors": [],
-      "summary": "830 citation(s) valide(s), 0 source externe"
+      "summary": "833 citation(s) valide(s), 0 source externe"
     },
     "CA-04": {
       "status": "PASS",

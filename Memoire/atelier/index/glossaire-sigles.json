@@ -121,7 +121,7 @@
       "expansion_fr": "Description d'architecture",
       "domain": "Architecture logicielle",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.5.3"
+        "Vernadat et al., 2025, §7.5.1"
       ],
       "chapters": [
         3
@@ -134,7 +134,7 @@
       "expansion_fr": "Cadre de description d'architecture",
       "domain": "Architecture logicielle",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.5.3"
+        "Vernadat et al., 2025, §7.5.1"
       ],
       "chapters": [
         3
@@ -147,7 +147,7 @@
       "expansion_fr": "Langage de description d'architecture",
       "domain": "Architecture logicielle",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.5.3"
+        "Vernadat et al., 2025, §7.5.1"
       ],
       "chapters": [
         3
@@ -864,7 +864,7 @@
       "expansion_fr": "Format de valeurs séparées par des virgules",
       "domain": "Interopérabilité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.6.3"
+        "Vernadat et al., 2025, §7.10.4"
       ],
       "chapters": [
         6
@@ -973,7 +973,7 @@
       "expansion_fr": "Technologie des registres distribués",
       "domain": "Économie agentique / Interopérabilité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §8.2.6"
+        "Vernadat et al., 2025, §8.2.7"
       ],
       "chapters": [
         7
@@ -1199,7 +1199,8 @@
       "expansion_fr": "Modèle de maturité d'interopérabilité d'entreprise",
       "domain": "Interopérabilité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §3.3.2"
+        "Vernadat et al., 2025, §3.3.2",
+        "Vernadat et al., 2025, §3.3.3"
       ],
       "chapters": [
         1,
@@ -1892,7 +1893,7 @@
       "domain": "Interopérabilité",
       "corpus_refs": [
         "Vernadat et al., 2025, §6.1",
-        "Vernadat et al., 2025, §8.2.4"
+        "Vernadat et al., 2025, §8.2.5"
       ],
       "chapters": [
         3,
@@ -2375,7 +2376,7 @@
       "expansion_fr": "Association internationale MESA (standards MES)",
       "domain": "Industrie manufacturière",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.7.2"
+        "Vernadat et al., 2025, §7.8.1"
       ],
       "chapters": [
         6
@@ -2509,7 +2510,7 @@
     {
       "sigle": "MTConnect",
       "kind": "acronym",
-      "expansion_en": "Manufacturing Technical Connect",
+      "expansion_en": "MTConnect Standard (ANSI/MTC1.6-2020)",
       "expansion_fr": "Standard ouvert de collecte de données machine-outil",
       "domain": "Industrie manufacturière",
       "corpus_refs": [
@@ -2540,7 +2541,7 @@
       "expansion_fr": "Virtualisation des fonctions réseau",
       "domain": "Réseaux",
       "corpus_refs": [
-        "Vernadat et al., 2025, §8.2.2"
+        "Vernadat et al., 2025, §8.2.1"
       ],
       "chapters": [
         7
@@ -2675,11 +2676,12 @@
     {
       "sigle": "OIM",
       "kind": "acronym",
-      "expansion_en": "Organizational Interoperability Model",
-      "expansion_fr": "Modèle d'interopérabilité organisationnelle",
+      "expansion_en": "Organizational Interoperability Maturity Model",
+      "expansion_fr": "Modèle de maturité de l'interopérabilité organisationnelle",
       "domain": "Interopérabilité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §3.3.2"
+        "Vernadat et al., 2025, §3.3.2",
+        "Vernadat et al., 2025, §3.3.3"
       ],
       "chapters": [
         2,
@@ -2975,7 +2977,7 @@
       "expansion_fr": "Distribution quantique de clés",
       "domain": "Cybersécurité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §8.2.2"
+        "Vernadat et al., 2025, §8.2.6"
       ],
       "chapters": [
         7
@@ -3120,7 +3122,7 @@
       "expansion_fr": "Apprentissage par renforcement avec rétroaction humaine",
       "domain": "Agentic AI",
       "corpus_refs": [
-        "Huang, 2025, §7.7.2"
+        "Huang, 2025, §7.7.3"
       ],
       "chapters": [
         6
@@ -3187,7 +3189,7 @@
       "expansion_fr": "Chiffrement asymétrique RSA à clé de 2048 bits",
       "domain": "Cybersécurité",
       "corpus_refs": [
-        "Vernadat et al., 2025, §8.2.6"
+        "Huang, 2025, §12.4.4"
       ],
       "chapters": [
         5
@@ -3213,7 +3215,7 @@
       "expansion_fr": "Gestion de processus orientée sujet",
       "domain": "BPM",
       "corpus_refs": [
-        "Vernadat et al., 2025, §7.5.2"
+        "Vernadat et al., 2025, §4.4.1"
       ],
       "chapters": [
         4
@@ -3335,7 +3337,7 @@
       "expansion_fr": "Réseautique définie par logiciel",
       "domain": "Réseaux",
       "corpus_refs": [
-        "Vernadat et al., 2025, §8.2.2"
+        "Vernadat et al., 2025, §8.2.1"
       ],
       "chapters": [
         7
@@ -3855,7 +3857,7 @@
       "sigle": "V2X",
       "kind": "acronym",
       "expansion_en": "Vehicle-to-Everything",
-      "expansion_fr": "Communications véhicule-à-tout (SAE J2735 / DSRC)",
+      "expansion_fr": "Communications véhiculaires (véhicule-à-véhicule et véhicule-à-infrastructure, SAE J2735 / DSRC)",
       "domain": "Transport",
       "corpus_refs": [
         "Vernadat et al., 2025, §7.10.4"
@@ -3867,8 +3869,8 @@
     {
       "sigle": "VAA",
       "kind": "acronym",
-      "expansion_en": "Virtual Agent Authorization",
-      "expansion_fr": "Autorisation virtuelle d'agent",
+      "expansion_en": "Visa Advanced Authorization",
+      "expansion_fr": "Système d'autorisation avancée de Visa (VAA)",
       "domain": "Finance / Cybersécurité",
       "corpus_refs": [
         "Huang, 2025, §8.2.2"
@@ -4023,7 +4025,7 @@
       "expansion_fr": "Intelligence artificielle explicable",
       "domain": "Agentic AI / Gouvernance",
       "corpus_refs": [
-        "Huang, 2025, §7.7.2",
+        "Huang, 2025, §7.7.3",
         "Huang, 2025, §8.2.8"
       ],
       "chapters": [
@@ -4215,11 +4217,11 @@
     {
       "sigle": "BlankBot",
       "kind": "entity",
-      "expansion_en": "BlankBot Security Research Agent",
-      "expansion_fr": "Agent de recherche de failles web BlankBot",
+      "expansion_en": "BlankBot Android Banking Trojan",
+      "expansion_fr": "Cheval de Troie bancaire Android BlankBot",
       "domain": "Cybersécurité",
       "corpus_refs": [
-        "Huang, 2025, §6.3.5"
+        "Huang, 2025, §6.3.6"
       ],
       "chapters": [
         5
@@ -4280,8 +4282,8 @@
     {
       "sigle": "COMPOSER",
       "kind": "entity",
-      "expansion_en": "Clinical Multimodal Oncology Decision Agent",
-      "expansion_fr": "Système décisionnel clinique multimodal COMPOSER",
+      "expansion_en": "COMPOSER Sepsis Prediction System (UC San Diego)",
+      "expansion_fr": "Système prédictif de détection précoce du sepsis COMPOSER (UC San Diego)",
       "domain": "Santé",
       "corpus_refs": [
         "Huang, 2025, §10.1.2"
@@ -4524,9 +4526,9 @@
       ]
     },
     {
-      "symbol": "M : P -> N_0",
-      "meaning_fr": "Marquage d'un réseau de Petri et places source i / puits o d'un Workflow Net",
-      "latex": "$M : P \\to \\mathbb{N}_0,\\; i,\\; o$",
+      "symbol": "M : P -> N",
+      "meaning_fr": "Marquage d'un réseau de Petri (N incluant 0) et places source i / puits o d'un Workflow Net",
+      "latex": "$M : P \\to \\mathbb{N},\\; i,\\; o$",
       "corpus_refs": [
         "Weske, 2024, §4.2.2",
         "Weske, 2024, §4.4.1"
@@ -4585,7 +4587,7 @@
     },
     {
       "symbol": "A = (E, F, V, m, C)",
-      "meaning_fr": "Graphe d'une Event-driven Process Chain (événements E, fonctions F, connecteurs C)",
+      "meaning_fr": "Graphe d'une Event-driven Process Chain (événements E, fonctions F, connecteurs V, typage m, arêtes C)",
       "latex": "$A = (E, F, V, m, C)$",
       "corpus_refs": [
         "Weske, 2024, §4.3"
@@ -4624,9 +4626,9 @@
       ]
     },
     {
-      "symbol": "P1..P4",
+      "symbol": "P1–P4",
       "meaning_fr": "Propriétés de Soundness (achèvement, terminaison propre, zéro transition morte, participation) et garde [i] ->* M en Lazy Soundness",
-      "latex": "$\\text{P1..P4},\\; \\forall M([i] \\xrightarrow{*} M)\\exists M': M \\xrightarrow{*} M' \\land M'(o)=1$",
+      "latex": "$\\text{P1–P4},\\; \\forall M([i] \\xrightarrow{*} M)\\exists M': M \\xrightarrow{*} M' \\land M'(o)=1,\\; \\forall M([i] \\xrightarrow{*} M): M(o) \\le 1$",
       "corpus_refs": [
         "Weske, 2024, §7.4.2",
         "Weske, 2024, §7.6.2",

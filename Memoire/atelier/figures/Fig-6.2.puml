@@ -24,14 +24,14 @@ package " " as P_PAT #EFF6FF;line:1B365D {
   rectangle "<b>1. Scénario</b>\n<b>& Patrons</b>\n(Vernadat §6)" as T1 #EFF6FF;line:EFF6FF;text:132238
   rectangle "<b>Alpha ↔ Beta-Corp</b>\nSAP ↔ Oracle + MES\n4 postes · 100k u/an" as SCEN #132238;text:F8FAFC;line:F59E0B
   rectangle "<b>Middleware</b> (§6.4.1)\nKafka · RabbitMQ\nMuleSoft (inter-ERP)" as MID #FFFFFF;line:1B365D
-  rectangle "<b>API vs CDE</b> (§6.4.2–3)\nREST/OAuth O(N²)\nvs SQL + API unifiée" as APICDE #ECFDF5;line:065F46
+  rectangle "<b>API vs CDE</b> (§6.4.2–3)\nREST/OAuth (direct)\nvs SQL + API unifiée" as APICDE #ECFDF5;line:065F46
 }
 
 package " " as P_ONT #FFFBEB;line:B45309 {
   rectangle "<b>2. Médiation</b>\n<b>& Normes</b>\n(§6.3, §6.5,\n§7.8)" as T2 #FFFBEB;line:FFFBEB;text:B45309
   rectangle "<b>Ontologies</b>\n<b>RDF/OWL</b>\nConnexion · Ordonn.\nQualité (Protégé)" as ONT #FFFFFF;line:B45309
   rectangle "<b>Passerelle B2MML</b>\nANSI/ISA-95 (v6/v7)\nSyncProductionSchedule" as B2M #FFFFFF;line:1B365D
-  rectangle "<b>Normes ind.</b>\nSTEP ·\nAutomationML\nMTConnect · GTFS" as STD #FFFFFF;line:475569
+  rectangle "<b>Normes ind.</b>\nSTEP ·\nAutomationML\nMTConnect · MMS" as STD #FFFFFF;line:475569
 }
 
 package " " as P_AGT #ECFDF5;line:065F46 {

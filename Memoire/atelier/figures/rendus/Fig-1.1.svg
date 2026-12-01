@@ -131,13 +131,15 @@
 
   <!-- Courbe traditionnelle (rendements décroissants) -->
   <path d="M 756 302 Q 825 232 965 224" fill="none" stroke="#475569" stroke-width="4" stroke-dasharray="8 5"/>
-  <text x="898" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Pré-entr. (o3)</text>
+  <text x="908" y="274" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">Pré-entr.</text>
+  <text x="908" y="299" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#475569">(saturation)</text>
 
   <!-- Courbe Test-time compute -->
   <path d="M 812 252 Q 885 218 960 124" fill="none" stroke="#065F46" stroke-width="5" marker-end="url(#arr-green)"/>
   <circle cx="812" cy="252" r="6" fill="#F59E0B" stroke="#132238" stroke-width="2"/>
-  <text x="838" y="150" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Test-time</text>
-  <text x="838" y="178" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">compute</text>
+  <text x="818" y="134" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Test-time</text>
+  <text x="818" y="160" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">compute</text>
+  <text x="818" y="186" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#065F46">(o3 · R1)</text>
 
   <!-- Leviers clés -->
   <rect x="722" y="356" width="258" height="144" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>

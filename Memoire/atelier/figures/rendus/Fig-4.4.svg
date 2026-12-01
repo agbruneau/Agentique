@@ -34,7 +34,7 @@
   <rect x="55" y="226" width="380" height="106" rx="8" fill="#EFF6FF" stroke="#1B365D" stroke-width="2.5"/>
   <text x="245" y="256" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1B365D">3. Semantic Annotations (§5.4)</text>
   <text x="245" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#0F172A">SA = {M(E, P(O)), A}</text>
-  <text x="245" y="320" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#132238">m_~ · m_⊇ (gap) · m_⊆</text>
+  <text x="245" y="318" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#132238">m<tspan dy="5" font-size="17">~</tspan><tspan dy="-5"> · m</tspan><tspan dy="5" font-size="17">⊇</tspan><tspan dy="-5"> (gap) · m</tspan><tspan dy="5" font-size="17">⊆</tspan></text>
 
   <!-- Flèche ascendante 2 -> 3 -->
   <line x1="245" y1="348" x2="245" y2="334" stroke="#1B365D" stroke-width="2.5" marker-end="url(#arr-b)"/>

@@ -1,4 +1,4 @@
-## Annexe B — Synthèse formelle des patrons de contrôle (`Control Flow Patterns`), des `Service Interaction Patterns` et de la hiérarchie des critères de `Soundness`
+## Annexe B — Synthèse formelle des patrons de contrôle (Control Flow Patterns), des Service Interaction Patterns et de la hiérarchie des critères de Soundness
 
 En appui aux sections §4.1, §4.3 et §4.5, cette synthèse condense les définitions formelles encadrant les processus agentiques : patrons de contrôle et langages d'orchestration, patrons d'interaction et chorégraphies, puis treillis complet des critères de `Soundness`.
 
@@ -18,7 +18,7 @@ Au niveau inter-organisationnel, les douze `Service Interaction Patterns` struct
 | **`Classical Soundness`** [Weske, 2024, §7.4, p. 350–358] | `P1` ($\forall M,\,[i]\xrightarrow{*}M \implies M\xrightarrow{*}[o]$), `P2` ($M\ge[o] \implies M=[o]$), `P3` (aucune transition morte) ; $PN$ sain $\iff$ fermeture bouclée $PN'$ vivante et bornée | Cœur critique ; décidable en temps polynomial pour *Free Choice Nets* |
 | **`Relaxed Soundness`** [Weske, 2024, §7.5, p. 358–363] | `P4` : toute transition appartient à au moins un chemin $[i]\xrightarrow{\sigma}[o]$ | Tolère des chemins bloquants (`EPC`, plans exploratoires) |
 | **`Weak Soundness`** [Weske, 2024, §7.6.1, p. 364–368] | `P1` $\land$ `P2` (sans `P3`) | Tolère des transitions mortes en `Workflow Modules` |
-| **`Lazy Soundness`** [Weske, 2024, §7.6.2, p. 368–376] | $\forall M([i]\xrightarrow{*}M),\,\exists M': M\xrightarrow{*}M' \land M'(o)=1$, $M(o)\le 1$ | Tolère des jetons résiduels post-$o$ (`Discriminator`, `N-out-of-M`, MI) |
+| **`Lazy Soundness`** [Weske, 2024, §7.6.2, p. 368–376] | $\forall M([i]\xrightarrow{*}M)\,\exists M': M\xrightarrow{*}M' \land M'(o)=1$ et $\forall M([i]\xrightarrow{*}M): M(o)\le 1$ | Tolère des jetons résiduels post-$o$ (`Discriminator`, `N-out-of-M`, MI) |
 | **`Decision Soundness`** [Weske, 2024, §7.7, p. 378–382] | `Classical Soundness` + complétude `DMN`, couverture de sortie, zéro branche morte (+ *state-based*) | Couplage `DMN`–`BPMN` d'agents délibératifs |
 
 Les trois lemmes d'équivalence en `P1`–`P4`, complétés par les implications qui s'en déduisent, structurent le treillis des quatre critères [Weske, 2024, §7.6.3, p. 376–378] : `Classical Soundness` implique `Weak` puis `Lazy Soundness`, ainsi que `Relaxed Soundness` (incomparable à `Weak` et `Lazy`). Définie séparément, `Decision Soundness` implique `Classical Soundness` [Weske, 2024, §7.7, p. 378–382].

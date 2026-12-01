@@ -138,9 +138,9 @@ Les sigles majeurs figurent ci-dessous ; les 294 entrées complètes sont index�
 | $\text{CPN}=(\Sigma,P,T,A,N,C,G,E,I)$ | Nonuplet *Coloured Petri Net* | Weske 2024, ch. 4 |
 | $A=(E,F,V,m,C)$ | Graphe *Event-driven Process Chain* | Weske 2024, ch. 4 |
 | $W=(C,i,o,T,F,\text{split},\text{join},\text{rem},\text{nofi})$ | Nonuplet YAWL | Weske 2024, ch. 4 |
-| $G=(N,O),\;\text{>}_L,\;a\to a'$ | *Directly Follows Graph* ($\text{start},\text{end}\in N$) | Weske 2024, ch. 4 |
+| $G=(N,O),\;a\to a',\;f_l,\;f_{al}$ | *Directly Follows Graph* ($\text{start},\text{end}\in N$ ; noté $a\to a'$ chez Weske, usuellement `>_L`) | Weske 2024, ch. 4 |
 | $PN=(P,T,F),\;P=P^N\sqcup P^I\sqcup P^O$ | *Workflow Module* (interne, entrée, sortie) | Weske 2024, ch. 6 |
-| $\text{P1..P4},\;\forall M([i]\xrightarrow{*}M)\,\exists M':M\xrightarrow{*}M'\land M'(o)=1,\,M(o)\le 1$ | Critères *Soundness* et *Lazy Soundness* | Weske 2024, ch. 7 |
+| $\text{P1–P4},\;\forall M([i]\xrightarrow{*}M)\,\exists M':M\xrightarrow{*}M'\land M'(o)=1,\;\forall M([i]\xrightarrow{*}M):M(o)\le 1$ | Critères *Soundness* et *Lazy Soundness* | Weske 2024, ch. 7 |
 | $\text{LCIM}_0\text{–}\text{LCIM}_4$ | Niveaux 0 à 4 LCIM | Vernadat et al. 2025, ch. 3 |
 | $SA=\{\mathcal{M}(\mathcal{E},\mathcal{P}(\mathcal{O})),\mathcal{A}\}$ | Annotation sémantique SASM | Vernadat et al. 2025, ch. 5 |
 | $\text{PC},\;\text{SQD}_1\text{–}\text{SQD}_3$ | Problématique et sous-questions | Chapitre 1 (§1.3.3) |
