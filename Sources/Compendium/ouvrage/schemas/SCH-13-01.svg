@@ -1,105 +1,136 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
-<rect id="bg-canvas" x="0" y="0" width="1200" height="860" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1094" width="1200" height="1094" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<rect id="bg-canvas" x="0" y="0" width="1200" height="1094" fill="#FFFFFF"/>
 <rect id="header-bg" x="0" y="0" width="1200" height="104" fill="#0F2942"/>
 <rect x="28" y="14" width="110" height="24" rx="5" fill="#1D4ED8"/><text x="83" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-13-01</text>
 <rect x="148" y="14" width="330" height="24" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/><text x="313" y="31" text-anchor="middle" font-size="12" fill="#E2E8F0">Arbre de décision opérationnel</text>
 <text x="1172" y="31" text-anchor="end" font-size="11" fill="#93C5FD">Écosystèmes d'entreprise · fr-CA</text>
-<text x="28" y="62" font-size="18" font-weight="bold" fill="#FFFFFF">Arbre de sobriété (N0/L0 → multi-agents), autorité OO1–OO4 et capsules BPMN/APM :</text>
-<text x="28" y="86" font-size="18" font-weight="bold" fill="#FFFFFF">convention canonique L0 → OO1 → OO2 → OO3 (cible) → OO4 (multi-agents borné)</text>
-<g id="zone-Z1" class="zone">
-  <rect x="28" y="122" width="1144" height="136" rx="10" fill="#F8FAFF" stroke="#93C5FD" stroke-width="1.5"/>
-  <rect x="28" y="122" width="8" height="136" rx="4" fill="#1D4ED8"/>
-  <text x="46" y="144" font-size="13.5" font-weight="bold" fill="#1D4ED8">Z1 — Continuum de sobriété : L0 sans LLM (EXIG-ORC-01) et paliers OO1–OO2 (Tome 1 § 22.1)</text>
+<text x="28" y="62" font-size="16.2" font-weight="bold" fill="#FFFFFF">Enterprise Orchestration Layer : Design-time vérifié (L1) vs Run-time déterministe (L0 → OO4)</text>
+<text x="28" y="86" font-size="15.2" font-weight="bold" fill="#FFFFFF">Sobriété L0 sans LLM, décision DMN, autorité OO1–OO4 et capsules BPMN/CMMN/APM</text>
+<g id="zone-DT" class="zone">
+  <rect x="28" y="120" width="1144" height="134" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+  <rect x="28" y="120" width="8" height="134" rx="4" fill="#4338CA"/>
+  <text x="46" y="142" font-size="13.2" font-weight="bold" fill="#4338CA">DESIGN-TIME (hors production · palier L1) — Modélisation assistée vérifiée avant promotion GitOps</text>
   <g id="node-1" class="node" data-node="true">
-    <rect x="42.0" y="160" width="551.0" height="86" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-    <text x="53.0" y="182" font-size="13" font-weight="bold" fill="#1E3A8A">L0 : SQL, règles DMN, RPA &amp; BPMN (0 jeton LLM)</text>
-    <line x1="53.0" y1="194" x2="582.0" y2="194" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="53.0" y="208" font-size="11.8" fill="#1E293B">Déterminisme pur et flux fixes d'entreprise sans LLM</text>
-    <text x="53.0" y="224" font-size="11.8" fill="#1E293B">Exigés par défaut avant toute boucle agentique</text>
+    <rect x="42" y="156" width="551" height="86" rx="8" fill="#FFF5E0" stroke="#B45309" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="53" y="178" font-size="12.6" font-weight="bold" fill="#451A03">Conception assistée L1 (Discovery &amp; Intelligent Modeling)</text>
+    <line x1="53" y1="190" x2="582" y2="190" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="53" y="204" font-size="11.5" fill="#1E293B">Traduction LLM d'entretiens, procédures et règles en BPMN / DMN</text>
+    <text x="53" y="220" font-size="11.5" fill="#1E293B">Hors production · boucle LLM-Modulo &amp; muraille Oracle–Bâtisseur</text>
   </g>
   <g id="node-2" class="node" data-node="true">
-    <rect x="607.0" y="160" width="551.0" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
-    <text x="618.0" y="182" font-size="12.6" font-weight="bold" fill="#7F1D1D">OO1 (chaîne + 1 appel) &amp; OO2 (agent unique outillé)</text>
-    <line x1="618.0" y1="194" x2="1147.0" y2="194" stroke="#B91C1C" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="208" font-size="11.8" fill="#1E293B">OO1 : chaîne déterministe + 1 appel · OO2 : agent outillé nu</text>
-    <text x="618.0" y="224" font-size="11.8" fill="#1E293B">Proscrit sans enveloppe si CAD26 (Tome 1 § 29.4.1) positif</text>
+    <rect x="607" y="156" width="551" height="86" rx="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
+    <text x="618" y="178" font-size="12.6" font-weight="bold" fill="#1E1B4B">Vérification formelle externe &amp; promotion GitOps</text>
+    <line x1="618" y1="190" x2="1147" y2="190" stroke="#4338CA" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="618" y="204" font-size="11.5" fill="#1E293B">Validation mécanique BPMN (0 interblocage) &amp; tables DMN complètes</text>
+    <text x="618" y="220" font-size="11.5" fill="#1E293B">Publication versionnée vers moteur déterministe (0 jeton LLM en L0)</text>
+  </g>
+</g>
+<g id="boundary-dt-rt">
+  <rect x="28" y="264" width="1144" height="30" rx="6" fill="#0F2942"/>
+  <text x="600" y="283" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#FFFFFF">▼  FRONTIÈRE DESIGN-TIME / RUN-TIME · Promotion GitOps validée vers l'Enterprise Orchestration Layer (production)  ▼</text>
+</g>
+<g id="runtime-frame">
+  <rect x="20" y="302" width="1160" height="476" rx="12" fill="#F8FAFC" stroke="#1B4F72" stroke-width="1.6" stroke-dasharray="8,4"/>
+  <text x="36" y="322" font-size="12.2" font-weight="bold" fill="#0F2942">RUN-TIME (production) — Enterprise Orchestration Layer : exécution déterministe L0/OO3, décision DMN et confinement agentique</text>
+</g>
+<g id="zone-Z1" class="zone">
+  <rect x="28" y="334" width="1144" height="136" rx="10" fill="#F8FAFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="28" y="334" width="8" height="136" rx="4" fill="#1D4ED8"/>
+  <text x="46" y="356" font-size="13.3" font-weight="bold" fill="#1D4ED8">Z1 — Continuum de sobriété Run-time : L0 sans LLM (EXIG-ORC-01) et paliers OO1–OO2 (Tome 1 § 22.1)</text>
+  <g id="node-3" class="node" data-node="true">
+    <rect x="42" y="372" width="551" height="86" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+    <text x="53" y="394" font-size="12.8" font-weight="bold" fill="#1E3A8A">L0 : SQL, règles DMN, RPA &amp; BPMN (0 jeton LLM)</text>
+    <line x1="53" y1="406" x2="582" y2="406" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="53" y="420" font-size="11.6" fill="#1E293B">Déterminisme pur, décision DMN et flux fixes sans LLM</text>
+    <text x="53" y="436" font-size="11.6" fill="#1E293B">Exigés par défaut avant toute boucle agentique</text>
+  </g>
+  <g id="node-4" class="node" data-node="true">
+    <rect x="607" y="372" width="551" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/>
+    <text x="618" y="394" font-size="12.6" font-weight="bold" fill="#7F1D1D">OO1 (chaîne + 1 appel) &amp; OO2 (agent unique outillé)</text>
+    <line x1="618" y1="406" x2="1147" y2="406" stroke="#B91C1C" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="618" y="420" font-size="11.6" fill="#1E293B">OO1 : chaîne déterministe + 1 appel · OO2 : agent outillé nu</text>
+    <text x="618" y="436" font-size="11.6" fill="#1E293B">Proscrit sans enveloppe si CAD26 (Tome 1 § 29.4.1) positif</text>
   </g>
 </g>
 <g id="zone-Z2" class="zone">
-  <rect x="28" y="272" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
-  <rect x="28" y="272" width="8" height="136" rx="4" fill="#047857"/>
-  <text x="46" y="294" font-size="13.5" font-weight="bold" fill="#047857">Z2 — Bascule vers OO3 (patron cible : enveloppe déterministe BPMN/durable + agent borné) et APM</text>
-  <g id="node-3" class="node" data-node="true">
-    <rect x="42.0" y="310" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="53.0" y="332" font-size="12.6" font-weight="bold" fill="#064E3B">Test cumulatif CAD26 (Tome 1 § 29.4.1)</text>
-    <line x1="53.0" y1="344" x2="393.7" y2="344" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="53.0" y="358" font-size="11.8" fill="#1E293B">Issue opposable + trace exigible</text>
-    <text x="53.0" y="374" font-size="11.8" fill="#1E293B">+ dommage non réparable → cadre OO3</text>
-  </g>
-  <g id="node-4" class="node" data-node="true">
-    <rect x="418.7" y="310" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="429.7" y="332" font-size="12.5" font-weight="bold" fill="#064E3B">Patron cible OO3 : BPMN/durable + agent</text>
-    <line x1="429.7" y1="344" x2="770.3" y2="344" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="429.7" y="358" font-size="11.0" fill="#1E293B">Sous-processus BPMN borné (ex. indicatif fromAi ≤ 10)</text>
-    <text x="429.7" y="374" font-size="11.4" fill="#1E293B">Le moteur déterministe gouverne l'agent (CMMN/Routine)</text>
-  </g>
+  <rect x="28" y="482" width="1144" height="136" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <rect x="28" y="482" width="8" height="136" rx="4" fill="#047857"/>
+  <text x="46" y="504" font-size="13.2" font-weight="bold" fill="#047857">Z2 — Bascule vers OO3 (patron cible : enveloppe BPMN/durable + décision DMN/OPA + agent borné) et APM</text>
   <g id="node-5" class="node" data-node="true">
-    <rect x="795.3" y="310" width="362.7" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
-    <text x="806.3" y="332" font-size="12.4" font-weight="bold" fill="#064E3B">Frames locaux APM (Tome 1 § 22.6–22.7)</text>
-    <line x1="806.3" y1="344" x2="1147.0" y2="344" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="806.3" y="358" font-size="11.8" fill="#1E293B">Bornent l'autonomie locale en OO3 et OO4</text>
-    <text x="806.3" y="374" font-size="11.8" fill="#1E293B">Comblent l'écart de responsabilité</text>
+    <rect x="42" y="520" width="363" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+    <text x="53" y="542" font-size="12.4" font-weight="bold" fill="#064E3B">Test cumulatif CAD26 (Tome 1 § 29.4.1)</text>
+    <line x1="53" y1="554" x2="394" y2="554" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="53" y="568" font-size="11.5" fill="#1E293B">Issue opposable + trace exigible</text>
+    <text x="53" y="584" font-size="11.5" fill="#1E293B">+ dommage non réparable → cadre OO3</text>
+  </g>
+  <g id="node-6" class="node" data-node="true">
+    <rect x="419" y="520" width="362" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+    <text x="430" y="542" font-size="12.2" font-weight="bold" fill="#064E3B">Patron cible OO3 : BPMN/DMN + agent</text>
+    <line x1="430" y1="554" x2="770" y2="554" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="430" y="568" font-size="11.0" fill="#1E293B">Décision DMN/OPA + sous-processus (fromAi ≤ 10)</text>
+    <text x="430" y="584" font-size="11.2" fill="#1E293B">Le moteur déterministe gouverne l'agent (CMMN)</text>
+  </g>
+  <g id="node-7" class="node" data-node="true">
+    <rect x="795" y="520" width="363" height="86" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+    <text x="806" y="542" font-size="12.2" font-weight="bold" fill="#064E3B">Frames locaux APM (Tome 1 § 22.6–22.7)</text>
+    <line x1="806" y1="554" x2="1147" y2="554" stroke="#047857" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="806" y="568" font-size="11.5" fill="#1E293B">Exécution adaptative bornée en OO3 et OO4</text>
+    <text x="806" y="584" font-size="11.5" fill="#1E293B">Comblent l'écart de responsabilité</text>
   </g>
 </g>
 <g id="zone-Z3" class="zone">
-  <rect x="28" y="422" width="1144" height="136" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
-  <rect x="28" y="422" width="8" height="136" rx="4" fill="#B45309"/>
-  <text x="46" y="444" font-size="13.5" font-weight="bold" fill="#B45309">Z3 — Porte probatoire vers OO4 : collectif multi-agents borné (EXIG-ORC-02 · dernier recours)</text>
-  <g id="node-6" class="node" data-node="true">
-    <rect x="42.0" y="460" width="551.0" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-    <text x="53.0" y="482" font-size="13" font-weight="bold" fill="#451A03">Porte statistique IC 95 % &amp; CPO</text>
-    <line x1="53.0" y1="494" x2="582.0" y2="494" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="53.0" y="508" font-size="11.8" fill="#1E293B">Tâches décomposables contre agent unique étalon</text>
-    <text x="53.0" y="524" font-size="11.8" fill="#1E293B">Gain pass^k prouvé contre saturation 45 %</text>
+  <rect x="28" y="630" width="1144" height="136" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="28" y="630" width="8" height="136" rx="4" fill="#B45309"/>
+  <text x="46" y="652" font-size="13.3" font-weight="bold" fill="#B45309">Z3 — Porte probatoire vers OO4 : collectif multi-agents borné (EXIG-ORC-02 · dernier recours)</text>
+  <g id="node-8" class="node" data-node="true">
+    <rect x="42" y="668" width="551" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <text x="53" y="690" font-size="13" font-weight="bold" fill="#451A03">Porte statistique IC 95 % &amp; CPO</text>
+    <line x1="53" y1="702" x2="582" y2="702" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="53" y="716" font-size="11.6" fill="#1E293B">Tâches décomposables contre agent unique étalon</text>
+    <text x="53" y="732" font-size="11.6" fill="#1E293B">Gain pass^k prouvé contre saturation 45 %</text>
   </g>
-  <g id="node-7" class="node" data-node="true">
-    <rect x="607.0" y="460" width="551.0" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-    <text x="618.0" y="482" font-size="12.6" font-weight="bold" fill="#451A03">OO4 · Collectif multi-agents borné homologué (ADR-011)</text>
-    <line x1="618.0" y1="494" x2="1147.0" y2="494" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="618.0" y="508" font-size="11.8" fill="#1E293B">Dernier recours couvrant 1,6×–6,2× (10×–45× débat)</text>
-    <text x="618.0" y="524" font-size="11.8" fill="#1E293B">Encadré par enveloppe déterministe et effet Ringelmann</text>
+  <g id="node-9" class="node" data-node="true">
+    <rect x="607" y="668" width="551" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+    <text x="618" y="690" font-size="12.6" font-weight="bold" fill="#451A03">OO4 · Collectif multi-agents borné homologué (ADR-011)</text>
+    <line x1="618" y1="702" x2="1147" y2="702" stroke="#B45309" stroke-opacity="0.35" stroke-width="1"/>
+    <text x="618" y="716" font-size="11.6" fill="#1E293B">Dernier recours couvrant 1,6×–6,2× (10×–45× débat)</text>
+    <text x="618" y="732" font-size="11.6" fill="#1E293B">Encadré par enveloppe déterministe et effet Ringelmann</text>
   </g>
 </g>
 <g id="flows-box">
-  <rect x="28" y="572" width="1144" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="42" y="594" font-size="12.5" font-weight="bold" fill="#0F2942">Flux d'exécution et de contrôle</text>
-  <text x="42.0" y="612" font-size="11.3" fill="#334155">① Épuiser L0 (SQL, DMN, RPA, BPMN = 0 jeton LLM), puis OO1 (chaîne + 1 appel)</text>
-  <text x="42.0" y="627" font-size="11.3" fill="#334155">et OO2 (agent unique outillé) avant d'escalader.</text>
-  <text x="609.0" y="612" font-size="11.3" fill="#334155">② Évaluer CAD26 (Tome 1 § 29.4.1) : si positif, proscrire OO1–OO2 non</text>
-  <text x="609.0" y="627" font-size="11.3" fill="#334155">encapsulés et basculer vers le patron cible OO3.</text>
-  <text x="42.0" y="650" font-size="11.1" fill="#334155">③ Encapsuler l'agent borné en OO3 (BPMN — ex. indicatif fromAi ≤ 10 —, CMMN,</text>
-  <text x="42.0" y="665" font-size="11.1" fill="#334155">Routine et frames locaux APM, Tome 1 § 22.6–22.7).</text>
-  <text x="609.0" y="650" font-size="11.3" fill="#334155">④ Autoriser OO4 (collectif multi-agents borné) sur preuve pass^k et CPO</text>
-  <text x="609.0" y="665" font-size="11.3" fill="#334155">couvrant le surcoût 1,6×–6,2× (10×–45× en débat).</text>
+  <rect x="28" y="790" width="1144" height="146" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="42" y="812" font-size="12.5" font-weight="bold" fill="#0F2942">Flux de séparation Design-time / Run-time et d'escalade d'autorité</text>
+  <text x="42" y="830" font-size="11.2" fill="#312E81">① Design-time (L1) : co-conception BPMN/DMN assistée par LLM, validée</text>
+  <text x="42" y="845" font-size="11.2" fill="#312E81">par vérificateurs formels (LLM-Modulo) puis promue par GitOps.</text>
+  <text x="609" y="830" font-size="11.2" fill="#334155">② Run-time L0 : épuiser SQL, règles DMN, RPA et BPMN (0 jeton LLM),</text>
+  <text x="609" y="845" font-size="11.2" fill="#334155">puis cantonner OO1–OO2 hors CAD26 (Tome 1 § 29.4.1).</text>
+  <text x="42" y="868" font-size="11.2" fill="#334155">③ Patron cible OO3 : encapsuler l'agent borné sous enveloppe BPMN/durable</text>
+  <text x="42" y="883" font-size="11.2" fill="#334155">+ décision DMN/OPA (fromAi ≤ 10, CMMN, Routine) et frames locaux APM.</text>
+  <text x="609" y="868" font-size="11.2" fill="#334155">④ Dernier recours OO4 : autoriser le multi-agents borné sur preuve pass^k</text>
+  <text x="609" y="883" font-size="11.2" fill="#334155">et coût/issue CPO couvrant 1,6×–6,2× (10×–45× en débat).</text>
+  <text x="42" y="906" font-size="11.2" fill="#334155">⑤ Règle de décision tripartite : habilitations exclusivement dans OPA/Cedar au PEP, règles métier dans DMN, LLM borné à l'extraction/recommandation.</text>
 </g>
 <g id="legend-box">
-  <rect x="28" y="704" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="42.0" y="715" width="14" height="14" rx="3" fill="#1D4ED8"/>
-  <text x="62.0" y="726" font-size="10.8" fill="#1E293B">Palier L0 (0 jeton LLM) ; rouge = OO1–OO2 nus proscrits</text>
-  <text x="62.0" y="741" font-size="10.8" fill="#1E293B">sous CAD26 (Tome 1 § 29.4.1)</text>
-  <rect x="418.7" y="715" width="14" height="14" rx="3" fill="#047857"/>
-  <text x="438.7" y="726" font-size="10.8" fill="#1E293B">Patron cible OO3 : enveloppe déterministe BPMN/durable</text>
-  <text x="438.7" y="741" font-size="10.8" fill="#1E293B">appelant localement un agent borné</text>
-  <rect x="795.3" y="715" width="14" height="14" rx="3" fill="#D97706"/>
-  <text x="815.3" y="726" font-size="10.8" fill="#1E293B">OO4 : collectif multi-agents borné en dernier recours</text>
-  <text x="815.3" y="741" font-size="10.8" fill="#1E293B">sur preuve pass^k et CPO (EXIG-ORC-02)</text>
+  <rect x="28" y="948" width="1144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="42" y="960" width="14" height="14" rx="3" fill="#4338CA"/>
+  <text x="62" y="971" font-size="10.6" fill="#1E293B">Design-time vérifié (L1 →</text>
+  <text x="62" y="986" font-size="10.6" fill="#1E293B">BPMN/DMN &amp; sas GitOps)</text>
+  <rect x="322" y="960" width="14" height="14" rx="3" fill="#1D4ED8"/>
+  <text x="342" y="971" font-size="10.6" fill="#1E293B">Run-time L0 (0 jeton LLM) ;</text>
+  <text x="342" y="986" font-size="10.6" fill="#1E293B">rouge = OO1–OO2 nus proscrits</text>
+  <rect x="614" y="960" width="14" height="14" rx="3" fill="#047857"/>
+  <text x="634" y="971" font-size="10.6" fill="#1E293B">Run-time cible OO3 (BPMN,</text>
+  <text x="634" y="986" font-size="10.6" fill="#1E293B">décision DMN &amp; frames APM)</text>
+  <rect x="898" y="960" width="14" height="14" rx="3" fill="#D97706"/>
+  <text x="918" y="971" font-size="10.6" fill="#1E293B">OO4 : multi-agents borné en</text>
+  <text x="918" y="986" font-size="10.6" fill="#1E293B">dernier recours (EXIG-ORC-02)</text>
 </g>
 <g id="takeaway-box">
-  <rect x="28" y="774" width="1144" height="68" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
-  <rect x="28" y="774" width="6" height="68" rx="3" fill="#1B4F72"/>
-  <text x="44" y="794" font-size="12" font-weight="bold" fill="#0F2942">Synthèse doctrinale</text>
-  <text x="44" y="812" font-size="11.3" fill="#1E293B">L'échelle canonique unifie sobriété et autorité : épuiser L0 sans LLM, cantonner OO1 (chaîne + 1 appel) et OO2 (agent outillé) hors</text>
-  <text x="44" y="828" font-size="11.3" fill="#1E293B">CAD26, viser l'enveloppe déterministe OO3 (patron cible) et réserver OO4 (collectif multi-agents borné) aux gains démontrés.</text>
+  <rect x="28" y="1018" width="1144" height="62" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="28" y="1018" width="6" height="62" rx="3" fill="#1B4F72"/>
+  <text x="44" y="1037" font-size="12" font-weight="bold" fill="#0F2942">Synthèse doctrinale</text>
+  <text x="44" y="1054" font-size="11.2" fill="#1E293B">L'Enterprise Orchestration Layer sépare la conception assistée vérifiée (Design-time L1 → BPMN/DMN → GitOps) de l'exécution déterministe</text>
+  <text x="44" y="1070" font-size="11.2" fill="#1E293B">(Run-time L0 sans LLM, patron cible OO3 avec décision DMN/OPA et frames APM, OO4 réservé aux gains démontrés sur pass^k et CPO).</text>
 </g>
 </svg>

@@ -2,7 +2,7 @@
 
 Cette annexe consolidée est générée mécaniquement à la date de gel du 2 décembre 2026 (`CA-17`) à partir du manifeste du traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise*, du registre MindMap, du glossaire bilingue (déplié en section 7 pour l'ensemble des sigles techniques et réglementaires), du manifeste `SHA-256` des sources ouvertes `L+`, du registre `Statut F` et des journaux `G2`.
 
-Le socle documentaire fermé recense **135 sources primaires ouvertes `L+`** hachées `SHA-256` (`0,0 %` `METADATA_ONLY`), **27 exclusions `Statut F`** (`AO-01`) et **79 vedettes** assignées à une unité propriétaire unique. La barrière `G2` totalise **37/37 journaux d'ancrage Wyvern**, passant de **674** assertions initialement validées à **1 444** assertions étayées (`100,0 %` après rectifications).
+Le socle documentaire fermé recense **135 sources primaires ouvertes `L+`** hachées `SHA-256` (`0,0 %` `METADATA_ONLY`), **27 exclusions `Statut F`** (`AO-01`) et **79 vedettes** assignées à une unité propriétaire unique. La barrière `G2` totalise **37/37 journaux d'ancrage Wyvern**, passant de **674** assertions initialement validées à **1 494** assertions étayées (`100,0 %` après rectifications).
 
 ## 1. Ventilation du corpus primaire ouvert `L+` par catégorie documentaire
 
@@ -111,27 +111,27 @@ Couvre `ch34` à `ch36` (3 ch., **6 fam.**, **25 thm.**, **13 schémas**, **23 `
 
 Chaque thème relève d'un unique chapitre propriétaire (`CA-21`). La quadruple preuve `N/M/É/S` distingue socle normatif (`N`), mesure empirique (`M`), état de l'art (`É`) et synthèse architecturale (`S`). Les couples `fam./thm.` renvoient au Tableau A.1.
 
-**Domaine `D01` :** `ch01` (`SUB_D01_01`, 2/8, `G2` 21→41/41), `ch02` (`SUB_D01_02`, 2/4, `G2` 23→44/44), `ch03` (`SUB_D01_03`, 2/8, `G2` 23→53/53).
+**Domaine `D01` :** `ch01` (`SUB_D01_01`, 2/8, `G2` 21→47/47), `ch02` (`SUB_D01_02`, 2/4, `G2` 23→44/44), `ch03` (`SUB_D01_03`, 2/8, `G2` 23→58/58).
 
-**Domaine `D02` :** `ch04` (`SUB_D02_01`, 2/7, `G2` 31→56/56), `ch05` (`SUB_D02_02`, 2/4, `G2` 20→38/38), `ch06` (`SUB_D02_03`, 2/12, `G2` 33→53/53).
+**Domaine `D02` :** `ch04` (`SUB_D02_01`, 2/7, `G2` 31→59/59), `ch05` (`SUB_D02_02`, 2/4, `G2` 20→42/42), `ch06` (`SUB_D02_03`, 2/12, `G2` 33→57/57).
 
 **Domaine `D03` :** `ch07` (`SUB_D03_01`, 2/6, `G2` 21→43/43), `ch08` (`SUB_D03_02`, 2/8, `G2` 19→36/36), `ch09` (`SUB_D03_03`, 2/11, `G2` 31→47/47).
 
-**Domaine `D04` :** `ch10` (`SUB_D04_01`, 2/7, `G2` 17→34/34), `ch11` (`SUB_D04_02`, 2/5, `G2` 28→39/39), `ch12` (`SUB_D04_03`, 2/7, `G2` 26→42/42).
+**Domaine `D04` :** `ch10` (`SUB_D04_01`, 2/7, `G2` 17→36/36), `ch11` (`SUB_D04_02`, 2/5, `G2` 28→39/39), `ch12` (`SUB_D04_03`, 2/7, `G2` 26→44/44).
 
-**Domaine `D05` :** `ch13` (`SUB_D05_01`, 2/10, `G2` 15→45/45), `ch14` (`SUB_D05_02`, 2/3, `G2` 9→32/32), `ch15` (`SUB_D05_03`, 2/7, `G2` 18→36/36).
+**Domaine `D05` :** `ch13` (`SUB_D05_01`, 2/10, `G2` 15→48/48), `ch14` (`SUB_D05_02`, 2/3, `G2` 9→34/34), `ch15` (`SUB_D05_03`, 2/7, `G2` 18→37/37).
 
 **Domaine `D06` :** `ch16` (`SUB_D06_01`, 2/8, `G2` 19→42/42), `ch17` (`SUB_D06_02`, 2/7, `G2` 17→38/38), `ch18` (`SUB_D06_03`, 2/4, `G2` 20→34/34).
 
 **Domaine `D07` :** `ch19` (`SUB_D07_01`, 2/7, `G2` 9→42/42), `ch20` (`SUB_D07_02`, 2/9, `G2` 16→41/41), `ch21` (`SUB_D07_03`, 2/4, `G2` 10→39/39).
 
-**Domaine `D08` :** `ch22` (`SUB_D08_01`, 2/8, `G2` 13→35/35), `ch23` (`SUB_D08_02`, 2/7, `G2` 14→34/34), `ch24` (`SUB_D08_03`, 2/5, `G2` 8→35/35).
+**Domaine `D08` :** `ch22` (`SUB_D08_01`, 2/8, `G2` 13→36/36), `ch23` (`SUB_D08_02`, 2/7, `G2` 14→36/36), `ch24` (`SUB_D08_03`, 2/5, `G2` 8→37/37).
 
 **Domaine `D09` :** `ch25` (`SUB_D09_01`, 2/10, `G2` 13→32/32), `ch26` (`SUB_D09_02`, 2/8, `G2` 9→33/33), `ch27` (`SUB_D09_03`, 2/5, `G2` 6→33/33).
 
-**Domaine `D10` :** `ch28` (`SUB_D10_01`, 2/10, `G2` 7→31/31), `ch29` (`SUB_D10_02`, 2/8, `G2` 13→38/38), `ch30` (`SUB_D10_03`, 2/6, `G2` 4→30/30).
+**Domaine `D10` :** `ch28` (`SUB_D10_01`, 2/10, `G2` 7→32/32), `ch29` (`SUB_D10_02`, 2/8, `G2` 13→39/39), `ch30` (`SUB_D10_03`, 2/6, `G2` 4→31/31).
 
-**Domaine `D11` :** `ch31` (`SUB_D11_01`, 2/11, `G2` 11→33/33), `ch32` (`SUB_D11_02`, 2/8, `G2` 26→34/34), `ch33` (`SUB_D11_03`, 1/3, `G2` 15→29/29).
+**Domaine `D11` :** `ch31` (`SUB_D11_01`, 2/11, `G2` 11→34/34), `ch32` (`SUB_D11_02`, 2/8, `G2` 26→35/35), `ch33` (`SUB_D11_03`, 1/3, `G2` 15→30/30).
 
 **Domaine `D12` :** `ch34` (`SUB_D12_01`, 2/6, `G2` 14→28/28), `ch35` (`SUB_D12_02`, 2/5, `G2` 15→35/35), `ch36` (`SUB_D12_03`, 2/14, `G2` 27→41/41).
 
@@ -389,40 +389,40 @@ Les **27 ressources exclues en `Statut F`** se répartissent par motif document�
 
 ### Bilan des journaux d'ancrage `G2` par unité
 
-- **`00-liminaire`** : 53 initial → 68 final (`100,0 %` étayé).
-- **`ch01`** : 21 initial → 41 final (`100,0 %` étayé).
+- **`00-liminaire`** : 53 initial → 75 final (`100,0 %` étayé).
+- **`ch01`** : 21 initial → 47 final (`100,0 %` étayé).
 - **`ch02`** : 23 initial → 44 final (`100,0 %` étayé).
-- **`ch03`** : 23 initial → 53 final (`100,0 %` étayé).
-- **`ch04`** : 31 initial → 56 final (`100,0 %` étayé).
-- **`ch05`** : 20 initial → 38 final (`100,0 %` étayé).
-- **`ch06`** : 33 initial → 53 final (`100,0 %` étayé).
+- **`ch03`** : 23 initial → 58 final (`100,0 %` étayé).
+- **`ch04`** : 31 initial → 59 final (`100,0 %` étayé).
+- **`ch05`** : 20 initial → 42 final (`100,0 %` étayé).
+- **`ch06`** : 33 initial → 57 final (`100,0 %` étayé).
 - **`ch07`** : 21 initial → 43 final (`100,0 %` étayé).
 - **`ch08`** : 19 initial → 36 final (`100,0 %` étayé).
 - **`ch09`** : 31 initial → 47 final (`100,0 %` étayé).
-- **`ch10`** : 17 initial → 34 final (`100,0 %` étayé).
+- **`ch10`** : 17 initial → 36 final (`100,0 %` étayé).
 - **`ch11`** : 28 initial → 39 final (`100,0 %` étayé).
-- **`ch12`** : 26 initial → 42 final (`100,0 %` étayé).
-- **`ch13`** : 15 initial → 45 final (`100,0 %` étayé).
-- **`ch14`** : 9 initial → 32 final (`100,0 %` étayé).
-- **`ch15`** : 18 initial → 36 final (`100,0 %` étayé).
+- **`ch12`** : 26 initial → 44 final (`100,0 %` étayé).
+- **`ch13`** : 15 initial → 48 final (`100,0 %` étayé).
+- **`ch14`** : 9 initial → 34 final (`100,0 %` étayé).
+- **`ch15`** : 18 initial → 37 final (`100,0 %` étayé).
 - **`ch16`** : 19 initial → 42 final (`100,0 %` étayé).
 - **`ch17`** : 17 initial → 38 final (`100,0 %` étayé).
 - **`ch18`** : 20 initial → 34 final (`100,0 %` étayé).
 - **`ch19`** : 9 initial → 42 final (`100,0 %` étayé).
 - **`ch20`** : 16 initial → 41 final (`100,0 %` étayé).
 - **`ch21`** : 10 initial → 39 final (`100,0 %` étayé).
-- **`ch22`** : 13 initial → 35 final (`100,0 %` étayé).
-- **`ch23`** : 14 initial → 34 final (`100,0 %` étayé).
-- **`ch24`** : 8 initial → 35 final (`100,0 %` étayé).
+- **`ch22`** : 13 initial → 36 final (`100,0 %` étayé).
+- **`ch23`** : 14 initial → 36 final (`100,0 %` étayé).
+- **`ch24`** : 8 initial → 37 final (`100,0 %` étayé).
 - **`ch25`** : 13 initial → 32 final (`100,0 %` étayé).
 - **`ch26`** : 9 initial → 33 final (`100,0 %` étayé).
 - **`ch27`** : 6 initial → 33 final (`100,0 %` étayé).
-- **`ch28`** : 7 initial → 31 final (`100,0 %` étayé).
-- **`ch29`** : 13 initial → 38 final (`100,0 %` étayé).
-- **`ch30`** : 4 initial → 30 final (`100,0 %` étayé).
-- **`ch31`** : 11 initial → 33 final (`100,0 %` étayé).
-- **`ch32`** : 26 initial → 34 final (`100,0 %` étayé).
-- **`ch33`** : 15 initial → 29 final (`100,0 %` étayé).
+- **`ch28`** : 7 initial → 32 final (`100,0 %` étayé).
+- **`ch29`** : 13 initial → 39 final (`100,0 %` étayé).
+- **`ch30`** : 4 initial → 31 final (`100,0 %` étayé).
+- **`ch31`** : 11 initial → 34 final (`100,0 %` étayé).
+- **`ch32`** : 26 initial → 35 final (`100,0 %` étayé).
+- **`ch33`** : 15 initial → 30 final (`100,0 %` étayé).
 - **`ch34`** : 14 initial → 28 final (`100,0 %` étayé).
 - **`ch35`** : 15 initial → 35 final (`100,0 %` étayé).
 - **`ch36`** : 27 initial → 41 final (`100,0 %` étayé).

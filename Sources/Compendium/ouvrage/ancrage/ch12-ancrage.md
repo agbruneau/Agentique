@@ -1,11 +1,11 @@
 # Journal d'ancrage atomique — Chapitre 12 (`ch12`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 12.md` (calibrage vérifié dans la plage `[4 076, 4 784]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 12.md` (`4 746` mots, calibrage vérifié dans la plage `[4 076, 4 784]`)
 - **Auditeur indépendant (barrière G2, `AO-07`) :** `wyvern-b2-7`
 - **Référentiel probatoire fermé :** `Compendium/ouvrage/sources/ch12-sources.md` (`[1]` à `[7]`), `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, `Compendium/ouvrage/aq/rapports-g0.json`, `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/`, `Compendium/ouvrage/registre/*.json`
 - **Passe G2 initiale (supportés) :** 26
 - **Rectifications appliquées lors de la passe G2 :** 16
-- **Verdict final — supportés :** 42 / 42 (100,0 %)
+- **Verdict final — supportés :** 44 / 44 (100,0 %)
 
 ---
 
@@ -80,3 +80,13 @@ Toutes les formulations méritant réancrage ou gain de précision à la passe i
 | ID | Localisation | Adaptation vérifiée | Source / Preuve primaire vérifiée | Statut | Verdict |
 |---|---|---|---|---|---|
 | `C12-V2-01` | L1, L3, `§ 12.1`, `§ 12.2.1`, `§ 12.2.2`, `§ 12.3` | Synchronisation exacte de `L1` et `sources/ch12-sources.md:L1` avec `manifest.json` ; couronnement des actifs `ESB`/`iPaaS`/`EDI` et chorégraphie maîtresse `BPMN 2.0` (`L0`) vers `MCP ≥ 92 %` → retrait `RPA` → `CUA ≤ 8 %` en `microVM` (`12` mois) ; repositionnement de plein droit du sas industriel `IT/OT` (`ERP ↔ MES ↔ SCADA`, `Purdue IDMZ 3.5`, `STAMP/STPA` `[7]`, `Simplex`, exclusion `SIS ≥ SIL 2`) ; présence des `2` vedettes `CA-07` (`couche anti-corruption`, `Sas déterministe IT/OT et confinement CUA`) et bijection `[1]`–`[7]` intacte | `specs/manifest.json`, `registre/glossaire-termes.json`, `schemas/SCH-12-01.puml`, `schemas/SCH-12-02.puml`, `SRC-058.txt`, `SRC-063.txt`, `SRC-114.txt` | Alignée | Verdict : supporté |
+
+---
+
+## 4. Mise à jour Option C1a — Cadrage de l'*Intelligent Process Automation* (`IPA` ≠ `IAP`) et *Process Mining* en amont du Stade 1
+
+| ID | Localisation | Clause ajoutée (`Option C1a`) | Source / Preuve primaire vérifiée | Statut | Verdict |
+|---|---|---|---|---|---|
+| `C12-C1A-01` | L39 (`§ 12.2.1`) | Cadrage de l'**automatisation intelligente de processus** (*Intelligent Process Automation*, `IPA`, explicitement distinguée de `IAP` — *Internal Agentic Platform* du `Chapitre 30`, garde-fou `T6`) comme assemblage gouverné (`BPMN 2.0`, `DMN`, `iPaaS`, façades `MCP`, cellules cognitives bornées sans réécriture libre du graphe en vol, `T2`, `Chapitre 13`), et campagne de fouille de processus (*Process Mining*) sur réplicas `CDC`/`CQRS` en lecture seule (zéro accès direct `SoR`, `ADR-001`, `T5`) en amont du **Stade 1** (*Ombre*) du *Strangler Fig* pour simplifier les variantes et isoler les contournements `RPA` obsolètes en `L0` avant encapsulation `MCP` | Cohérence doctrinale avec `registre/matrice-exig-prr-c40.json` (`ADR-001`, `C07`, `C08`), `Chapitre 13`, `Chapitre 30` et garde-fous `T2`/`T5`/`T6` | Ajoutée | Verdict : supporté |
+
+- **Contrôle `Option C1a` :** `4 746` mots (`verifie_manuscrit.py`) dans `[4 076, 4 784]`, `7 / 7` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `44 / 44` (`100,0 %` supporté).**

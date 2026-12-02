@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 29 (`ch29`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md` (`4 335` mots de prose selon `verifie_manuscrit.py`, plage `[4 251, 4 989]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md` (`4 916` mots de prose selon `verifie_manuscrit.py`, plage `[4 251, 4 989]`)
 - **Base documentaire fermée :** `Sources/Compendium/ouvrage/sources/ch29-sources.md` (`[1]`–`[8]` en statut `L+`, `2` exclusions `statut F`, Option A iso-corpus) ; textes intégraux `Sources/Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Sources/Compendium/ouvrage/registre/*.json` ; protocole `Sources/Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Sources/Compendium/ouvrage/aq/rapports-g0.json`) et code de la trousse `Tomes/Tome 8 .../trousse/` ; index heuristique interne `Sources/Tomes/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b4-8` (mise à jour Vague 2 `auteur-d09-d10`)
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b4-8` (mise à jour Vague 2 `auteur-d09-d10` ; enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés) :** 13
-- **Rectifications appliquées lors de la passe G2 et du rééquilibrage multisectoriel :** 25
-- **Verdict final — supportés :** 38 / 38 (100,0 %)
+- **Rectifications appliquées lors de la passe G2, du rééquilibrage multisectoriel et de l'Option C1a :** 26
+- **Verdict final — supportés :** 39 / 39 (100,0 %)
 
 ---
 
@@ -18,10 +18,11 @@ Toutes les formulations divergentes, sur-affirmées ou insuffisamment attribuée
 2. **Trois blueprints d'intégration multisectoriels et permutation `Tome 6 ↔ Tome 8` (`L39`–`L84`, `Tableau 29.2`, `Figure 105`) :** déclinaison transversale de `bp1_assistant_interne` (`Tome 6 § 14.1`, mutations sur `ERP`, `SIRH`, `ITSM`, crédit/sinistres, `MCP` `[4]` + `DISC-05`, projection `CQRS`/`CDC`), `bp2_rag_entreprise_acl` (`Tome 6 § 14.3 ↔ bp2`, enclave *Zero Egress* `OpenFGA`/`Qdrant`/`PostgreSQL RLS`/`TEE`/`microVM` contre `OWASP ASI05`/`ASI06` `[8]`, seuils `Firecracker` rapportés au `Tome 6 § 14.3.4`, `ADR-031`) et `bp3_orchestration_multi_agents_b2b` (`Tome 6 § 14.2 ↔ bp3`, `A2A v1.0.1` `C13–C14` `[2]`, `a2a-tck` `[3]`, `Event Mesh` `CloudEvents` `C20`, `OBO` `C24`/`C26`/`C27`).
 3. **Fédération multi-`SaaS` (`ADR-015`), `Cognitive DR` (`ADR-027`) et sas `B2B` Palier 3 (`POR-013`) (`L85`–`L133`, `Figures 106`–`107`) :** fédération des cinq suites (`Salesforce`, `ServiceNow`, `SAP`, `Copilot Studio`, `Workday`) par gravité locale `≥ 85 %`, `OBO` sans compte partagé et vecteur signé `HMAC` anti-boucle ; qualification de `RTO < 15` minutes et `pass^5_DR` (`≥ 0,94`, bande `[0,90 ; 0,94[`, `< 0,90`) comme cibles internes `ADR-027` (`Tome 3 § 46.11`) instrumentant la résilience attendue par `BSIF E-23` `[5]` sans y figurer textuellement ; quatre verrous cumulatifs `POR-013` (`GLEIF vLEI` `[1]`, `ODRL 2.2`, scission Diplomate/Évaluateur `CAP-014`, rapprochement tripartite `EXIG-INT-22`/`ADR-026`).
 4. **Activation symétrique des trois divisions du `Groupe Boréal Inc.` (`BEL`/`BCA`/`BSN`) et filtre `DC-P11`/`DC-P12` (`L135`–`L162`, `Tableau 29.3`, `Figure 108`) :** déploiement symétrique de `bp1`, `bp2`, `bp3` et `ADR-015` sur `BEL` (`SAP S/4HANA`, `WMS`, *Source-to-Pay* `bp3`, sas lecture seule `OPC UA` `CAP-028` à Trois-Rivières), `BCA` (`4` flux réglementés `Boréalis` sous `Loi 25` `[6]` et `BSIF E-23` `[5]`, `DIV-02`) et `BSN` (enclave *Zero Egress* `bp2` `ADR-031` et flottes partenaires `bp3` `vLEI` `[1]`, `INI-047`), tout en maintenant l'exclusion probante absolue des métriques fictives (`6,8 G$ CAD`, `14 500` employés, `41 000 $ CAD`, `11` min `14` s) au profit des `108` blocs CI de `Borealis-Bench` (`Tome 3` : `90` exécutés dont `9` modules Python, `18` schémas) et de la trousse `G0` du `Tome 8`.
+5. **Enrichissement Option C1a sur la couche d'orchestration des processus d'entreprise (`§ 29.2.1` `L98` & `§ 29.3` `L142`) :** formalisation du rôle d'*Enterprise Orchestration Layer* assumé par le noyau possédé sur les `< 15 %` de flux trans-plateformes (`ADR-015`, coordonnant `Temporal`, `BPMN 2.0`, `DMN`, `OPA` `[7]`, `iPaaS`/`EDI` et approbations humaines) et déclinaison symétrique sur les trois filiales `BEL`/`BSN` (illustrative sous `DC-P11`/`DC-P12`) et `BCA` (`Loi 25` `[6]`), sans dépasser le plafond (`4 916` mots dans `[4 251, 4 989]`) ni ajouter de source hors `SRC-001..SRC-135`.
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C29-01` à `C29-38`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C29-01` à `C29-39`)
 
 ### Préambule et Section 29.1 — Trois blueprints, `5 SBB` et couche `C1–C8` (`L1–L84`, Tableaux 29.1–29.2, Figures 104–105)
 
@@ -83,4 +84,8 @@ Toutes les formulations divergentes, sur-affirmées ou insuffisamment attribuée
 
 - **C29-14 à C29-38 (`CA-04`, `CA-10`, `CA-20`, `CA-21`, `CA-22`)** — *Affirmation :* Ordre exact des cinq figures (`SCH-29-04`, `SCH-29-01`, `SCH-29-02`, `SCH-29-05`, `SCH-29-03`), trois tableaux `≤ 30` lignes, bijection `100 %` des sources `[1]`–`[8]` avec `sources/ch29-sources.md` (`L1` alignée sur `manifest.json`), zéro bloc de code clôturé (`CA-20`), unicité `owned_concepts` (`CA-21`) et charte `fr-CA` (`CA-22`).
   - **Appui vérifié :** `specs/manifest.json`, `sources/ch29-sources.md`, `outils/verifie_manuscrit.py`.
+  - **Verdict : supporté**
+
+- **C29-39 (`L98`, `L142`, § 29.2.1 & § 29.3 — enrichissement Option C1a)** — *Affirmation :* L'élévation des `< 15 %` de flux trans-plateformes (`ADR-015`) confère au noyau possédé le rôle de couche d'orchestration des processus d'entreprise (*Enterprise Orchestration Layer*, `← Chapitres 06 et 13`), coordonnant `Temporal`, `BPMN 2.0`, `DMN`, `OPA` `[7]`, `iPaaS`/`EDI` et approbations humaines ; sur `Groupe Boréal`, elle relie à titre illustratif (`DC-P11`/`DC-P12`) écarts qualité `WMS`/`MES`/`SAP` (`BEL`, amont `CAP-028`) et escalades télématiques `ServiceNow`/`Salesforce` (`BSN`), et chez `BCA` souscription, `Core Banking` et avis `Loi 25` `[6]` sous cloisonnement juridique.
+  - **Appui vérifié :** `SRC-063.txt` `[6]`, `SRC-087.txt` `[7]`, `matrice-exig-prr-c40.json` (`ADR-015`, `CAP-028`), `Tome 3 § 27`, démarcation `DC-P11`/`DC-P12`.
   - **Verdict : supporté**

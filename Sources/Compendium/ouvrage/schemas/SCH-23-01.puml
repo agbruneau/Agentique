@@ -28,6 +28,12 @@ document {
   LineThickness 2.2
   FontColor #064E3B
 }
+.pi {
+  BackgroundColor #EEF2FF
+  LineColor #4338CA
+  LineThickness 2.2
+  FontColor #1E1B4B
+}
 .ext {
   BackgroundColor #F3F4F6
   LineColor #4B5563
@@ -54,15 +60,17 @@ skinparam defaultFontSize 11
 skinparam shadowing false
 skinparam roundcorner 8
 skinparam packageStyle rectangle
-skinparam nodesep 22
-skinparam ranksep 26
+skinparam packageTitleAlignment left
+skinparam nodesep 38
+skinparam ranksep 28
 skinparam padding 7
 
-title Banc EvalOps hermétique E1–E3, constance pass^k et borne de Wilson (≥ 300 essais)
-package "Z1 : Étages E1 (CI) et E2 (Arène hermétique)" {
-  rectangle "Déclencheur EXIG-GOV-12\nManifeste SemVer+Intent (0 latest)" as TRIG <<det>>
+title Banc EvalOps hermétique E1–E3, simulation prédictive (E2) et boucle hors ligne PC4 → GitOps
+package "Z1 : Étages E1 (CI) et E2 (Arène hermétique & simulation prédictive)" {
+  rectangle "Déclencheur GitOps (EXIG-GOV-12)\nManifeste SemVer+Intent (0 latest)" as TRIG <<det>>
   rectangle "Étage E1 : Contrats CI\nSchémas MCP, Rego, fautes Saga & TCK A2A" as E1 <<det>>
   rectangle "Étage E2 : Banc hermétique (τ-bench)\nAgent évalué contre MockMcpServer\nChaos HTTP 429, 0 SoR réel" as E2 <<prob>>
+  rectangle "Simulation prédictive de processus (E2)\nTemps de cycle, files HITL (≤ 33/quart),\nrisques SLA & coût CPO (what-if)" as SIM <<pi>>
   rectangle "Constance pass^k (k ≥ 3 ; k ≥ 5 critique)\n& Wilson 95 % < p (n ≥ 300 → 0,8938 %)" as WIL <<ok>>
 }
 package "Z2 : Promotion SemVer+Intent et déploiement progressif" {
@@ -72,15 +80,21 @@ package "Z3 : Étage E3 (Production) et rétrogradation" {
   rectangle "Étage E3 : Production continue\n5–10 % trafic + 100 % anomalies (30 j)" as E3 <<det>>
   rectangle "Rétrogradation automatique\nPOR-015 (< 60 s) & recul après\n3 mois hors SLO (EXIG-EVA-06)" as RETR <<danger>>
 }
+rectangle "**Boucle hors ligne PC4 : AI-Supported Process Improvement**\nAnalyse hors ligne des traces, refonte BPMN/DMN\n& rapatriement L0 (POR-016 · 0 auto-modif. en ligne)" as PC4 <<pi>>
 TRIG --> E1 : ① à chaque changement
 E1 --> E2 : contrats valides
+E1 -[#4338CA]-> SIM : modèles BPMN/DMN
 E2 .[#B45309].> WIL : ② ≥ 300 cas indépendants
+SIM .[#4338CA].> WIL : stress-test SLA / HITL / CPO
 WIL --> CAN : ③ promotion immuable
 CAN --> E3 : trafic réel surveillé
 E3 --> RETR : ④ budget d'erreur épuisé
+E3 -[#4338CA]right-> PC4 : ⑤ traces &\nanomalies
+TRIG <-[#4338CA,dashed]- PC4 : ⑥ PR GitOps + visa humain\n(revalidation E1–E2 obligatoire)
 legend bottom
   **Bleu CI / Vert statistique** : étages E1–E2 hermétiques, constance pass^k et borne de Wilson (n ≥ ceil(3/p))
   **Ambre probabiliste** : agent évalué sur doublures MockMcpServer sans accès réseau
+  **Indigo Process Intelligence** : simulation prédictive en E2 et boucle hors ligne PC4 → PR GitOps (EXIG-ARC-24)
   **Rouge rétrogradation** : abaissement automatique d'autonomie après 3 mois hors SLO
 end legend
 @enduml

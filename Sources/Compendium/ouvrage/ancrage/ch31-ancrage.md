@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 31 (`ch31`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md` (`5 256` mots `verifie_manuscrit` / `5 541` mots `parser_plan`, plage `[4 775, 5 605]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md` (`5 578` mots de prose selon `verifie_manuscrit.py`, plage `[4 775, 5 605]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch31-sources.md` (`[1]`–`[10]` en statut `L+`, `2` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-2`
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-2` (enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés)** : 11
-- **Rectifications appliquées lors de la passe G2 :** 21
-- **Verdict final — supportés :** 33 / 33 (100,0 %)
+- **Rectifications et enrichissements appliqués lors de la passe G2, de la Vague 2 et de l'Option C1a :** 23
+- **Verdict final — supportés :** 34 / 34 (100,0 %)
 
 ---
 
@@ -18,10 +18,11 @@ Toutes les formulations divergentes, sur-attribuées ou mélangeant le corpus `L
 2. **Exclusions `statut F`, normes payantes et périmètre des citations (`L7`, `L23`, `L25`, `L31`, `L33`, `L65`, `L71`, `L78`–`L80`, `L90`, `L98`, `L100`) :** dissociation de l'exclusion `AMF` (`lautorite.qc.ca` `HTTP 403`) et des remplacements `publications.europa.eu` (`[6, 7]`) ; attribution exacte de `[10]` (`MCP`) et de `[6, 7]` (`EU AI Act`) dans le `Tableau 31.1` ; mention explicite du `statut F` pour `IEC 61508`, `EN 18286:2026`, `ISO/IEC 42001` et les textes `AMF`/`CRE-IA-QC`, ainsi que du recours à des sources secondaires pour `GB/Z 185-2026` (`Tome 3 § 11.7`) et de la portée limitée aux administrations publiques d'`EO 14412` (`[3]`) et d'`AMOPS` ; précision du passage à `10 jours` de réutilisation domaine/IP au `15 mars 2029` (`[2]`).
 3. **Qualification des synthèses SSOT, calibrations `FEDS`/`EMA` et légende `Figure 97` (`L17`, `L42`, `L46`, `L50`, `L54`, `L60`, `L67`, `L71`, `L73`, `L100`, `L104`, `L125`, `L134`) :** qualification explicite de l'horizon `6–24 mois` (`Tome 4 § 25.1`, `Tome 7 § 12.4`), de l'évaluation artificielle `FEDS`/`EMA` (`Borealis-Bench`, `seed=20261119`, `DC-P12`, hors `L+`), de la cible `POR-003 < 10 s` (`FEDS`), des seuils `SIG-013`/`SIG-016` et de l'absence de validation empirique du modèle `5×5` (`Tome 2, chapitre 14`, `Tome 4 § 2.5.1`) ; rectification de la légende `Figure 97` (`14` initiatives sans regret dès `P1` sur `29` au total `P1–P3`), de `SIG-109` (`plans de transition climatique TBD` de `B-15` et télématique) et du décompte des `40` entrées de lacunes (`Tome 1 § 49.12`).
 4. **Adaptation éditoriale au titre directeur *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* (`L1`, `L3`, `L5`, `L17`, `L21`, `L54`, `L102`–`L106`, `L123`) :** synchronisation exacte de `L1` sur `specs/manifest.json` (`ch31`), recadrage sur le pilotage pluriannuel de l'interopérabilité et de l'automatisation des systèmes d'entreprise (`ERP`, `CRM`, `ITSM`, `SoR`, `IT/OT` sous `Simplex`), élargissement multisectoriel « entreprise ou administration » (`L21`), arrimage explicite de la dimension `interopérabilité` du modèle `5×5` aux échelles `LCIM` et `ISO 11354` (`registre/concordance-taxonomies.json`), maintien de la vedette `CA-07` `trajectoire adaptative sous seuils` (`L5`, `L15`) et d'`INI-015` (extinction `CUA` sous `12 mois`).
+5. **Enrichissement Option C1a (`§ 31.2.1` `L82` & `§ 31.2.2` `L113`) :** intégration dès le jalon `J1` (`90` jours) de la découverte empirique des processus critiques candidats par fouille de traces en lecture seule hors requête directe `SoR` (`← Chapitre 14`), et alignement de la dimension `orchestration` de la grille analytique de maturité `5×5` sur la montée de la couche d'orchestration d'entreprise (des flux cloisonnés en `Niveau 1` à l'articulation gouvernée *Process Mining* / `DMN` / `BPMN` / agents bornés en `Niveaux 3–5`) (`5 578` mots dans `[4 775, 5 605]`).
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C31-01` à `C31-33`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C31-01` à `C31-34`)
 
 ### Section 31.0 — Titre, question directrice et résumé (`L1–L7`)
 
@@ -166,3 +167,7 @@ Toutes les formulations divergentes, sur-attribuées ou mélangeant le corpus `L
 - **C31-33 (`L17`, `L102`, § 31.1.1 & § 31.2.2 — cadrage Vague 2)** — *Affirmation :* La planification `DAPP` (`[1]`) régit la montée progressive de l'automatisation agentique au sein des écosystèmes d'entreprise devant les `15` portes `POR` jusqu'au repli `POR-015` en moins de `60 s`, tandis que la dissociation entre capacité d'*oracle* passif et agentivité orientée vers des buts et l'émergence de *group agency* par coordination (`Genewein et coll. [9]`) justifient d'encadrer cette automatisation sous la falaise de fiabilité `METR` (`50 %` face à `80 %` `[8]`) et dans l'enveloppe déterministe `80/20`.
   - **Appui vérifié :** `SRC-112.txt` (`[1]`), `SRC-025.txt` (`[8]`, `L68–91`), `SRC-001.txt` (`[9]`, `L939–962` *group agency*, `L1808–1832` oracle vs *agency*), `registre/matrice-exig-prr-c40.json` (`POR-015`).
   - **Passe Vague 2 :** intégré et vérifié · **Verdict : supporté**
+
+- **C31-34 (`L82`, `L113`, § 31.2.1 & § 31.2.2 — enrichissement Option C1a)** — *Affirmation :* Dès le jalon `J1` (`90` jours, `EXIG-DAPP-02`), la découverte empirique des processus critiques candidats par fouille de traces en lecture seule hors requête directe `SoR` (`← Chapitre 14`) prévient toute agentification sur flux opaque ; la dimension `orchestration` de la grille analytique `5×5` aligne la couche d'orchestration d'entreprise des flux cloisonnés (`Niveau 1`) à l'articulation gouvernée *Process Mining* / `DMN` / enveloppes `BPMN`/durables / agents bornés (`Niveaux 3–5`).
+  - **Appui vérifié :** Cadrage architectural interne (`Tome 2 ch. 14`, `EXIG-DAPP-02`, garde-fou `T5` sur la lecture seule hors `SoR`), `SRC-112.txt` (`[1]` actions préparatoires sans regret), `SRC-065.txt` (`[5]`), zéro source hors `SRC-001..SRC-135`.
+  - **Passe Option C1a :** intégré et vérifié · **Verdict : supporté**

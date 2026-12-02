@@ -1,11 +1,11 @@
 # Journal d'ancrage atomique — Chapitre 10 (`ch10`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md` (calibrage vérifié dans la plage `[4 076, 4 784]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md` (`4 706` mots, calibrage vérifié dans la plage `[4 076, 4 784]`)
 - **Auditeur indépendant (barrière G2, `AO-07`) :** `wyvern-b2-5`
 - **Référentiel probatoire fermé :** `Compendium/ouvrage/sources/ch10-sources.md` (`[1]` à `[8]`), `Compendium/ouvrage/recherche/corpus_l_plus/SRC-{021,026,063,065,070,077,114,123}.txt`, `Compendium/ouvrage/aq/rapports-g0.json`, `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/harness_proto/{pipeline.py,jcs.py}`, `Compendium/ouvrage/registre/*.json`, corpus consolidé (`Tomes 1–5`)
 - **Passe G2 initiale (supportés)** : 17
 - **Rectifications appliquées lors de la passe G2 :** 17
-- **Verdict final — supportés :** 34 / 34 (100,0 %)
+- **Verdict final — supportés :** 36 / 36 (100,0 %)
 
 ---
 
@@ -73,3 +73,13 @@ Toutes les formulations à préciser ou à réancrer relevées lors de la passe 
 | ID | Localisation | Adaptation vérifiée | Source / Preuve primaire vérifiée | Statut | Verdict |
 |---|---|---|---|---|---|
 | `C10-V2-01` | L1, L3, `§ 10.1`, `§ 10.2.1`, `§ 10.2.2`, `§ 10.3` | Synchronisation exacte de `L1`, `sources/ch10-sources.md:L1` et des alt-texts/légendes `SCH-10-01` et `SCH-10-02` avec `manifest.json` ; rééquilibrage multisectoriel à iso-mots (`MDM`, `ERP`/`CRM`/`SCM`, `UBL`/`GS1`, `HL7 FHIR`, `AAS`/`OPC UA` aux côtés de l'étalon `FIBO`/`ISO 20022` `Lynx`/`RTR`) ; présence des `2` vedettes `CA-07` (`couche sémantique métier`, `Interopérabilité sémantique et pragmatique`) et bijection `[1]`–`[8]` intacte | `specs/manifest.json`, `registre/glossaire-termes.json`, `schemas/SCH-10-01.puml`, `schemas/SCH-10-02.puml`, `SRC-021.txt`, `SRC-063.txt`, `SRC-114.txt` | Alignée | Verdict : supporté |
+
+---
+
+## 4. Mise à jour Option C1a — Journaux d'événements de *Process Mining* sous réplicas `CDC` / `ODCS v3.2.0` / `WAP`
+
+| ID | Localisation | Clause ajoutée (`Option C1a`) | Source / Preuve primaire vérifiée | Statut | Verdict |
+|---|---|---|---|---|---|
+| `C10-C1A-01` | L74–L76 (`§ 10.2.1`) | Alimentation exclusive des journaux d'événements (*event logs*) de *Process Mining* et d'intelligence de processus (`Chapitre 14`) via réplicas `CDC`, contrats `ODCS v3.2.0`, validation `JSON Schema Draft 2020-12` `[1]` et sas `WAP`, avec interdiction absolue d'interrogation directe des tables `SoR` (`ADR-001`, `PRR R-01`) et des invites brutes ; corrélation par clé d'instance `UUIDv7`/`UETR` (`Chapitre 15`), activité canonique `DEC-003` et caviardage des données nominatives dès `WAP` (`Loi 25` `[4]`, `EXIG-OBS-07` `Chapitre 22`, fiabilité des données `BSIF E-23` `[5]`, garde-fou `T5`) | `SRC-021.txt` (`[1]`), `SRC-063.txt` (`[4]`), `SRC-065.txt` (`[5]`), `registre/matrice-exig-prr-c40.json` (`ADR-001`, `R-01`, `DEC-003`, `EXIG-OBS-07`) | Ajoutée | Verdict : supporté |
+
+- **Contrôle `Option C1a` :** `4 706` mots (`verifie_manuscrit.py`) dans `[4 076, 4 784]`, `8 / 8` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `36 / 36` (`100,0 %` supporté).**

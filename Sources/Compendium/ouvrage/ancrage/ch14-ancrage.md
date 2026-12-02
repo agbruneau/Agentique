@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 14 (`ch14`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 14.md` (`3 790` mots de prose, plage `[3 377, 3 963]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 14.md` (`3 782` mots de prose, plage `[3 377, 3 963]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch14-sources.md` (`[1]`–`[7]` en statut `L+`, `2` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b3-1`
 - **Passe G2 initiale (supportés)** : 9
 - **Rectifications appliquées lors de la passe G2 :** 22
-- **Verdict final — supportés :** 32 / 32 (100,0 %)
+- **Verdict final — supportés :** 34 / 34 (100,0 %)
 
 ---
 
@@ -22,7 +22,7 @@ Toutes les formulations divergentes, sur-affirmées ou issues de spécifications
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C14-01` à `C14-32`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C14-01` à `C14-34`)
 
 ### Section 14.1 — Titre, question directrice et résumé (`L1–L13`)
 
@@ -159,3 +159,11 @@ Toutes les formulations divergentes, sur-affirmées ou issues de spécifications
 - **C14-32 (`§ 14.2.1`, `§ 14.2.2`)** — *Affirmation :* La dorsale `Event Mesh` projette l'agentivité des systèmes dans le temps asynchrone où, selon `STAMP/STPA` `[4]`, les rétroactions engendrent tempêtes d'événements et dérives `ASI08`/`ASI10` `[2]` sans le plafond `xagentmaxhops = 4` ; la passerelle `MCP ↔ ROS 2/DDS` la prolonge dans l'espace physique sous verrou `LOTO` et arbitre cible `Simplex` visant `≤ 1 ms`.
   - **Appui vérifié :** `SRC-055.txt` (`[2]`), `SRC-058.txt` (`[4]`), `Tomes/Tome 2` (`EXIG-EVT-06`), `Tomes/Tome 3` (`ADR-028`).
   - **Passe initiale :** ajout ciblé · **Action :** raccordement terminologique ancré sur `[2, 4]` · **Verdict : supporté**
+
+- **C14-33 (`L51`, `§ 14.2.1`)** — *Affirmation :* Emploi de la dorsale `CloudEvents v1.0.2` `[1]` / `AsyncAPI 3.x` comme colonne vertébrale en lecture seule pour le *Process Mining* (`← ch13`, Figure 55) : consommateurs analytiques découplés sur flux `ODCS v3.2.0` (`Outbox`/`CDC`, `← ch10`) sans accès direct aux bases `SoR` (`ADR-001`) ni exposition de `RP` (`EXIG-EVT-05`, `EXIG-OBS-07`), exploitant les attributs `CloudEvents` (`id`, `source`, `type`, `time` `[1]`, complétés par version dans `type` `EXIG-EVT-02`) corrélés par `traceparent`, `partitionkey`, `ca.entreprise.task_id` (`→ ch22`) et `UUIDv7`/`UETR` (`→ ch15`).
+  - **Appui vérifié :** `SRC-035.txt` (`[1]`, `id`, `source`, `type`, `time`), `registre/matrice-exig-prr-c40.json` (`ADR-001`, `EXIG-EVT-02..09`, `EXIG-OBS-07`), `Chapitre 10.md` (`ODCS v3.2.0`) et `Chapitre 15.md` (`UUIDv7`/`UETR`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié sans sur-attribution sur `[1]` · **Verdict : supporté**
+
+- **C14-34 (`L53`, `§ 14.2.1`)** — *Affirmation :* Exploitation du même flux lecture seule pour le *Conformance Checking* face au modèle `BPMN 2.0` prescrit (`← ch13`, détection précoce des dérives `STPA` `[4]` et `ASI08`/`ASI10` `[2]`) et pour le *Predictive Process Monitoring* en vol (risque de `SLA`, engorgement `HITL`, escalade), toute action préventive demeurant bornée par `OPA`/`Rego` `[5]` et `xagentmaxhops = 4` sans réécriture du graphe en vol, en amont de `E2` et de l'amélioration hors ligne (`→ ch23`, `→ ch24`).
+  - **Appui vérifié :** `SRC-058.txt` (`[4]`), `SRC-055.txt` (`[2]`), `SRC-087.txt` (`[5]`), `Tomes/Tome 2` (`EXIG-EVT-06`, `EXIG-EVT-07`), architecture analytique coordonnée `ch13`/`ch23`/`ch24`.
+  - **Enrichissement Option C1a (Lot 2) :** vérifié · **Verdict : supporté**

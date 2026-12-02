@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 28 (`ch28`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md` (`4 729` mots de prose selon `verifie_manuscrit.py`, plage `[4 600, 5 400]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md` (`5 326` mots de prose selon `verifie_manuscrit.py`, plage `[4 600, 5 400]`)
 - **Base documentaire fermée :** `Sources/Compendium/ouvrage/sources/ch28-sources.md` (`[1]`–`[10]` en statut `L+`, `3` exclusions `statut F` : `lautorite.qc.ca`, `ciro.ca`, `securities-administrators.ca`, Option A iso-corpus) ; textes intégraux `Sources/Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` (`SRC-063`, `SRC-065`, `SRC-068`, `SRC-070`, `SRC-071`, `SRC-111`, `SRC-114`, `SRC-124`, `SRC-060`, `SRC-110`) ; registres `Sources/Compendium/ouvrage/registre/*.json` (`matrice-exig-prr-c40.json`, `concordance-taxonomies.json`, `ancres-chronologiques.json`) ; protocole `Sources/Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Sources/Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Sources/Tomes/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b4-7` (mise à jour Vague 2 `auteur-d09-d10`)
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b4-7` (mise à jour Vague 2 `auteur-d09-d10` ; enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés) :** 7
-- **Rectifications appliquées lors de la passe G2 et du rééquilibrage multisectoriel :** 24
-- **Verdict final — supportés :** 31 / 31 (100,0 %)
+- **Rectifications appliquées lors de la passe G2, du rééquilibrage multisectoriel et de l'Option C1a :** 25
+- **Verdict final — supportés :** 32 / 32 (100,0 %)
 
 ---
 
@@ -17,10 +17,11 @@ Toutes les formulations divergentes, attributions inexactes ou références hors
 1. **Matrice à six verticaux d'entreprise et clôture `DIV-02` (`L1`–`L25`, `Tableaux 28.1`–`28.2`, `Figure 100`) :** alignement du titre `L1` et des alt-texts/légendes de `SCH-28-01`, `SCH-28-02` et `SCH-28-03` sur `specs/manifest.json` ; positionnement du noyau invariant (`42` capacités invariantes et `10` conditionnelles sur `52`) étalonné sur les services financiers et assurances (`M-14` à `M-18`, seul vertical intégralement démontré sur pièces `L+` dans le corpus fermé) avant déclinaison structurée vers les cinq autres verticaux d'entreprise (industrie `IT/OT`, santé et sciences de la vie, commerce/logistique `B2B`, secteur public, services numériques/TI) ; alignement des `24 PEX` sur `CRE-IA-2026-01 v1.2` (`5` directes, `12` extensions, `7` comblements).
 2. **Séparation stricte entre preuves `L+` (`[1]`–`[10]`) et repérage interne / `statut F` (`L26`–`L67`) :** dissociation exacte entre `LSAC` (`art. 44`, `171`, `224` `[7]`), *Loi sur les banques* (`art. 21`, `238`, `239`, `415`, `416`, `485.1`–`506`, `495.2(1)`, `627.*` `[4]`), `Loi 25` (`art. 12.1`, `art. 9`/`53.1` `[1]`), `BSIF E-23` (`[2]`), `BSIF B-10` (`[3]`), `NC 31-103` (`1er octobre 2028` `[6]`), `EU AI Act` Annexe III `5(c)` (`[9]`), `BSIF B-15` (`[10]`) et `AIBanks.ca` (source secondaire sous réserve `statut F` `[5]`), d'avec les règles `DORS/92-330`, `DORS/2021-181`, `OCRI`/`ACVM 11-348` (`statut F`), `L.C. 2017, ch. 3`, `LQ 2023, c. 5`, *Loi sur les assureurs* `art. 71`, `LDPSF` `art. 38` et `BSIF B-9`/`E-21` qualifiées en repérage `Tome 4`/`Tome 5`.
 3. **Généralisation du sas déterministe pré-engagement et garde-fou `DC-P11`/`DC-P12` (`L78`–`L142`, `Figures 101`–`103`, `Tableau 28.3`) :** formalisation du patron universel du sas déterministe pré-engagement devant acte irréversible à partir de l'étalon `Paiements Canada RTR` (`pacs.008`, `EXIG-CON-29`, `EXIG-INT-22`, `decimal_money.py`, `ciba_approval.py`, rétention `≥ 30` s) et de son isomorphisme architectural vers les ordres `ERP`/`EDI` fermes, expéditions `WMS` et interfaces `MES`/`OT` ; maintien du bilan `2025–2026` des `10` institutions canadiennes (`5+4+1`) et démarcation stricte `DC-P11`/`DC-P12` entre le périmètre démontré (`BCA` + trousse `G0` `83/83` `pytest` et `45/45` `OPA` à `100,0 %`) et les cinq verticaux transposés à titre illustratif (`HL7 FHIR R4` clinique distinct de `M-16`, `CAP-028` lecture seule `IT/OT` `SIL 2/3`, `SCM`/`EDI`, secteur public `EF-06`, TI `ADR-015`/`PRR F-14`).
+4. **Enrichissement Option C1a des archétypes transversaux manufacturiers et TIC/télécoms (`§ 28.1.1` `L16`, `L20` & `§ 28.3` `L131`–`L132`) :** ajout des patrons illustratifs *Plan-to-Produce* et traitement d'écarts qualité fournisseur (`ERP`/`MES`/`SCM`) en amont strict du sas lecture seule `CAP-028` (`OT`) et du tampon pré-engagement, ainsi que des chaînes multi-systèmes TIC/télécoms *Order-to-Activation* (`CRM`/`BSS`/`OSS`) et résolution proactive d'incidents réseau-client (`ITSM`/`CMDB`, `ADR-015`, `PRR F-14`), explicitement bornés en transposition architecturale illustrative sous `DC-P11`/`DC-P12` hors homologation `L+` financière (`5 326` mots dans `[4 600, 5 400]`, zéro source hors `SRC-001..SRC-135`).
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C28-01` à `C28-31`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C28-01` à `C28-32`)
 
 ### Section 28.1 — Matrice à six verticaux, étalon `M-14..M-18` et `24 PEX` (`L1–L77`, Tableaux 28.1–28.2, Figure 100)
 
@@ -130,4 +131,8 @@ Toutes les formulations divergentes, attributions inexactes ou références hors
 
 - **C28-26 à C28-31 (`CA-04`, `CA-07`, `CA-10`, `CA-20`, `CA-21`)** — *Affirmation :* Ordre exact des quatre figures (`SCH-28-01`, `SCH-28-04`, `SCH-28-02`, `SCH-28-03`), présence des dates `ANC-105` (`2028-10-01`) et `ANC-109..111` (`2033-06-30`), bijection `100 %` des sources `[1]`–`[10]` avec `sources/ch28-sources.md`, zéro bloc de code clôturé (`CA-20`) et respect intégral des `owned_concepts` (`CA-21`).
   - **Appui vérifié :** `specs/manifest.json`, `registre/ancres-chronologiques.json`, `sources/ch28-sources.md`, `outils/verifie_manuscrit.py`.
+  - **Verdict : supporté**
+
+- **C28-32 (`L16`, `L20`, `L131`–`L132`, § 28.1.1 & § 28.3 — enrichissement Option C1a)** — *Affirmation :* En transposition architecturale illustrative sous démarcation `DC-P11`/`DC-P12` (hors homologation `L+` financière), le noyau invariant coordonne en amont strict du sas lecture seule `CAP-028` (`OT`) le cycle manufacturier *Plan-to-Produce* et le traitement d'écarts qualité fournisseur (`ERP`/`MES`/`SCM`) sous tampon déterministe pré-engagement et validation qualité, ainsi que dans les TIC/télécoms la chaîne *Order-to-Activation* (`CRM`/`BSS`/`OSS`) et la résolution proactive d'incidents réseau-client (`ITSM`/`CMDB`, `ADR-015`, `PRR F-14`).
+  - **Appui vérifié :** Architecture de transposition du traité (`matrice-exig-prr-c40.json` : `CAP-028`, `ADR-015`, `PRR F-14`, `EXIG-CON-29`), démarcation probatoire `DC-P11`/`DC-P12` (`Chapitre 28.md` `§ 28.3`, `Chapitre 36.md`), zéro métrique ou source externe non versée en `L+`.
   - **Verdict : supporté**

@@ -1,11 +1,11 @@
 # Journal d'ancrage atomique — Chapitre 04 (`ch04`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 04.md` (`4 275` mots prose, plage `[4 076, 4 784]` — *Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des écosystèmes d'entreprise*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 04.md` (`4 747` mots prose, plage `[4 076, 4 784]` — *Chapitre 04 — Continuum d'automatisation, partition hybride 80/20, harnais contractuel à huit étapes et modernisation des écosystèmes d'entreprise*)
 - **Auditeur indépendant (barrière G2, `AO-07`) :** `wyvern-04`
 - **Référentiel probatoire fermé :** `Compendium/ouvrage/sources/ch04-sources.md` (`[1]` à `[8]`), `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, `Compendium/ouvrage/aq/rapports-g0.json`, `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/`, `Compendium/ouvrage/registre/*.json`
 - **Passe G2 initiale (supportés)** : 31
 - **Rectifications appliquées lors de la passe G2 :** 22
-- **Verdict final — supportés :** 56 / 56 (100,0 %)
+- **Verdict final — supportés :** 59 / 59 (100,0 %)
 
 ---
 
@@ -95,3 +95,14 @@ Toutes les formulations inexactes ou ambiguës relevées à la passe initiale on
 | `C04-V2-01` | L1–L19, L25, L83, L97–L104, L120, L166, L180 (`Vague 2`) | Nouveau titre, question directrice et vedettes `Harnais déterministe`, `Partition 80/20`, `Continuum d'automatisation` ; fil rouge illustratif `BEL`/`BCA`/`BSN` (`DC-P11`/`DC-P12`) ; socle `N0`/`L0` (`SQL`, `OPA`, `DMN`, `BPMN 2.0`, `iPaaS`, `RPA` stable ; `EXIG-D02-01.3`) ; horloge des API `ERP`/`CRM`/`MDM` ; ordre multisectoriel de `§ 4.2.2` (`SoR` d'entreprise et `Loi 25 art. 12.1` `[7]` avant les étalons `BSIF E-23` `[6]` et `ACVM 11-348` `ANC-121`) ; transposabilité du schéma scellé `G0-EX-CH01-01` intact (`ERP`, `SCM`, `ITSM`) et retrait des ponts `CUA` `5250`/`3270` et scripts `RPA` fragiles | `specs/manifest.json` (`ch04`), `registre/glossaire-termes.json`, `registre/concordance-taxonomies.json` (`DISC-01`), `SRC-063.txt` (`[7]`), `SRC-065.txt` (`[6]`), `aq/rapports-g0.json` (`2/2` `CA-G0-SYNC` intacts) | Ajoutée | Verdict : supporté |
 
 - **Contrôle `Vague 2` :** `4 275` mots (`verifie_manuscrit.py`) dans `[4 076, 4 784]`, `2 / 2` extraits `CA-G0-SYNC` (`G0-EX-CH01-02`, `G0-EX-CH01-01`) strictement intacts, `8 / 8` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `57 / 57` (`100,0 %` supporté).**
+
+---
+
+## Mise à jour Option C1a — Architecture décisionnelle tripartite et *Intelligent Modeling* `L1`
+
+| ID | Localisation | Clause ajoutée (`Option C1a`) | Source vérifiée | Statut | Verdict |
+|---|---|---|---|---|---|
+| `C04-C1A-01` | L28 (`§ 4.2.1`) | Architecture décisionnelle à trois strates : autorisations et rayons d'impact exclusivement hors modèle (`OPA/Rego` et `Cedar` au `PEP`, `Chapitre 20`, zéro *Prompt-as-Policy*), règles métier et calculs exacts dans `DMN` et le code déterministe (`Chapitre 12`), et qualification des pièces non structurées par `SLM`/`LLM` sous `JSON Schema Draft 2020-12` (`strict: true` `[1]`, `AMBIGU_ESCALADE`) avant décision `DMN` ou visa humain (`T3`) | `SRC-021.txt` (`[1]`), `registre/matrice-exig-prr-c40.json` (`PRI-005`), `Chapitre 12`, `Chapitre 20` | Ajoutée | Verdict : supporté |
+| `C04-C1A-02` | L175 (`§ 4.2.3`) | Encadrement de la modélisation intelligente (*Intelligent Modeling*) hors production (`L1`) sous séparation *design-time* / *run-time* : traduction assistée en graphes `BPMN 2.0` et tables `DMN` candidats sous boucle `LLM-Modulo` (`Chapitre 01, § 1.2.1`) et muraille Oracle–Bâtisseur (`ADR-029`), vérificateurs formels externes contrôlant l'absence d'interblocage `BPMN` et la complétude `DMN` avant promotion `GitOps` (`Chapitre 30`) vers `L0` ou `OO3` (`T1`) | `Chapitre 01` (`§ 1.2.1`, `SRC-121`), `registre/matrice-exig-prr-c40.json` (`ADR-029`), `Chapitre 30`, `2/2` `CA-G0-SYNC` intacts | Ajoutée | Verdict : supporté |
+
+- **Contrôle `Option C1a` :** `4 747` mots (`verifie_manuscrit.py`) dans `[4 076, 4 784]`, `2 / 2` extraits `CA-G0-SYNC` (`G0-EX-CH01-02`, `G0-EX-CH01-01`) strictement intacts, `8 / 8` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `59 / 59` (`100,0 %` supporté).**

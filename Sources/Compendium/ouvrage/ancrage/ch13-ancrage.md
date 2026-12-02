@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 13 (`ch13`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 13.md` (`5 356` mots de prose, plage `[4 600, 5 400]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 13.md` (`5 269` mots de prose, plage `[4 600, 5 400]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch13-sources.md` (`[1]`–`[9]` en statut `L+`, `3` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b2-8`
 - **Passe G2 initiale (supportés)** : 15
 - **Rectifications appliquées lors de la passe G2 :** 29
-- **Verdict final — supportés :** 45 / 45 (100,0 %)
+- **Verdict final — supportés :** 48 / 48 (100,0 %)
 
 ---
 
@@ -23,7 +23,7 @@ Toutes les formulations divergentes ou issues de sources non archivées en `L+` 
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C13-01` à `C13-45`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C13-01` à `C13-48`)
 
 ### Section 13.1 — Titre, question directrice et résumé (`L1–L13`)
 
@@ -212,3 +212,15 @@ Toutes les formulations divergentes ou issues de sources non archivées en `L+` 
 - **C13-45 (`§ 13.2.1`)** — *Affirmation :* La discontinuité `OO2 → OO3` et la bijection entre *frames* normatifs et opérationnels (`APM`) assurent la gouvernance de l'agentivité des systèmes au contact des référentiels d'entreprise (`ERP`, `CRM`, `ITSM`, `WMS`) : confier l'enchaînement au moteur déterministe hors modèle prévient l'amplification d'erreurs multi-agents `[1]`, la dilution par effet Ringelmann `[3]`, les défaillances `MAST` `[4]` et les cascades `ASI08` `[5]`.
   - **Appui vérifié :** `SRC-003.txt` (`[1]`), `SRC-032.txt` (`[3]`), `SRC-028.txt` (`[4]`), `SRC-055.txt` (`[5]`), `Tomes/Tome 1` (`§ 22.1`, `§ 22.6–22.7`, `§ 29.4.1`).
   - **Passe initiale :** ajout ciblé · **Action :** raccordement terminologique et systèmes d'entreprise ancré sur `[1, 3, 4, 5]` · **Verdict : supporté**
+
+- **C13-46 (`L63`, `§ 13.2.1`)** — *Affirmation :* Positionnement du `BPM` au-delà de la seule capsule locale `OO3` comme **couche d'orchestration des processus d'entreprise** (*Enterprise Orchestration Layer*, prolongeant la couche `C2` `← ch06` et les flux trans-silos `→ ch29`), unifiant `SoE`, `SoR`, `L0`, `DMN`, agents bornés (`OO3`–`OO4`), `Event Mesh` (`→ ch14`), sagas (`→ ch15`) et supervision humaine (`← ch05`, `→ ch33`) autour d'une grille analytique des sept capacités du cycle de vie `BPM` augmenté séparant strictement *design-time* assisté (`L1`) et *run-time* déterministe (`L0`/`OO3`).
+  - **Appui vérifié :** Grille analytique d'auteur du traité ancrée sur `specs/manifest.json`, `registre/matrice-exig-prr-c40.json` (`ADR-002`, `ADR-011`, `CAP-007`, `EXIG-ORC-01..30`), `Chapitre 06.md` (`C2`) et `Chapitre 29.md` (`ADR-015`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié sans source hors `L+` · **Verdict : supporté**
+
+- **C13-47 (`L65–L67`, `§ 13.2.1`)** — *Affirmation :* Articulation doctrinale des capacités 1 à 5 : en *design-time* `L1`, *Conversational Process Discovery & Process Mining* en lecture seule (`ADR-001`, `← ch10`, `→ ch14`), *Intelligent Modeling* (`BPMN 2.0`/`CMMN`/`DMN`) sous boucle `LLM-Modulo` (`← ch01`, `SRC-121` en `L+`) et muraille Oracle–Bâtisseur (`ADR-029`, `← ch04`) avant `GitOps` (`→ ch30`), et *Predictive Analysis* (`→ ch23`, `→ ch14`) ; en *run-time* `L0`/`OO3`, *AI-Assisted Decision-Making* en trois strates hermétiques (`OPA`/`Cedar` au `PEP` `→ ch20`, `DMN`/`Decimal` `← ch04`/`ch12`, ML calibré + agent borné validé contre `JSON Schema Draft 2020-12` `additionalProperties: false` `[9]`), et *Adaptive Execution & IPA* (distinguée de `IAP` `→ ch30`) confinée intra-enveloppe (`BPMN` *ad hoc*, `CMMN`, *frames* `APM`, plafonds `EXIG-ORC-26`, zéro réécriture libre du graphe en vol).
+  - **Appui vérifié :** `SRC-021.txt` (`[9]`, `additionalProperties: false`), `SRC-121.txt` (`LLM-Modulo`, `← ch01`), `registre/matrice-exig-prr-c40.json` (`ADR-001`, `ADR-029`, `EXIG-ORC-26`), `Tomes/Tome 1` (`§ 22.1–22.7`) et `Tomes/Tome 2` (`EXIG-ORC-01..26`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié (séparation `strict` harnais / `Core` `[9]`, `IPA` ≠ `IAP`, `APM` = *Agentic BPM*) · **Verdict : supporté**
+
+- **C13-48 (`L79`, `§ 13.2.2`)** — *Affirmation :* Clôture du cycle par les capacités 6 et 7 sans réintroduire de dérive en vol : *Continuous Performance Intelligence* reliant spans `OpenTelemetry` caviardés (`→ ch22`) et `CPO` (`FOCUS v1.4`, `→ ch24`), et *AI-Supported Process Improvement* strictement hors ligne sous verrou `PC4` (`← ch06`, `→ ch23`) proposant des refontes `BPMN`/`DMN` ou rapatriements `L0` revalidés en `E1–E2`.
+  - **Appui vérifié :** Architecture de boucle fermée du traité articulant `Chapitre 06.md` (`PC4`), `Chapitre 22.md` (`EXIG-OBS-07`), `Chapitre 23.md` (`E1–E2`) et `Chapitre 24.md` (`POR-016`, `CPO`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié (`CPO` = *Cost Per Compliant Outcome* uniquement) · **Verdict : supporté**

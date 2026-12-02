@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 15 (`ch15`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 15.md` (`4 547` mots de prose, plage `[4 076, 4 784]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 15.md` (`4 749` mots de prose, plage `[4 076, 4 784]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch15-sources.md` (`[1]`–`[6]` en statut `L+`, `1` exclusion `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/{SRC-033,SRC-034,SRC-006,SRC-036,SRC-077,SRC-132}.txt` ; registres `Compendium/ouvrage/registre/*.json` ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json` et `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b3-2`
 - **Passe G2 initiale (supportés)** : 18
 - **Rectifications appliquées lors de la passe G2 :** 18
-- **Verdict final — supportés :** 36 / 36 (100,0 %)
+- **Verdict final — supportés :** 37 / 37 (100,0 %)
 
 ---
 
@@ -22,7 +22,7 @@ Toutes les formulations méritant réancrage ou gain de précision lors de la pa
 
 ---
 
-## 2. Registre complet des affirmations atomiques (`C15-01` à `C15-36`)
+## 2. Registre complet des affirmations atomiques (`C15-01` à `C15-37`)
 
 | ID | Localisation (`Chapitre 15.md`) | Affirmation atomique | Source / Preuve primaire vérifiée | Passe G2 initiale | Statut final |
 |---|---|---|---|---|---|
@@ -62,3 +62,4 @@ Toutes les formulations méritant réancrage ou gain de précision lors de la pa
 | `C15-34` | `L159` (`§ 15.3`) | Interfaces entrantes (`ch01`, `ch12`, `ch14`, `ch16`, `ch17`, `ch22`, `ch30`, `ch35`) et sortantes (`ch02`, `ch05`, `ch12`, `ch13`, `ch14`, `ch17`, `ch21`, `ch24`, `ch28`) au sein du Compendium | `specs/manifest.json`, `registre/mindmap-complet.json` | Supporté | Verdict : supporté |
 | `C15-35` | `L161` (`§ 15.3`) | Conformité `MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0` au `2 décembre 2026`, socle fermé `[1]`–`[6]` dans `sources/ch15-sources.md`, `aq/rapports-g0.json` (`exit 0`, vecteurs `RFC 8785` `20/20` fichiers), clause `non-avis` et exclusion `statut F` (`dl.acm.org` `HTTP 403`, `AO-01`) | `Compendium/ouvrage/sources/ch15-sources.md`, `aq/rapports-g0.json` (`L11..12`, `L51..57`) | Supporté | Verdict : supporté |
 | `C15-36` | `L163–L167` (Trois invariants) | Encadré des **Trois invariants exécutables — Chapitre 15** (`EXIG-ORC-11..14`/`EXIG-ORC-26`/`PRR R-08`/`EXIG-AUT-17`, `idem-v1`/`UETR` `EXIG-ORC-21..22`/`RFC 8785`/`RFC 9562`, `Saga`/`Outbox`/`CompensationChannel` `EXIG-ORC-15..20`/`EXIG-ORC-28`) | `policy_saga/saga_orchestrator.py`, `tests/test_saga_10_faults.py`, `Corpus/Tome 2` (`§ 7.4..7.8`) | Réancrée (écart rectifié) | Verdict : supporté |
+| `C15-37` | `L145` (`§ 15.2.2`) | Emploi de l'identifiant `UUIDv7` ordonné chronologiquement (`RFC 9562` `[6]`, généralisant `UETR`) comme clé d'instance de processus (*case ID*) inter-`SoR` sur `CloudEvents`, réplicas `Outbox`/`CDC` certifiés `ODCS v3.2.0` (`← ch10`) et traces `OpenTelemetry` caviardées (`→ ch22`), permettant de reconstruire les traces de bout en bout (attentes, réessais, compensations, pivot) sans accès direct aux bases transactionnelles (`ADR-001`), tout en demeurant distinct d'`idem-v1` | `SRC-132.txt` (`[6]`, `L933`), `registre/matrice-exig-prr-c40.json` (`ADR-001`), `Chapitre 10.md`, `Chapitre 14.md`, `Chapitre 22.md` | Enrichissement Option C1a (Lot 2) | Verdict : supporté |

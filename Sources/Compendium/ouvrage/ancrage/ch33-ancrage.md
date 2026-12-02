@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 33 (`ch33`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md` (`3 623` mots de prose `verifie_manuscrit` / `3 855` mots `parser_plan`, plage `[3 377, 3 963]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md` (`3 928` mots de prose selon `verifie_manuscrit.py`, plage `[3 377, 3 963]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch33-sources.md` (`[1]`–`[9]` en statut `L+`, `3` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` (incluant `SRC-040`, `SRC-055`, `SRC-063`, `SRC-064`, `SRC-066`, `SRC-068` archivés en `L+`) ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) ; spécification `Compendium/prd.md` (`CH-33`) et index heuristique interne `Corpus/Tome 1..7*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-4`
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-4` (enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés) :** 15
-- **Rectifications appliquées lors de la passe G2 :** 13
-- **Verdict final — supportés :** 29 / 29 (100,0 %)
+- **Rectifications et enrichissements appliqués lors de la passe G2, de la Vague 2 et de l'Option C1a :** 15
+- **Verdict final — supportés :** 30 / 30 (100,0 %)
 
 ---
 
@@ -27,10 +27,11 @@ Toutes les formulations divergentes, sur-attribuées ou insuffisamment sourcées
    - Dissociation dans l'`EU AI Act` (`[8]`, `SRC-060.txt`) des articles `14(4)(b)`, `14(4)(d)–(e)` et `26(2)`, et ancrage de l'accessibilité `(UE) 2019/882` sur l'article `16(l)` (`[8]`) en précisant que son texte autonome reste hors corpus `L+` de ce chapitre ;
    - Rattachement des *manual fallbacks* et du rappel sur les sorties d'IA comme intrants d'analyse au bulletin technologique du BSIF du `13 juillet 2026` (`SRC-066.txt` en `L+`) conjointement à `E-23` (`1er mai 2027` `[9]`, `SRC-065.txt`) et `B-10` (`SRC-068.txt` en `L+`), tout en distinguant la périodicité normative interne d'`EXIG-HUM-04` (`POR-009`, `POR-014`).
 5. **Adaptation éditoriale au titre directeur *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* (`L1`, `L3`, `L15`, `L34`, `L52`–`L54`, `L64`, `L72`, `L76`, `Tableau 33.2`, `L94`, `Tableau 33.3`) :** synchronisation exacte de `L1` sur `specs/manifest.json` (`ch33`), remplacement des deux occurrences d'« agentivité des systèmes » par « l'automatisation agentique des processus d'entreprise » tout en préservant « agentivité humaine » (`[1, 7]`), explicitation de l'obligation de maintenir sur les `SoR` (`ERP`, `CRM`, `ITSM`, `SIRH`, `MES`) des interfaces transactionnelles déterministes `L0` directement opérables sans agent et accessibles (`Dir. 2019/882` via `art. 16(l)` `[8]`), précision du seuil `INI-043` `> 70,0 %` (`70 %`), maintien de la vedette `CA-07` `approbation réflexe` (`OWASP ASI09`) et du fait `FACT-JUNIOR-DEV-CONTRACTION`, et valorisation multisectorielle (maintenance industrielle `[3]`, génie logiciel `[4, 6, 7]`, économie globale `[2]`).
+6. **Enrichissement Option C1a sur la collaboration opérationnelle humain-IA et l'augmentation cognitive (`§ 33.1.1` `L19` & `§ 33.2.2` `L80`) :** intégration du volet constructif d'*Human-AI Operational Collaboration* et d'*Intelligence Augmentation* en réponse au paradoxe automatisation–augmentation (`[7]`), articulant co-résolution d'exceptions en gestion de cas `CMMN`, aiguillage dynamique selon l'incertitude calibrée (`[3]`) et capitalisation hors ligne sous verrou `PC4` vers les tables `DMN` et compétences `Agent Skills` signées après revue humaine et `GitOps` (`3 928` mots dans `[3 377, 3 963]`).
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C33-01` à `C33-29`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C33-01` à `C33-30`)
 
 ### Section 33.0 — Titre, question directrice et cadrage méthodologique (`L1–L7`)
 
@@ -159,3 +160,7 @@ Toutes les formulations divergentes, sur-attribuées ou insuffisamment sourcées
 - **C33-29 (`L15`, `L64`, § 33.1.1 & § 33.2.1 — cadrage Vague 2)** — *Affirmation :* La revue de Chandra et Michel (`[7]`) qualifie le basculement agentique de délégation d'autorité à des artefacts agentiques, mettant l'expansion de l'automatisation agentique des processus d'entreprise en tension directe avec la préservation de l'agentivité humaine suivie par l'*AI Index 2026* (`[1]`) ; sans écrans différentiels `CIBA`, cas témoins, quota manuel `INI-043` (`> 70,0 %`) ni exercices de repli `L0` sur les `SoR`, cette expansion atrophie la relève et dégrade la supervision en approbation réflexe (`[3, 4]`).
   - **Appui vérifié :** `SRC-113.txt` (`[7]`, `L88–94`, `L113–119`, `L319–323`), `SRC-008.txt` (`[1]`, `L16360–16372`), `SRC-073.txt` (`[3]`, `L322–357`), `SRC-075.txt` (`[4]`, `L387–554`).
   - **Passe Vague 2 :** intégré et vérifié · **Verdict : supporté**
+
+- **C33-30 (`L19`, `L80`, § 33.1.1 & § 33.2.2 — enrichissement Option C1a)** — *Affirmation :* En réponse constructive au paradoxe automatisation–augmentation (`[7]`), la collaboration opérationnelle humain-IA (*Human-AI Operational Collaboration*) et l'augmentation cognitive (*Intelligence Augmentation*) organisent en gestion de cas `CMMN` la co-résolution des exceptions ambiguës tout en préservant l'apprentissage en profondeur ; un aiguillage dynamique selon l'incertitude calibrée (prolongeant le cadre adaptatif d'AL-Ali et coll. `[3]`) dirige les dossiers vers cette co-résolution, et les arbitrages d'experts sont capitalisés hors ligne sous verrou `PC4` (`← Chapitres 23 et 30`) après revue humaine et `GitOps` vers les tables `DMN` et `Agent Skills` signés.
+  - **Appui vérifié :** `SRC-113.txt` (`[7]`, paradoxe automatisation–augmentation de Raisch et Krakowski, *deep practice*), `SRC-073.txt` (`[3]`, `L46`, `L84–98`, `CAHAT` incertitude épistémique, calibration thermique et collaboration adaptative humain-IA), garde-fou doctrinal `T4` (`PC4`, zéro auto-modification en ligne).
+  - **Passe Option C1a :** intégré et vérifié · **Verdict : supporté**

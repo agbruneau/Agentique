@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern — Chapitre 05 (`Chapitre 05.md`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 05.md` (`ch05`, `3 977` mots, plage `[3 552, 4 168]` — *Chapitre 05 — Continuum d'automatisation N0–N4/L0–L4, propagation inter-systèmes du maillon le plus élevé et supervision anti-complaisance*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 05.md` (`ch05`, `4 134` mots, plage `[3 552, 4 168]` — *Chapitre 05 — Continuum d'automatisation N0–N4/L0–L4, propagation inter-systèmes du maillon le plus élevé et supervision anti-complaisance*)
 - **Agent auditeur :** `wyvern-05` (auditeur atomique Wyvern neuf, barrière `G2` selon `AO-07`)
 - **Base fermée autorisée :** `Compendium/ouvrage/sources/ch05-sources.md` (`[1]`–`[10]`), textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, registres `Compendium/ouvrage/registre/*.json`, exclusions `Compendium/ouvrage/recherche/registre-statut-f.json`, spécifications `Compendium/ouvrage/specs/{manifest.json,protocole-mlr-compendium.json}`, rapport `Compendium/ouvrage/aq/rapports-g0.json` et renvois internes vérifiés dans `Corpus/Tome 1..8*.md`
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Passe G2 initiale (supportés) :** 20 affirmations atomiques validées sans retouche sur `36` auditées (`16` rectifiées directement dans `Chapitre 05.md`, dont `4` comportant des chiffres ou libellés divergents retirés et réancrés sur les textes `L+`)
 - **Actions appliquées dans `Chapitre 05.md` :** rectification exacte des `8` domaines `D1–D8` (`Tome 4 § 12.2`, `Tome 5 § 6.1`), suppression des taux non fondés dans `ch05-sources.md` (`93 %` issu d'une source absente du chapitre, `26 %` issu de `PMC3240751` exclu en `statut F`, `0,8 %` confondu entre appels irréversibles et routage `Classe 2`), réancrage exact de `12,36 %` / `0,8 %` / `> 15 %` sur `SRC-073` (`[7]`) et de l'enquête auprès de `17` développeurs sur `SRC-075` (`[6]`), réattribution des échantillons `5 %` / `1 %` à la revue a posteriori `N3–N4` (`EXIG-AUT-21`), précision du profil `CIBA`/`FIDO2`/`RFC 9396` et du rejeu sur expiration (`EXIG-AUT-12`, `EXIG-AUT-16`), suppression de la mention erronée à `§ 42.3.2` au profit d'`EXIG-CON-08`, et ajustement de la légende `Figure 3` (`SCH-05-03`)
-- **Verdict final — supportés :** 38 / 38 (100,0 %)
+- **Verdict final — supportés :** 42 / 42 (100,0 %)
 
 ---
 
@@ -179,3 +179,12 @@
   - *Preuve primaire :* `SRC-073.txt` (`[7]`, `L46, L212, L355, L408`), `SRC-063.txt` (`[5]`, `L1542–L1555`).
   - Verdict : supporté
 - **Contrôle `Vague 2` :** `3 977` mots (`verifie_manuscrit.py`) dans `[3 552, 4 168]`, `10 / 10` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `41 / 41` (`100,0 %` supporté).**
+
+---
+
+## Mise à jour Option C1a — Articulation supervision défensive et collaboration opérationnelle humain-IA
+
+- **C05-C1A-01 (`L95`, `§ 5.2.2`)** — Articulation entre supervision défensive (`HITL`/`HOTL`, verrou `CIBA`) et **collaboration opérationnelle humain-IA** orientée vers la prise de décision conjointe `[6, 7]` : l'agent contextualise les cas ambigus et expose son incertitude calibrée `[7]`, tandis que l'expert co-planifie `[6]` et arbitre les exceptions avant capitalisation hors ligne vers `DMN` et compétences signées (`Chapitre 33`, avec micro-condensation à iso-substance en `L84` et `L93`).
+  - *Preuve primaire :* `SRC-075.txt` (`[6]`, `L7–L12` : *human-agent collaboration*, *co-planning* aux côtés du contrôle *a priori* et de la revue), `SRC-073.txt` (`[7]`, `L84–L94` : décision collaborative humain-IA calibrée sous incertitude) et cohérence avec `Chapitre 33` (`T4` capitalisation hors ligne).
+  - Verdict : supporté
+- **Contrôle `Option C1a` :** `4 134` mots (`verifie_manuscrit.py`) dans `[3 552, 4 168]`, `10 / 10` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `42 / 42` (`100,0 %` supporté).**

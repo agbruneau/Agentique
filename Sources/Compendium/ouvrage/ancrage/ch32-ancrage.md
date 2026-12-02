@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 32 (`ch32`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 32.md` (`4 795` mots de prose selon `verifie_manuscrit`, `5 055` selon `parser_plan`, plage `[4 251, 4 989]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 32.md` (`4 976` mots de prose selon `verifie_manuscrit.py`, plage `[4 251, 4 989]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch32-sources.md` (`[1]`–`[8]` en statut `L+`, `3` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` (`SRC-012`, `SRC-016`, `SRC-050`, `SRC-053`, `SRC-055`, `SRC-060`, `SRC-063`, `SRC-065`, `SRC-066`, `SRC-068`, `SRC-071`, `SRC-075`, `SRC-109`, `SRC-127`) ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-3`
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-3` (enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés)** : 26
-- **Rectifications appliquées lors de la passe G2 :** 7
-- **Verdict final — supportés :** 34 / 34 (100,0 %)
+- **Rectifications et enrichissements appliqués lors de la passe G2, de la Vague 2 et de l'Option C1a :** 9
+- **Verdict final — supportés :** 35 / 35 (100,0 %)
 
 ---
 
@@ -20,10 +20,11 @@ Toutes les formulations divergentes, sur-affirmées ou issues de spécifications
 4. **Ancrage empirique du *shadow AI* (`L79`, `Tableau 32.2`) :** réancrage de l'écart `70 %` d'usage personnel hebdomadaire (vs `8 %` d'usage significatif en exploitation) sur les `314` répondants du *Pouls des leaders d'entreprise* de décembre `2025` (Banque du Canada, juin `2026`, `SRC-016.txt`), et des données liées aux clients transmises à des plateformes tierces sur les entretiens auprès de `17` développeurs expérimentés (Dhanorkar *et al.*, juin `2026`, `SRC-075.txt`) ; qualification des recommandations du bulletin technologique du BSIF de juillet `2026` (`SRC-066.txt` `[2]`) comme « saines pratiques recommandées » plutôt qu'une « violation frontale ».
 5. **Matrice `EXIG-GOV-CYCLE` (`Tableau 32.3`) :** dissociation entre la réévaluation sur changement significatif (`EXIG-GOV-12`) et le blocage de promotion sur échec `EvalOps E1–E2` (`EXIG-EVA-01`).
 6. **Adaptation éditoriale au titre directeur *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* (`L1`, `L3`, `L5`, `L13`, `L17`, `L20`, `L22`, `L51`, `L67`, `L69`, `L83`, `Tableau 32.2`, `L109`) :** synchronisation exacte de `L1` sur `specs/manifest.json` (`ch32`), explicitation dans le contrat `AE ↔ AS` de l'arbitrage du continuum d'automatisation (`L0` déterministe `API`/`BPMN`/`iPaaS` face à `L1–L4`), du registre unifié d'interopérabilité et d'automatisation (`CAP-047`) et des cinq statuts du catalogue protocolaire (`Adopter`, `Essayer`, `Évaluer`, `Surveiller`, `Retirer` sous `EXIG-GOV-18..20`, `Tome 2 § 11.7`), et élargissement multisectoriel du piège `4` (`dilution intra-groupe`) aux divisions ou filiales industrielles, commerciales, numériques et financières.
+7. **Enrichissement Option C1a et condensation compensatoire (`§ 32.1.1` `L19`–`L26` & `§ 32.1.2` `L30`) :** intégration de l'alignement exécutif quadripartite `CIO (DSI)` — `CTO` — directeur des processus et de la transformation (`GPO`, sans collision avec le sigle `CPO` réservé au *Cost Per Compliant Outcome*) — tandem `AE ↔ AS` au sein du `CoE` *Hub-and-Spoke* fédérant `BPM`, *Process Mining* et ingénierie agentique, sans jamais substituer une instance collégiale au `A` unique de la matrice `RACI` (`EXIG-GOV-04`) ; condensation stylistique compensatoire de `132` mots dans `§ 32.1.1` (`T1`–`T10` et `AE`/`AS`, `0` exigence, `0` date, `0` chiffre et `0` citation `[1]`–`[8]` supprimés) portant l'unité à `4 976` mots (`+5` nets, dans `[4 251, 4 989]`).
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C32-01` à `C32-34`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C32-01` à `C32-35`)
 
 ### En-tête, problématique et hygiène probatoire (`L1`–`L7`)
 
@@ -172,3 +173,7 @@ Toutes les formulations divergentes, sur-affirmées ou issues de spécifications
 - **C32-34 (`L13`, `L69`, § 32.1.1 & § 32.2.1 — cadrage Vague 2)** — *Affirmation :* Le contrat croisé `AE ↔ AS`, le parrain physique unique consigné au `SIRH`, le registre unifié à sept états, la détection mensuelle d'agents fantômes et les dix interdits absolus d'`EXIG-GOV-17` institutionnalisent la gouvernance de l'interopérabilité et de l'automatisation agentique au sein des écosystèmes d'entreprise par des garde-fous hors modèle face aux risques `OWASP` (`[1, 2, 7]`).
   - **Appui vérifié :** `SRC-065.txt` (`[1]`, `L209–231`), `SRC-066.txt` (`[2]`, `L25–27`, `L175`), `SRC-055.txt` (`[7]`, `ASI01`–`ASI10`), `Corpus/Tome 2` (`EXIG-GOV-01`, `EXIG-GOV-10`, `EXIG-GOV-17`).
   - **Passe Vague 2 :** intégré et vérifié · **Verdict : supporté**
+
+- **C32-35 (`L26`, `L30`, § 32.1.1 & § 32.1.2 — enrichissement Option C1a)** — *Affirmation :* L'ancrage exécutif du modèle *Hub-and-Spoke* repose sur un alignement quadripartite unissant `CIO (DSI)` (`SoR`, intégration, `ITFM`), `CTO` (`IAP`, standards, modèles), directeur des processus et de la transformation / propriétaires globaux de processus `GPO` (chaînes de valeur, *Process Intelligence*, arbitrage refonte / `L0` `BPMN`/`DMN` / délégation agentique) et tandem `AE ↔ AS` dans un `CoE` fédérant `BPM`, *Process Mining* et ingénierie agentique, sans jamais diluer le `A` unique `RACI` (`EXIG-GOV-04`) ni créer de collision terminologique avec `CPO` (*Cost Per Compliant Outcome*).
+  - **Appui vérifié :** Architecture de gouvernance du traité (`CAP-050`, `ADR-025`, `EXIG-GOV-01` à `EXIG-GOV-06`, garde-fou `T6`), cohérence avec les attentes de gouvernance d'entreprise (`SRC-065.txt` `[1]`, `SRC-066.txt` `[2]`), zéro source hors `SRC-001..SRC-135`.
+  - **Passe Option C1a :** intégré et vérifié · **Verdict : supporté**

@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 30 (`ch30`)
 
-- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md` (`4 435` mots de prose selon `verifie_manuscrit.py`, plage `[3 901, 4 579]`)
+- **Unité auditée :** `Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md` (`4 542` mots de prose selon `verifie_manuscrit.py`, plage `[3 901, 4 579]`)
 - **Base documentaire fermée :** `Sources/Compendium/ouvrage/sources/ch30-sources.md` (`[1]`–`[7]` en statut `L+`, `3` exclusions `statut F`, Option A iso-corpus) ; textes intégraux `Sources/Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Sources/Compendium/ouvrage/registre/*.json` ; protocole `Sources/Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Sources/Compendium/ouvrage/aq/rapports-g0.json`) ; index heuristique interne `Sources/Tomes/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
-- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-1` (mise à jour Vague 2 `auteur-d09-d10`)
+- **Auditeur indépendant (`AO-07`) :** `wyvern-b5-1` (mise à jour Vague 2 `auteur-d09-d10` ; enrichissement Option C1a `comp-lot3`)
 - **Passe G2 initiale (supportés) :** 4
-- **Rectifications appliquées lors de la passe G2 et du rééquilibrage multisectoriel :** 26
-- **Verdict final — supportés :** 30 / 30 (100,0 %)
+- **Rectifications appliquées lors de la passe G2, du rééquilibrage multisectoriel et de l'Option C1a :** 27
+- **Verdict final — supportés :** 31 / 31 (100,0 %)
 
 ---
 
@@ -18,10 +18,11 @@ Toutes les formulations divergentes, sur-affirmées ou issues du corpus interne 
 2. **Fabrique d'agents, `IAP` et `GitOps` cognitif (`L29`–`L59`, `Figures 109`–`110`) :** qualification de la fabrique d'agents et des quatre conditions conceptuelles de réfutation `SPOF` (`Tome 1 § 41`, hors étude `L+`) ; spécification de l'`IAP` (`Backstage`, `Kratix Promises`, `Crossplane`, contrôles `C32`, `C33`, `C35`, `C36`) et du `GitOps` cognitif (`OpenGitOps v1.0.0`, quintette co-versionné, `JSON Schema Draft 2020-12` `[5]`, `OPA` `[3]`, `SLSA v1.2`, `Sigstore Cosign`, `Argo CD`, `AIBOM CycloneDX 1.7`, `Temporal Worker Versioning` sur les dossiers `ERP`/`CRM`/`ITSM`).
 3. **Verrou bloquant par défaut `ARB` et `12` anti-patrons (`L60`–`L103`, `Tableau 30.2`, `Figure 111`) :** articulation entre `MAST` (`1 642` traces, `41 %` à `86,7 %` d'échecs, `ch13`), Kraishan (`21 643` serveurs `MCP`, `51,09 %` mutations, `40,58 %` dérive, `OR = 2,96` `[6]`), `EXIG-ORC-29` (« aucun anti-patron sans dérogation », protocole écrit `≤ 6` mois renouvelable une fois hors `EXIG-GOV-17`), les `12` codes `AP-01` à `AP-12` (`OWASP ASI` `[1]`, `Swagger-to-MCP 1:1` `AP-04` regroupé en `5`–`12` façades, `Prompt-as-Policy` `AP-10` déporté vers `OPA` `[3, 4]`) et les `9` défauts `ArchiMate` (`Tableau 44.2` du Tome 1).
 4. **Modèle `AAGMM`, hiérarchie canonique d'automatisation et sortie du `RPA` sur `360` jours (`L104`–`L132`, `Tableau 30.3`, `Figure 112`) :** formalisation de la hiérarchie canonique d'automatisation devant chaque porte `ARB 1–3` (`DEC-001`) : (1) couplage déterministe `API`/`Event Mesh`/`iPaaS` sans modèle (`N0`/`L0`), (2) enveloppe déterministe `BPMN 2.0`/`Temporal` invoquant des tâches agentiques bornées via `MCP`/`ACL`, (3) proscription de l'empilement sur grattage d'écran (`AP-05`) et rampe de sortie `Strangler Fig` du `RPA` fragile et des `CUA` sur `360` jours (`J90`, `J180`, `J360`), avec qualification d'`Acharya` (`750` simulations) et du `statut F` d'`ISO/IEC 42001`.
+5. **Enrichissement Option C1a (`§ 30.1.3` `L41`, `L47` & `§ 30.2.1` `L67`) :** distinction explicite `IAP` (*Internal Agentic Platform*) ≠ `IPA` (*Intelligent Process Automation*, `← Chapitre 12`), coversionnement `GitOps` des graphes `BPMN 2.0`, plans de cas `CMMN` et tables `DMN` sous vérification formelle statique avant promotion `Argo CD`, et rattachement à `AP-01`/`AP-05` (sans altérer la numérotation `AP-01` à `AP-12`) de l'écueil d'agentification greffée en surface sur un processus non cartographié par *Process Mining* en lecture seule hors `SoR`, couplé au décloisonnement organisationnel `BPM`/`DMN`/IA exigé en `ARB` (`[7]`, `4 542` mots dans `[3 901, 4 579]`).
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C30-01` à `C30-30`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C30-01` à `C30-31`)
 
 ### Préambule et cadrage (`L1–L7`)
 
@@ -101,4 +102,8 @@ Toutes les formulations divergentes, sur-affirmées ou issues du corpus interne 
 
 - **C30-18 à C30-30 (`CA-04`, `CA-10`, `CA-20`, `CA-21`, `CA-22`)** — *Affirmation :* Ordre exact des quatre figures (`SCH-30-01`, `SCH-30-04`, `SCH-30-02`, `SCH-30-03`), trois tableaux `≤ 30` lignes, bijection `100 %` des sources `[1]`–`[7]` avec `sources/ch30-sources.md`, zéro bloc de code clôturé (`CA-20`), unicité `owned_concepts` (`CA-21`) et charte `fr-CA` (`CA-22`).
   - **Appui vérifié :** `specs/manifest.json`, `sources/ch30-sources.md`, `outils/verifie_manuscrit.py`.
+  - **Verdict : supporté**
+
+- **C30-31 (`L41`, `L47`, `L67`, § 30.1.3 & § 30.2.1 — enrichissement Option C1a)** — *Affirmation :* Le sigle `IAP` (*Internal Agentic Platform*) demeure distinct d'`IPA` (*Intelligent Process Automation*, `← Chapitre 12`) ; les artefacts `BPMN 2.0`, `CMMN` et `DMN` sont coversionnés dans le dépôt `GitOps` cognitif et vérifiés formellement avant promotion `Argo CD` ; dans le prolongement d'`AP-01` et `AP-05` sans modifier `AP-01`–`AP-12`, l'agentification en surface d'un processus non découvert par *Process Mining* (en lecture seule hors `SoR`, `← Chapitre 14`) reflète le cloisonnement `BPM`/`DMN`/IA et accélère les erreurs inter-systèmes (`[7]`).
+  - **Appui vérifié :** `SRC-011.txt` `[7]`, `Tome 6 § 13.3` (`GitOps`), `matrice-exig-prr-c40.json` (`EXIG-ORC-29`), cadrage architectural interne du traité (garde-fous `T1`, `T4`, `T5`, `T6`).
   - **Verdict : supporté**

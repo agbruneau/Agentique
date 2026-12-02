@@ -1,12 +1,12 @@
 # Journal d'ancrage Wyvern G2 — Chapitre 01 (`ch01`)
 
-- **Unité auditée :** [Chapitre 01.md](file:///c:/Github/Agentique/Sources/Compendium/ouvrage/manuscrit/01%20-%20Partie%20I/Chapitre%2001.md) (`4 946` mots, plage `[4 251, 4 989]` — *Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante*)
+- **Unité auditée :** [Chapitre 01.md](file:///c:/Github/Agentique/Sources/Compendium/ouvrage/manuscrit/01%20-%20Partie%20I/Chapitre%2001.md) (`4 958` mots, plage `[4 251, 4 989]` — *Chapitre 01 — De l'automatisation déterministe à l'automatisation agentique au sein des écosystèmes d'entreprise : boucle fermée, contrats comportementaux et hiérarchie probante*)
 - **Base documentaire fermée :** [ch01-sources.md](file:///c:/Github/Agentique/Compendium/ouvrage/sources/ch01-sources.md) (`[1]`–`[9]` en statut `L+`, `3` exclusions `statut F`) ; registres `registre/{ancres-chronologiques, faits-empiriques, glossaire-termes}.json` ; protocole `specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; manifeste `recherche/manifeste-sources-sha256.json` (`135` sources `L+`) et `recherche/registre-statut-f.json` (`27` exclusions)
 - **Date de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-01`
 - **Passe G2 initiale (supportés) :** 21
 - **Rectifications appliquées lors de la passe G2 :** 17
-- **Verdict final — supportés :** 41 / 41 (100,0 %)
+- **Verdict final — supportés :** 47 / 47 (100,0 %)
 
 ---
 
@@ -215,3 +215,15 @@
   - **Appui vérifié :** `SRC-121.txt` (`[3]`, `L172–L248`), `SRC-027.txt` (`[1]`), `SRC-011.txt` (`[5]`), `specs/manifest.json`.
   - **Verdict : supporté**
 - **Contrôle `Vague 2` :** `4 946` mots (`verifie_manuscrit.py`) dans `[4 251, 4 989]`, `9 / 9` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `45 / 45` (`100,0 %` supporté).**
+
+---
+
+## Mise à jour Option C1a — Triptyque BPM-IA et écueil de greffe IA en surface
+
+- **C01-C1A-01 (`L23`, `§ 1.1.1`)** — *Affirmation :* Articulation de l'urbanisation `SoA` avec le triptyque analytique **automatisation** (*Automation*, tâche `L0` ou cellule bornée), **orchestration** (*Orchestration*, coordination transversale de bout en bout unissant humains, règles et systèmes `SoE`/`SoR`) et **intelligence de processus** (*Process Intelligence*, diagnostic empirique des flux réels) `[1, 5]`.
+  - **Appui vérifié :** Cadrage analytique d'auteur réancré sur `SRC-027.txt` (`[1]`, `L135`, `L639` : flux structurés fixes en production) et `SRC-011.txt` (`[5]`, `L399`, `L441`, `L459` : orchestration inter-domaines et transformation des workflows).
+  - **Verdict : supporté**
+- **C01-C1A-02 (`L61`, `§ 1.1.3`)** — *Affirmation :* Troisième pression structurelle : greffer une couche IA en surface sur un processus métier défaillant et non cartographié, sans simplification préalable ni intelligence de processus, accélère les reprises manuelles et amplifie les erreurs inter-systèmes `[5, 9]` (avec micro-condensation éditoriale à iso-substance en `L13`, `L15`, `L45`, `L77`).
+  - **Appui vérifié :** `SRC-011.txt` (`[5]`, `L443`, `L459` : annulations liées aux risques imprévus et à la transformation insuffisante des workflows) et `SRC-055.txt` (`[9]`, `ASI08` : défaillances en cascade).
+  - **Verdict : supporté**
+- **Contrôle `Option C1a` :** `4 958` mots (`verifie_manuscrit.py`) dans `[4 251, 4 989]`, `9 / 9` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `47 / 47` (`100,0 %` supporté).**

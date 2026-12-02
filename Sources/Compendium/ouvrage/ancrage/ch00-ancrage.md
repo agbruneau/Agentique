@@ -6,7 +6,7 @@
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Passe G2 initiale (supportés) :** 53
 - **Rectifications appliquées dans `00 - Liminaire.md` :** 10 écarts initiaux de formulation ou d'attribution corrigés directement sur pièces (`L13`, `L15`, `L19`, `L45`, `L80`, `L92`, `L96`, `L98`) sans casser `CA-01`–`CA-11`, `CA-21` ou `CA-22`, sans ajout de source et sans contournement du `statut F`
-- **Verdict final — supportés :** 68 / 68 (100,0 %)
+- **Verdict final — supportés :** 75 / 75 (100,0 %)
 
 ---
 
@@ -240,7 +240,7 @@
 - **Validation déterministe `G1` (`verifie_manuscrit.py --unit 00-liminaire --strict`) :** `exit 0`, `0` erreur.
 - **Calibre du manuscrit (`CA-01`) :** `4 063` mots (`verifie_manuscrit.py`) / `4 259` mots (`parser_plan.py`), conformes à la plage `[3 680, 4 320]`.
 - **Base fermée citée (`CA-09`, `CA-10`) :** `19 / 19` sources (`[1]`–`[19]`) de `sources/ch00-sources.md` citées, `0` référence orpheline, `0` source en statut F exploitée hors réserve explicite (`CA-11`).
-- **Verdict final — supportés :** 68 / 68 (100,0 %), `0` écart résiduel.
+- **Verdict final — supportés :** 75 / 75 (100,0 %), `0` écart résiduel.
 
 ---
 
@@ -283,3 +283,15 @@
   - *Preuve primaire :* `specs/manifest.json` (`part_titles`), `registre/matrice-exig-prr-c40.json` (`INI-043`, `pex_24`), `registre/ancres-chronologiques.json`.
   - Verdict : supporté
 - **Contrôle `Vague 2` :** `4 196` mots (`verifie_manuscrit.py`) dans `[3 680, 4 320]`, `19 / 19` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `73 / 73` (`100,0 %` supporté).**
+
+---
+
+## 6. Mise à jour Option C1a — Triptyque BPM-IA et gouvernance des processus
+
+- **L00-C1A-01 (`L17`, `§ 0.1`)** — *Énoncé :* Introduction du triptyque analytique **automatisation** (*Automation*, tâche déterministe `L0` ou cellule bornée `L1–L2`), **orchestration** (*Orchestration*, coordination transversale de bout en bout unissant humains, règles `DMN`, automatismes `L0`, agents bornés et systèmes `SoE`/`SoR`/`OT` sous politiques communes `[1, 4]`) et **intelligence de processus** (*Process Intelligence*, éclairage empirique des flux réels par *Process Mining* pour assainir un processus défaillant avant automatisation).
+  - *Preuve primaire :* Grille analytique d'auteur réancrée sur `SRC-027.txt` (`[1]`, flux structurés fixes en production `80 %`) et `SRC-011.txt` (`[4]`, `L399`, `L441`, `L459` : orchestration multi-domaines et transformation des workflows), en conformité avec `DISC-01` et `T1–T6`.
+  - Verdict : supporté
+- **L00-C1A-02 (`L87`, `§ 0.4`)** — *Énoncé :* Arrimage du contrat dual `AE ↔ AS` à la gouvernance exécutive des processus d'entreprise (`Chapitre 32, § 32.1`), fédérant `CIO`/`DSI` (`SoR`, intégration), `CTO` (plateforme cognitive) et les responsables des processus et de la transformation (*Global Process Owners*, `GPO`, sans collision avec `CPO` réservé au coût par résultat conforme) arbitrant la refonte préalable avant automatisation.
+  - *Preuve primaire :* Cohérence interne avec `Chapitre 32` (`§ 32.1`), `registre/glossaire-termes.json` (`CPO` = *Cost Per Compliant Outcome*) et `registre/matrice-exig-prr-c40.json` (gouvernance `AE ↔ AS`).
+  - Verdict : supporté
+- **Contrôle `Option C1a` :** `4 184` mots (`verifie_manuscrit.py`) dans `[3 680, 4 320]`, `19 / 19` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `75 / 75` (`100,0 %` supporté).**

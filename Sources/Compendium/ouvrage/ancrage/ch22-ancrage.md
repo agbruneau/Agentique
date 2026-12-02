@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 22 (`ch22`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 22.md` (`4 799` mots de prose selon `verifie_manuscrit.count_prose_words()`, plage `[4 251, 4 989]`)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 22.md` (`4 963` mots de prose selon `verifie_manuscrit.count_prose_words()`, plage `[4 251, 4 989]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch22-sources.md` (`[1]`–`[8]` en statut `L+`, `2` exclusions `statut F` sur `legisquebec.gouv.qc.ca` et `genai.owasp.org`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` (`SRC-037`, `SRC-089`, `SRC-090`, `SRC-077`, `SRC-044`, `SRC-018`, `SRC-063`, `SRC-055`) ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`, `authz_pqc_audit/{otel_pii_mapper.py,audit_scitt_focus.py,slh_dsa_fips205.py}`, `tests/test_authz_pqc_audit.py`) ; repérage interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b4-1`
 - **Passe G2 initiale (supportés)** : 13
 - **Rectifications appliquées lors de la passe G2 :** 20
-- **Verdict final — supportés :** 35 / 35 (100,0 %)
+- **Verdict final — supportés :** 36 / 36 (100,0 %)
 
 ---
 
@@ -21,7 +21,7 @@ Toutes les formulations divergentes, sur-attribuées à une source `[k]` ou issu
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C22-01` à `C22-35`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C22-01` à `C22-36`)
 
 ### Ouverture et Section 22.1 — Titre, question directrice, introduction et résumé exécutif (`L1–L15`)
 
@@ -170,3 +170,7 @@ Toutes les formulations divergentes, sur-attribuées à une source `[k]` ou issu
 - **C22-35 (`L1–L13`, `L17`, `L27`, `L37`, `L60`, `L72`, `L128`, `L145`, `L155–L157`)** — *Affirmation :* Interopérabilité télémétrique de bout en bout (`W3C Trace Context` reliant portail métier, agent, `PEP`, `MCP` et requêtes `REST`/`SQL` sur `ERP`, `CRM`, `ITSM` ; quatre clés `ca.entreprise.*` de `G0-EX-CH02-04` préservé à l'octet) vers les collecteurs `APM` (`Datadog`, `Dynatrace`, `Grafana Tempo`, `Elastic` qualifiés hors `L+`), les corrélateurs `SIEM` (`Sentinel`, `Splunk` hors `L+`), l'`ITSM` et les outils `ITFM`/`ERP` (`cost_center`) ; séparation des droits entre exploitants `SRE`/`APM`/`SIEM` et auditeurs habilités (`Loi 25` art. `12.1` `[7]`, clé `DEK` sous `KMS`) ; et élargissement multisectoriel des durées probatoires `WORM` (`6–7` ans fiscal `ERP`, `5–7` ans `OCRI`, `10–25` ans clinique/pharma, `10–30` ans industriel, `20–40` ans vie/rentes) articulé avec l'échéance `fin 2028` et `SLH-DSA` `[6]`.
   - **Appui vérifié :** `specs/manifest.json` (`ch22.title`), `otel_pii_mapper.py`, `ancres-chronologiques.json` (`fin 2028`), `SRC-089.txt` `[2]`, `SRC-090.txt` `[3]`, `SRC-018.txt` `[6]`, `SRC-063.txt` `[7]`, `Corpus/Tome 2` (`§ 10.1–10.3`), `Corpus/Tome 5` (`§ 8.1–8.2`).
   - **Adaptation interopérabilité et automatisation d'entreprise :** intégré et vérifié · **Verdict : supporté**
+
+- **C22-36 (`L41`, `§ 22.2.1`)** — *Affirmation :* Rattachement des spans `invoke_workflow` (`[1]`) et de l'attribut `ca.entreprise.task_id` (corrélés à la clé d'instance inter-systèmes `← ch15`) à la *Continuous Performance Intelligence* (`← ch13`) exclusivement depuis le couloir 1 caviardé (`EXIG-OBS-07`), afin de relier temps de traversée, reprises et attentes `CIBA` aux coûts `FOCUS v1.4` (`→ ch24`) sans exposer de contenu brut ni de renseignement personnel (bloc `G0-EX-CH02-04` intact à l'octet et distinction `APM` = *Application Performance Monitoring* préservée).
+  - **Appui vérifié :** `SRC-037.txt` (`[1]`, `L194` `invoke_workflow`), `otel_pii_mapper.py` (`ca.entreprise.task_id`, `_RAW_BAN`), `Corpus/Tome 2` (`EXIG-OBS-06`, `EXIG-OBS-07`), `Chapitre 13.md`, `Chapitre 15.md` et `Chapitre 24.md`.
+  - **Enrichissement Option C1a (Lot 2) :** intégré avec micro-condensation compensatoire (`4 963 / 4 989` mots) et vérifié · **Verdict : supporté**

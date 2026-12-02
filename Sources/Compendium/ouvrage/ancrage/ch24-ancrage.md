@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 24 (`ch24`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md` (`4 067` mots de prose `verifie_manuscrit`, plage `[3 726, 4 374]`)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md` (`4 338` mots de prose `verifie_manuscrit`, plage `[3 726, 4 374]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch24-sources.md` (`[1]`–`[6]` en statut `L+`, `2` exclusions `statut F` sur `gartner.com` et `iso.org`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-{023,068,089,090,110,123}.txt` ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json` et trousse `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b4-3`
 - **Passe G2 initiale (supportés)** : 8
 - **Rectifications appliquées lors de la passe G2 :** 25
-- **Verdict final — supportés :** 35 / 35 (100,0 %)
+- **Verdict final — supportés :** 37 / 37 (100,0 %)
 
 ---
 
@@ -20,7 +20,7 @@ Toutes les formulations divergentes, sur-généralisées ou rattachées à des r
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C24-01` à `C24-35`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C24-01` à `C24-37`)
 
 ### Section introductive — Titre, question directrice et cadrage (`L1–L7`)
 
@@ -171,3 +171,11 @@ Toutes les formulations divergentes, sur-généralisées ou rattachées à des r
 - **C24-35 (`L1–L3`, `L7`, `L11–L17`, `L23`, `L27`, `L44–L48`, `L52`, `L56–L63`, `L77`, `L83`, `L87`, `L92–L105`, `L115–L129`)** — *Affirmation :* Alignement sur l'interopérabilité `FinOps FOCUS v1.4` (`ITFM`/`ERP`), l'arbitrage d'automatisation et la gouvernance multisectorielle des risques : déversement `FOCUS v1.4` `[1]` vers les outils `ITFM` (`Apptio`, `CloudHealth` qualifiés hors `L+`) et la comptabilité analytique `ERP` (`SAP CO`, `Oracle Financials` hors `L+`), arbitrage tripartite du `CPO` `Decimal` face au coût unitaire d'une automatisation déterministe `L0` (`API`/`iPaaS`/`DMN`/`BPMN`/`RPA`) et au traitement manuel avec repli en `L0` (`POR-016`) sauf abaissement par routage `SLM` `[5]`, dérive illustrative `SaaS` (`41 000 $ CA` à `97 400 $ CA/mois` scénario Boréal hors `L+`), couplage `GitOps` au contrôle de changement `CAB`/`ITSM` et réconciliation du dénominateur `CAP-047` avec la `CMDB`/`ITAM` (`ServiceNow` hors `L+`), ainsi qu'articulation multisectorielle des bilans carbone `ESG` (`GHG Protocol`, `IFRS S2` hors `L+` + `BSIF B-15` `[4]`) et des comités des risques d'entreprise (`BSIF E-23`, `B-10` `[6]`, `AMF`).
   - **Appui vérifié :** `specs/manifest.json` (`ch24.title`), `audit_scitt_focus.py`, `focus_carbon_record.schema.json`, `matrice-exig-prr-c40.json` (`CAP-045/046/047`, `POR-004/009/016`), `SRC-023.txt` `[1]`, `SRC-089/090.txt` `[2, 3]`, `SRC-110.txt` `[4]`, `SRC-123.txt` `[5]`, `SRC-068.txt` `[6]`, `Corpus/Tome 2` (`§ 10.5`), `Corpus/Tome 3` (`§ 40.1`, `§ 44.10`).
   - **Adaptation interopérabilité et automatisation d'entreprise :** intégré et vérifié · **Verdict : supporté**
+
+- **C24-36 (`L50`, `§ 24.2.1`)** — *Affirmation :* Concrétisation de la *Continuous Performance Intelligence* (`← ch13`) par le croisement, via clé d'instance (`UUIDv7`/`UETR`, `← ch15`) et centre de coûts `FOCUS v1.4` `[1]`, du `CPO` `Decimal` avec les indicateurs clés de processus de bout en bout (temps de traversée *Order-to-Cash*, *Source-to-Pay*, sinistres ; taux de reprise *rework* ; friction aux passages humain-agent) afin d'instruire objectivement `EXIG-FIN-10` et déclencher le repli `POR-016` vers `L0`.
+  - **Appui vérifié :** `SRC-023.txt` (`[1]`, `FOCUS v1.4`), `registre/matrice-exig-prr-c40.json` (`EXIG-FIN-01..02`, `EXIG-FIN-10`, `POR-016`), `Chapitre 13.md` et `Chapitre 15.md`.
+  - **Enrichissement Option C1a (Lot 2) :** vérifié (`CPO` = *Cost Per Compliant Outcome* uniquement) · **Verdict : supporté**
+
+- **C24-37 (`L96`, `§ 24.2.2`)** — *Affirmation :* Intégration aux revues de gouvernance des `KPI` de processus de bout en bout (temps de traversée, taux de reprise *rework* et friction humain-agent issus du couloir 1 caviardé, `← ch22`) reliant maîtrise des risques et performance métier pour alimenter l'amélioration hors ligne (`← ch23`) et arbitrer entre routage `SLM` `[5]`, refonte `BPMN`/`DMN` ou repli `L0` (`POR-016`).
+  - **Appui vérifié :** `SRC-123.txt` (`[5]`, `SLM`), `registre/matrice-exig-prr-c40.json` (`POR-016`), `Chapitre 22.md` (`EXIG-OBS-07`) et `Chapitre 23.md` (`PC4`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié · **Verdict : supporté**

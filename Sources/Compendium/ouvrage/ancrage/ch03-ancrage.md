@@ -1,11 +1,11 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 03 (`ch03`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/01 - Partie I/Chapitre 03.md` (`4 659` mots, plage `[4 251, 4 989]` — *Chapitre 03 — Économie de l'interopérabilité (Coase), arbitrage face aux silos applicatifs et quadruple dette de l'automatisation agentique*)
-- **Base documentaire fermée :** `Compendium/ouvrage/sources/ch03-sources.md` (`[1]`–`[14]`, statut `L+` au gel du `2 décembre 2026`) et `Compendium/ouvrage/recherche/corpus_l_plus/*.txt`
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/01 - Partie I/Chapitre 03.md` (`4 921` mots, plage `[4 251, 4 989]` — *Chapitre 03 — Économie de l'interopérabilité (Coase), arbitrage face aux silos applicatifs et quadruple dette de l'automatisation agentique*)
+- **Base documentaire fermée :** `Compendium/ouvrage/sources/ch03-sources.md` (`[1]`–`[15]`, statut `L+` au gel du `2 décembre 2026`) et `Compendium/ouvrage/recherche/corpus_l_plus/*.txt`
 - **Auditeur Wyvern neuf (`AO-07`) :** `wyvern-03`
 - **Passe G2 initiale (supportés) :** 23 / 50 (46,0 %)
 - **Rectifications appliquées en passe G2 :** 27 affirmations réancrées et corrigées directement dans `Chapitre 03.md`
-- **Verdict final — supportés :** 53 / 53 (100,0 %)
+- **Verdict final — supportés :** 58 / 58 (100,0 %)
 
 ---
 
@@ -307,3 +307,15 @@
   - **Confrontation :** `registre/matrice-exig-prr-c40.json` (`C04`), `registre/ancres-chronologiques.json` (`ANC-003`), `SRC-068.txt` (`BSIF B-10`), `SRC-040.txt` (`[6]`).
   - **Verdict :** `Verdict : supporté`
 - **Contrôle `Vague 2` :** `4 659` mots (`verifie_manuscrit.py`) dans `[4 251, 4 989]`, `14 / 14` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `56 / 56` (`100,0 %` supporté).**
+
+---
+
+## Mise à jour Option C1a — Dette de processus non découvert et filiation EAI → SOA → BPM → MCP/A2A
+
+- **C03-C1A-01 (`L95`, `§ 3.2.1`)** — En amont de la quadruple dette agentique, une **dette de processus non découvert** s'installe lorsque des agents sont greffés sur des flux métier opaques sans fouille de processus (*Process Mining*) ni simplification préalable : les équipes compensent alors les anomalies cachées par des connecteurs de fortune, des invites surchargées et des règles implicites érodant la mémoire transactive (`[6]`).
+  - **Confrontation :** Cadre analytique d'auteur prolongeant `SRC-040.txt` (`[6]`, `L16–L20` : érosion de la compréhension partagée, dette cognitive et d'intention) et cohérence avec `T5`.
+  - **Verdict :** `Verdict : supporté`
+- **C03-C1A-02 (`L124`, `§ 3.2.2`)** — Explicitation de la filiation **`EAI` → `SOA` → `BPM` → `MCP`/`A2A`** : la gestion des processus d'affaires (`BPM`, `BPMN 2.0`, `DMN`) unifie services techniques, règles explicites et tâches humaines au niveau de l'état métier durable, tandis que `MCP` et `A2A` standardisent l'appel d'outils et la délégation cognitive sans se substituer à la couche `BPM` durable (`Chapitre 13`).
+  - **Confrontation :** Synthèse architecturale cohérente avec `§ 3.2.2` et `Chapitre 13`, sans usurpation d'identité de source externe.
+  - **Verdict :** `Verdict : supporté`
+- **Contrôle `Option C1a` :** `4 921` mots (`verifie_manuscrit.py`) dans `[4 251, 4 989]`, `15 / 15` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `58 / 58` (`100,0 %` supporté).**

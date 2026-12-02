@@ -21,8 +21,8 @@ Ce répertoire abrite l'usine éditoriale `ouvrage/` qui produit, vérifie et pu
 
 ## Livrables publiés (`../../Compendium/`)
 
-- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `869` pages physiques (`Typst 6,14 × 9,21 po`, `25 729 113` octets, `408` signets TOC, `139` schémas).
-- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 948 904` octets, `8 689` lignes, `250 633` mots totaux, `184 892` mots de prose `CA-01` : `170 674` narratifs + `14 218` annexes, `409` titres `H1–H4`, `42` unités éditoriales, `37` bibliographies, `139/139` figures et `115/115` tableaux appelés en prose).
+- [`Compendium.pdf`](../../Compendium/Compendium.pdf) : `879` pages physiques (`Typst 6,14 × 9,21 po`, `26 006 612` octets, `408` signets TOC, `139` schémas).
+- [`Compendium.md`](../../Compendium/Compendium.md) : édition Markdown consolidée (`1 970 709` octets, `8 751` lignes, `253 526` mots totaux, `187 688` mots de prose `CA-01` : `173 470` narratifs + `14 218` annexes, `409` titres `H1–H4`, `42` unités éditoriales, `37` bibliographies, `139/139` figures et `115/115` tableaux appelés en prose).
 
 ---
 

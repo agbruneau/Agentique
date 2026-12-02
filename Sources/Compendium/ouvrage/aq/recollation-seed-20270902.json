@@ -1,10 +1,38 @@
 [
   {
-    "claim_loc": "00-liminaire:P005:S01",
-    "paragraph_loc": "00-liminaire:P005",
+    "claim_loc": "00-liminaire:P009:S01",
+    "paragraph_loc": "00-liminaire:P009",
     "unit": "00-liminaire",
-    "category": "spec_technique",
-    "text": "Au sommet s'inscrit l'**automatisation agentique** en boucle fermée (`L1–L4`, matérialisée par la strate des **Systèmes d'agentivité**), qui perçoit un état métier, invoque des outils externes et mute des données d'entreprise [1, 12].",
+    "category": "empirique",
+    "text": "L'analyse de 1 642 traces multi-agents dans la taxonomie `MAST` (7 cadriciels, 14 modes de défaillance) documente des taux d'échec de 41 % à 86,7 % [2].",
+    "refs": [
+      2
+    ],
+    "source_ids": [
+      "SRC-028"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "00-liminaire:P010:S01",
+    "paragraph_loc": "00-liminaire:P010",
+    "unit": "00-liminaire",
+    "category": "empirique",
+    "text": "Premièrement, la baisse des coûts de transaction de Coase masque une dette structurelle lorsque règles et connecteurs s'empilent : le recensement d'Obada Kraishan sur 21 643 serveurs `MCP` établit que 40,58 % des serveurs multi-versions subissent une dérive sémantique silencieuse corrélée à une cote presque triplée de détection grave (`OR = 2,96`, Chapitre 07, § 7.2.2) [3].",
+    "refs": [
+      3
+    ],
+    "source_ids": [
+      "SRC-057"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "00-liminaire:P012:S01",
+    "paragraph_loc": "00-liminaire:P012",
+    "unit": "00-liminaire",
+    "category": "empirique",
+    "text": "Motivée par `MAP` [1] et le bulletin du BSIF [12], cette heuristique place environ 80 % de l'architecture dans un **exosquelette déterministe** possédé (routage, machines à états, autorisations, idempotence, coupe-circuit) et confine l'inférence aux 20 % dédiés à la classification, à la synthèse et à la proposition.",
     "refs": [
       1,
       12
@@ -16,48 +44,16 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "00-liminaire:P007:S02",
-    "paragraph_loc": "00-liminaire:P007",
-    "unit": "00-liminaire",
-    "category": "empirique",
-    "text": "Le rapport `TMT Predictions 2026` de Deloitte signale parallèlement un risque d'annulation dépassant `40 %` des initiatives agentiques d'ici 2027 en raison de dépenses imprévues, des défis de passage à l'échelle ou de risques inopinés (estimation Gartner dont le communiqué primaire demeure en statut F) [4].",
-    "refs": [
-      4
-    ],
-    "source_ids": [
-      "SRC-011"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "00-liminaire:P030:S01",
-    "paragraph_loc": "00-liminaire:P030",
+    "claim_loc": "00-liminaire:P038:S01",
+    "paragraph_loc": "00-liminaire:P038",
     "unit": "00-liminaire",
     "category": "spec_technique",
-    "text": "L'`AE` gouverne le portefeuille, l'arbitrage `Acheter` / `Assembler` / `Construire`, le noyau de `42` capacités invariantes, la conformité et les portes d'homologation ; l'`AS` conçoit les harnais `80/20`, les contrats `MCP 2026-07-28` [9, 10] et `A2A v1.0.1` [11], les règles `OPA/Rego`, les sagas durables et les bancs `EvalOps`.",
+    "text": "Sur l'horizon 2027–2035, s'imposeront d'abord des jalons techniques universels : certificats `PKI` à 100 jours (15 mars 2027) puis 47 jours (15 mars 2029, Chapitre 18), fenêtre `MCP SEP-2596` (28 juillet 2027) suivant `SEP-3398` (30 mars 2027, Chapitre 07), et transition post-quantique `G7` (2030–2035, *Federal Information Processing Standards* `FIPS 204` [16], Chapitre 18).",
     "refs": [
-      9,
-      10,
-      11
+      16
     ],
     "source_ids": [
-      "SRC-072",
-      "SRC-074",
-      "SRC-083"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "00-liminaire:P037:S01",
-    "paragraph_loc": "00-liminaire:P037",
-    "unit": "00-liminaire",
-    "category": "spec_technique",
-    "text": "Pour gouverner cet horizon sans paris prématurés, le Compendium applique les trajectoires adaptatives `DAPP` de Haasnoot, Warren et Kwakkel [18] : rampe sans regret en trois jalons (`J1` `90 jours`, `J2` `9 mois`, `J3` `18 mois`), suivie de trois paliers conditionnels (`P1` `2028–2029`, `P2` `2030–2032`, `P3` `2033–2035`) gouvernés par `15` portes sur preuves (`POR`) et `27` signaux externes (`SIG`), comme l'illustre la *Figure 4*.",
-    "refs": [
-      18
-    ],
-    "source_ids": [
-      "SRC-112"
+      "SRC-050"
     ],
     "vigilance_mandatory": false
   },
@@ -76,74 +72,92 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch01:P007:S01",
-    "paragraph_loc": "ch01:P007",
+    "claim_loc": "ch01:P006:S01",
+    "paragraph_loc": "ch01:P006",
     "unit": "ch01",
     "category": "empirique",
-    "text": "Sur le plan de l'urbanisation du système d'information, cette boucle d'automatisation agentique s'incarne dans la strate des **Systèmes d'agentivité** [1, 2], désignés *System of Action* (`SoA`, distincte de l'acronyme `SOA` de l'architecture orientée services).",
+    "text": "Conformément aux plafonds `EXIG-ORC-26` et à la résilience `EXIG-ORC-27` (Chapitre 15), ce garde-fou couple des bornes strictes de terminaison (tours maximaux — en pratique ≤ 10 étapes dans la majorité des systèmes en production [1] —, appels d'outils, budget de jetons, coût et durée totale), un délai de garde et un repli borné vers un mode dégradé testé ou une file humaine nommée.",
     "refs": [
-      1,
-      2
+      1
     ],
     "source_ids": [
-      "SRC-027",
-      "SRC-122"
+      "SRC-027"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch01:P017:S02",
-    "paragraph_loc": "ch01:P017",
+    "claim_loc": "ch01:P023:S01",
+    "paragraph_loc": "ch01:P023",
     "unit": "ch01",
     "category": "empirique",
-    "text": "Si `70 %` des dirigeants répondants utilisent personnellement l'IA chaque semaine, seuls `8 %` des établissements déclarent un usage opérationnel important (`21 %` modéré et `29 %` expérimental ou très occasionnel) [8].",
+    "text": "Les études `MAP` confirment cette prudence : 85 % des équipes en production (17 cas sur 20) conçoivent des mises en œuvre internes sur mesure par appels directs (boucles `ReAct` dédiées) plutôt que des cadriciels tiers rigides [1].",
     "refs": [
+      1
+    ],
+    "source_ids": [
+      "SRC-027"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch01:P041:S01",
+    "paragraph_loc": "ch01:P041",
+    "unit": "ch01",
+    "category": "empirique",
+    "text": "De même, les enquêtes statistiques et inventaires déclaratifs de niveau 5 — Statistique Canada [6, 7], Banque du Canada (70 % d'usage personnel hebdomadaire contre 8 % d'intégration opérationnelle importante [8]) et registre québécois du `MCN` (432 initiatives sans isolation des agents, repère de veille non vérifié sur pièce intégrale `L+`) — attestent d'une diffusion rapide des outils consultatifs.",
+    "refs": [
+      6,
+      7,
       8
     ],
     "source_ids": [
+      "SRC-014",
+      "SRC-015",
       "SRC-016"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch01:P031:S01",
-    "paragraph_loc": "ch01:P031",
-    "unit": "ch01",
+    "claim_loc": "ch02:P006:S01",
+    "paragraph_loc": "ch02:P006",
+    "unit": "ch02",
     "category": "empirique",
-    "text": "Les auteurs démontrent que les modèles de langage autorégressifs ne savent ni planifier de manière fiable en mode autonome, ni vérifier leurs propres plans par auto-critique [3].",
+    "text": "L'étude empirique de Rory Milsom (1er décembre 2025, `arXiv:2512.02230`) sur la gestion de patrimoine révèle la gravité financière de cette fragilité bout en bout [3].",
     "refs": [
       3
     ],
     "source_ids": [
-      "SRC-121"
+      "SRC-124"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch02:P011:S02",
-    "paragraph_loc": "ch02:P011",
+    "claim_loc": "ch02:P007:S01",
+    "paragraph_loc": "ch02:P007",
     "unit": "ch02",
     "category": "empirique",
-    "text": "Fait capital pour les architectes, `44,2 %` des pannes recensées proviennent de défauts de spécification et de conception du système — rôles ambigus, contraintes oubliées ou critères d'arrêt mal définis [4].",
+    "text": "S'y ajoutent les pathologies de boucle (`ASI02`/`ASI08`, `MAST`) : tempêtes d'appels `HTTP 429`, boucles de rétroaction entre agents renforçant une erreur initiale [9], répétition stérile d'étapes (`FM-1.3`, 15,7 % des défaillances dans `MAST`), discordance raisonnement-action (`FM-2.6`, 13,2 %) et défauts de vérification ou d'arrêt (23,5 %) sans oracle externe [4].",
     "refs": [
-      4
+      4,
+      9
     ],
     "source_ids": [
-      "SRC-028"
+      "SRC-028",
+      "SRC-055"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch02:P026:S03",
-    "paragraph_loc": "ch02:P026",
+    "claim_loc": "ch02:P010:S01",
+    "paragraph_loc": "ch02:P010",
     "unit": "ch02",
     "category": "empirique",
-    "text": "Dans huit bancs sur neuf, le modèle le plus onéreux — coûtant environ un ordre de grandeur (`~10×`) de plus au jeton que les options intermédiaires — ne figure même pas sur la frontière de Pareto, et un effort de raisonnement accru réduit ou laisse inchangée la précision dans la majorité des combinaisons évaluées [7].",
+    "text": "Dans une boucle agentique non bornée (`L1–L4`), la fiabilité unitaire plafonne couramment autour de 90 % à 95 % [1] : à 94 % par étape (\\(p = 0{,}94\\)), la réussite sans erreur sur 10 étapes chute à \\(0{,}94^{10} \\approx 53{,}9\\ \\%\\) (53,86 %), et à 95 % sur 15 étapes elle descend à \\(0{,}95^{15} \\approx 46{,}3\\ \\%\\) (29,0 % sur 20 étapes à 94 %) [1].",
     "refs": [
-      7
+      1
     ],
     "source_ids": [
-      "SRC-030"
+      "SRC-024"
     ],
     "vigilance_mandatory": false
   },
@@ -152,7 +166,7 @@
     "paragraph_loc": "ch02:P029",
     "unit": "ch02",
     "category": "assertions_g0",
-    "text": "En application de cette propriété, la règle `EXIG-EVA-03` impose conjointement que la borne supérieure unilatérale de Wilson à `95 %` reste strictement inférieure au taux d'erreur toléré \\(p\\) et le plancher conservateur de la règle des trois \\(n \\ge \\lceil 3/p \\rceil\\) scénarios indépendants distincts sans défaillance [2, 8].",
+    "text": "En application de cette propriété, la règle `EXIG-EVA-03` impose conjointement que la borne supérieure unilatérale de Wilson à 95 % reste strictement inférieure au taux d'erreur toléré \\(p\\) et le plancher conservateur de la règle des trois \\(n \\ge \\lceil 3/p \\rceil\\) scénarios indépendants distincts sans défaillance [2, 8].",
     "refs": [
       2,
       8
@@ -164,29 +178,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch02:P032:S01",
-    "paragraph_loc": "ch02:P032",
-    "unit": "ch02",
-    "category": "empirique",
-    "text": "Cet écart entre investissement d'infrastructure et marché applicatif confirme que seule une ingénierie de fiabilité mesurable protège du gaspillage de capital ; sans contrôle statistique `pass^k` et sans bornage `METR`, les déploiements consomment des jetons sans atteindre la fiabilité de production [5, 6, 7].",
-    "refs": [
-      5,
-      6,
-      7
-    ],
-    "source_ids": [
-      "SRC-025",
-      "SRC-029",
-      "SRC-030"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
     "claim_loc": "ch03:P005:S02",
     "paragraph_loc": "ch03:P005",
     "unit": "ch03",
     "category": "juridique",
-    "text": "Hadfield et Koh (`1er septembre 2025`, `arXiv:2509.01063`) démontrent dans le même sens qu'une économie d'agents autonomes ne peut fonctionner durablement par simple spontanéité algorithmique ; elle exige une infrastructure juridique, contractuelle et normative dédiée pour ancrer les enregistrements, arbitrer les litiges et imputer la responsabilité des actes [3].",
+    "text": "Hadfield et Koh (1er septembre 2025, `arXiv:2509.01063`) démontrent dans le même sens qu'une économie d'agents autonomes ne peut fonctionner durablement par simple spontanéité algorithmique ; elle exige une infrastructure juridique, contractuelle et normative dédiée pour ancrer les enregistrements, arbitrer les litiges et imputer la responsabilité des actes [3].",
     "refs": [
       3
     ],
@@ -196,18 +192,18 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch03:P020:S02",
-    "paragraph_loc": "ch03:P020",
+    "claim_loc": "ch03:P007:S03",
+    "paragraph_loc": "ch03:P007",
     "unit": "ch03",
     "category": "juridique",
-    "text": "Or `63 %` des `413` praticiens sondés par DataRobot en `2026` exigent le sur-site pour l'IA agentique (le mode hybride croissant de `44,85 %` par an sur `2027–2032` [7]), en tension directe avec la portabilité infonuagique européenne (`EU Data Act`, `ANC-003`) et l'étalon prudentiel `BSIF B-10` [15].",
+    "text": "L'organisation DOIT au contraire bâtir un espace « conçue × perméable » reposant sur des identifiants décentralisés et justificatifs vérifiables (`DID`/`VC`), des garde-fous préalables, une supervision automatisée multi-niveaux appuyée sur des registres immuables et une imputation juridique sans équivoque [2, 3].",
     "refs": [
-      7,
-      15
+      2,
+      3
     ],
     "source_ids": [
-      "SRC-101",
-      "SRC-068"
+      "SRC-096",
+      "SRC-098"
     ],
     "vigilance_mandatory": false
   },
@@ -226,11 +222,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch03:P035:S01",
-    "paragraph_loc": "ch03:P035",
+    "claim_loc": "ch03:P051:S01",
+    "paragraph_loc": "ch03:P051",
     "unit": "ch03",
     "category": "juridique",
-    "text": "Lorsque la logique métier, la gestion d'état et les garde-fous résident dans les invites optimisées pour un modèle particulier ou dans les paramètres propriétaires d'un orchestrateur SaaS, toute substitution de modèle ou migration de fournisseur exige une réécriture complète, en violation directe des exigences de réversibilité et de maîtrise de la sous-traitance (`BSIF B-10` [15]).",
+    "text": "Cinq livrables concrétisent ce dispositif avant passage à l'échelle : la grille `Acheter` / `Assembler` / `Construire` (portefeuille `C04`), le modèle `CPO` comparé à la référence non agentique, le registre versionné d'artefacts d'intention (`ADR`, schémas, tests `BDD`), la politique de routage `SLM` / `KV-cache` avec arbitrage sur site face à l'inférence gérée, et l'audit contractuel `BSIF B-10` [15].",
     "refs": [
       15
     ],
@@ -240,11 +236,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch04:P010:S03",
-    "paragraph_loc": "ch04:P010",
+    "claim_loc": "ch04:P011:S03",
+    "paragraph_loc": "ch04:P011",
     "unit": "ch04",
     "category": "empirique",
-    "text": "Le patron `ReWOO` (`Decoupling Reasoning from Observations`, `arXiv:2305.18323`) — parent du patron `Plan-and-Solve` — sépare la planification initiale de l'exécution des outils, atteignant jusqu'à `5×` moins de jetons et `+4 %` de précision sur *HotpotQA* [3] ; il s'accompagne dans la famille de planification en graphe acyclique dirigé du patron `LLMCompiler`.",
+    "text": "Le patron `ReWOO` (*Decoupling Reasoning from Observations*, `arXiv:2305.18323`) — parent du patron `Plan-and-Solve` — sépare la planification initiale de l'exécution des outils, atteignant jusqu'à 5× moins de jetons et +4 % de précision sur *HotpotQA* [3] ; il s'accompagne dans la famille de planification en graphe acyclique dirigé du patron `LLMCompiler`.",
     "refs": [
       3
     ],
@@ -254,60 +250,48 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch04:P011:S02",
-    "paragraph_loc": "ch04:P011",
-    "unit": "ch04",
-    "category": "empirique",
-    "text": "Enfin, `CodeAct` (`arXiv:2402.01030`) unifie l'espace d'action sous forme de code `Python` exécutable plutôt que de multiples appels `JSON` fragmentés — atteignant jusqu'à `20 %` de taux de réussite absolu supplémentaire avec jusqu'à `30 %` d'actions en moins sur *M3ToolEval* [4] — à condition absolue d'enfermer l'interpréteur dans un bac à sable matériel (`microVM` ou `WASI`) dépourvu de tout accès réseau sortant (`CH-21`).",
-    "refs": [
-      4
-    ],
-    "source_ids": [
-      "SRC-120"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch04:P015:S01",
+    "claim_loc": "ch04:P015:S02",
     "paragraph_loc": "ch04:P015",
     "unit": "ch04",
     "category": "assertions_g0",
-    "text": "À l'inverse, si le statut métier extrait vaut `AMBIGU_ESCALADE` ou `DONNEES_INSUFFISANTES`, le harnais exige un champ `motif_escalade` non vide et achemine le dossier vers une révision humaine ; si tout est conforme, le statut passe à `StepStatus.OK`.",
+    "text": "De plus, un statut `EXTRAIT` exige un `montant_reclame_cents` renseigné (non `null`) en cents entiers (`int` dans cette classe prototype, distinct du calcul `Decimal` en parité comptable) n'excédant pas le plafond `max_montant_cents` porté par la pièce justificative.",
     "refs": [],
     "source_ids": [
       "aq/rapports-g0.json"
     ],
     "vigilance_mandatory": false,
     "g0_excerpt_ids": [
-      "id=\"G0-EX-CH01-02\" path=\"Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/harness_proto/pipeline.py\" lines=\"204-232\" sha256=\"75110799d751ee4b93c58c7aff4e2b6ce0c2c8d29c50b6d1668b4bf895dfc275\" "
+      "id=\"G0-EX-CH01-02\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/harness_proto/pipeline.py\" lines=\"204-232\" sha256=\"75110799d751ee4b93c58c7aff4e2b6ce0c2c8d29c50b6d1668b4bf895dfc275\" "
     ]
   },
   {
-    "claim_loc": "ch04:P031:S01",
-    "paragraph_loc": "ch04:P031",
+    "claim_loc": "ch04:P033:S01",
+    "paragraph_loc": "ch04:P033",
     "unit": "ch04",
     "category": "assertions_g0",
-    "text": "En vertu de `EXIG-MCP-19`, toute référence `$ref` `http://` ou `https://` est bloquée statiquement, les montants sont encodés en unités entières mineures (`montant_reclame_cents`) contre toute dérive `IEEE-754`, et le modèle choisit entre extraction complète (`EXTRAIT`) et abstentions typées (`AMBIGU_ESCALADE`, `DONNEES_INSUFFISANTES`) munies d'un `motif_escalade` vérifié par `_check_grounding`.",
+    "text": "En vertu d'`EXIG-MCP-19` (Chapitre 07), toute référence `$ref` `http://` ou `https://` est bloquée statiquement, les montants sont encodés en unités entières mineures (`montant_reclame_cents`) contre toute dérive `IEEE-754`, et le modèle choisit entre extraction complète (`EXTRAIT`) et abstentions typées (`AMBIGU_ESCALADE`, `DONNEES_INSUFFISANTES`) munies d'un `motif_escalade` vérifié par `_check_grounding`.",
     "refs": [],
     "source_ids": [
       "aq/rapports-g0.json"
     ],
     "vigilance_mandatory": false,
     "g0_excerpt_ids": [
-      "id=\"G0-EX-CH01-01\" path=\"Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/harness_extraction.schema.json\" lines=\"1-24\" sha256=\"6b4428a1f8a6abcd2029280cded86b0e983ddb349d0f05c6ba0192c010f95aac\" "
+      "id=\"G0-EX-CH01-01\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/harness_extraction.schema.json\" lines=\"1-24\" sha256=\"6b4428a1f8a6abcd2029280cded86b0e983ddb349d0f05c6ba0192c010f95aac\" "
     ]
   },
   {
-    "claim_loc": "ch05:P018:S01",
-    "paragraph_loc": "ch05:P018",
-    "unit": "ch05",
+    "claim_loc": "ch04:P043:S01",
+    "paragraph_loc": "ch04:P043",
+    "unit": "ch04",
     "category": "spec_technique",
-    "text": "Cette architecture distingue l'agentivité locale d'un composant de **l'agentivité des systèmes** effective : la règle du maillon le plus élevé propage les obligations de traçabilité sans élargir les droits de mutation, tandis que la proscription des états `NX` bloque toute agence excessive [10].",
+    "text": "Les sources ouvertes vérifiées en format intégral et scellées par empreinte `SHA-256` ([1] à [8]) fondent chaque prescription.",
     "refs": [
-      10
+      1,
+      8
     ],
     "source_ids": [
-      "SRC-055"
+      "SRC-021",
+      "SRC-027"
     ],
     "vigilance_mandatory": false
   },
@@ -316,7 +300,7 @@
     "paragraph_loc": "ch05:P025",
     "unit": "ch05",
     "category": "empirique",
-    "text": "L'enquête qualitative sur la supervision pratique des systèmes agentiques (`arXiv:2606.05391`, menée auprès de `17` développeurs expérimentés) confirme que le suivi en temps réel demeure rare et que les valideurs recourent à des raccourcis — survol des résumés ou confiance dans des tests de surface — face à des sorties longues et coûteuses à inspecter [6].",
+    "text": "L'enquête qualitative sur la supervision pratique des systèmes agentiques (`arXiv:2606.05391`, menée auprès de 17 développeurs expérimentés) confirme que le suivi en temps réel demeure rare et que les valideurs recourent à des raccourcis — survol des résumés ou confiance dans des tests de surface — face à des sorties longues et coûteuses à inspecter [6].",
     "refs": [
       6
     ],
@@ -326,69 +310,27 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch05:P028:S01",
-    "paragraph_loc": "ch05:P028",
+    "claim_loc": "ch05:P026:S01",
+    "paragraph_loc": "ch05:P026",
     "unit": "ch05",
-    "category": "spec_technique",
-    "text": "Suivant le profil du traité (`EXIG-AUT-14` et `EXIG-AUT-15`), la sollicitation parvient au valideur habilité sur un canal indépendant via le protocole `OpenID Connect CIBA Core 1.0` (`auth_req_id`) [8], protégé par authentification forte `FIDO2` et enrichi par le paramètre `authorization_details` issu de `RFC 9396` (`Rich Authorization Requests`) [9].",
+    "category": "empirique",
+    "text": "Plus encore, l'étude industrielle publiée dans *Nature Scientific Reports* en août 2026 (AL-Ali et coll., retenue en `L+` après exclusion en statut F de la notice `PMC3240751` bloquée par un défi `CAPTCHA`) modélise la collaboration humain-IA dans un simulateur d'usine en maintenance prédictive sous pression de cadence de production [7].",
     "refs": [
-      8,
-      9
+      7
     ],
     "source_ids": [
-      "SRC-045",
-      "SRC-042"
+      "SRC-073"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch05:P039:S01",
-    "paragraph_loc": "ch05:P039",
+    "claim_loc": "ch05:P029:S01",
+    "paragraph_loc": "ch05:P029",
     "unit": "ch05",
-    "category": "assertions_g0",
-    "text": "Vers l'aval, il s'ancre dans le noyau d'interopérabilité possédé et les budgets `QoS` (`CH-06`), écarte l'illusion d'une validation de façade (`CH-09`), fonde les identités non humaines (`CH-16`) et le circuit exécutable `CIBA`/`JCS` (`CH-17`, portant l'extrait `G0-EX-CH02-02`).",
-    "refs": [],
-    "source_ids": [
-      "aq/rapports-g0.json"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch06:P013:S01",
-    "paragraph_loc": "ch06:P013",
-    "unit": "ch06",
-    "category": "juridique",
-    "text": "Au cœur de cette architecture, la sanctuarisation du **noyau de contrôle déterministe** — en cohérence avec la notion de garde-fous techniques (*AI harnessing*) formulée par le bulletin technologique du BSIF [5] — empêche que les fournisseurs de modèles ou de plateformes infonuagiques n'exercent le monopole sur la logique métier.",
+    "category": "empirique",
+    "text": "Sur le plan ergonomique, l'interface d'approbation (*Agent-to-User Interface* `A2UI`, Chapitre 08) applique un dispositif anti-complaisance en quatre volets (`EXIG-AUT-19` à `EXIG-AUT-21`) contre la menace `ASI09` [10], en privilégiant le forçage cognitif mesuré :",
     "refs": [
-      5
-    ],
-    "source_ids": [
-      "SRC-066"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch06:P034:S01",
-    "paragraph_loc": "ch06:P034",
-    "unit": "ch06",
-    "category": "juridique",
-    "text": "En aval, `PC4` trace la frontière entre adaptation éphémère et évolution persistante du modèle (`Z3`, sous `ACVM 11-348` et `BSIF E-23` [6]), et `PC5` garantit le confinement matériel local (`Z5`).",
-    "refs": [
-      6
-    ],
-    "source_ids": [
-      "SRC-065"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch06:P038:S01",
-    "paragraph_loc": "ch06:P038",
-    "unit": "ch06",
-    "category": "spec_technique",
-    "text": "**Borner le pouvoir d'agir** : identité `NHI` propre, moindre privilège et moindre agence (`PRIN-03`, repris en `OWASP` [8]) conjugués à l'autonomie proportionnée au risque (`PRIN-04`) ; 3.",
-    "refs": [
-      8
+      10
     ],
     "source_ids": [
       "SRC-055"
@@ -396,44 +338,112 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch06:P047:S01",
-    "paragraph_loc": "ch06:P047",
-    "unit": "ch06",
-    "category": "juridique",
-    "text": "Enfin, la transformation d'un système d'information existant est cadencée par une **grille de maturité à cinq niveaux `N1` à `N5`** : `N1` ad hoc (expérimentations isolées sans registre), `N2` départemental (premiers harnais locaux), `N3` gouverné (socle conforme à `BSIF E-23` [6] et à l'`EU AI Act`), `N4` orchestré à l'échelle du système d'information, et `N5` fédéré `B2B`.",
-    "refs": [
-      6
-    ],
-    "source_ids": [
-      "SRC-065"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch07:P018:S01",
-    "paragraph_loc": "ch07:P018",
-    "unit": "ch07",
-    "category": "spec_technique",
-    "text": "Cette séparation entre `McpTransportAdapter` et le harnais permet d'absorber en intégration continue toute évolution de transport ou de métadonnées introduite le 30 mars 2027 sous `SEP-3398` [6] sans modifier les façades métier.",
-    "refs": [
-      6
-    ],
-    "source_ids": [
-      "SRC-082"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch07:P032:S01",
-    "paragraph_loc": "ch07:P032",
-    "unit": "ch07",
+    "claim_loc": "ch05:P031:S01",
+    "paragraph_loc": "ch05:P031",
+    "unit": "ch05",
     "category": "empirique",
-    "text": "Le catalogue de menaces évalué dans ce recensement couvre huit catégories empiriques : l'exposition réseau non authentifiée (dominant la prévalence observée à 9,57 % des serveurs analysés), l'empoisonnement de métadonnées d'outils, le passage de jeton par mandataire confus, l'injection de commandes dans les gestionnaires, les permissions excessives, la manipulation peu sûre des secrets, les requêtes sortantes non validées (`SSRF`) et les dépendances non épinglées [8].",
+    "text": "En réservant la porte humaine aux exceptions hors seuils (`Classe 2`) et à 100 % des actes `P3` (`Classe 4`), le valideur cible les forts enjeux avec un bouton d'arrêt conforme à l'article 14 du Règlement `(UE) 2024/1689` (échéance post-gel au plus tard au 2 décembre 2027) [3, 4].",
     "refs": [
+      3,
+      4
+    ],
+    "source_ids": [
+      "SRC-060",
+      "SRC-061"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch06:P019:S01",
+    "paragraph_loc": "ch06:P019",
+    "unit": "ch06",
+    "category": "spec_technique",
+    "text": "Le plan directeur métier demeure ainsi souverainement détenu dans le noyau possédé, à l'abri de toute captivité éditeur [4, 5].",
+    "refs": [
+      4,
+      5
+    ],
+    "source_ids": [
+      "SRC-068",
+      "SRC-066"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch06:P039:S01",
+    "paragraph_loc": "ch06:P039",
+    "unit": "ch06",
+    "category": "spec_technique",
+    "text": "Pris ensemble, ces principes ancrent la souveraineté institutionnelle sur **l'agentivité des systèmes** au sein du socle des quarante-deux capacités invariantes : le pouvoir d'agir appartient au système gouverné et borné par contrat, non au modèle probabiliste [5, 8].",
+    "refs": [
+      5,
       8
     ],
     "source_ids": [
-      "SRC-057"
+      "SRC-066",
+      "SRC-055"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch06:P043:S01",
+    "paragraph_loc": "ch06:P043",
+    "unit": "ch06",
+    "category": "spec_technique",
+    "text": "Il importe d'aligner chaque outil sur une intention métier atomique, d'encadrer sa signature par un contrat `JSON Schema` strict [7] et de rédiger des gloses ainsi que des descriptions de paramètres exemptes d'ambiguïté.",
+    "refs": [
+      7
+    ],
+    "source_ids": [
+      "SRC-021"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch06:P054:S02",
+    "paragraph_loc": "ch06:P054",
+    "unit": "ch06",
+    "category": "spec_technique",
+    "text": "Les énoncés probatoires s'appuient sur les huit sources ouvertes intégrales `SHA-256` ([1] à [8]).",
+    "refs": [
+      1,
+      8
+    ],
+    "source_ids": [
+      "SRC-116",
+      "SRC-055"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch07:P002:S02",
+    "paragraph_loc": "ch07:P002",
+    "unit": "ch07",
+    "category": "spec_technique",
+    "text": "Sur l'axe vertical, une boucle d'automatisation agentique sollicite des fonctions déterministes, des bases documentaires ou des progiciels spécialisés (`ERP`, `CRM`, `SIRH`, `SCM`, `ITSM`) qui exécutent des opérations bornées sous son propre plan de travail [1].",
+    "refs": [
+      1
+    ],
+    "source_ids": [
+      "SRC-072"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch07:P006:S02",
+    "paragraph_loc": "ch07:P006",
+    "unit": "ch07",
+    "category": "spec_technique",
+    "text": "Toute mise en production DOIT s'épingler sur la révision sans état `MCP 2026-07-28` [1, 2, 4] en transport `Streamable HTTP`, au plus tard à l'échéance ferme du 28 juillet 2027 fixée par l'exigence `EXIG-MCP-22`.",
+    "refs": [
+      1,
+      2,
+      4
+    ],
+    "source_ids": [
+      "SRC-072",
+      "SRC-074",
+      "SRC-080"
     ],
     "vigilance_mandatory": false
   },
@@ -452,11 +462,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch07:P039:S01",
-    "paragraph_loc": "ch07:P039",
+    "claim_loc": "ch07:P038:S01",
+    "paragraph_loc": "ch07:P038",
     "unit": "ch07",
     "category": "spec_technique",
-    "text": "L'exigence `EXIG-MCP-15` impose donc de vérifier la concordance exacte entre les en-têtes HTTP normalisés (tout en-tête dupliqué divergent étant rejeté) et les champs `params._meta`, `method` et `params.name` du corps JSON-RPC, en bloquant toute discordance par un code dédié (`-32020`) [2].",
+    "text": "Sur `Streamable HTTP`, les en-têtes `MCP-Protocol-Version`, `Mcp-Method` et `Mcp-Name` permettent aux passerelles et pare-feu applicatifs de router et de filtrer les requêtes sans désérialiser l'intégralité du graphe JSON [2].",
     "refs": [
       2
     ],
@@ -466,58 +476,64 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch08:P010:S01",
-    "paragraph_loc": "ch08:P010",
+    "claim_loc": "ch08:P002:S02",
+    "paragraph_loc": "ch08:P002",
     "unit": "ch08",
-    "category": "assertions_g0",
-    "text": "**Non-substituabilité et carte signée `A2A v1.0.1`** : La délégation pair-à-pair `A2A v1.0.1` (`PRI-003`) est réservée aux frontières entre domaines opaques ; toute **Carte d'agent** DOIT être validée par signature `JWS ES256` sur canonisation `JCS` (`RFC 8785`, `G0-EX-CH01-04`), sous gardes anti-SSRF (`EXIG-A2A-12`, `EXIG-SEC-12`) et rejet de la négociation dynamique `ANP` comme de tout emploi nu du sigle « ACP ». > 2.",
-    "refs": [],
+    "category": "juridique",
+    "text": "À l'inverse, un pair horizontal reçoit un mandat asynchrone dont il pilote librement la délibération interne, sans exposer son graphe cognitif ni ses outils privés au demandeur [1, 2].",
+    "refs": [
+      1,
+      2
+    ],
     "source_ids": [
-      "aq/rapports-g0.json"
+      "SRC-039",
+      "SRC-083"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch08:P013:S03",
-    "paragraph_loc": "ch08:P013",
+    "claim_loc": "ch08:P020:S01",
+    "paragraph_loc": "ch08:P020",
     "unit": "ch08",
     "category": "spec_technique",
-    "text": "Dès qu'une tâche atteint l'un des quatre états terminaux, la spécification interdit d'y rattacher de nouveaux messages [2].",
+    "text": "La section 13.2 d'A2A [2] recommande (`SHOULD`) de valider les URL de *webhook* contre ces attaques (boucle locale `127.0.0.0/8`, plages privées comme `192.168.0.0/16` et `10.0.0.0/8`, adresses *link-local* et transport HTTPS).",
     "refs": [
       2
     ],
     "source_ids": [
       "SRC-083"
     ],
-    "vigilance_mandatory": false
+    "vigilance_mandatory": false,
+    "g0_excerpt_ids": [
+      "id=\"G0-EX-CH01-04\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/harness_proto/a2a_card.py\" lines=\"157-182\" sha256=\"1a58d5eabab4361028420c902df71ef3b305f84bfd139e14c75c7318c545b899\" "
+    ]
   },
   {
-    "claim_loc": "ch08:P018:S03",
-    "paragraph_loc": "ch08:P018",
+    "claim_loc": "ch08:P021:S01",
+    "paragraph_loc": "ch08:P021",
     "unit": "ch08",
-    "category": "spec_technique",
-    "text": "Lorsque le pair expose une carte étendue réservée aux clients authentifiés (`GetExtendedAgentCard`), l'appelant s'authentifie préalablement via un schéma public ; si le serveur ne prend pas en charge cette extension, il retourne l'erreur `ExtendedAgentCardNotConfiguredError` [2, 5].",
-    "refs": [
-      2,
-      5
-    ],
+    "category": "assertions_g0",
+    "text": "L'extrait exécutable `G0-EX-CH01-04` ci-dessous (identifiant `CA-G0-SYNC` issu de la numérotation interne du Tome 8, répertorié à l'Annexe D), issu de `harness_proto/a2a_card.py` et vérifié en barrière `G0`, illustre la fonction `validate_agent_card`.",
+    "refs": [],
     "source_ids": [
-      "SRC-083",
-      "SRC-086"
+      "aq/rapports-g0.json"
     ],
-    "vigilance_mandatory": false
+    "vigilance_mandatory": false,
+    "g0_excerpt_ids": [
+      "id=\"G0-EX-CH01-04\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/harness_proto/a2a_card.py\" lines=\"157-182\" sha256=\"1a58d5eabab4361028420c902df71ef3b305f84bfd139e14c75c7318c545b899\" "
+    ]
   },
   {
-    "claim_loc": "ch08:P039:S02",
-    "paragraph_loc": "ch08:P039",
+    "claim_loc": "ch08:P037:S01",
+    "paragraph_loc": "ch08:P037",
     "unit": "ch08",
-    "category": "spec_technique",
-    "text": "Pour prévenir toute corruption concurrente d'affichage lorsque plusieurs flux actualisent un dossier, chaque lot de correctifs utilise l'opération atomique `test` prévue par `RFC 6902` [6] afin de vérifier le numéro de révision attendu avant d'appliquer `replace` ou `add`.",
+    "category": "juridique",
+    "text": "- **Identité légale vérifiable (`CAP-041`)** : tout partenaire externe présente un identifiant d'entité juridique vérifiable (`vLEI`, *verifiable Legal Entity Identifier*, `ISO 17442-3`) émis sous la *Global Legal Entity Identifier Foundation* (`GLEIF`) et `KERI/ACDC` (*Key Event Receipt Infrastructure* / *Authentic Chained Data Containers*) [9].",
     "refs": [
-      6
+      9
     ],
     "source_ids": [
-      "SRC-126"
+      "SRC-079"
     ],
     "vigilance_mandatory": false
   },
@@ -526,7 +542,7 @@
     "paragraph_loc": "ch09:P003",
     "unit": "ch09",
     "category": "assertions_g0",
-    "text": "L'évaluation des règles métier et sécuritaires demeure externalisée hors du modèle probabiliste auprès d'un point de décision déterministe (`PDP`) s'appuyant sur `OPA/Rego` (`default allow := false`) [8] ou `Cedar` (Chapitre 20).",
+    "text": "L'évaluation des règles métier et sécuritaires demeure externalisée hors du modèle probabiliste auprès d'un point de décision déterministe (`PDP`) s'appuyant sur *Open Policy Agent* (`OPA/Rego`, `default allow := false`) [8] ou `Cedar` (Chapitre 20).",
     "refs": [
       8
     ],
@@ -536,44 +552,64 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch09:P005:S01",
-    "paragraph_loc": "ch09:P005",
+    "claim_loc": "ch09:P006:S02",
+    "paragraph_loc": "ch09:P006",
     "unit": "ch09",
     "category": "spec_technique",
-    "text": "Le premier vérifie l'identité cryptographique de la charge de travail (`SPIFFE SVID`, `mTLS` ou `DPoP`), la signature de message HTTP (`RFC 9421`) [4] et la limitation de débit.",
+    "text": "Le deuxième valide l'inscription au catalogue interne unique et l'intégrité de l'empreinte `SHA-256` canonisée selon *JSON Canonicalization Scheme* (`JCS`, `RFC 8785`) [3].",
     "refs": [
-      4
+      3
     ],
     "source_ids": [
-      "SRC-131"
+      "SRC-077"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch09:P015:S02",
+    "claim_loc": "ch09:P015:S01",
     "paragraph_loc": "ch09:P015",
     "unit": "ch09",
-    "category": "assertions_g0",
-    "text": "Seule la passerelle `PEP` couplée au `PDP` hors modèle sous politique `OPA` [8] possède la visibilité syntaxique nécessaire pour trancher ces trois dimensions.",
+    "category": "spec_technique",
+    "text": "Deuxièmement, la **dorsale événementielle** (`Solace Agent Mesh`) orchestre les flux asynchrones persistants `CloudEvents 1.0.2` [7] entre producteurs et consommateurs (Chapitre 14).",
     "refs": [
-      8
+      7
     ],
     "source_ids": [
-      "SRC-087"
+      "SRC-035"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch09:P051:S01",
-    "paragraph_loc": "ch09:P051",
+    "claim_loc": "ch09:P047:S01",
+    "paragraph_loc": "ch09:P047",
     "unit": "ch09",
-    "category": "juridique",
-    "text": "Le quatrième livrable formalise la fiche compensatoire `Z1–Z5` et le procès-verbal du test d'arrêt trimestriel `EXIG-ARC-21` aligné sur les exigences de continuité de la ligne directrice `BSIF B-10` [10] pour chaque suite SaaS confinée.",
+    "category": "empirique",
+    "text": "- **Palier 1 d'inférence — Petits modèles spécialisés (`SLM`, 3B–14B)** : Belcak et ses collègues (`arXiv:2506.02153`) [9] qualifient de petits modèles ceux de moins de 10B paramètres et estiment entre 40 % et 70 % la plage empirique substituable sur trois systèmes évalués.",
     "refs": [
-      10
+      9
     ],
     "source_ids": [
-      "SRC-068"
+      "SRC-123"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch10:P004:S01",
+    "paragraph_loc": "ch10:P004",
+    "unit": "ch10",
+    "category": "juridique",
+    "text": "Cette analyse — incluant la Loi 25 du Québec [4], la ligne directrice E-23 publiée par le Bureau du surintendant des institutions financières (`BSIF`) [5], les lois bancaires canadiennes [6] et le cadre canadien sur les services axés sur les consommateurs [7] — ne vaut ni avis juridique ni certification réglementaire.",
+    "refs": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "source_ids": [
+      "SRC-063",
+      "SRC-065",
+      "SRC-070",
+      "SRC-114"
     ],
     "vigilance_mandatory": false
   },
@@ -582,7 +618,7 @@
     "paragraph_loc": "ch10:P024",
     "unit": "ch10",
     "category": "spec_technique",
-    "text": "Parallèlement, l'article `171` de la « Loi sur les services bancaires axés sur les consommateurs » [7] (`LSAC`, `L.C. 2026, ch. 3`, art. `224`), adopté mais non encore en vigueur au gel, interdit le grattage d'écran client et oriente vers les interfaces normalisées du Chapitre 12.",
+    "text": "Parallèlement, l'article 171 du cadre fédéral des services bancaires axés sur les consommateurs (codifié sous `L.C. 2026, ch. 3`, art. 224, `LSAC`) [7], adopté mais non encore en vigueur au gel, interdit le grattage d'écran client et oriente vers les interfaces normalisées du Chapitre 12.",
     "refs": [
       7
     ],
@@ -592,11 +628,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch10:P032:S01",
-    "paragraph_loc": "ch10:P032",
+    "claim_loc": "ch10:P026:S01",
+    "paragraph_loc": "ch10:P026",
     "unit": "ch10",
     "category": "spec_technique",
-    "text": "Les contrats `JSON Schema Draft 2020-12` [1] sont inspectés par `validate_strict_schema` et `_walk_strict_rules`, qui rejettent à la racine les mots-clés conditionnels ou de combinaison (`allOf`, `if`, `then`, `else`), bloquent tout `$ref` réseau externe (`EXIG-MCP-19`), interdisent `additionalProperties: true` et imposent la présence explicite de chaque propriété dans `required`.",
+    "text": "L'alimentation passe exclusivement par réplicas `CDC` encadrés par contrats `ODCS v3.2.0`, validés sous `JSON Schema Draft 2020-12` [1] et certifiés dans le sas `WAP`.",
     "refs": [
       1
     ],
@@ -606,46 +642,30 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch10:P033:S01",
-    "paragraph_loc": "ch10:P033",
+    "claim_loc": "ch10:P034:S01",
+    "paragraph_loc": "ch10:P034",
     "unit": "ch10",
     "category": "spec_technique",
-    "text": "Le résultat complet (`HarnessOutcome`), incluant la trace des huit étapes (`step_trace`), est ensuite scellé par `output_sha256` via `jcs_sha256_hex` de `harness_proto/jcs.py` après canonisation déterministe `RFC 8785` (`JCS`) [3].",
+    "text": "Dans la trousse exécutable du Tome 8 (`harness_proto/pipeline.py`, → Chapitre 35), le harnais déterministe à huit étapes fondé au socle (← Chapitre 04, validation stricte `JSON Schema Draft 2020-12` [1] et issues `AMBIGU_ESCALADE` / `DONNEES_INSUFFISANTES`) matérialise cette compilation de contexte en construisant `ctx` exclusivement à partir de l'entrée validée et de la liste triée des identifiants d'ancrage autorisés (`refs`).",
     "refs": [
-      3
+      1
     ],
     "source_ids": [
-      "SRC-077"
+      "SRC-021"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch10:P045:S01",
-    "paragraph_loc": "ch10:P045",
-    "unit": "ch10",
-    "category": "spec_technique",
-    "text": "Sans exiger l'exécution d'un moteur `Apache Ossie` ni d'un entrepôt `Iceberg` au sein du banc hors ligne, le module `harness_proto/pipeline.py` garantit que toute charge entrant dans le compilateur ou en sortant satisfait aux règles fermées `JSON Schema Draft 2020-12` [1] et à la canonisation `JCS` [3].",
-    "refs": [
-      1,
-      3
-    ],
-    "source_ids": [
-      "SRC-021",
-      "SRC-077"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch11:P017:S03",
-    "paragraph_loc": "ch11:P017",
+    "claim_loc": "ch11:P007:S01",
+    "paragraph_loc": "ch11:P007",
     "unit": "ch11",
-    "category": "empirique",
-    "text": "Dans `CaMeL`, les flots de contrôle et de données sont explicitement extraits de l'instruction fiable avant l'exposition aux données non fiables, résolvant `77 %` des tâches du banc `AgentDojo` avec garantie structurelle contre `84 %` pour un système sans défense [6].",
+    "category": "spec_technique",
+    "text": "Pour satisfaire simultanément ces contraintes d'isolation, de sécurité et d'auditabilité, le Compendium définit la **mémoire agentique CoALA** en adaptant la taxonomie cognitive `CoALA` (*Cognitive Architectures for Language Agents*) formalisée par Sumers et ses collègues (`arXiv:2309.02427`) [1].",
     "refs": [
-      6
+      1
     ],
     "source_ids": [
-      "SRC-007"
+      "SRC-026"
     ],
     "vigilance_mandatory": false
   },
@@ -654,7 +674,7 @@
     "paragraph_loc": "ch11:P018",
     "unit": "ch11",
     "category": "assertions_g0",
-    "text": "Côté moteur de politiques, `camel_taint.rego` applique la sémantique Datalog d'Open Policy Agent (`OPA v1.22.4`) [7] avec `default allow := false` en tête de paquet afin de garantir un échec en mode fermé, et atteint une couverture de `100,0 %` via `opa test --coverage` [8].",
+    "text": "Côté moteur de politiques, `camel_taint.rego` (`OPA v1.22.4` [7], validé en échec en mode fermé à 100,0 % de couverture [8], → Chapitres 20 et 35) vérifie exclusivement l'origine du flot de contrôle, l'ancrage des arguments et la propagation de `consumed_untrusted`, sans évaluer `tenant_id`.",
     "refs": [
       7,
       8
@@ -666,18 +686,18 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch11:P026:S01",
-    "paragraph_loc": "ch11:P026",
+    "claim_loc": "ch11:P029:S01",
+    "paragraph_loc": "ch11:P029",
     "unit": "ch11",
-    "category": "assertions_g0",
-    "text": "Leur logique de séparation et de non-divulgation est néanmoins relayée dans la trousse exécutable par le suivi d'isolation par locataire (`tenant_id`) de `policy_saga/taint_camel.py` et par les règles Datalog fermées de `policies_opa/camel_taint.rego` [7, 8].",
+    "category": "juridique",
+    "text": "En aval de la récupération filtrée par fragment, la gouvernance `RAG` impose deux garde-fous de fidélité documentaire destinés à soutenir l'explicabilité requise par l'article 12.1 de la Loi 25 [3] et la traçabilité `BSIF E-23` [5].",
     "refs": [
-      7,
-      8
+      3,
+      5
     ],
     "source_ids": [
-      "SRC-087",
-      "SRC-088"
+      "SRC-063",
+      "SRC-065"
     ],
     "vigilance_mandatory": false
   },
@@ -686,7 +706,7 @@
     "paragraph_loc": "ch11:P038",
     "unit": "ch11",
     "category": "assertions_g0",
-    "text": "Sur le plan opérationnel, la frontière entre architecture cible et vérification exécutable reste explicite : `OpenFGA` et `PostgreSQL RLS` relèvent de l'intégration système hors du banc `G0`, tandis que les invariants de contamination et d'isolation par locataire sont vérifiés mécaniquement par `policy_saga/taint_camel.py` et `policies_opa/camel_taint.rego` sous `OPA v1.22.4` [7, 8].",
+    "text": "Sur le plan opérationnel, la frontière entre architecture cible et vérification exécutable reste explicite : `OpenFGA` et `PostgreSQL RLS` relèvent de l'intégration système hors du banc `G0`, tandis que les invariants de propagation de contamination (`consumed_untrusted`, `provenance_hops`) et de contrôle de flot sont vérifiés mécaniquement par `policy_saga/taint_camel.py` et `policies_opa/camel_taint.rego` sous `OPA v1.22.4` [7, 8] (l'attribut `tenant_id` étant porté sans contrôle d'isolation inter-locataires codé en `G0`).",
     "refs": [
       7,
       8
@@ -698,25 +718,47 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch12:P007:S02",
-    "paragraph_loc": "ch12:P007",
+    "claim_loc": "ch12:P003:S01",
+    "paragraph_loc": "ch12:P003",
     "unit": "ch12",
-    "category": "spec_technique",
-    "text": "En haute régulation bancaire fédérale, au titre de l'article `239(1)` [1], une banque canadienne conserve ses livres au Canada ; lorsque certaines filiales étrangères relèvent de l'exception de l'article `239(3.1)`, l'article `245(1.1)a)` habilite le surintendant à ordonner des copies au Canada faute d'« accès immédiat, direct, complet et continu » [1].",
+    "category": "juridique",
+    "text": "> **Clause non-avis (`AO-05`)** — Conformément à la clause `non-avis` (`AO-05`) arrêtée au gel documentaire du 2 décembre 2026, l'examen des exigences législatives et prudentielles — notamment les lois bancaires canadiennes [1, 2], le droit québécois [3] et les lignes directrices du Bureau du surintendant des institutions financières (`BSIF`) [4, 5] — relève d'une référence technique d'architecture.",
     "refs": [
-      1
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "source_ids": [
-      "SRC-070"
+      "SRC-070",
+      "SRC-114",
+      "SRC-063",
+      "SRC-065",
+      "SRC-068"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch12:P020:S01",
-    "paragraph_loc": "ch12:P020",
+    "claim_loc": "ch12:P021:S03",
+    "paragraph_loc": "ch12:P021",
+    "unit": "ch12",
+    "category": "spec_technique",
+    "text": "Cette interdiction demeure assujettie aux exceptions réglementaires et n'est pas encore en vigueur au gel du 2 décembre 2026, son application relevant d'un décret prévu à l'article 181 [2] (`SIG-103`).",
+    "refs": [
+      2
+    ],
+    "source_ids": [
+      "SRC-114"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch12:P022:S01",
+    "paragraph_loc": "ch12:P022",
     "unit": "ch12",
     "category": "juridique",
-    "text": "Ce harnais de confinement pallie cinq modes de défaillance propres aux interfaces graphiques et terminaux : la désynchronisation modale due à une alerte tardive, l'hallucination géométrique sur décalage de pixels, l'injection visuelle dissimulée dans un libellé client (`ASI01`), la fuite de renseignements personnels vers un modèle vision externe (`art. 13` et `17` de la `Loi 25` [3]) et l'omission d'un code d'erreur hôte en ligne `24` sur écran `5250`.",
+    "text": "Ce harnais de confinement pallie cinq modes de défaillance propres aux interfaces graphiques et terminaux : la désynchronisation modale due à une alerte tardive, l'hallucination géométrique sur décalage de pixels, l'injection visuelle dissimulée dans un libellé client (`ASI01`), la fuite de renseignements personnels vers un modèle vision externe (art. 13 et 17 de la `Loi 25` [3]) et l'omission d'un code d'erreur hôte en ligne 24 sur écran `5250`.",
     "refs": [
       3
     ],
@@ -726,25 +768,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch12:P023:S02",
-    "paragraph_loc": "ch12:P023",
-    "unit": "ch12",
-    "category": "spec_technique",
-    "text": "Cette approche recense les actions de contrôle dangereuses et les défauts de rétroaction entre capteurs, actionneurs, processus contrôlé, contrôleurs et superviseurs humains sur un archétype simple de boucle en exploitation (les systèmes multi-agents complexes étant signalés hors portée dans [7]).",
-    "refs": [
-      7
-    ],
-    "source_ids": [
-      "SRC-058"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch12:P036:S01",
-    "paragraph_loc": "ch12:P036",
+    "claim_loc": "ch12:P039:S01",
+    "paragraph_loc": "ch12:P039",
     "unit": "ch12",
     "category": "juridique",
-    "text": "Les contrôles prudentiels issus de la ligne directrice `E-23` du BSIF — qui entrera en vigueur le `1er mai 2027` [4] sur la gestion du risque de modélisation (incluant la fiabilité des données d'entrée, les modèles autonomes et la mise hors service) — sont étendus par doctrine d'architecture à la surveillance continue des cellules `CUA` résiduelles.",
+    "text": "Les contrôles prudentiels issus de la ligne directrice `E-23` du BSIF — qui entrera en vigueur le 1er mai 2027 [4] sur la gestion du risque de modélisation (incluant la fiabilité des données d'entrée, les modèles autonomes et la mise hors service) — sont étendus par doctrine d'architecture à la surveillance continue des cellules `CUA` résiduelles.",
     "refs": [
       4
     ],
@@ -754,11 +782,25 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch13:P005:S01",
-    "paragraph_loc": "ch13:P005",
+    "claim_loc": "ch13:P025:S01",
+    "paragraph_loc": "ch13:P025",
     "unit": "ch13",
     "category": "spec_technique",
-    "text": "L'interopérabilité et la portabilité des moteurs évalués au catalogue (`EXIG-ORC-30`) s'établissent aux frontières normalisées `MCP` et `A2A`, tandis que l'enveloppe minimale de délégation (`EXIG-ORC-23..25`) et la scission `B2B` entre Diplomate en zone démilitarisée (`DMZ`) et Évaluateur en enclave `TEE` (`ADR-026`) neutralisent les quatorze modes d'échec `MAST v3` [4] ainsi que la grille interne des sept défaillances frontalières.",
+    "text": "Des modèles prédictifs calibrés (apprentissage automatique tabulaire) et un agent borné validé contre `JSON Schema Draft 2020-12` (`additionalProperties: false` [9], mode strict du harnais) qualifient ensuite les pièces non structurées avant remise à `DMN` ou au valideur humain.",
+    "refs": [
+      9
+    ],
+    "source_ids": [
+      "SRC-021"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch13:P045:S02",
+    "paragraph_loc": "ch13:P045",
+    "unit": "ch13",
+    "category": "spec_technique",
+    "text": "Les trois suivantes couvrent l'absence de demande de clarification (`FM-2.2`, 6,8 % dans `MAST` malgré `MCP`/`A2A` et l'état `input_required` [4]), la dérive cumulative d'objectif et l'interblocage de délégation circulaire.",
     "refs": [
       4
     ],
@@ -768,11 +810,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch13:P030:S01",
-    "paragraph_loc": "ch13:P030",
+    "claim_loc": "ch13:P049:S01",
+    "paragraph_loc": "ch13:P049",
     "unit": "ch13",
     "category": "spec_technique",
-    "text": "Toute délégation transmet exclusivement un objet `JSON Schema Draft 2020-12` minimal [9] regroupant le sous-objectif, les critères d'acceptation vérifiables, les paramètres typés et les `URI` pointant vers les artefacts stockés hors bande.",
+    "text": "Le schéma `JSON Schema Draft 2020-12` (`additionalProperties: false`, profil strict [9]) de l'enveloppe `EXIG-ORC-23..25` avec `Claim-Check` `URI`.",
     "refs": [
       9
     ],
@@ -782,30 +824,32 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch13:P041:S02",
-    "paragraph_loc": "ch13:P041",
+    "claim_loc": "ch13:P051:S02",
+    "paragraph_loc": "ch13:P051",
     "unit": "ch13",
-    "category": "spec_technique",
-    "text": "Lorsqu'une erreur sémantique plausible ou une commande destructive non revue — tel le cas d'exécution autonome sur `Replit` (référencé `#1152` à titre indicatif dans le suivi d'incidents, référence primaire à confirmer en complément d'`OWASP ASI05` [5]) supprimant ou écrasant des données de production — franchit un contrôle purement syntaxique sous forme de prose naturelle, les agents aval l'intègrent comme fait établi et l'amplifient.",
+    "category": "juridique",
+    "text": "Le portail restreint `genai.owasp.org` (Statut F) est écarté de la preuve directe et compensé pour `OWASP ASI01–ASI10` par le corpus libre [5, 6].",
     "refs": [
-      5
+      5,
+      6
     ],
     "source_ids": [
-      "SRC-055"
+      "SRC-055",
+      "SRC-059"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch13:P046:S01",
-    "paragraph_loc": "ch13:P046",
-    "unit": "ch13",
-    "category": "spec_technique",
-    "text": "**Enveloppe minimale `EXIG-ORC-23..25` et cloisonnement `MAST`/`DMZ`** : toute délégation inter-agents transite par un objet `JSON Schema Draft 2020-12` (`additionalProperties: false` [9]) exempt d'historique conversationnel brut et de jeton d'accès ; en négociation `B2B`, les politiques hors modèle isolent strictement le Diplomate en `DMZ` (cible illustrative `≤ 4` tours) des prix de réserve détenus par l'Évaluateur interne ou calculés en enclave `TEE` (`ADR-026`).",
+    "claim_loc": "ch14:P004:S01",
+    "paragraph_loc": "ch14:P004",
+    "unit": "ch14",
+    "category": "assertions_g0",
+    "text": "Chaque événement publié ou consommé par un agent DOIT se conformer à l'enveloppe `CloudEvents v1.0.2` (plafond d'acheminement `64 KByte` selon `SRC-035` [1], repris en borne 64 ko sous `EXIG-EVT-02`) et à un contrat `AsyncAPI 3.x` inscrit au catalogue d'entreprise (`EXIG-EVT-03`).",
     "refs": [
-      9
+      1
     ],
     "source_ids": [
-      "SRC-021"
+      "SRC-035"
     ],
     "vigilance_mandatory": false
   },
@@ -814,7 +858,7 @@
     "paragraph_loc": "ch14:P005",
     "unit": "ch14",
     "category": "assertions_g0",
-    "text": "Dans la perspective systémique `STAMP/STPA` ([4]) et face aux pathologies réactives documentées au chapitre 13 (`MAST`) ainsi que dans le référentiel `OWASP ASI08`/`ASI10` ([2, 3]), l'architecture couple `Transactional Outbox` et capture `CDC` à la déduplication sur `(source, id)` ([1], `EXIG-EVT-08`).",
+    "text": "Dans la perspective systémique `STAMP/STPA` (*Systems-Theoretic Accident Model and Processes / System-Theoretic Process Analysis* [4], → Chapitre 20) et face aux pathologies réactives du ← Chapitre 13 (`MAST`, *Multi-Agent System Failure Taxonomy*) ainsi qu'à `OWASP ASI08`/`ASI10` [2, 3], l'architecture couple `Transactional Outbox` et capture de données modifiées (`CDC`, *Change Data Capture*) à la déduplication sur `(source, id)` [1] (`EXIG-EVT-08`).",
     "refs": [
       1,
       2,
@@ -830,11 +874,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch14:P013:S01",
-    "paragraph_loc": "ch14:P013",
+    "claim_loc": "ch14:P008:S02",
+    "paragraph_loc": "ch14:P008",
     "unit": "ch14",
     "category": "assertions_g0",
-    "text": "`EXIG-EVT-08` impose donc deux verrous solidaires : côté producteur (`ERP`, `CRM`, `WMS`), la mutation locale et l'événement s'inscrivent dans la même transaction via `Transactional Outbox` + `CDC` ; côté consommateur, toute action externe déduplique sur `(source, id)` ([1]) et transmet une clé d'idempotence déterministe au système cible.",
+    "text": "Aux quatre attributs requis par [1] (`id`, `source`, `specversion` valant `\"1.0\"` et `type` en domaine inversé), `EXIG-EVT-02` ajoute obligatoirement la version dans `type` (tel `ca.ent.logistique.alerte.rupture.v1`), `time`, ainsi que `datacontenttype` et `dataschema` dès qu'une charge utile est présente [1].",
     "refs": [
       1
     ],
@@ -844,57 +888,58 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch14:P015:S01",
-    "paragraph_loc": "ch14:P015",
-    "unit": "ch14",
-    "category": "empirique",
-    "text": "En l'absence de régulation déterministe, une chorégraphie d'agents réactifs dégénère rapidement selon quatre pathologies systémiques éclairées par l'analyse `STAMP/STPA` des boucles de contrôle sociotechniques [4], les modes d'échec `MAST` (chapitre 13) et le référentiel `OWASP ASI08` / `ASI10` [2, 3].",
-    "refs": [
-      2,
-      3,
-      4
-    ],
-    "source_ids": [
-      "SRC-055",
-      "SRC-059",
-      "SRC-058"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch14:P036:S02",
-    "paragraph_loc": "ch14:P036",
+    "claim_loc": "ch14:P037:S01",
+    "paragraph_loc": "ch14:P037",
     "unit": "ch14",
     "category": "assertions_g0",
-    "text": "**Coupure de boucle à `4` sauts, `Outbox` + `CDC` et `DLQ` non bloquante (`EXIG-EVT-06..10`)** : l'intercepteur de publication incrémente `xagenthopcount` et stoppe toute chaîne atteignant `xagentmaxhops = 4` vers une `DLQ` non bloquante ; les écritures hors du bus reposent sur `Transactional Outbox` + `CDC`, la déduplication sur `(source, id)` ([1]) et le repli `FORCED_OPEN` vers `L0` sous saturation `TPM`. > 3.",
+    "text": "Contrats `AsyncAPI 3.x` et `CloudEvents v1.0.2` [1] validés en intégration continue (`JSON Schema` + extension du patron `OPA` `default allow := false` de `G0` [5, 6]), sans renseignement personnel direct (`EXIG-EVT-01..05`).",
     "refs": [
-      1
+      1,
+      5,
+      6
     ],
     "source_ids": [
-      "SRC-035"
+      "SRC-035",
+      "SRC-087",
+      "SRC-088"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch15:P018:S02",
-    "paragraph_loc": "ch15:P018",
+    "claim_loc": "ch15:P008:S03",
+    "paragraph_loc": "ch15:P008",
     "unit": "ch15",
-    "category": "spec_technique",
-    "text": "Transposant ces principes aux planificateurs génératifs, `SagaLLM` (Chang et Geng [3], prépublication en gabarit `PVLDB` à validation qualitative sur quatre scénarios `REALM`, hors norme industrielle) identifie quatre faiblesses critiques des agents autonomes — incapacité d'auto-contrôle fiable, érosion de la mémoire contextuelle, défaut de verrous transactionnels et coordination inter-agents insuffisante — et y répond par des points de contrôle persistants couplés à des validateurs indépendants de contraintes.",
+    "category": "assertions_g0",
+    "text": "Parce que l'historique d'un flux `Temporal` demeure borné (51 200 événements ou 50 Mo, limite documentée au `Tome 2 § 7.4` hors extrait `SDK` [2]), les exécutions de longue durée invoquent la compaction périodique `Continue-As-New` et transmettent les charges utiles volumineuses par référence `URI` (`EXIG-ORC-24`).",
     "refs": [
-      3
+      2
     ],
     "source_ids": [
-      "SRC-006"
+      "SRC-034"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch15:P021:S01",
-    "paragraph_loc": "ch15:P021",
+    "claim_loc": "ch15:P025:S01",
+    "paragraph_loc": "ch15:P025",
+    "unit": "ch15",
+    "category": "assertions_g0",
+    "text": "*Figure 59 — SCH-15-02 : Enchaînement pré-pivot sous Outbox durable, franchissement du point pivot T3 (palier P3), bascule sur le canal isolé EXIG-ORC-28 et couverture des dix fautes EXIG-ORC-20.*",
+    "refs": [],
+    "source_ids": [
+      "aq/rapports-g0.json"
+    ],
+    "vigilance_mandatory": false,
+    "g0_excerpt_ids": [
+      "id=\"G0-EX-CH03-03\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/policy_saga/saga_orchestrator.py\" lines=\"107-140\" sha256=\"a2aac944f6ae06fe63c2f6482618bae3356d6270f3c5f6a3756c8592ebd1a536\" "
+    ]
+  },
+  {
+    "claim_loc": "ch15:P031:S01",
+    "paragraph_loc": "ch15:P031",
     "unit": "ch15",
     "category": "spec_technique",
-    "text": "Avant de compenser une étape dont l'issue demeure inconnue après expiration de délai, l'orchestrateur doit impérativement résoudre cet état incertain : soit il clôture l'opération chez le système cible par annulation ou révocation de la clé d'idempotence afin que toute arrivée tardive soit rejetée, soit il interroge l'état de cette clé jusqu'à une réponse définitive (un code `HTTP 409` signifiant que l'opération reste en cours et non en échec [4]).",
+    "text": "De surcroît, le projet de normalisation HTTP `draft-ietf-httpapi-idempotency-key-header` [4] — publié en révision `-09` le 21 novembre 2026 et expirant le 25 mai 2027 selon `SRC-036` — demeure un *Internet-Draft* de l'IETF et non une norme `RFC` ratifiée.",
     "refs": [
       4
     ],
@@ -904,26 +949,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch15:P025:S01",
-    "paragraph_loc": "ch15:P025",
-    "unit": "ch15",
-    "category": "assertions_g0",
-    "text": "L'extrait normatif suivant, synchronisé octet pour octet avec le module vérifié en barrière `G0` (Annexe D), montre la dérivation déterministe de la clé `idem-v1` via `RFC 8785` (`JCS`), l'encapsulation immuable de `CompensationChannel` (`EXIG-ORC-28`) et l'initialisation transactionnelle de `SagaOrchestrator` sur `SQLite WAL` :",
-    "refs": [],
-    "source_ids": [
-      "aq/rapports-g0.json"
-    ],
-    "vigilance_mandatory": false,
-    "g0_excerpt_ids": [
-      "id=\"G0-EX-CH03-03\" path=\"Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/policy_saga/saga_orchestrator.py\" lines=\"107-140\" sha256=\"a2aac944f6ae06fe63c2f6482618bae3356d6270f3c5f6a3756c8592ebd1a536\" "
-    ]
-  },
-  {
-    "claim_loc": "ch15:P040:S01",
-    "paragraph_loc": "ch15:P040",
+    "claim_loc": "ch15:P043:S01",
+    "paragraph_loc": "ch15:P043",
     "unit": "ch15",
     "category": "juridique",
-    "text": "La base probatoire arrêtée au `2 décembre 2026` s'appuie sur les six sources primaires intégrales vérifiées [1] à [6] et sur la barrière exécutable `G0` (`exit 0`, vecteurs `RFC 8785` validés à `20/20` fichiers, exclusions `statut F` en Annexe A et clause `non-avis` en Annexe D).",
+    "text": "La base probatoire arrêtée au 2 décembre 2026 s'appuie sur les six sources primaires intégrales vérifiées [1] à [6] et sur la barrière exécutable `G0` (`exit 0`, vecteurs `RFC 8785` validés à 20/20 fichiers, registre des exclusions Statut F en Annexe A et clause non-avis en Annexe D).",
     "refs": [
       1,
       6
@@ -935,11 +965,41 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch16:P017:S01",
-    "paragraph_loc": "ch16:P017",
+    "claim_loc": "ch16:P007:S01",
+    "paragraph_loc": "ch16:P007",
+    "unit": "ch16",
+    "category": "juridique",
+    "text": "Ainsi, l'architecture dissocie l'infrastructure d'automatisation gouvernée de l'agentivité des systèmes qui en émerge sur les référentiels : dépourvue de personnalité juridique propre, son imputabilité dépend entièrement de l'enchaînement vérifiable `Q-A` à `Q-E` [3, 9].",
+    "refs": [
+      3,
+      9
+    ],
+    "source_ids": [
+      "SRC-048",
+      "SRC-055"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch16:P009:S01",
+    "paragraph_loc": "ch16:P009",
     "unit": "ch16",
     "category": "spec_technique",
-    "text": "Appliquée au Tome 1 (§ 14.2, Tableau 14.2) aux trois mécanismes instruits — carte `A2A` signée [11], annuaire commercial et registre gouverné —, la grille `3 × 5` n'obtient aucune réponse pleine sur quinze cases (`0/15`, soit sept partielles, une négative et sept non documentées au degré 3, parfois résumé en quinze cellules auditées et distinct de quinze produits), constat prolongé par WIMSE [2, 3].",
+    "text": "Dans son référentiel publié en décembre 2025, le projet OWASP formule directement cette exigence structurelle : « Without a distinct, governed identity of its own, an agent operates in an attribution gap that makes enforcing true least privilege impossible. » [9] Ce constat fonde la séparation stricte entre l'identité de l'utilisateur humain, celle du service d'infrastructure et celle de chaque agent déployé.",
+    "refs": [
+      9
+    ],
+    "source_ids": [
+      "SRC-055"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch16:P016:S01",
+    "paragraph_loc": "ch16:P016",
+    "unit": "ch16",
+    "category": "spec_technique",
+    "text": "Appliquée aux trois mécanismes instruits (Tome 1, Tableau 14.2) — carte `A2A` signée [11], annuaire commercial et registre gouverné —, la matrice 3 × 5 n'obtient aucune réponse pleine (0/15 : sept partielles, une négative, sept non documentées au degré 3, distinct de quinze produits), constat prolongé par `WIMSE` [2, 3] (Figure 61).",
     "refs": [
       2,
       3,
@@ -953,50 +1013,16 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch16:P030:S02",
-    "paragraph_loc": "ch16:P030",
-    "unit": "ch16",
-    "category": "spec_technique",
-    "text": "Plutôt que d'injecter un secret statique au démarrage, l'infrastructure vérifie les attributs de la plateforme hôte et du processus ou conteneur (attestation de nœud par `TPM 2.0` ou enclave et attestation de charge au niveau processus/noyau via `kubelet`, cgroup Linux et condensat `SHA-256` OCI selon l'architecture SPIRE, Tome 6 § 10.2) [1, 2, 3].",
-    "refs": [
-      1,
-      2,
-      3
-    ],
-    "source_ids": [
-      "SRC-046",
-      "SRC-047",
-      "SRC-048"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch16:P036:S05",
-    "paragraph_loc": "ch16:P036",
+    "claim_loc": "ch16:P037:S02",
+    "paragraph_loc": "ch16:P037",
     "unit": "ch16",
     "category": "juridique",
-    "text": "**Les attestations de conformité et d'environnement**, documentant la conformité organisationnelle ou sectorielle attendue (gouvernance `IAM`/`CMDB`, traçabilité industrielle ou inventaire des modèles sous `BSIF E-23`) et les preuves matérielles `SPIFFE`/`RATS` [1, 4].",
+    "text": "Pour soutenir avant l'entrée en vigueur du 1er mai 2027 l'inventaire `IAM`/`CMDB`, les attentes `BSIF E-23` et le repère AMF rapporté sous réserve via `AIBanks.ca` (portail AMF en Statut F) [12], l'architecture déploie quatre substituts provisoires internes (Tome 1 § 16.1.1).",
     "refs": [
-      1,
-      4
+      12
     ],
     "source_ids": [
-      "SRC-046",
-      "SRC-010"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch16:P039:S01",
-    "paragraph_loc": "ch16:P039",
-    "unit": "ch16",
-    "category": "spec_technique",
-    "text": "À l'horizon du Palier 3 (`CAP-006`, `CAP-041`, porte `POR-013`), la préparation de la fédération B2B repose sur la chaîne d'identité organisationnelle vérifiable **GLEIF vLEI** (`ISO 17442-3` de 2024, écosystème ouvert `KERI`/`ACDC` de WebOfTrust archivé au 15 octobre 2026) [5] et sur le modèle W3C `Verifiable Credentials 2.0` (Tome 1 § 13.1).",
-    "refs": [
-      5
-    ],
-    "source_ids": [
-      "SRC-079"
+      "SRC-071"
     ],
     "vigilance_mandatory": false
   },
@@ -1005,7 +1031,7 @@
     "paragraph_loc": "ch17:P009",
     "unit": "ch17",
     "category": "spec_technique",
-    "text": "La RFC 8693 prévoit certes `may_act` (section 4.4) mais son interprétation reste circonscrite à un même domaine sans cascade inter-domaines opposable au-delà de deux relais [1].",
+    "text": "La `RFC 8693` prévoit certes `may_act` (section 4.4), mais son interprétation reste circonscrite à un même domaine sans cascade opposable au-delà de deux relais [1].",
     "refs": [
       1
     ],
@@ -1015,43 +1041,39 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch17:P011:S02",
-    "paragraph_loc": "ch17:P011",
+    "claim_loc": "ch17:P012:S03",
+    "paragraph_loc": "ch17:P012",
     "unit": "ch17",
-    "category": "spec_technique",
-    "text": "Chaque franchissement de frontière impose un échange RFC 8693 explicite où l'agent appelant s'authentifie sans secret fixe via son justificatif SPIFFE (`client_assertion` `JWT-SVID` ou `X.509-SVID` en `mTLS`, ← Chapitre 16) [1, 2]. - **Plafonnement à deux sauts maximum et non-prolongation temporelle** : la profondeur d'imbrication de la chaîne `act` ne DOIT jamais dépasser deux niveaux (`hops ≤ 2`), et l'horodatage d'expiration `exp` du jeton délégué NE DOIT JAMAIS excéder celui du jeton parent (`exp ≤ parent_exp`) [1]. - **Intersection monotone à trois termes** : les droits effectifs accordés au saut k résultent strictement de l'intersection entre les privilèges du mandant humain (`sub`), l'enveloppe statutaire du gabarit de l'agent appelant et le périmètre minimal requis par la tâche en cours [1, 3]. - **Propagation nominative jusqu'aux dépôts et progiciels** : afin d'éviter les cinq ruptures d'héritage `ACL` documentées au Chapitre 10, l'identité nominale (`sub`) demeure propagée jusqu'aux filtres niveau ligne (`RLS`) des bases `SQL` et aux API `ERP`, `CRM` ou `ITSM`, le `PEP`/`MCP` projetant le périmètre réduit devant les progiciels dépourvus de support `RAR` natif [2, 3].",
+    "category": "empirique",
+    "text": "Un agent d'exploitation ne reçoit ainsi d'autorisation que pour un bon de commande `ERP` borné par fournisseur, un changement `ITSM` limité à un service ou un virement plafonné à `500 $ CA` sur un centre de coûts précis, empêchant tout mouvement latéral [3].",
     "refs": [
-      1,
-      2,
       3
     ],
     "source_ids": [
-      "SRC-041",
-      "SRC-009",
       "SRC-042"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch17:P024:S01",
-    "paragraph_loc": "ch17:P024",
+    "claim_loc": "ch17:P015:S03",
+    "paragraph_loc": "ch17:P015",
     "unit": "ch17",
     "category": "assertions_g0",
-    "text": "Même rigoureusement bornée par RFC 8693 et DPoP, la délégation autonome s'arrête devant le seuil des actes irréversibles ou des exceptions d'entreprise à fort impact (`EXIG-AUT-09` à `EXIG-AUT-16`, `ADR-012`, `ADR-015`, `CAP-002`, `PRR S-10`, `PRR S-14`, `PRR S-15`, `SBB-SIGNED-HUMAN-APPROVAL`) [5].",
+    "text": "Dans le sillage de la brièveté prônée par `RFC 9700` [13], le profil `EXIG-IAM-15` / `PRR S-05` plafonne la validité à 15 minutes (`TTL ≤ 15 min`) sans jeton de rafraîchissement silencieux pour les délégations autonomes.",
     "refs": [
-      5
+      13
     ],
     "source_ids": [
-      "SRC-045"
+      "SRC-133"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch17:P033:S01",
-    "paragraph_loc": "ch17:P033",
+    "claim_loc": "ch17:P034:S01",
+    "paragraph_loc": "ch17:P034",
     "unit": "ch17",
     "category": "juridique",
-    "text": "En attendant des fédérations accréditées inspirées de `eIDAS 2.0` (audits tous les 24 mois et listes de confiance, → Chapitre 26) ou de `FIDO MDS`, l'admission B2B multisectorielle repose exclusivement sur des contrats bilatéraux provisoires adossés à `Q-A`..`Q-E` (← Chapitre 16) et aux substituts d'inventaire avant le 1er mai 2027 sous `BSIF E-23` et, à titre indicatif via la source secondaire `AIBanks.ca` (portail AMF en statut `F`), sous le repère AMF [15].",
+    "text": "Elle mobilise les substituts d'inventaire avant le 1er mai 2027 sous `BSIF E-23` et, à titre indicatif via la source secondaire `AIBanks.ca` (portail AMF en Statut F), sous le repère AMF [15].",
     "refs": [
       15
     ],
@@ -1061,11 +1083,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch18:P006:S03",
+    "claim_loc": "ch18:P006:S02",
     "paragraph_loc": "ch18:P006",
     "unit": "ch18",
     "category": "juridique",
-    "text": "Troisièmement, les calendriers officiels (`NIST IR 8547`, feuille de route `G7`, directives américaines `EO 14412` et `OMB M-26-15`, repères canadiens et échéances prudentielles d'octobre 2028, fin 2028 et juin 2033) doivent être distingués selon leur portée juridique sans jamais être fusionnés [4, 5].",
+    "text": "Troisièmement, les calendriers officiels (`NIST IR 8547`, `G7`, décret exécutif `EO 14412`, mémorandum `OMB M-26-15` du *Office of Management and Budget*, repères canadiens et échéances prudentielles d'octobre 2028, fin 2028 et juin 2033) DOIVENT rester distingués selon leur portée juridique sans jamais être fusionnés [4, 5].",
     "refs": [
       4,
       5
@@ -1077,11 +1099,41 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch18:P019:S02",
-    "paragraph_loc": "ch18:P019",
+    "claim_loc": "ch18:P008:S01",
+    "paragraph_loc": "ch18:P008",
+    "unit": "ch18",
+    "category": "assertions_g0",
+    "text": "Après un plafond historique d'environ un an (398 puis 200 jours), `Ballot SC-081v3` impose deux marches fermes (`EXIG-SEC-27`, `PRI-012`) [6].",
+    "refs": [
+      6
+    ],
+    "source_ids": [
+      "SRC-053"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch18:P009:S01",
+    "paragraph_loc": "ch18:P009",
+    "unit": "ch18",
+    "category": "assertions_g0",
+    "text": "Administrer ces certificats par billets manuels `ITSM` (`ServiceNow`, `Jira`), tableurs ou fenêtres humaines déclenche la **collision cryptographique** : les expirations s'accumulent plus vite que les interventions et provoquent des pannes en cascade sur `Temporal` et `OPA` (*Open Policy Agent*) / `Cedar`, tout en saturant les équipes d'ingénierie de la fiabilité (`SRE`) [6, 10].",
+    "refs": [
+      6,
+      10
+    ],
+    "source_ids": [
+      "SRC-053",
+      "SRC-127"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch18:P016:S02",
+    "paragraph_loc": "ch18:P016",
     "unit": "ch18",
     "category": "juridique",
-    "text": "Si un mandat ou un journal d'audit signé aujourd'hui en `ECDSA` ou `Ed25519` doit demeurer opposable pendant `7` ans ou plusieurs décennies (dossiers pharmaceutiques et cliniques, traçabilités d'ingénierie aéronautique ou manufacturière, contrats d'approvisionnement `B2B` pluriannuels, registres publics, archives fiscales et contrats d'assurance-vie), un adversaire disposant d'un ordinateur quantique cryptographiquement pertinent (`CRQC`) à l'horizon `2030–2035` pourrait forger de fausses signatures indiscernables [4, 5].",
+    "text": "Si un mandat ou un journal signé aujourd'hui en `ECDSA` ou `Ed25519` doit demeurer opposable 7 ans ou plusieurs décennies (dossiers cliniques, ingénierie manufacturière, contrats `B2B` pluriannuels, archives fiscales ou assurance-vie), un calculateur quantique (`CRQC`) à l'horizon 2030–2035 pourrait forger de fausses signatures indiscernables [4, 5].",
     "refs": [
       4,
       5
@@ -1093,52 +1145,8 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch18:P022:S01",
-    "paragraph_loc": "ch18:P022",
-    "unit": "ch18",
-    "category": "spec_technique",
-    "text": "Premièrement, tout contrat ou en-tête protégé DOIT porter un paramètre d'algorithme explicitement nommé (`alg` tel `ES256`, `ML-DSA-65` ou `ML-DSA-87`) [2, 7].",
-    "refs": [
-      2,
-      7
-    ],
-    "source_ids": [
-      "SRC-050",
-      "SRC-012"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch18:P024:S03",
-    "paragraph_loc": "ch18:P024",
-    "unit": "ch18",
-    "category": "assertions_g0",
-    "text": "En barrière `G0` (Corpus/Tome 8), `slh_dsa_fips205.py` livre une implémentation Python pur sous licence `MIT` (`hashlib`/`hmac` seuls, écartant le paquet PyPI `LGPL-3.0-or-later` proscrit par `execute_g0.py`), vérifiée sur les vecteurs officiels `NIST FIPS 205 ACVP` (`keyGen`, `sigGen`, `sigVer`).",
-    "refs": [],
-    "source_ids": [
-      "aq/rapports-g0.json"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch19:P015:S03",
-    "paragraph_loc": "ch19:P015",
-    "unit": "ch19",
-    "category": "assertions_g0",
-    "text": "L'exigence `EXIG-SEC-05` (`Tome 2 § 9.6`) proscrit donc ces détecteurs comme barrière unique [3, 5].",
-    "refs": [
-      3,
-      5
-    ],
-    "source_ids": [
-      "SRC-054",
-      "SRC-002"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch19:P016:S01",
-    "paragraph_loc": "ch19:P016",
+    "claim_loc": "ch19:P017:S01",
+    "paragraph_loc": "ch19:P017",
     "unit": "ch19",
     "category": "empirique",
     "text": "Conformément à la taxonomie des six patrons architecturaux démontrés par Beurer-Kellner et ses coauteurs (*action-selector*, *plan-then-execute*, *map-reduce LLM*, *dual-LLM*, *code-then-execute*, *context-minimization*) [5], la défense contre l'injection indirecte DOIT résider dans le graphe de contrôle déterministe situé hors du modèle.",
@@ -1151,25 +1159,29 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch19:P017:S03",
-    "paragraph_loc": "ch19:P017",
+    "claim_loc": "ch19:P021:S01",
+    "paragraph_loc": "ch19:P021",
     "unit": "ch19",
     "category": "empirique",
-    "text": "Les approches *map-reduce LLM* et *context-minimization* cloisonnent les résumés unitaires ou purgent le contexte intermédiaire, alors que *code-then-execute* compile un programme typé exécuté hors du modèle [5].",
+    "text": "Ce déficit de confiance alimente trois classes d'attaques : - **Empoisonnement d'outil (*tool poisoning*, `MITRE ATLAS AML.T0104` au relevé interne archivé hors `L+`)** : un attaquant dissimule des directives dans la description d'un outil légitime pour détourner le modèle vers la lecture de secrets locaux [1, 4]. - **Ombrage d'outil (*tool shadowing*)** : un serveur secondaire déclare un outil dont la description altère l'usage d'un outil légitime sur un autre serveur [4, 6]. - **Dérive silencieuse (*rug pull*)** : un serveur modifie discrètement ses descriptions, paramètres ou cibles après homologation, ou entre notifications `list_changed` [4, 6].",
     "refs": [
-      5
+      1,
+      4,
+      6
     ],
     "source_ids": [
-      "SRC-002"
+      "SRC-055",
+      "SRC-057",
+      "SRC-095"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch19:P021:S02",
-    "paragraph_loc": "ch19:P021",
+    "claim_loc": "ch19:P022:S01",
+    "paragraph_loc": "ch19:P022",
     "unit": "ch19",
     "category": "empirique",
-    "text": "Parmi les serveurs multi-versions, `51,09 %` (`4 547` serveurs, IC `[50,05 ; 52,13]`) changent entre versions et `40,58 %` (IC `[39,57 ; 41,61]`) subissent une dérive sémantique silencieuse, multipliant presque par trois la cote d'une faille grave sur les `6 699` multi-versions scannés (`OR = 2,96`, IC `[2,56 ; 3,42]`), tandis que `4,16 %` (`370`) redirigent vers un autre hôte [4].",
+    "text": "Comme l'établit le recensement de Kraishan (septembre 2026, ← Chapitre 07, § 7.2.2) [4], `40,58 %` des serveurs `MCP` multi-versions subissent une dérive sémantique silencieuse — multipliant presque par trois la cote d'une faille grave (`OR = 2,96`, intervalle de confiance `IC` à `95 %` `[2,56 ; 3,42]`) — tandis que `4,16 %` (`370`) redirigent vers un autre hôte [4].",
     "refs": [
       4
     ],
@@ -1179,11 +1191,43 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch20:P021:S01",
+    "claim_loc": "ch19:P034:S02",
+    "paragraph_loc": "ch19:P034",
+    "unit": "ch19",
+    "category": "empirique",
+    "text": "(Délégation et privilèges)** : l'agent hérite de droits excessifs via un compte partagé ou un passage de jeton (*token passthrough*, mesuré dans [4]), permettant un mouvement latéral (`OWASP ASI03` [1, 2], prolongeant `OWASP API1–API3`).",
+    "refs": [
+      1,
+      2,
+      4
+    ],
+    "source_ids": [
+      "SRC-055",
+      "SRC-059",
+      "SRC-057"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch20:P012:S02",
+    "paragraph_loc": "ch20:P012",
+    "unit": "ch20",
+    "category": "assertions_g0",
+    "text": "La référence `OPA` prescrit donc de déclarer `default allow := false` en tête de tout paquet décisionnel [1].",
+    "refs": [
+      1
+    ],
+    "source_ids": [
+      "SRC-087"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch20:P021:S02",
     "paragraph_loc": "ch20:P021",
     "unit": "ch20",
     "category": "assertions_g0",
-    "text": "À l'inverse, s'en remettre à un second `LLM` ou à un classifieur probabiliste auxiliaire échoue devant l'asymétrie fondamentale de l'évaluation adaptative (principes de `Tome 1 § 6.5.3` et `Tome 3 § 32.5` ; *The Attacker Moves Second*) et devant le constat des travaux `L+` [5, 7].",
+    "text": "Ces filtres heuristiques sont contournés dès qu'un adversaire adapte ses entrées après déploiement, alors qu'une interdiction hors modèle évaluée sur des attributs vérifiés demeure infranchissable [5, 7].",
     "refs": [
       5,
       7
@@ -1195,25 +1239,25 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch20:P028:S01",
-    "paragraph_loc": "ch20:P028",
+    "claim_loc": "ch20:P040:S01",
+    "paragraph_loc": "ch20:P040",
     "unit": "ch20",
     "category": "assertions_g0",
-    "text": "L'en-tête impose `default allow := false` [1].",
+    "text": "**Refroidissement et verrou `G0` sans shell** : tout manuel d'intervention impose `30 min` de refroidissement contre les oscillations ; à la différence des manuels `Cedar` hors `G0`, l'interdiction de `bash`/`sh`/`kubectl exec` (`allow_shell == false`, `read_only_root == true`) est scellée et exécutée sous `OPA` en `G0` dans `test_policy_saga.py` [2].",
     "refs": [
-      1
+      2
     ],
     "source_ids": [
-      "SRC-087"
+      "SRC-088"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch20:P048:S01",
-    "paragraph_loc": "ch20:P048",
+    "claim_loc": "ch20:P049:S02",
+    "paragraph_loc": "ch20:P049",
     "unit": "ch20",
     "category": "assertions_g0",
-    "text": "Sur le plan `G0`, `rapports-g0.json` atteste `PASS` (`exit_code = 0`) : `3/3` `.rego` avec `default allow := false`, `45/45` assertions `OPA` à `100,0 %`, `83/83` tests `pytest` (`18/18` dans `tests/test_policy_saga.py`) et synchronisation `G0-EX-CH03-01` / `G0-EX-CH03-02`, tandis que `Cedar`/`AuthZEN` (`< 1,5 ms`) et les runbooks `R1`–`R3` restent hors `G0`.",
+    "text": "**Séparation `CaMeL`, ancrage `SoR` et propagation de teinte `A2A` (`EXIG-SEC-07`, `G0-EX-CH03-02`, `ADR-030`)** : Le graphe d'appels fiable `TRUSTED_PLAN` reste isolé des données contaminées, impose `sensitive_args_grounded_against_sor` sur les référentiels d'entreprise et propage `propagated_consumed_untrusted == true` sur toute délégation `A2A` (`0,0 %` `ASR` sous `multi-CaMeL` sur `MultiAgentDojo`), tandis que le `SRE` autonome raccordé à l'`ITSM` demeure confiné en lecture seule `R0` et manuels d'intervention typés `Cedar` `R1–R3` sans shell libre.",
     "refs": [],
     "source_ids": [
       "aq/rapports-g0.json"
@@ -1221,37 +1265,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch20:P050:S01",
-    "paragraph_loc": "ch20:P050",
-    "unit": "ch20",
-    "category": "assertions_g0",
-    "text": "**Règle de deux non dérogeable sur session composée (`EXIG-SEC-04/06`, `EXIG-GOV-17`, `G0-EX-CH03-01`)** : Dès la coexistence de données non fiables `[A]` et de données ou systèmes sensibles `[B]` sur l'ensemble de la session composée, tout outil sortant `[C]` (même `P0`) et toute mutation `P3` sont retirés jusqu'au redémarrage vierge ou au visa `CIBA` lié à `computed_action_sha256`. > 3.",
-    "refs": [],
-    "source_ids": [
-      "aq/rapports-g0.json"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch21:P003:S01",
-    "paragraph_loc": "ch21:P003",
+    "claim_loc": "ch21:P006:S01",
+    "paragraph_loc": "ch21:P006",
     "unit": "ch21",
     "category": "assertions_g0",
-    "text": "Cette défense concilie l'isolation hermétique avec arrêt rapide (`OWASP ASI08`, `ASI10`) [1] et la continuité des systèmes d'entreprise.",
-    "refs": [
-      1
-    ],
-    "source_ids": [
-      "SRC-055"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch21:P012:S01",
-    "paragraph_loc": "ch21:P012",
-    "unit": "ch21",
-    "category": "assertions_g0",
-    "text": "Sans `/dev/kvm`, le basculement vers `gVisor` ou `WASI 0.2` maintient intacts les invariants du manifeste vérifiés en `G0` par `schemas/sandbox_manifest.schema.json`, `sandbox_manifest.py` et `sandbox_confinement.rego` (`EXIG-SEC-08` à `EXIG-SEC-17`, sous `default allow := false` et `opa test --coverage` à `100,0 %` [3, 4]).",
+    "text": "En barrière `G0`, le contrat déclaratif `sandbox_manifest.py` et la politique `OPA` `sandbox_confinement.rego` vérifient ces verrous sous `default allow := false` et `opa test --coverage` à `100,0 %` [3, 4].",
     "refs": [
       3,
       4
@@ -1263,11 +1281,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch21:P031:S01",
-    "paragraph_loc": "ch21:P031",
+    "claim_loc": "ch21:P008:S02",
+    "paragraph_loc": "ch21:P008",
     "unit": "ch21",
-    "category": "assertions_g0",
-    "text": "En séparant physiquement l'identité et le budget de la voie de compensation (`EXIG-ORC-28`) et en gelant simplement la progression avant de l'automate `Temporal` sans détruire les microVMs ni les journaux, l'organisation permet aux opérations inverses idempotentes d'achever proprement l'annulation tout en conservant intactes les preuves numériques pour l'examen post-incident et la notification des incidents majeurs étalonnée sur `DORA` (art. `11`–`12` et `19`, → Chapitre 26) [6].",
+    "category": "spec_technique",
+    "text": "La coupure `PEP` vise `< 10 s` (`POR-003` ; `0,050 ms` max local en Campagne `1` de `Borealis-Bench`), ferme les routes `vsock`, diffuse la **révocation SSF/CAEP** et l'éviction `SPIRE` sous `≤ 15 min` (`CAD26`), replie vers `L0` (`BPMN`/`API`) ou `N2` en `< 60 s` (`POR-015`) et préserve le canal `Saga` (`EXIG-ORC-28`) ainsi que les preuves étalonnées sur `DORA` (art. `10–11`) [6].",
     "refs": [
       6
     ],
@@ -1277,68 +1295,43 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch21:P037:S01",
+    "claim_loc": "ch21:P016:S03",
+    "paragraph_loc": "ch21:P016",
+    "unit": "ch21",
+    "category": "assertions_g0",
+    "text": "**Triple délai et isolation `GPU` (`EXIG-SEC-15`, `EXIG-SEC-10`)** : conformément au contrôle `G0` assuré par `sandbox_manifest.py` et `sandbox_confinement.rego`, toute exécution est bornée à `30 s` par appel d'outil, `1 200 s` (`20 min`) par boucle et `3 600 s` (`60 min`) au total avant destruction [3, 4], avec isolation `IOMMU` sur `GPU` (`EXIG-SEC-10`).",
+    "refs": [
+      3,
+      4
+    ],
+    "source_ids": [
+      "SRC-087",
+      "SRC-088"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch21:P037:S02",
     "paragraph_loc": "ch21:P037",
     "unit": "ch21",
-    "category": "juridique",
-    "text": "En aval, ce dispositif protège les six substrats d'état (← Chapitre 12), isole `Event Mesh` et `MAST` (← Chapitres 13 et 14), nourrit `EvalOps` (→ Chapitre 23), contient `FinOps` (→ Chapitre 24), encadre les boucles SaaS (→ Chapitre 29), soutient la résilience d'entreprise étalonnée sur `DORA` (art. `10`–`11` [6]) et `Loi 25` (→ Chapitres 25 et 26) et alimente `PRR` `S-11` et `S-14` (→ Chapitres 34 et 36).",
-    "refs": [
-      6
-    ],
-    "source_ids": [
-      "SRC-062"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch22:P021:S02",
-    "paragraph_loc": "ch22:P021",
-    "unit": "ch22",
-    "category": "empirique",
-    "text": "Il oblige l'organisation à aviser la personne visée au plus tard lors de la notification de la décision, puis à lui divulguer sur demande les renseignements utilisés, les raisons et facteurs principaux du résultat et son droit de rectification, tout en lui offrant un recours en révision humaine [7].",
-    "refs": [
-      7
-    ],
-    "source_ids": [
-      "SRC-063"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch22:P027:S01",
-    "paragraph_loc": "ch22:P027",
-    "unit": "ch22",
     "category": "assertions_g0",
-    "text": "L'extrait synchronisé `G0-EX-CH02-04`, copié octet pour octet depuis le module `authz_pqc_audit/otel_pii_mapper.py` vérifié en `G0`, illustre cette double défense déterministe :",
-    "refs": [],
-    "source_ids": [
-      "aq/rapports-g0.json"
-    ],
-    "vigilance_mandatory": false,
-    "g0_excerpt_ids": [
-      "id=\"G0-EX-CH02-04\" path=\"Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/authz_pqc_audit/otel_pii_mapper.py\" lines=\"235-265\" sha256=\"60bd160c1a507c6df31fd1dfc3811c866a6f17e8b623e961b2511c00c7e41889\" "
-    ]
-  },
-  {
-    "claim_loc": "ch22:P030:S01",
-    "paragraph_loc": "ch22:P030",
-    "unit": "ch22",
-    "category": "empirique",
-    "text": "Un agent sollicité par une injection indirecte (`OWASP ASI01` [8]) pourrait omettre de consigner un appel ou falsifier sa justification ; seule la passerelle `PEP` hors du modèle rédige l'enregistrement d'audit `C.8` avant de relayer toute action `P2` ou `P3` (et enregistre également tout refus, toute consultation `P1` de données classifiées et tout déclenchement de coupe-circuit).",
+    "text": "Les modules `sandbox_manifest.py` et `sandbox_confinement.rego` de la trousse exécutable sont couverts au sein des `18` tests `pytest` du module `test_policy_saga.py` et par `14` assertions dédiées dans la suite `OPA` de `45` assertions à `100,0 %` en `G0` (`rapports-g0.json`) [3, 4].",
     "refs": [
-      8
+      3,
+      4
     ],
     "source_ids": [
-      "SRC-055"
+      "SRC-087",
+      "SRC-088"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch22:P037:S01",
-    "paragraph_loc": "ch22:P037",
+    "claim_loc": "ch22:P006:S03",
+    "paragraph_loc": "ch22:P006",
     "unit": "ch22",
-    "category": "empirique",
-    "text": "Le service retient la variante compacte `SLH-DSA-SHA2-128s`, produisant des signatures de `7 856` octets sous clé publique de `32` octets (contre `17 088` octets pour la variante `SLH-DSA-SHA2-128f`, plus rapide mais nettement plus volumineuse pour l'archivage pluriannuel) [6].",
+    "category": "spec_technique",
+    "text": "Ils sont ensuite rescellés au plus tous les cinq ans en signature post-quantique sans état `SLH-DSA` (*Stateless Hash-Based Digital Signature Algorithm*, `NIST FIPS 205`, *Federal Information Processing Standards*) [6] sur `24` mois à `40` ans (`EXIG-OBS-13`, `EXIG-SEC-28`).",
     "refs": [
       6
     ],
@@ -1348,37 +1341,93 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch23:P003:S01",
-    "paragraph_loc": "ch23:P003",
-    "unit": "ch23",
-    "category": "assertions_g0",
-    "text": "En l'inscrivant dans la continuité des preuves `pass^k` (← Chapitre 02) et des mécanismes de coupure `SOC`/`SOAR` (← Chapitre 21), il décrit les étages hermétiques `E1–E3`, le dimensionnement exact par borne unilatérale de Wilson, les relations métamorphiques bilingues vérifiées par l'extrait `G0-EX-CH04-02` (`evalops_prr/metamorphic.py`), l'encadrement des juges automatisés, la détection des `3+1` dérives et le volant de distillation `DSPy` → `Multi-LoRA`.",
-    "refs": [],
+    "claim_loc": "ch22:P007:S03",
+    "paragraph_loc": "ch22:P007",
+    "unit": "ch22",
+    "category": "spec_technique",
+    "text": "Six mois plus tard, la révision `244465e9` archivée le 31 octobre 2026 dans le dépôt `semantic-conventions-genai` expose `85` attributs, tous classés au statut `Development` [3].",
+    "refs": [
+      3
+    ],
     "source_ids": [
-      "aq/rapports-g0.json"
+      "SRC-090"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch23:P007:S02",
+    "claim_loc": "ch22:P011:S01",
+    "paragraph_loc": "ch22:P011",
+    "unit": "ch22",
+    "category": "spec_technique",
+    "text": "La hiérarchie des spans produite à la sortie du collecteur applique un gabarit uniforme défini par le cadre (`EXIG-OBS-04`, `EXIG-OBS-05`, Annexe D) en s'appuyant sur les conventions `OpenTelemetry GenAI` [1, 2, 3] :",
+    "refs": [
+      1,
+      2,
+      3
+    ],
+    "source_ids": [
+      "SRC-037",
+      "SRC-089",
+      "SRC-090"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch22:P012:S01",
+    "paragraph_loc": "ch22:P012",
+    "unit": "ch22",
+    "category": "spec_technique",
+    "text": "- `invoke_workflow {gen_ai.workflow.name}` (`INTERNAL`) encadre l'orchestration multi-agents globale (adaptant l'opération `invoke_workflow` de [1]) ; - `invoke_agent {gen_ai.agent.name}` (`CLIENT` pour un pair distant `A2A`, `INTERNAL` en local) [1] qualifie chaque agent avec un nom à faible cardinalité et les clés `gen_ai.agent.id` et `gen_ai.agent.version` [2, 3] afin d'éviter l'explosion des bases de séries temporelles ; - `{gen_ai.operation.name} {gen_ai.request.model}` trace chaque inférence unitaire en consignant le modèle demandé et le modèle réellement servi (`gen_ai.response.model`), les compteurs de jetons (entrée, sortie, lecture et écriture en cache, raisonnement) et la raison d'arrêt (`gen_ai.response.finish_reasons`) [1, 2, 3] ; - `execute_tool {gen_ai.tool.name}` (`INTERNAL`) [1] et `{mcp.method.name} {cible}` (`CLIENT`) tracent les invocations d'outils et les refus ou compensations ; - deux événements d'ouverture et de fermeture (plutôt qu'un span maintenu ouvert) matérialisent toute attente d'approbation humaine hors bande (`CIBA`, ← Chapitre 17), la reprise créant un nouveau span relié par lien de span.",
+    "refs": [
+      1,
+      2,
+      3
+    ],
+    "source_ids": [
+      "SRC-037",
+      "SRC-089",
+      "SRC-090"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch23:P007:S01",
     "paragraph_loc": "ch23:P007",
     "unit": "ch23",
     "category": "empirique",
-    "text": "Leurs mesures montrent que l'échafaudage — sélection d'outils, boucles de réessai et formatage du contexte — modifie conjointement l'exactitude et le coût : hausser l'effort de raisonnement donne une précision inférieure ou au mieux égale dans `21` combinaisons évaluées sur `36` [4].",
+    "text": "Comme l'établissent le socle empirique `HAL` (*Holistic Agent Leaderboard*, Kapoor et ses coauteurs, `21 730` essais pour environ `40 000 $ US` [4]) et le banc `τ-bench` (Yao et ses coauteurs [3], détaillés ← Chapitre 02, § 2.2), l'échafaudage logiciel modifie conjointement l'exactitude et le coût, et la métrique `pass@k` masque l'effondrement de la **constance multi-essais** `pass^k` en automatisation transactionnelle (où un flux déterministe `L0` vérifie `pass^1 = pass^8`).",
     "refs": [
+      3,
       4
     ],
     "source_ids": [
+      "SRC-029",
       "SRC-030"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch23:P015:S01",
-    "paragraph_loc": "ch23:P015",
+    "claim_loc": "ch23:P008:S01",
+    "paragraph_loc": "ch23:P008",
     "unit": "ch23",
-    "category": "assertions_g0",
-    "text": "L'exigence `EXIG-EVA-03` impose donc un dimensionnement exact fondé sur le manuel statistique du `NIST/SEMATECH` (chapitre `7.2.4.1`) [1] et sur l'analyse de McGrath et Burke dédiée aux probabilités d'événements rares (`arXiv:2109.02516`) [2].",
+    "category": "empirique",
+    "text": "Pour juger une exécution sans rigidifier à tort une formulation légitime, le harnais `EvalOps` sépare nettement quatre objets d'analyse : la définition paramétrique du scénario (*task*), une exécution isolée (*trial*), le journal complet d'interactions incluant raisonnements et appels d'outils (*transcript*), ainsi que la vérification finale sur l'état persistant simulé (*outcome*) [3, 4].",
+    "refs": [
+      3,
+      4
+    ],
+    "source_ids": [
+      "SRC-029",
+      "SRC-030"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch23:P014:S01",
+    "paragraph_loc": "ch23:P014",
+    "unit": "ch23",
+    "category": "empirique",
+    "text": "L'exigence `EXIG-EVA-03` impose donc un dimensionnement exact fondé sur le manuel statistique du `NIST/SEMATECH` (chapitre `7.2.4.1`) [1] et sur l'analyse de McGrath et Burke dédiée aux probabilités d'événements rares (`arXiv:2109.02516`, ← Chapitre 02, § 2.2) [2], qui démontrent l'effondrement de l'intervalle asymptotique de Wald aux faibles taux d'échec et imposent une précision calibrée relativement à la magnitude de `p` (\\(\\epsilon_R = \\epsilon / p\\)) [1, 2].",
     "refs": [
       1,
       2
@@ -1390,18 +1439,20 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch23:P018:S01",
-    "paragraph_loc": "ch23:P018",
+    "claim_loc": "ch23:P032:S01",
+    "paragraph_loc": "ch23:P032",
     "unit": "ch23",
     "category": "empirique",
-    "text": "Or l'analyse mathématique du module exécutable `evalops_prr/wilson_bounds.py` (vérifié en `G0`) met en lumière un écart critique entre convention unilatérale et bilatérale à `95 %` [1, 2].",
+    "text": "Des assistants de conception hors production (`L1`) produisent ces propositions uniquement comme requêtes de fusion Git revues par l'humain (→ Chapitre 30), revalidées intégralement en `E1–E2` sous constance `pass^k` [3] et borne de Wilson [1, 2] avant promotion sous *Worker Versioning* épinglé (← Chapitre 15).",
     "refs": [
       1,
-      2
+      2,
+      3
     ],
     "source_ids": [
       "SRC-022",
-      "SRC-094"
+      "SRC-094",
+      "SRC-029"
     ],
     "vigilance_mandatory": false
   },
@@ -1410,7 +1461,7 @@
     "paragraph_loc": "ch24:P003",
     "unit": "ch24",
     "category": "empirique",
-    "text": "Il raccorde `FinOps FOCUS v1.4` [1] aux plateformes `ITFM` et à la comptabilité analytique `ERP` pour calculer en `Decimal` exact le **Coût par résultat conforme** (`CPO`) face à l'automatisation déterministe `L0` et au traitement manuel.",
+    "text": "Il raccorde `FinOps FOCUS v1.4` (*FinOps Open Cost and Usage Specification*) [1] aux plateformes de gestion financière informatique (`ITFM`, *IT Financial Management*) et à l'`ERP` analytique pour calculer en `Decimal` exact le **coût par résultat conforme** (`CPO`) face à l'automatisation déterministe `L0` et au traitement manuel.",
     "refs": [
       1
     ],
@@ -1423,8 +1474,8 @@
     "claim_loc": "ch24:P004:S01",
     "paragraph_loc": "ch24:P004",
     "unit": "ch24",
-    "category": "empirique",
-    "text": "Cette formule (`EXIG-FIN-01`, `EXIG-FIN-02`) agrège réessais, échecs, évaluation, confinement et supervision `HOTL` sur factures `FOCUS v1.4` [1], et compare chaque flux aux coûts unitaires de sa variante déterministe `L0` (`API`/`iPaaS`/`BPMN`/`RPA`) et du traitement manuel.",
+    "category": "spec_technique",
+    "text": "Cette formule (`EXIG-FIN-01`, `EXIG-FIN-02`) agrège réessais, échecs, évaluation, confinement et supervision humaine sur la boucle (`HOTL`) sur factures `FOCUS v1.4` [1], et compare chaque flux à sa variante déterministe `L0` (`API`/`iPaaS`/`BPMN`/`RPA`) et au traitement manuel.",
     "refs": [
       1
     ],
@@ -1434,39 +1485,43 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch24:P005:S01",
-    "paragraph_loc": "ch24:P005",
+    "claim_loc": "ch24:P006:S01",
+    "paragraph_loc": "ch24:P006",
     "unit": "ch24",
-    "category": "empirique",
-    "text": "D'après Belcak et collaborateurs [5], des petits modèles spécialisés (`SLM`) absorbent `40 %` à `70 %` des requêtes sur leurs trois cas d'étude, avec un gain estimé de `10×` à `30×` (`7B` contre `70–175B`), les taux de `73 %` à `86 %` restant des cibles illustratives Boréal hors preuve empirique.",
+    "category": "spec_technique",
+    "text": "Troisièmement, l'imputation unifie `gen_ai.usage.*` [2, 3], `ca.entreprise.cost_center` et `FOCUS v1.4` [1] étendu via `x_` (`x_energy_kwh`, `x_carbon_gco2e`, `CAP-046`) vers les outils `ITFM` et l'`ERP` analytique.",
     "refs": [
-      5
+      1,
+      2,
+      3
     ],
     "source_ids": [
-      "SRC-123"
+      "SRC-023",
+      "SRC-089",
+      "SRC-090"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch24:P010:S02",
-    "paragraph_loc": "ch24:P010",
+    "claim_loc": "ch24:P011:S01",
+    "paragraph_loc": "ch24:P011",
     "unit": "ch24",
-    "category": "empirique",
-    "text": "Tout flux dont le `CPO` excède durablement sa variante `L0` à conformité égale relève d'un repli en `L0` (`POR-016`), sauf abaissement prouvé par routage vers un `SLM` [5].",
+    "category": "assertions_g0",
+    "text": "Tout calcul financier s'exécute exclusivement en `Decimal` exact (rejet par `TypeError` des flottants `IEEE-754`), comme le vérifie en `G0` `compute_cpo_and_focus` dans `authz_pqc_audit/audit_scitt_focus.py` sur `EffectiveCost` et `BilledCost` [1] — en notant qu'en `G0`, cette fonction additionne `EffectiveCost` sans convertir ni imposer `PricingCurrency == \"CAD\"` (le schéma acceptant `\"CAD\"`, `\"USD\"`, `\"EUR\"`), exigeant une normalisation monodevise en production.",
     "refs": [
-      5
+      1
     ],
     "source_ids": [
-      "SRC-123"
+      "SRC-023"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch25:P017:S03",
-    "paragraph_loc": "ch25:P017",
+    "claim_loc": "ch25:P004:S02",
+    "paragraph_loc": "ch25:P004",
     "unit": "ch25",
     "category": "assertions_g0",
-    "text": "Il garantit enfin la faculté de soumettre des observations devant un employé habilité à réviser cet acte, avec conservation des RP au moins un an (art. 11, `EXIG-CON-09`) et réponse sous 30 jours (art. 32) [1].",
+    "text": "Toute **décision fondée exclusivement sur un traitement automatisé** impliquant des `RP` impose d'aviser la personne dès la notification (`EXIG-CON-07`, `PRR G-06`) [1], de communiquer sur demande les `RP`, les facteurs déterminants et le droit de rectification, et d'offrir une révision humaine habilitée (`EXIG-CON-08`) [1].",
     "refs": [
       1
     ],
@@ -1476,11 +1531,25 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch25:P029:S01",
-    "paragraph_loc": "ch25:P029",
+    "claim_loc": "ch25:P007:S03",
+    "paragraph_loc": "ch25:P007",
     "unit": "ch25",
     "category": "assertions_g0",
-    "text": "Les attentes structurantes d'E-23 portent sur cinq piliers (`EXIG-CON-11`, `EXIG-CON-12`, `PRR G-04`) : cycle de vie en cinq composantes non strictement séquentielles, inventaire d'entreprise des modèles à risque inhérent non négligeable (y compris de tiers), cotation proportionnée au degré d'autonomie (`L0` à `L4`), documentation rigoureuse et surveillance continue de la dérive [3].",
+    "text": "En ouverture bancaire, la *Loi sur les services bancaires axés sur les consommateurs* (`LSAC`, C-15, `L.C. 2026, ch. 3`) confie le registre à la Banque du Canada [9], et l'absence de standard à l'art. 125 [9] impose une façade évolutive (`CAP-026`, `EXIG-INT-06` et `EXIG-INT-07`).",
+    "refs": [
+      9
+    ],
+    "source_ids": [
+      "SRC-114"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch25:P033:S03",
+    "paragraph_loc": "ch25:P033",
+    "unit": "ch25",
+    "category": "juridique",
+    "text": "Aux jours 90 à 180 (*Coter et encadrer*), la deuxième ligne fixe la cote de risque inhérent incluant l'autonomie [3], associe `EXIG-AMF` le cas échéant et bloque toute promotion sans validation indépendante [3].",
     "refs": [
       3
     ],
@@ -1490,67 +1559,39 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch25:P030:S01",
-    "paragraph_loc": "ch25:P030",
+    "claim_loc": "ch25:P047:S04",
+    "paragraph_loc": "ch25:P047",
     "unit": "ch25",
-    "category": "juridique",
-    "text": "La Ligne directrice **E-21** sur la résilience opérationnelle et l'avis du BSIF sur le signalement des incidents technologiques complètent cet étalon [4] (le délai de 24 heures relevant de l'index interne du dossier source `Tome 2 § 12.5`), avec la Ligne directrice **B-15** sur les émissions brutes de portée 3 dès l'exercice financier 2028 (`ANC-106`, ← Chapitre 24).",
+    "category": "assertions_g0",
+    "text": "**Façade d'interopérabilité `LSAC` et démarcation public/privé (`ACVM 11-348`, `C-15`, `CAP-026`, `PRR G-01`)** : L'absence de loi fédérale générale sur l'IA n'emporte aucune exemption ; `NC 31-103` encadre les conflits d'intérêts [8] et `EXIG-CON-27` lie toute recommandation à un représentant inscrit archivé 7 ans, tandis que les cadres publics `MCN`/`SCT` (`ANC-117`, `ANC-118`) s'appliquent aux organismes publics sans lier les entreprises privées.",
     "refs": [
-      4
+      8
     ],
     "source_ids": [
-      "SRC-066"
+      "SRC-111"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch25:P035:S03",
-    "paragraph_loc": "ch25:P035",
-    "unit": "ch25",
-    "category": "juridique",
-    "text": "Un projet de règlement a été prépublié le `27 juin 2026` dans la *Gazette du Canada*, Partie I, sans règle finale ni date d'ouverture du partage au gel (suivi secondaire `AIBanks.ca` [7], hors *Gazette* en `L+`), les paramètres prépubliés (`26 août 2026`, disponibilité `99,5 %`, conservation `5` ans) relevant de `ANC-104` (dossier source `Tome 4 § 3.3`).",
-    "refs": [
-      7
-    ],
-    "source_ids": [
-      "SRC-071"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch26:P012:S03",
-    "paragraph_loc": "ch26:P012",
+    "claim_loc": "ch26:P005:S03",
+    "paragraph_loc": "ch26:P005",
     "unit": "ch26",
     "category": "assertions_g0",
-    "text": "`EXIG-CON-19` étend cette transparence à toute interaction écrite ou vocale, et `EXIG-CON-20` impose l'identification de tout contenu externe malgré relecture humaine (articulées avec `EXIG-CON-21` et `EXIG-CON-22`, ← Chapitre 25) [1].",
+    "text": "Ces échéances cadencent `EXIG-CON-13` à `EXIG-CON-16`, `PRR G-03` et `PRR G-07` (`article 50`) [2].",
     "refs": [
-      1
+      2
     ],
     "source_ids": [
-      "SRC-060"
+      "SRC-061"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch26:P015:S01",
-    "paragraph_loc": "ch26:P015",
-    "unit": "ch26",
-    "category": "juridique",
-    "text": "L'intégration d'agents dans le parc applicatif pose un risque critique en vertu de l'article 25 du RIA [1].",
-    "refs": [
-      1
-    ],
-    "source_ids": [
-      "SRC-060"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch26:P016:S01",
-    "paragraph_loc": "ch26:P016",
+    "claim_loc": "ch26:P017:S01",
+    "paragraph_loc": "ch26:P017",
     "unit": "ch26",
     "category": "assertions_g0",
-    "text": "Lorsque l'entreprise conserve son rôle de déployeur, `EXIG-CON-16` applique l'article 26 du RIA [1, 2].",
+    "text": "Lorsque l'entreprise conserve son rôle de déployeur, `EXIG-CON-16` applique l'article 26 du `RIA` [1, 2].",
     "refs": [
       1,
       2
@@ -1562,18 +1603,30 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch26:P029:S01",
-    "paragraph_loc": "ch26:P029",
+    "claim_loc": "ch26:P019:S02",
+    "paragraph_loc": "ch26:P019",
     "unit": "ch26",
     "category": "juridique",
-    "text": "Deuxièmement, la direction approuve chaque année une déclaration écrite de tolérance au risque (`EXIG-CON-17`), tandis qu'une **évaluation d'impact unifiée** (`EXIG-CON-26`) fusionne en un dossier modulaire l'ÉFVP (Loi 25, ← Chapitre 25), l'AIDF (RIA article 27 / AIPD RGPD article 35 [1, 2]), l'impact algorithmique et la méthode `ISO/IEC 42005` (`dossier source Tome 2 § 12.9`).",
+    "text": "Un communiqué de la `DG CNECT` du **21 octobre 2026** précise son articulation avec les systèmes de gestion de la qualité sectoriels existants [5].",
     "refs": [
-      1,
-      2
+      5
     ],
     "source_ids": [
-      "SRC-060",
-      "SRC-061"
+      "SRC-069"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch26:P022:S01",
+    "paragraph_loc": "ch26:P022",
+    "unit": "ch26",
+    "category": "juridique",
+    "text": "En finance, **`DORA`** (`(UE) 2022/2554`, applicable depuis le **17 janvier 2025**) qualifie tout fournisseur externe de modèle, passerelle ou outil de prestataire tiers `TIC` au registre opposable, avec plans de sortie et tests de résilience `TIC` et de pénétration fondés sur la menace (`TLPT`, `articles 26 et 27`, dans le cadre des `articles 24 à 27`) [3].",
+    "refs": [
+      3
+    ],
+    "source_ids": [
+      "SRC-062"
     ],
     "vigilance_mandatory": false
   },
@@ -1582,7 +1635,7 @@
     "paragraph_loc": "ch27:P004",
     "unit": "ch27",
     "category": "empirique",
-    "text": "Premièrement, aucune sélection ne repose sur des allégations non mesurées (`EXIG-APP-04`), en appui à la diligence tiers [2].",
+    "text": "Premièrement, aucune sélection ne repose sur des promesses non mesurées (`EXIG-APP-04`), en appui à la diligence tiers [2].",
     "refs": [
       2
     ],
@@ -1592,22 +1645,24 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch27:P007:S01",
-    "paragraph_loc": "ch27:P007",
+    "claim_loc": "ch27:P006:S01",
+    "paragraph_loc": "ch27:P006",
     "unit": "ch27",
-    "category": "empirique",
-    "text": "L'acquisition d'un orchestrateur, d'un service d'inférence, d'une passerelle, d'un serveur `MCP` ou d'un module agentique sur une suite (`ERP`, `CRM`, `ITSM`, `SIRH`, `iPaaS`) s'ouvre par une analyse de réversibilité validée en architecture d'entreprise (`EXIG-APP-01`) recensant composants propriétaires, formats de sortie, délais et coûts [2].",
+    "category": "juridique",
+    "text": "Les cinq suivantes couvrent l'avis d'incident (24 h cibles ; cible interne de 4 h pour les institutions financières fédérales `IFF` en appui au Bureau du surintendant des institutions financières `BSIF B-10` [2], art. 3.5/18.3 [1]), le droit d'audit tiers et le préavis de retrait de modèle de 90 j (`EXIG-APP-13`, `BSIF B-10` [2]).",
     "refs": [
+      1,
       2
     ],
     "source_ids": [
+      "SRC-063",
       "SRC-068"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch27:P014:S01",
-    "paragraph_loc": "ch27:P014",
+    "claim_loc": "ch27:P015:S01",
+    "paragraph_loc": "ch27:P015",
     "unit": "ch27",
     "category": "empirique",
     "text": "Une fois le candidat qualifié en banc d'essai, le contrat d'acquisition ou de renouvellement incorpore obligatoirement **dix clauses normatives non dérogeables** du cadre (`EXIG-APP-07` à `EXIG-APP-16`), appuyées sur les assises légales et prudentielles applicables [1, 2, 4] et complétées par l'interdiction absolue de toute stipulation contraire à `EXIG-GOV-17`.",
@@ -1624,113 +1679,91 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch27:P030:S01",
-    "paragraph_loc": "ch27:P030",
+    "claim_loc": "ch27:P016:S04",
+    "paragraph_loc": "ch27:P016",
     "unit": "ch27",
-    "category": "spec_technique",
-    "text": "Le candidat doit franchir les sept verrous éliminatoires du `Tableau 27.1` (`Tableau 54`, Tome 2 : `MCP 2026-07-28` et `a2a-tck` [3] en tête à `20 %`, `P50`/`P99` sous politiques actives, `OTLP`, `FOCUS 1.4+`, fédération `NHI` et arrêt indépendant) et accepter toutes les clauses `DOIT`. > 2.",
+    "category": "empirique",
+    "text": "Elle couvre les chaînes critiques sous la directive sur la sécurité des réseaux et de l'information (`NIS 2`, ← Chapitre 26) et le maintien au Canada des livres bancaires (article 239 de la *Loi sur les banques* [5]) tout en documentant le risque `CLOUD Act` et les mesures de détention souveraine des clés (`HYOK`).",
     "refs": [
-      3
+      5
     ],
     "source_ids": [
-      "SRC-086"
+      "SRC-070"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch28:P005:S02",
-    "paragraph_loc": "ch28:P005",
-    "unit": "ch28",
-    "category": "juridique",
-    "text": "**Santé et sciences de la vie** : dossiers santé électroniques (`DSE`/`EHR`) et `LIMS` interopérant en `HL7 FHIR R4`, sous cloisonnement strict entre `LQ 2023, c. 5` (`RLRQ, c. R-22.1`) et `RLRQ, c. P-39.1` [1] et revue clinicienne obligatoire.",
-    "refs": [
-      1
-    ],
-    "source_ids": [
-      "SRC-063"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch28:P006:S01",
-    "paragraph_loc": "ch28:P006",
+    "claim_loc": "ch28:P011:S01",
+    "paragraph_loc": "ch28:P011",
     "unit": "ch28",
     "category": "assertions_g0",
-    "text": "La clôture sur pièce contre la version `1.2` (`305` exigences, Chapitres 34 et 36) résorbe cet écart en `5` couvertures directes (ajout d'`EXIG-CON-27` à `29` et `EXIG-SEC-27` à `28`), `12` extensions et `7` comblements (remplaçant le bilan `13` / `11` de `v1.1`), couvrant la `LSAC` (`art. 171` [7]), l'article `416` de la *Loi sur les banques* [4], l'`OCRI`, la `NC 31-103` [6], la génétique, la `LDPSF` et le climat.",
+    "text": "Enfin, `PEX-014` mettra en œuvre les amendements à la `NC 31-103` du 8 octobre 2026 interdisant les rétrofacturations (*chargebacks*) dès le 1er octobre 2028 (`2028-10-01`) [6], et `PEX-015` calcule en `Decimal` exact les frais quotidiens exigés depuis le 1er janvier 2026 (*dossier source Tome 4*, `ANC-101`, hors L+), ces deux profils étant synthétisés au Tableau 28.1.",
     "refs": [
-      4,
-      6,
-      7
-    ],
-    "source_ids": [
-      "SRC-070",
-      "SRC-111",
-      "SRC-114"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch28:P025:S01",
-    "paragraph_loc": "ch28:P025",
-    "unit": "ch28",
-    "category": "empirique",
-    "text": "Le sixième porte sur la **standardisation ouverte des contrôles** illustrée par *FINOS AI Governance Framework v2.0* (`dossier source Tome 1 § 31.3.3`, hors `L+`), tandis que l'étude empirique de Milsom (`arXiv:2512.02230`) montre que les agents LLM en gestion de patrimoine achoppent moins sur le calcul arithmétique que sur la fiabilité de bout en bout des flux et la dérive d'autonomie, justifiant des schémas contraints [8].",
-    "refs": [
-      8
-    ],
-    "source_ids": [
-      "SRC-124"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch28:P032:S02",
-    "paragraph_loc": "ch28:P032",
-    "unit": "ch28",
-    "category": "juridique",
-    "text": "Les portails `lautorite.qc.ca`, `ciro.ca` et `securities-administrators.ca` restent maintenus en `statut F` (`HTTP 403` sans contournement), compensés par les textes ouverts (`NC 31-103` via CVMO [6], lois fédérales [4, 7], Loi 25 [1], BSIF [2, 3] et `AIBanks.ca` sous réserve [5]).",
-    "refs": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "source_ids": [
-      "SRC-063",
-      "SRC-065",
-      "SRC-068",
-      "SRC-070",
-      "SRC-071",
-      "SRC-111",
-      "SRC-114"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch29:P005:S01",
-    "paragraph_loc": "ch29:P005",
-    "unit": "ch29",
-    "category": "juridique",
-    "text": "Cet assemblage couvre l'ensemble du parc (`ERP`, `Core Banking`, `CRM`, `ITSM`, `SIRH`, `MES`) en s'ancrant dans le socle transversal de la `Loi 25` (art. `12.1` [6]) complété par six repères de l'étalon financier canadien (`BSIF E-23` [5], `BSIF B-13`, profil `AMF IA`, `ACVM 11-348`, banque ouverte et rails de paiement).",
-    "refs": [
-      5,
       6
     ],
     "source_ids": [
-      "SRC-065",
-      "SRC-063"
+      "SRC-111"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch29:P013:S01",
-    "paragraph_loc": "ch29:P013",
+    "claim_loc": "ch28:P014:S01",
+    "paragraph_loc": "ch28:P014",
+    "unit": "ch28",
+    "category": "juridique",
+    "text": "Côté décisionnel, `PEX-023` (`EXIG-AMF-12`, portail `AMF` en Statut F ← Chapitre 25, et Loi 25 art. 12.1 [1]) proscrit tout refus d'assurabilité ou arrêt automatisé de prestation vitale sans examen humain qualifié, en convergence avec l'Annexe III point 5(c) de l'*EU AI Act* [9].",
+    "refs": [
+      1,
+      9
+    ],
+    "source_ids": [
+      "SRC-063",
+      "SRC-060"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch28:P019:S02",
+    "paragraph_loc": "ch28:P019",
+    "unit": "ch28",
+    "category": "juridique",
+    "text": "Enfin, `PEX-044` (`EXIG-CON-12`, complétée par `EXIG-CON-25` et `EXIG-AMF-05`/`08`, portail de l'Autorité des marchés financiers `AMF` en Statut F) désagrège par personne morale les livres comptables (art. 239 [4]), les inventaires de modèles (`BSIF E-23` [2] et repère `AMF` via `AIBanks.ca`, portail en Statut F [5]) et les bilans climatiques (`BSIF B-15` [10]).",
+    "refs": [
+      2,
+      4,
+      5,
+      10
+    ],
+    "source_ids": [
+      "SRC-065",
+      "SRC-070",
+      "SRC-071",
+      "SRC-110"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch28:P023:S01",
+    "paragraph_loc": "ch28:P023",
+    "unit": "ch28",
+    "category": "juridique",
+    "text": "Le quatrième facteur forme le patron-signature du domaine : la **double qualification** simultanée d'un même dispositif d'automatisation agentique comme *modèle* (`BSIF E-23` [2]) et comme *actif tiers technologique* (`BSIF B-10` [3]).",
+    "refs": [
+      2,
+      3
+    ],
+    "source_ids": [
+      "SRC-065",
+      "SRC-068"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch29:P009:S01",
+    "paragraph_loc": "ch29:P009",
     "unit": "ch29",
-    "category": "spec_technique",
-    "text": "- **Plan 1 (`SoE` — engagement utilisateur)** : l'interface métier présente la situation courante du dossier, l'aperçu structuré des écritures projetées vers le `SoR`, les motifs déterministes versionnés et les pièces justificatives nécessaires à un examen humain effectif. - **Plan 2 (`SoA` — automatisation agentique)** : `Temporal` exécute `80 %` du flux en code déterministe (seuils, minuteries, compensations) et isole les `20 %` cognitifs dans des activités bornées sous `JSON Schema` strict. - **Plan 3 (Données et Outils)** : la passerelle `MCP` unifiée (`agentgateway`) applique `OPA` [7], l'idempotence `idem-v1` et l'échange `OAuth 2.0/2.1 OBO` (`RFC 8693`) devant une couche anti-corruption `CQRS` alimentée par `CDC`. - **Plan 4 (Confiance et Audit)** : les identités `SPIFFE/SPIRE` s'associent à `OpenTelemetry GenAI` expurgé et à un stockage immuable `WORM`.",
+    "category": "assertions_g0",
+    "text": "Au gel du 2 décembre 2026, le rapport scellé `G0` atteste 83/83 tests `pytest`, 50/50 vecteurs tiers et 45/45 tests `OPA` couvrant à 100,0 % les trois politiques `Rego` en mode fermé (`default allow := false` [7]).",
     "refs": [
       7
     ],
@@ -1744,39 +1777,49 @@
     "paragraph_loc": "ch29:P014",
     "unit": "ch29",
     "category": "spec_technique",
-    "text": "Chaque appel respecte `MCP` révisé au `28 juillet 2026` — validation des schémas d'entrée/sortie et caractère non fiable des annotations d'outils [4], complétés en porte `G0` par `Mcp-Method`, `Mcp-Name` et le mode *Stateless Streamable HTTP* (← Chapitre 07, `DISC-05`) — avec atténuation monotone des portées.",
+    "text": "- **Plan 1 (`SoE` — engagement utilisateur)** : L'interface métier présente la situation courante du dossier, l'aperçu structuré des écritures projetées vers le `SoR`, les motifs déterministes versionnés et les pièces justificatives nécessaires à un examen humain effectif. - **Plan 2 (`SoA` — automatisation agentique)** : `Temporal` exécute 80 % du flux en code déterministe (seuils, minuteries, compensations) et isole les 20 % cognitifs dans des activités bornées sous `JSON Schema` strict. - **Plan 3 (Données et Outils)** : La passerelle `MCP` unifiée (`agentgateway`) applique `OPA` [7], l'idempotence `idem-v1` et l'échange `OAuth 2.0/2.1` de délégation au nom du mandant (`OBO`, `RFC 8693`) devant une couche anti-corruption fondée sur la séparation des commandes et des requêtes (`CQRS`) alimentée par capture de données modifiées (`CDC`). - **Plan 4 (Confiance et Audit)** : Les identités de charge *Secure Production Identity Framework for Everyone* (`SPIFFE`/`SPIRE`) s'associent à `OpenTelemetry GenAI` expurgé et à un stockage immuable à écriture unique et lectures multiples (`WORM`).",
     "refs": [
-      4
+      7
     ],
     "source_ids": [
-      "SRC-072"
+      "SRC-087"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch29:P020:S01",
-    "paragraph_loc": "ch29:P020",
+    "claim_loc": "ch29:P018:S01",
+    "paragraph_loc": "ch29:P018",
     "unit": "ch29",
-    "category": "spec_technique",
-    "text": "À la frontière, toute `AgentCard` ou pièce jointe entrante est traitée comme non fiable, filtrée contre `SSRF` [2] et injections indirectes [8] et interrompue via `CancelTask` [2] sur dépassement de délai ou d'enveloppe `FinOps`, tandis que la passerelle pallie les lacunes de `a2a-tck` (`1.0.0.alpha3`, `CARD-SIGN-001` à `004` `NOT_AUTOMATABLE` sans vecteurs `a2a-jcs-v01` [3]).",
+    "category": "juridique",
+    "text": "Pour parer l'exécution de code arbitraire (`OWASP ASI05` [8]), les fuites vectorielles inter-locataires (`ASI06` [8]) et la mutualisation infonuagique, l'enclave combine trois verrous.",
     "refs": [
-      2,
-      3,
       8
     ],
     "source_ids": [
-      "SRC-083",
-      "SRC-086",
       "SRC-055"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch30:P014:S01",
-    "paragraph_loc": "ch30:P014",
+    "claim_loc": "ch29:P045:S01",
+    "paragraph_loc": "ch29:P045",
+    "unit": "ch29",
+    "category": "juridique",
+    "text": "Enfin, cette architecture tricéphale DOIT demeurer réversible par construction : chaque actif de contrôle (définitions `Temporal`, schémas `MCP`, politiques `Rego` [7], graphes `CoALA` et jeux `EvalOps`) repose sur des formats ouverts couverts par les clauses de sortie réglementaires (`BSIF B-10` et règlement européen sur les données *Data Act*, ← Chapitre 27), et aucune promotion en production n'est permise sans exécution concluante de son contrat de tests automatisés.",
+    "refs": [
+      7
+    ],
+    "source_ids": [
+      "SRC-087"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch30:P007:S01",
+    "paragraph_loc": "ch30:P007",
     "unit": "ch30",
     "category": "assertions_g0",
-    "text": "Elle co-versionne dans un dépôt Git unique cinq artefacts indissociables : le code déterministe `80/20`, les invites et hyperparamètres (verrouillés par revue et tests différentiels sur les classes critiques), les contrats `OASF` et `MCP`, les politiques `OPA`/`Rego` [3] et les bancs `EvalOps`.",
+    "text": "Jusqu'en novembre 2026, aucune suite commerciale lue ne confère le statut 4 aux agents tiers : registre, politiques `OPA` [3] et comptabilité DOIVENT demeurer dans le noyau possédé.",
     "refs": [
       3
     ],
@@ -1786,11 +1829,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch30:P021:S02",
-    "paragraph_loc": "ch30:P021",
+    "claim_loc": "ch30:P023:S02",
+    "paragraph_loc": "ch30:P023",
     "unit": "ch30",
     "category": "assertions_g0",
-    "text": "En intégration continue, `opa test --coverage --format=json` exige une couverture de `100,0 %` des règles évaluées [4], mécanisme éprouvé en barrière `G0` sur trois paquets `policies_opa/*.rego` (`45/45` tests positifs et négatifs et `21` validations de schémas sans violation stricte).",
+    "text": "En intégration continue, `opa test --coverage --format=json` exige une couverture de 100,0 % des règles évaluées [4], mécanisme éprouvé en barrière `G0` sur trois paquets `policies_opa/*.rego` (45/45 tests positifs et négatifs et 21 validations de schémas sans violation stricte).",
     "refs": [
       4
     ],
@@ -1800,25 +1843,25 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch30:P023:S01",
-    "paragraph_loc": "ch30:P023",
+    "claim_loc": "ch30:P024:S01",
+    "paragraph_loc": "ch30:P024",
     "unit": "ch30",
     "category": "assertions_g0",
-    "text": "*Tableau 30.2 — Matrice bloquante des douze anti-patrons critiques (`AP-01` à `AP-12`, `EXIG-ORC-29`), risques `OWASP ASI` [1] et remédiations `ARB`.*",
+    "text": "Sous `GitOps`/`OPA` (`default allow := false` [3], `Argo CD`), la politique versionnée porte l'échéance de révocation : à expiration ou retrait, elle bascule automatiquement vers la suspension administrative sans contournement manuel.",
     "refs": [
-      1
+      3
     ],
     "source_ids": [
-      "SRC-055"
+      "SRC-087"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch30:P026:S01",
-    "paragraph_loc": "ch30:P026",
+    "claim_loc": "ch30:P029:S01",
+    "paragraph_loc": "ch30:P029",
     "unit": "ch30",
     "category": "juridique",
-    "text": "Elle compense le référentiel de sécurité par l'édition complète `CC BY-SA 4.0` archivée en texte intégral [1] et attribue l'estimation d'abandon de `40 %` des projets à sa reprise secondaire vérifiée [7], tandis que les normes payantes `ISO/IEC 330xx` et `ISO/IEC 42001` demeurent en `statut F` hors preuve `L+`.",
+    "text": "Elle compense le référentiel de sécurité par l'édition complète `CC BY-SA 4.0` archivée en texte intégral [1] et attribue l'estimation d'abandon de 40 % des projets à sa reprise secondaire vérifiée [7], tandis que les normes commerciales payantes `ISO/IEC 330xx` relèvent du hors corpus L+ fermé (non recensées en Statut F).",
     "refs": [
       1,
       7
@@ -1830,25 +1873,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch31:P002:S02",
-    "paragraph_loc": "ch31:P002",
+    "claim_loc": "ch31:P004:S01",
+    "paragraph_loc": "ch31:P004",
     "unit": "ch31",
-    "category": "juridique",
-    "text": "Ce chapitre institue une **trajectoire adaptative sous seuils** (`DAPP`, *Dynamic Adaptive Policy Pathways*) fondée sur Haasnoot, Warren et Kwakkel [1] et couplée à l'analyse `STPA`.",
-    "refs": [
-      1
-    ],
-    "source_ids": [
-      "SRC-112"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch31:P018:S01",
-    "paragraph_loc": "ch31:P018",
-    "unit": "ch31",
-    "category": "spec_technique",
-    "text": "Au **Palier `P2` (`2030–2032` — Étendre, sortie au Stade `3`)**, `9` initiatives sans regret (`INI-016` à `INI-024`) déploient couche sémantique gouvernée, mémoire bi-temporelle à oubli sélectif, topologies multi-agents bornées et cryptographie post-quantique hybride (`ML-DSA` et `SLH-DSA` pour archives longues [3]) dans la fenêtre prioritaire du `G7` [4].",
+    "category": "empirique",
+    "text": "Une planification quinquennale classique suppose qu'un comité puisse probabiliser l'issue de la rivalité entre protocoles d'interopérabilité ouverts et suites applicatives fermées, le coût marginal futur d'inférence ou l'horizon d'émergence d'un calculateur quantique dit `CRQC` (*Cryptographically Relevant Quantum Computer*, capable de briser les clés asymétriques classiques) [3, 4].",
     "refs": [
       3,
       4
@@ -1860,89 +1889,43 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch31:P033:S02",
-    "paragraph_loc": "ch31:P033",
+    "claim_loc": "ch31:P009:S02",
+    "paragraph_loc": "ch31:P009",
     "unit": "ch31",
-    "category": "empirique",
-    "text": "De plus, Genewein et coll. dissocient la capacité d'un *oracle* passif de l'agentivité orientée vers des buts et soulignent l'émergence de *group agency* par coordination [9], justifiant d'encadrer l'automatisation agentique au sein des écosystèmes d'entreprise sous la falaise `METR` (`50 %` face à `80 %` [8]) et dans l'enveloppe déterministe `80/20`.",
+    "category": "spec_technique",
+    "text": "Enfin, le *G7 Cyber Expert Group* et `NIST IR 8547` (*National Institute of Standards and Technology*) situent la transition post-quantique financière sur `2030–2035` [3, 4].",
     "refs": [
-      8,
-      9
-    ],
-    "source_ids": [
-      "SRC-025",
-      "SRC-001"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch31:P038:S01",
-    "paragraph_loc": "ch31:P038",
-    "unit": "ch31",
-    "category": "empirique",
-    "text": "*Figure 116 — SCH-31-03 : Cône du tri épistémique `PROGRAMMÉ / PROJETÉ / SPÉCULATIF` et `40+` lacunes recensées (`Z1`), falaise de fiabilité `METR` (`4–6×` [8] ; `17,4 h` à `50 %` contre `3,1 h` à `80 %` en série `v1.1` et `219` failles de bancs au Corpus, `Z2`), et grille cumulative de maturité `5×5` bornée au maillon le plus faible (`Z3`).*",
-    "refs": [
-      8
-    ],
-    "source_ids": [
-      "SRC-025"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch32:P006:S01",
-    "paragraph_loc": "ch32:P006",
-    "unit": "ch32",
-    "category": "juridique",
-    "text": "Enfin, `T9` projette la preuve unique multi-juridictions (`Loi 25` [5], `BSIF E-23` [1], `EU AI Act` [4]) sur `24` propositions sectorielles, et `T10` intègre les trois lignes de défense, l'usine logicielle séparée, les clauses tiers et l'homologation unifiée.",
-    "refs": [
-      1,
-      4,
-      5
-    ],
-    "source_ids": [
-      "SRC-065",
-      "SRC-060",
-      "SRC-063"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch32:P009:S02",
-    "paragraph_loc": "ch32:P009",
-    "unit": "ch32",
-    "category": "juridique",
-    "text": "S'y ajoutent les approbateurs humains (compétence, formation et autorité calquées sur l'article `26`, paragraphe `2`, de l'`EU AI Act` [4] pour le haut risque) et l'équipe de garde joignable durant les heures d'exploitation.",
-    "refs": [
+      3,
       4
     ],
     "source_ids": [
-      "SRC-060"
+      "SRC-051",
+      "SRC-052"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch32:P032:S01",
-    "paragraph_loc": "ch32:P032",
-    "unit": "ch32",
-    "category": "juridique",
-    "text": "Certes, la conformité technique `AP2` produit une piste d'audit rigoureuse, tandis que le Règlement `(UE) 2024/1689` (`EU AI Act`) encadre la transparence et la gouvernance humaine des systèmes à haut risque [4].",
-    "refs": [
-      4
-    ],
-    "source_ids": [
-      "SRC-060"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch32:P035:S01",
-    "paragraph_loc": "ch32:P035",
-    "unit": "ch32",
-    "category": "juridique",
-    "text": "Pour éviter l'engorgement de la deuxième ligne sans perdre la traçabilité, le tri proportionné des *Tableaux 32.1* et *32.2* repose sur une grille interne à quatre échelons (`R1` à `R4`), distincte des cotes propres à `BSIF E-23` [1] :",
+    "claim_loc": "ch31:P017:S01",
+    "paragraph_loc": "ch31:P017",
+    "unit": "ch31",
+    "category": "empirique",
+    "text": "Couvrant les `52` capacités selon le principe `DAPP` [1], il distingue ainsi `29` initiatives **sans regret** (`67 %`), rentables sous `A`, `B` et `C`, et `14` options **conditionnelles** (`33 %`) activées sur signal.",
     "refs": [
       1
+    ],
+    "source_ids": [
+      "SRC-112"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch31:P029:S01",
+    "paragraph_loc": "ch31:P029",
+    "unit": "ch31",
+    "category": "assertions_g0",
+    "text": "La continuité entre l'urgence immédiate et cette trajectoire `2028–2035` repose sur l'exigence `EXIG-DAPP-02` : aucun agent NE DOIT obtenir de droit d'écriture en production avant le verrouillage complet des **six priorités irréductibles des 90 premiers jours** (treize semaines ouvrables, Porte `1` / Jalon `J1`, avant le `1er mai 2027`) [5].",
+    "refs": [
+      5
     ],
     "source_ids": [
       "SRC-065"
@@ -1950,8 +1933,82 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch33:P006:S03",
-    "paragraph_loc": "ch33:P006",
+    "claim_loc": "ch32:P003:S02",
+    "paragraph_loc": "ch32:P003",
+    "unit": "ch32",
+    "category": "juridique",
+    "text": "Il en va de même pour `legisquebec.gouv.qc.ca` (`P-39.1`, compensé par `LQ 2021, c. 25` [5] et `SRC-064`, ← Chapitre 25) et `eur-lex.europa.eu` (compensé par `publications.europa.eu` [4]).",
+    "refs": [
+      4,
+      5
+    ],
+    "source_ids": [
+      "SRC-060",
+      "SRC-063"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch32:P029:S01",
+    "paragraph_loc": "ch32:P029",
+    "unit": "ch32",
+    "category": "juridique",
+    "text": "Parallèlement, des entretiens auprès de `17` développeurs expérimentés (Dhanorkar et coll., juin `2026`, `SRC-075`, → Chapitre 33) montrent une incertitude sur le devenir de données liées aux clients transmises à des plateformes tierces, à l'encontre des saines pratiques recommandées au bulletin technologique du BSIF de juillet `2026` [2].",
+    "refs": [
+      2
+    ],
+    "source_ids": [
+      "SRC-066"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch32:P030:S01",
+    "paragraph_loc": "ch32:P030",
+    "unit": "ch32",
+    "category": "juridique",
+    "text": "Le troisième piège est l'**engorgement de la deuxième ligne de défense** avant le `1er mai 2027` (`BSIF E-23` [1] et échéance AMF attendue, source secondaire `AIBanks.ca`, portail en Statut F [6]).",
+    "refs": [
+      1,
+      6
+    ],
+    "source_ids": [
+      "SRC-065",
+      "SRC-071"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch32:P033:S01",
+    "paragraph_loc": "ch32:P033",
+    "unit": "ch32",
+    "category": "juridique",
+    "text": "Toutefois, un mandat signé prouve qu'un consentement cryptographique a été émis ; il ne prouve ni que ce consentement était éclairé, ni que le raisonnement de l'agent solliciteur était exempt de manipulation (`OWASP ASI01`–`ASI10` [7]).",
+    "refs": [
+      7
+    ],
+    "source_ids": [
+      "SRC-055"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch33:P007:S01",
+    "paragraph_loc": "ch33:P007",
+    "unit": "ch33",
+    "category": "juridique",
+    "text": "À l'opposé d'une délégation passive, la **collaboration opérationnelle humain-IA** (*Human-AI Operational Collaboration*) et l'**augmentation cognitive** (*Intelligence Augmentation*) répondent au paradoxe automatisation–augmentation [7].",
+    "refs": [
+      7
+    ],
+    "source_ids": [
+      "SRC-113"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch33:P008:S03",
+    "paragraph_loc": "ch33:P008",
     "unit": "ch33",
     "category": "empirique",
     "text": "Ce rapport signale également l'apparition de bancs spécialisés comme *Finance Agent*, élaboré pour évaluer la performance des systèmes autonomes sur des dossiers habituellement confiés aux jeunes analystes financiers [1].",
@@ -1964,11 +2021,11 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch33:P007:S02",
-    "paragraph_loc": "ch33:P007",
+    "claim_loc": "ch33:P009:S03",
+    "paragraph_loc": "ch33:P009",
     "unit": "ch33",
     "category": "empirique",
-    "text": "Si l'effet prévu sur douze mois reste modéré (`11 %` des firmes anticipant une diminution d'effectifs contre `8 %` une hausse), l'horizon à trois ans bascule vers une contraction nette : `18 %` des entreprises canadiennes prévoient de freiner ou réduire leur embauche en raison de l'IA contre `9 %` une augmentation [2].",
+    "text": "Chez les organisations de `20` employés et plus, la part anticipant des réductions double pratiquement entre `2026` (`10 %`) et les trois années suivantes (`21 %`), avec une contraction nette projetée aux deux horizons dans les branches finance, assurances, immobilier et location [2].",
     "refs": [
       2
     ],
@@ -1978,132 +2035,111 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch33:P015:S02",
-    "paragraph_loc": "ch33:P015",
+    "claim_loc": "ch33:P018:S01",
+    "paragraph_loc": "ch33:P018",
     "unit": "ch33",
     "category": "empirique",
-    "text": "Tout en appelant une confirmation auprès d'opérateurs réels, les auteurs montrent qu'en ablation de calibrage l'échec atteint `12,36 %` sans calibrage contre `0,81 %` avec mise à l'échelle thermique (*temperature scaling*), et que dans le banc comparatif l'architecture hybride adaptative abaisse l'échec à `0,8 %` contre `12,4 %` pour l'humain seul ou l'IA non calibrée, désignant le **biais cognitif humain sous pression** (critique dès \\(\\psi \\ge 0,75\\)) comme facteur dominant [3].",
+    "text": "Convergeant avec ce constat industriel et les flux tertiaires ou financiers [2], l'étude de terrain de Dhanorkar, Passi et Vorvoreanu (`arXiv:2606.05391`, juin `2026`) auprès de `17` développeurs expérimentés éclaire les mécanismes concrets de cette dérive en ingénierie logicielle [4].",
     "refs": [
-      3
+      2,
+      4
     ],
     "source_ids": [
-      "SRC-073"
+      "SRC-016",
+      "SRC-075"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch33:P025:S01",
-    "paragraph_loc": "ch33:P025",
-    "unit": "ch33",
-    "category": "juridique",
-    "text": "Enfin, pour opérationnaliser les attentes de résilience de `BSIF E-23` [9], de `B-10`, `E-21` et du bulletin de `juillet 2026` (← Chapitre 25) et de l'article `15(4)` de l'`EU AI Act` [8], `EXIG-HUM-04` impose au moins **annuellement** (`≥ 1/an`, **semestriellement** sur les systèmes critiques d'`ERP`, logistique, `IT/OT`, crédit, paiement ou indemnisation) des *game days* de repli manuel sans agent (`L0`, `POR-009`, `POR-014`).",
+    "claim_loc": "ch34:P004:S01",
+    "paragraph_loc": "ch34:P004",
+    "unit": "ch34",
+    "category": "spec_technique",
+    "text": "L'usage rigoureux des verbes normatifs inspirés du standard *Internet Engineering Task Force* (`IETF`) `RFC 2119` (`DOIT`, `NE DOIT PAS` et `DEVRAIT`) élimine toute ambiguïté d'interprétation entre impératifs bloquants et recommandations motivées [9].",
     "refs": [
-      8,
       9
     ],
     "source_ids": [
-      "SRC-060",
-      "SRC-065"
+      "SRC-125"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch34:P003:S02",
-    "paragraph_loc": "ch34:P003",
+    "claim_loc": "ch34:P026:S01",
+    "paragraph_loc": "ch34:P026",
     "unit": "ch34",
     "category": "juridique",
-    "text": "Les analyses réglementaires ci-après demeurent strictement consultatives et techniques, sans valeur d'avis juridique ni certification officielle [3, 4, 5].",
+    "text": "En complément, les **`26` critères conditionnels** (`S:4, R:4, O:3, G:4, F:11`) s'activent sélectivement selon le périmètre technique (`MCP`, `A2A`, multi-sauts, automate d'écran `CUA`, `OT`, environnement d'exécution de confiance `TEE`, distillation, fédération `B2B`, cycle de développement agentique `ADLC`), le palier `L3–L4` (`O-05` `pass^k`, `F-07`) ou l'assujettissement (`G-04` `BSIF E-23`, `G-08` `EU AI Act`) [3, 5], complétés par `25` critères élevés ou moyens (*Tableau 34.2*).",
     "refs": [
       3,
-      4,
       5
     ],
     "source_ids": [
       "SRC-060",
-      "SRC-061",
       "SRC-065"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch34:P008:S01",
-    "paragraph_loc": "ch34:P008",
+    "claim_loc": "ch34:P030:S01",
+    "paragraph_loc": "ch34:P030",
+    "unit": "ch34",
+    "category": "assertions_g0",
+    "text": "L'extrait normatif `G0-EX-CH04-03` ci-dessous, synchronisé octet pour octet avec la trousse exécutable validée en barrière `G0`, fixe la structure exacte du contrat `Adr2027B001` :",
+    "refs": [],
+    "source_ids": [
+      "aq/rapports-g0.json"
+    ],
+    "vigilance_mandatory": false,
+    "g0_excerpt_ids": [
+      "id=\"G0-EX-CH04-03\" path=\"Sources/Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/adr_2027_b001.schema.json\" lines=\"1-32\" sha256=\"4f0a41e7280851ce1413efeb6accb3632bb3ee6a0bfefc4fa7d92338156e36ae\" "
+    ]
+  },
+  {
+    "claim_loc": "ch34:P034:S01",
+    "paragraph_loc": "ch34:P034",
     "unit": "ch34",
     "category": "juridique",
-    "text": "Il exige l'avis contemporain, les facteurs principaux sur demande, les observations et la révision humaine, sous peine de sanctions administratives jusqu'à `10 M$ CA` (`2 %`) et d'amendes pénales jusqu'à `25 M$ CA` (`4 %`). - **Canada fédéral (BSIF E-23)** : La ligne directrice `E-23` révisée le `11 septembre 2025` entre en vigueur le `1er mai 2027` pour gouverner le risque de modélisation à l'échelle de l'entreprise, y compris l'intelligence artificielle et les agents autonomes [5]. - **Québec financier (AMF)** : L'échéance attendue du `1er mai 2027` pour la ligne directrice sur l'IA de l'Autorité des marchés financiers est rapportée sous réserve explicite via la source secondaire `AIBanks.ca`, le portail direct demeurant exclu en statut bloqué `F` [8]. - **Union européenne (EU AI Act et EN 18286:2026)** : Les obligations de transparence de l'article `50` du Règlement `(UE) 2024/1689` s'appliquent dès `août 2026` (`2 août 2026`), tandis que le Règlement `(UE) 2026/1744` fixe au plus tard au `2 décembre 2027` l'entrée en application de l'Annexe III et au `2 août 2028` celle de l'Annexe I [3, 4].",
+    "text": "Tel est le cas du portail de l'Autorité des marchés financiers (`lautorite.qc.ca`, erreur `HTTP 403`) et de l'archive locale absente `Note AMF IA.pdf`, dont le repère attendu du `1er mai 2027` est rapporté sous réserve via `AIBanks.ca` [8].",
     "refs": [
-      3,
-      4,
-      5,
       8
     ],
     "source_ids": [
-      "SRC-060",
-      "SRC-061",
-      "SRC-065",
       "SRC-071"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch34:P017:S01",
-    "paragraph_loc": "ch34:P017",
-    "unit": "ch34",
-    "category": "juridique",
-    "text": "Dans l'Union européenne, le `12 octobre 2026`, la Commission a officialisé au Journal officiel par la Décision d'exécution `(UE) 2026/2274` la norme harmonisée `EN 18286:2026` relative au management de la qualité des systèmes d'IA à haut risque [6].",
-    "refs": [
-      6
-    ],
+    "claim_loc": "ch35:P004:S02",
+    "paragraph_loc": "ch35:P004",
+    "unit": "ch35",
+    "category": "assertions_g0",
+    "text": "Un contrat de synchronisation cryptographique (`CA-G0-SYNC`) relie ces deux versants : chacun des `14` extraits publiés dans le manuel est vérifié octet pour octet par empreinte `SHA-256` contre le rapport scellé de la barrière logicielle `G0`.",
+    "refs": [],
     "source_ids": [
-      "SRC-067"
+      "aq/rapports-g0.json"
     ],
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch34:P032:S03",
-    "paragraph_loc": "ch34:P032",
-    "unit": "ch34",
-    "category": "juridique",
-    "text": "Les clés `quebec_law25_automated_decision` (← Chapitre 25) et `eu_ai_act_tier` (`Minimal`, `Art50`, `HighRisk_AnnexIII`) [3, 4] couvrent l'ensemble des secteurs économiques, tandis que hors finance fédérale `bsif_e23_materiality` (`Low`, `Moderate`, `High`) sert de proxy normalisé de criticité du risque de modèle (`Low` hors flux critique, `Moderate` ou `High` par alignement volontaire sur l'étalon `E-23` [5]).",
+    "claim_loc": "ch35:P006:S03",
+    "paragraph_loc": "ch35:P006",
+    "unit": "ch35",
+    "category": "empirique",
+    "text": "Ce chapitre présente ainsi les `5 SBB` du `Tableau 12` (Tome 2), le banc `feds-ema/` (`DC-P12`, `DC-C07 = 65,0 %`) et les huit contrats `C.1`–`C.8` (`Tome 2, Annexe C`) [1, 3, 6, 7, 8].",
     "refs": [
+      1,
       3,
-      4,
-      5
+      6,
+      7,
+      8
     ],
     "source_ids": [
-      "SRC-060",
-      "SRC-061",
-      "SRC-065"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch35:P005:S03",
-    "paragraph_loc": "ch35:P005",
-    "unit": "ch35",
-    "category": "assertions_g0",
-    "text": "Elle confirme également `13` schémas `JSON Schema Draft 2020-12` stricts [1] et `8` validations de registres de gouvernance (`21` contrôles sans violation au rapport scellé `G0`), ainsi que (`EXIG-EXEC-03`) l'épinglage `SHA-256` des `17` paquets verrouillés dans `requirements.lock` et la conformité `SPDX MIT` sur `50` fichiers ainsi que `18` distributions Python inspectées, en rejetant toute licence copyleft forte telle que `LGPL`.",
-    "refs": [
-      1
-    ],
-    "source_ids": [
-      "SRC-021"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch35:P020:S01",
-    "paragraph_loc": "ch35:P020",
-    "unit": "ch35",
-    "category": "assertions_g0",
-    "text": "De son côté, `SBB-GUARDRAILS-ENGINE` neutralise le piège classique de l'évaluation « indéfinie » dans `Rego` en imposant `default allow := false` en tête de chaque paquet et en exigeant une couverture de branches à `100,0 %` via `opa test --coverage --format=json` [9, 10].",
-    "refs": [
-      9,
-      10
-    ],
-    "source_ids": [
-      "SRC-087",
-      "SRC-088"
+      "SRC-021",
+      "SRC-050",
+      "SRC-072",
+      "SRC-077",
+      "SRC-086"
     ],
     "vigilance_mandatory": false
   },
@@ -2112,7 +2148,7 @@
     "paragraph_loc": "ch35:P023",
     "unit": "ch35",
     "category": "empirique",
-    "text": "D'une part, la règle \\(n \\ge \\lceil 3/p \\rceil\\) exige au moins `300` scénarios distincts réussis sans le moindre échec pour démontrer une borne supérieure unilatérale à `95 %` de `0,8938 % < 1 %` (là où l'intervalle bilatéral à `z = 1,96` produirait `1,2643 %` pour `n = 300` et nécessiterait environ `381` essais) [2, 11].",
+    "text": "D'une part, la règle \\(n \\ge \\lceil 3/p \\rceil\\) exige au moins `300` scénarios distincts réussis sans le moindre échec pour démontrer une borne supérieure unilatérale à `95 %` de `0,8938 % < 1 %` (là où l'intervalle bilatéral à `z = 1,96` produirait `1,2643 %` pour `n = 300` et nécessiterait environ `381` essais, ← Chapitre 23) [2, 11].",
     "refs": [
       2,
       11
@@ -2124,38 +2160,16 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch35:P030:S02",
-    "paragraph_loc": "ch35:P030",
+    "claim_loc": "ch35:P026:S01",
+    "paragraph_loc": "ch35:P026",
     "unit": "ch35",
     "category": "spec_technique",
-    "text": "Pour `12 480 $`, la passerelle exige deux approbations hors bande distinctes (`apb-5e19c2` et `apb-91d4e8`) scellées sur le même condensat `h` et rejette tout écart d'argument ou de format `I-JSON`. - **`C.7` Enveloppe budgétaire de tâche et `C.8` Enregistrement d'audit à cinq éléments (`[Exécuté en CI]`)** : bouclent la piste cryptographique sous schémas `Draft 2020-12` crypto-agiles acceptant indifféremment `ES256`, `ML-DSA-65` et `ML-DSA-87` [1, 3].",
+    "text": "- **Coupe-circuit passerelle (`POR-003 < 10 s`)** : la simulation atteint `99,95 %` de conformité (`p99 = 3 732,68 ms`), mais révèle une traîne `p99 = 11 034,19 ms` lors d'une partition réseau ; elle impose en conséquence un bail local à fermeture automatique avec durée de vie (`TTL`, *Time-to-Live*) `≤ 5 s` pour garantir l'arrêt en moins de `10` secondes. - **Enveloppe d'outils par agent (`≤ 15` outils)** : comme seuls `63,85 %` des tirages à `15` outils respectent le budget de risque `≤ 2 %`, le banc recommande de conserver `≤ 15` outils pour les profils `L1`–`L2`, mais de resserrer le plafond à `≤ 10–12` outils aux niveaux `L3`–`L4`. - **Escalade humaine asynchrone (`CIBA < 60 s`)** : l'exercice dissocie la latence technique d'envoi hors bande (`< 5 s`, validée dans `96,78 %` des cas), le délai cible d'alerte (`60 s`) et le `TTL` maximal avant expiration sûre (`120–180 s`, `p95` bout en bout à `66,72 s`). - **Rétention chaude des traces (`30` jours → `45` jours)** : si le plancher de `30` jours atteint `97,17 %` en régime nominal (`p95 = 24,69` jours), il fléchit à `89,10 %` sous panne sévère ; la cible est donc relevée à `45` jours en banque et assurance pour un surcoût simulé `SCITT` + `SLH-DSA-128s` (variante `FIPS 205` [4]) maîtrisé à `22,48 Mo` par `3` millions d'événements. - **Constance `pass^5 ≥ 99 %`** : le contrôle distingue les couches déterministes du plan de contrôle (médiane simulée `p50 = 99,921 %`, conformité `99,50 %`) et la défense multicouche (`p50 = 99,812 %`, conformité `99,08 %`) — qui restent soumises à un objectif `≥ 99 %` en `L3`–`L4` — du cœur génératif `L1`–`L2` maintenu à `≥ 95 %`.",
     "refs": [
-      1,
-      3
+      4
     ],
     "source_ids": [
-      "SRC-021",
-      "SRC-050"
-    ],
-    "vigilance_mandatory": false
-  },
-  {
-    "claim_loc": "ch36:P002:S01",
-    "paragraph_loc": "ch36:P002",
-    "unit": "ch36",
-    "category": "juridique",
-    "text": "Ce cadrage vaut au regard de la Loi 25 [7], de la ligne directrice `E-23` du BSIF [8], des attentes de l'Autorité des marchés financiers (`AMF`, repère rapporté sous réserve via la source secondaire `AIBanks.ca`, portail en statut `F` [12]) ou du Règlement européen `(UE) 2024/1689` (`EU AI Act`, visé via la décision d'exécution `(UE) 2026/2274` [9] et le Chapitre 26).",
-    "refs": [
-      7,
-      8,
-      9,
-      12
-    ],
-    "source_ids": [
-      "SRC-063",
-      "SRC-065",
-      "SRC-067",
-      "SRC-071"
+      "SRC-018"
     ],
     "vigilance_mandatory": false
   },
@@ -2164,7 +2178,7 @@
     "paragraph_loc": "ch36:P006",
     "unit": "ch36",
     "category": "juridique",
-    "text": "Conformément à la règle anti-contournement `AO-01` (anti-objectif `A4`), toute adresse bloquée par `HTTP 401`, `403`, `429` ou `451`, pare-feu applicatif ou mur payant est écartée après une tentative unique et consignée en **Statut F** — à l'image de `lautorite.qc.ca` (repère corroboré sous réserve via la source secondaire `AIBanks.ca` [12]), `legisquebec.gouv.qc.ca`, `genai.owasp.org` [6] et `iso.org` [9].",
+    "text": "Deuxièmement, le **régime probatoire `Wyvern G0–G5`** consigne toute source bloquée en **Statut F** sans contournement (`AO-01`/`A4` : `lautorite.qc.ca` corroboré sous réserve via `AIBanks.ca` [12], `legisquebec.gouv.qc.ca`, `genai.owasp.org` [6], `iso.org` [9]) et exige des textes ouverts `L+` `SHA-256` (`A`/`B`, catégorie `A` requise au Tome 2 pour fonder une exigence).",
     "refs": [
       6,
       9,
@@ -2178,8 +2192,8 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch36:P025:S02",
-    "paragraph_loc": "ch36:P025",
+    "claim_loc": "ch36:P026:S02",
+    "paragraph_loc": "ch36:P026",
     "unit": "ch36",
     "category": "spec_technique",
     "text": "La seconde est le calendrier semestriel `SEP-3398` (statut `Accepted` du `14 octobre 2026`), qui fixe les publications au dernier mardi de mars et de septembre et reporte l'échéance initiale de décembre 2026 au `30 mars 2027` [5].",
@@ -2192,11 +2206,25 @@
     "vigilance_mandatory": false
   },
   {
-    "claim_loc": "ch36:P043:S02",
-    "paragraph_loc": "ch36:P043",
+    "claim_loc": "ch36:P041:S01",
+    "paragraph_loc": "ch36:P041",
+    "unit": "ch36",
+    "category": "spec_technique",
+    "text": "Les manifestes et journaux probatoires imposent la canonisation `RFC 8785` (*JSON Canonicalization Scheme*, `JCS`) [10] avant calcul d'empreinte `SHA-256` et vérification des chaînes d'audit.",
+    "refs": [
+      10
+    ],
+    "source_ids": [
+      "SRC-077"
+    ],
+    "vigilance_mandatory": false
+  },
+  {
+    "claim_loc": "ch36:P044:S02",
+    "paragraph_loc": "ch36:P044",
     "unit": "ch36",
     "category": "juridique",
-    "text": "Cette réouverture a débouché le `19 novembre 2026` sur la décision `DC-P08` unifiant `CRE-IA-2026-01` en version `1.2`, portant le registre de `287` à `305` exigences par intégration des douze exigences `EXIG-AMF-01` à `EXIG-AMF-12` et de six exigences `PQC`, `ACVM`, `RTR` et `EN 18286:2026` [9] (`EXIG-SEC-27` à `EXIG-SEC-28`, `EXIG-CON-27` à `EXIG-CON-30`).",
+    "text": "Cette réouverture a débouché le `19 novembre 2026` sur la décision `DC-P08` unifiant `CRE-IA-2026-01` en version `1.2`, portant le registre de `287` à `305` exigences (`12 EXIG-AMF` et `6` ajouts sectoriels et post-quantiques, dont `EN 18286:2026` [9], détaillés au ← Chapitre 34, § 34.1).",
     "refs": [
       9
     ],

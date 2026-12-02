@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern — Chapitre 06 (`Chapitre 06.md`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 621` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 737` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
 - **Agent auditeur :** `wyvern-b2-1` (auditeur atomique Wyvern neuf, barrière `G2` selon `AO-07`)
 - **Base fermée autorisée :** `Compendium/ouvrage/sources/ch06-sources.md` (`[1]`–`[8]`), textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, registres `Compendium/ouvrage/registre/*.json`, exclusions `Compendium/ouvrage/recherche/registre-statut-f.json`, spécifications `Compendium/ouvrage/specs/{manifest.json,protocole-mlr-compendium.json}`, rapport `Compendium/ouvrage/aq/rapports-g0.json`, schéma `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/adr_2027_b001.schema.json` et renvois internes vérifiés dans `Corpus/Tome 1..8*.md`
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Passe G2 initiale (supportés)** : 33 affirmations atomiques validées sans retouche sur `51` auditées (`18` rectifiées directement dans `Chapitre 06.md`)
 - **Actions appliquées dans `Chapitre 06.md` :** correction du renversement sur `EXIG-GOV-16` (`90` jours au plus par délégation à l'architecture d'entreprise pour un agent de *classe faible* plutôt que pour des écarts critiques), remplacement des sept libellés anglais absents du corpus par les sept états officiels du registre (`proposé`, `en conception`, `en construction`, `pilote`, `production`, `suspendu`, `retiré` selon `CAD26 § 11.2` et `CH-32`, cible `< 10` s), précision de l'échelonnement des `42` capacités invariantes sans regret (`29` en `Palier 1` et `13` en `Palier 2` d'après `Tome 4 Annexe B`), séparation explicite entre les `9` clauses de négociation du Tome 3 et les `10` clauses contractuelles minimales `EXIG-APP-07` à `EXIG-APP-16` (avec retrait de la mention non fondée de « rang 4 » au profit de l'avis écrit de sous-traitance de `BSIF B-10`), réancrage doctrinal du *Data Act* `(UE) 2023/2854` sur `ANC-003` / `Tome 3 § 27.5`, alignement du paragraphe `2027-B001` sur le schéma réel `schemas/adr_2027_b001.schema.json` (`L0`–`L4`, `minimum_eval_gate`) et les huit critères EA `C01`–`C08` (`Tome 6 Annexe B.2`), correction de la matrice `LCIM` sur cinq paliers (`Tome 1 Tableau 7.1`, incluant le palier *dynamique*), ajout des critères intermédiaires d'arbitrage `CAD26 § 4.3`, qualification du banc synthétique `Borealis-Bench` et de la portée exacte des exclusions `statut F` de `ch06-sources.md` face aux guides `TOGAF 10 ADM`.
-- **Verdict final — supportés** : 53 / 53 (100,0 %)
+- **Verdict final — supportés** : 57 / 57 (100,0 %)
 
 ---
 
@@ -221,3 +221,15 @@
   - *Preuve primaire :* `registre/matrice-exig-prr-c40.json` (`DEC-003`, `C07`, `C08`), `Corpus/Tome 3 § 45` (`S_ready`), `Corpus/Tome 4 § 13.3`.
   - Verdict : supporté
 - **Contrôle `Vague 2` :** `5 621` mots (`verifie_manuscrit.py`) dans `[4 950, 5 810]`, `8 / 8` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `55 / 55` (`100,0 %` supporté).**
+
+---
+
+## Mise à jour Option C1a — Couche `C2` (*Enterprise Orchestration Layer*) et prérequis de découverte avant `S_ready`
+
+- **C06-C1A-01 (`L63`, `§ 6.2.1`)** — Positionnement de la couche `C2` (`CAP-007` à `CAP-014`) comme **couche d'orchestration des processus d'entreprise** (*Enterprise Orchestration Layer*), fédérant sur les chaînes transversales (`Chapitres 13 et 29`) les canaux `SoE`, les boucles `SoA` (`OO1–OO4`), les tables `DMN`, les automatismes `L0` (`BPMN 2.0`, `iPaaS`, `EDI`, `RPA`), le maillage événementiel et les interventions humaines sous gouvernance souveraine du noyau possédé `[4, 5]`.
+  - *Preuve primaire :* `SRC-068.txt` (`[4]`, `BSIF B-10` : maîtrise des tiers et réversibilité), `SRC-066.txt` (`[5]`, `L11–L27` : gouvernance de bout en bout et *AI harnessing*) et cohérence interne avec `DIV-02` (`CAP-007..014`) et `Chapitres 13 et 29`.
+  - Verdict : supporté
+- **C06-C1A-02 (`L149`, `§ 6.2.2`)** — Prérequis de découverte empirique des processus (*Process Mining* / *Process Intelligence*) sur réplicas en lecture seule (`CDC`/`ODCS`, zéro accès direct `SoR`, `ADR-001`) avant calcul de `S_ready` et ouverture d'écriture `L2+`, garantissant que l'évaluation et le triage (`DECOMMISSION` vers `L0`) portent sur un flux assaini et mesuré (`T5`).
+  - *Preuve primaire :* Cohérence architecturale interne avec `ADR-001`, `S_ready` (`§ 6.2.2`) et `Chapitre 10` (`§ 10.2.1`, sas `WAP`/`ODCS`), en respect de `T5`.
+  - Verdict : supporté
+- **Contrôle `Option C1a` :** `5 737` mots (`verifie_manuscrit.py`) dans `[4 950, 5 810]`, `8 / 8` sources `L+` citées, `0` erreur `CA-01..CA-22`. **Verdict final : `57 / 57` (`100,0 %` supporté).**

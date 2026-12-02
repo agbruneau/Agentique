@@ -1,12 +1,12 @@
 # Journal d'ancrage atomique Wyvern G2 — Chapitre 23 (`ch23`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 23.md` (`4 542` mots de prose `verifie_manuscrit`, plage `[4 076, 4 784]`)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 23.md` (`4 684` mots de prose `verifie_manuscrit`, plage `[4 076, 4 784]`)
 - **Base documentaire fermée :** `Compendium/ouvrage/sources/ch23-sources.md` (`[1]`–`[8]` en statut `L+`, `2` exclusions `statut F`) ; textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt` ; registres `Compendium/ouvrage/registre/*.json` ; protocole `Compendium/ouvrage/specs/protocole-mlr-compendium.json` (`MLR-PRISMA-SCR-COMPENDIUM-2027-V1.0`) ; barrière `G0` (`Compendium/ouvrage/aq/rapports-g0.json`) et trousse `Tome 8` (`evalops_prr/`, `policies_opa/`) ; index heuristique interne `Corpus/Tome 1..8*.md` (`AO-02`)
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
 - **Auditeur indépendant (`AO-07`) :** `wyvern-b4-2`
 - **Passe G2 initiale (supportés) :** 14
 - **Rectifications appliquées lors de la passe G2 :** 18
-- **Verdict final — supportés :** 34 / 34 (100,0 %)
+- **Verdict final — supportés :** 36 / 36 (100,0 %)
 
 ---
 
@@ -20,7 +20,7 @@ Toutes les formulations divergentes, sur-affirmées ou insuffisamment attribuée
 
 ---
 
-## 2. Inventaire atomique et confrontation aux sources `L+` (`C23-01` à `C23-34`)
+## 2. Inventaire atomique et confrontation aux sources `L+` (`C23-01` à `C23-36`)
 
 ### Section 23.0 — Titre, question directrice et cadrage introductif (`L1–L7`)
 
@@ -167,3 +167,11 @@ Toutes les formulations divergentes, sur-affirmées ou insuffisamment attribuée
 - **C23-34 (`L1–L11`, `L17`, `L25`, `L33–L35`, `L49`, `L56`, `L68–L70`, `L111`, `L133`, `L156`)** — *Affirmation :* Alignement sur la qualification `CI/CD` de l'automatisation d'entreprise (`EvalOps E1–E3`) : contraste de répétabilité face à un automate déterministe `L0` (`pass^1 = pass^k`), exécution `E1` en pipeline `CI/CD` (`< 5 min`, `0 $` d'appel modèle ; `GitHub Actions`, `GitLab CI`, `Azure DevOps` qualifiés d'exemples hors `L+`), doublures déterministes `MockMcpServer` des connecteurs `SoR` (`ERP`, `CRM`, `ITSM`, `SIRH`, `WMS`, conflits d'idempotence `HTTP 409`, exactitude `Decimal` sur quantités, barèmes `ERP`, tolérances industrielles et soldes), repli `< 60 s` vers le palier supervisé ou le flux déterministe `L0` (`POR-015`), et ancrage multisectoriel de l'équité bilingue `FR`/`EN` au Québec et au Canada (`CRM`, `SIRH`, portails publics, `EXIG-SEC-24`, `EXIG-AMF-11`, `2 août 2026`), avec préservation à l'octet de `G0-EX-CH04-02` (`metamorphic.py`).
   - **Appui vérifié :** `specs/manifest.json` (`ch23.title`), `evalops_prr/{mock_mcp_harness.py,wilson_bounds.py,metamorphic.py}`, `ancres-chronologiques.json` (`2026-08-02-EU-AI-ACT-ART50`), `SRC-029.txt` `[3]`, `SRC-030.txt` `[4]`, `SRC-055.txt` `[8]`, `Corpus/Tome 2` (`EXIG-EVA-01..06`).
   - **Adaptation interopérabilité et automatisation d'entreprise :** intégré et vérifié · **Verdict : supporté**
+
+- **C23-35 (`L33`, `§ 23.2.1`)** — *Affirmation :* Couplage de la **simulation prédictive de processus** (*Predictive Analysis*, `← ch13`) à l'arène hermétique `E2` (`MockMcpServer`, Figure 84) : à partir des distributions extraites en lecture seule du bus événementiel (`← ch14`), projection *what-if* des temps de cycle, des engorgements de files `HITL` (face à la borne ergonomique interne `≤ 33` dossiers complexes par quart, `← ch05`), des risques de `SLA` et de l'impact `CPO` (`→ ch24`), prolongeant les environnements simulés de `τ-bench` et `HAL` (`[3, 4]`) pour calibrer escalades et plafonds `EXIG-ORC-26` sans solliciter les `SoR` réels.
+  - **Appui vérifié :** `SRC-029.txt` (`[3]`), `SRC-030.txt` (`[4]`), `evalops_prr/mock_mcp_harness.py`, `Chapitre 05.md` (`≤ 33 dossiers`), `Chapitre 13.md`, `Chapitre 14.md` et `Chapitre 24.md` (`CPO`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié (`G0-EX-CH04-02` intact à l'octet) · **Verdict : supporté**
+
+- **C23-36 (`L127`, `§ 23.2.2`)** — *Affirmation :* Encadrement par le verrou `PC4` (`← ch06`, `← ch11`) d'une boucle strictement hors ligne d'*AI-Supported Process Improvement* (`← ch13`, Figure 84), à l'opposé de l'auto-apprentissage en ligne proscrit : l'analyse des traces `E3`, écarts `Event Mesh` (`← ch14`) et reprises identifie refontes `BPMN`/`DMN` ou rapatriements en `L0` (`POR-016`, `→ ch24`), produits par des assistants `L1` uniquement comme requêtes de fusion Git revues par l'humain (`→ ch30`) et revalidées en `E1–E2` sous constance `pass^k` `[3]` et borne de Wilson `[1, 2]` avant promotion épinglée (`← ch15`).
+  - **Appui vérifié :** `SRC-022.txt` (`[1]`), `SRC-094.txt` (`[2]`), `SRC-029.txt` (`[3]`), `Chapitre 06.md` (`PC4`), `Chapitre 11.md` (`EXIG-ARC-24`), `Chapitre 15.md` (`Worker Versioning`), `Chapitre 24.md` (`POR-016`) et `Chapitre 30.md` (`GitOps`).
+  - **Enrichissement Option C1a (Lot 2) :** vérifié · **Verdict : supporté**
