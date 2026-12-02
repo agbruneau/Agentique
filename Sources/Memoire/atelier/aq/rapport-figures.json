@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T15:17:04Z",
+  "generated_at": "2026-12-02T02:14:46Z",
   "mode": "check-only",
   "strict": true,
   "units_filter": [],
@@ -68,7 +68,7 @@
       "width": 1000.0,
       "height": 540.0,
       "aspect_ratio": 1.852,
-      "sha256": "fe9e26f3b85fb01deb61f17b9cabfa292d5eb6123fdbf44f32de7e93df728898",
+      "sha256": "356446d171f475cf96a11e6c0bf39fe6753bbcd3cc66bab081386b5496a6076b",
       "errors": []
     },
     {
@@ -135,10 +135,10 @@
       "output": "atelier/figures/rendus/Fig-3.2.svg",
       "render_format": "svg",
       "status": "ok",
-      "width": 1296.0,
-      "height": 754.0,
-      "aspect_ratio": 1.719,
-      "sha256": "baa53327742d13791972aac796ee6fa7c596a9cf4370fe24136aaa43673515f3",
+      "width": 1334.0,
+      "height": 794.0,
+      "aspect_ratio": 1.68,
+      "sha256": "a0e0631364cbfdc9ad6c74a3113af2238a8c8730d7927d2a47aaeb9943efe0fe",
       "errors": []
     },
     {

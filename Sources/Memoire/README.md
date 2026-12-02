@@ -30,8 +30,8 @@ Le mémoire s'appuie exclusivement sur le corpus fondateur tripartite : **Weske 
 
 ## Livrables publiés (`../../Compendium/`)
 
-- [`Memoire.pdf`](../../Compendium/Memoire.pdf) : `147` pages physiques (`135` pages numérotées, `Typst 6,14 × 9,21 po`, `4 903 732` octets, `126` signets TOC, `29` figures intégrées, `0` bloc hors cadre).
-- [`Memoire.md`](../../Compendium/Memoire.md) : édition Markdown consolidée (`339 196` octets, `1 061` lignes, `38 515` mots totaux dont `36 066` mots de corps `CA-01`, `13` unités, `833` citations valides `CA-03`, `611/611` ancrages PRD `CA-04`, `29/29` figures liées en relatif vers `../Sources/Memoire/atelier/figures/rendus/`).
+- [`Memoire.pdf`](../../Compendium/Memoire.pdf) : `147` pages physiques (`135` pages numérotées, `Typst 6,14 × 9,21 po`, `4 921 915` octets, `126` signets TOC, `29` figures intégrées, `0` bloc hors cadre).
+- [`Memoire.md`](../../Compendium/Memoire.md) : édition Markdown consolidée (`340 148` octets, `1 061` lignes, `38 635` mots totaux dont `36 186` mots de corps `CA-01`, `13` unités, `893` citations valides `CA-03`, `611/611` ancrages PRD `CA-04`, `29/29` figures liées en relatif vers `../Sources/Memoire/atelier/figures/rendus/`).
 
 ---
 

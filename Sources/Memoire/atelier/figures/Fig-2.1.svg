@@ -47,6 +47,9 @@
   <text x="83" y="286" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">Evalua-</text>
   <text x="83" y="316" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">tion</text>
 
+  <!-- Bandeau boucle continue d'intelligence de processus -->
+  <text x="243" y="514" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#065F46">Intelligence processus : BAM · DFG · KPI → Design</text>
+
   <!-- Panneau droit : 5 vignettes topologiques (x=488..990, w=502) -->
   <!-- 1. Point-to-Point -->
   <rect x="488" y="56" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
@@ -80,7 +83,7 @@
   <rect x="506" y="302" width="26" height="18" rx="3" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
   <rect x="546" y="302" width="26" height="18" rx="3" fill="#EFF6FF" stroke="#1B365D" stroke-width="2"/>
   <text x="590" y="284" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">3. WfMS (Mono / Multi-app)</text>
-  <text x="590" y="316" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#1B365D">Modèle explicite · rigide si pur</text>
+  <text x="590" y="316" font-family="Liberation Sans, Arial, sans-serif" font-size="22" fill="#1B365D">Orchestration explicite · rigide si pur</text>
 
   <!-- 4. RPA -->
   <rect x="488" y="344" width="502" height="86" rx="8" fill="#FFFFFF" stroke="#991B1B" stroke-width="2"/>
@@ -88,7 +91,7 @@
   <line x1="539" y1="380" x2="539" y2="394" stroke="#991B1B" stroke-width="2.5"/>
   <rect x="506" y="394" width="66" height="22" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
   <text x="590" y="380" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A">4. RPA sur GUI</text>
-  <text x="590" y="412" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#991B1B">Mimétique · fragile aux UI</text>
+  <text x="590" y="412" font-family="Liberation Sans, Arial, sans-serif" font-size="22" fill="#991B1B">Autom. de tâches · fragile aux UI</text>
 
   <!-- 5. SOA / ESB -->
   <rect x="488" y="440" width="502" height="88" rx="8" fill="#ECFDF5" stroke="#065F46" stroke-width="2.5"/>
@@ -100,5 +103,5 @@
   <rect x="518" y="498" width="42" height="16" rx="3" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/>
   <line x1="539" y1="492" x2="539" y2="498" stroke="#065F46" stroke-width="2"/>
   <text x="590" y="476" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#065F46">5. SOA / ESB</text>
-  <text x="590" y="508" font-family="Liberation Sans, Arial, sans-serif" font-size="24" fill="#0F172A">Services composables · BPEL</text>
+  <text x="590" y="508" font-family="Liberation Sans, Arial, sans-serif" font-size="22" fill="#0F172A">Orchestration services · BPEL</text>
 </svg>

@@ -161,3 +161,19 @@ Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-c
   - Sections et tableaux denses : `SQD2` (`p. 35` / `lbl 23`), `§4.5`–`§4.5.2` + `Tableau 4.1` (`p. 87–90` / `lbl 75–78`), `§7.2.1` (`p. 128–129` / `lbl 116–117`) et `Annexe B` (`p. 142–143` / `lbl 130–131`, tableau complet et paragraphe de clôture tenant sur `2` pages).
 
 **Verdict post-francisation : `PASS`** — `CA-11` validé sans dérive de pagination ni régression visuelle.
+
+---
+
+## Contrôle visuel post-intégration M1a (corpus tripartite constant — `2026-12-01`)
+
+À la suite de l'intégration isovolumétrique **Option M1a** (tripartition *automatisation de tâches / orchestration de processus / intelligence de processus* en `ch01` `§1.2.1`, `§1.3.3` et `ch02` `§2.4.1` ; positionnement de la *couche d'orchestration d'entreprise* en `ch03` `§3.2.1` et `Annexe A` ; boucle continue du cycle `BPM` augmenté, écueils de déploiement et alignement opérationnel des rôles en `ch06` `§6.1.1`–`§6.1.3` et `ch07` `§7.1.2`, `§7.2.2` ; enrichissement *in-place* de `Fig-2.1.svg` et `Fig-3.2.puml` à légendes constantes, incluant les corrections d'attribution d'ancrages `#19`), `Compendium/Memoire.pdf` (`4 921 915` octets) a été réassemblé et soumis à une passe géométrique intégrale `pymupdf` ainsi qu'à une inspection visuelle directe à `200 DPI` (`read_file`) :
+
+- **Métriques géométriques intégrales (`147/147` pages via `pymupdf`)** : `147` pages PDF totales (`[115 ; 150]`), dimensions uniformes `442,08 × 663,12 pt` (`6,14 × 9,21 po`), `2` pages liminaires sans numéro + `10` pages TDM romaines (`i–x`) + **`135` pages numérotées (`1–135`, strictement `<= 135`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), `29/29` figures intégrées, `0` bloc texte hors `page.rect`, `0` dessin hors `page.rect` (`p. 2–147`), `0` artefact `Syntax Error` / `\(` / `\)`.
+- **Pages et figures inspectées visuellement à `200 DPI` (`read_file`, `Sources/Memoire/atelier/build/preview/m1a_*.png`, `m1a_v2_*.png` et `m1a_v3_*.png`)** :
+  - **`ch01` (`p. 29 / lbl 17`, `p. 34 / lbl 22`, `p. 36 / lbl 24`)** : `§1.2.1` (tripartition) et `§1.3.3` (Tableau 1.1, postulat directeur et encadré `PC`) équilibrés ; `Fig-1.3` conservée en `p. 36` sans glissement de page.
+  - **`ch02` (`p. 40 / lbl 28`, `p. 50 / lbl 38`)** : `Fig-2.1.svg` (bandeau vert bas *« Intelligence processus : BAM · DFG · KPI → Design »* en `16 px` et sous-titres `3. WfMS`, `4. RPA`, `5. SOA / ESB : Orchestration services · BPEL` strictement fidèles à Weske) nette avec marges franches ; `§2.4.1` lisible sans débordement.
+  - **`ch03` (`p. 58 / lbl 46`, `p. 59 / lbl 47`, `p. 61 / lbl 49`)** : `§3.2.1` (ancrages distincts `CDE` sur `Vernadat et al. §6.4.3` et `DMN` sur `Weske §5.2.1`) et `Tableau 3.1` complet en un bloc sur `p. 59` ; `Fig-3.2.svg` (`Seven-Layer` fidèle à Huang avec `L3 Agent Frameworks` et `L2 Data Ops (RAG)`, paquet central *« Couche d'orchestration / WfMC / BPMN · DMN (Weske §5.2, §8.1.3) »*, `If. 1 Déf. (XPDL)`, `Workflow Enactment Service (BPMN · DMN)`, `WS-BPEL · BPEL4People`) centrée et nette sur `p. 61` sans chevauchement.
+  - **`ch06` (`p. 109 / lbl 97`, `p. 110 / lbl 98`, `p. 112 / lbl 100`)** et **`ch07` (`p. 126 / lbl 114`, `p. 127 / lbl 115`, `p. 129 / lbl 117`, `p. 130 / lbl 118`)** : boucle continue `§6.1.1`–`§6.1.3`, alignement des rôles `§7.1.2` et écueils de déploiement `§7.2.2` (*« plus de 675 hôpitaux »*) justifiés proprement sans décalage de chapitre.
+  - **`Annexe A` (`p. 140–141 / lbl 128–129`) et page finale (`p. 147 / lbl 135`)** : table de correspondance et synthèse de la couche d'orchestration d'entreprise tenant sur `2` pages exactes avec répétition d'en-tête ; page finale `Annexe D` (`p. 147`) inchangée et équilibrée.
+
+**Verdict post-intégration M1a : `PASS`** — `CA-11` intégralement validé à pagination constante (`135/135` pages numérotées, `0` défaut géométrique ni typographique).
