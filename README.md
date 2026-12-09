@@ -71,6 +71,10 @@ flowchart TD
     P0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6
 ```
 
+![Planche synoptique illustrative : topologie infonuagique générique en six couches et deux piliers (non-avis)](Compendium/BluePrintArchitecture.jpeg)
+
+*Vue synoptique illustrative (`non-avis`) — Projection concrète de la chaîne normative `P0 → P6` sur une topologie infonuagique générique en `6` couches et `2` piliers (`MCP`, `A2A`, harnais d'exécution, passerelles d'outils et de modèles, `RAG` filtré `RBAC/ABAC`, idempotence et coupe-circuits). Conformément à la doctrine du [**Compendium**](Compendium/README.md), cette pile opère en aval du socle déterministe `L0` (`0` jeton `LLM`), place chaque cellule cognitive sous commande d'un harnais `80/20` et d'une enveloppe durable `OO3`, déporte le contrôle d'accès hors modèle dans les passerelles `PEP` (`OPA`/`Cedar`) et maintient l'entière substituabilité des briques infonuagiques mentionnées à titre d'exemples.*
+
 ---
 
 ## 3. Les six briques essentielles expliquées simplement

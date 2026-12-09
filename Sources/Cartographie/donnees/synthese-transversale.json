@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-02T11:08:21Z",
+  "generated_at": "2026-12-09T23:25:37Z",
   "lang": "fr-CA",
   "generator": "Sources/Cartographie/outils/synthetiser_graphe.py",
   "totals": {
@@ -6293,14 +6293,12 @@
         "p09-u0013",
         "p09-u0018",
         "p11-u0006",
-        "p12-u0003",
-        "r-u0004"
+        "p12-u0003"
       ],
       "occurrence_count": 40,
       "relation_degree": 0,
       "chapter_id": "ch26",
       "parts_present": [
-        "R",
         "P02",
         "P04",
         "P06",
@@ -6411,12 +6409,14 @@
         "p09-u0018",
         "p09-u0019",
         "p09-u0020",
-        "p11-u0015"
+        "p11-u0015",
+        "r-u0004"
       ],
       "occurrence_count": 25,
       "relation_degree": 0,
       "chapter_id": "ch27",
       "parts_present": [
+        "R",
         "P01",
         "P02",
         "P08",
@@ -6919,12 +6919,14 @@
         "p11-u0007",
         "p11-u0008",
         "p11-u0012",
-        "p11-u0015"
+        "p11-u0015",
+        "r-u0004"
       ],
       "occurrence_count": 55,
       "relation_degree": 0,
       "chapter_id": "ch31",
       "parts_present": [
+        "R",
         "P01",
         "P02",
         "P08",
@@ -14919,13 +14921,11 @@
         "p09-u0011",
         "p09-u0013",
         "p09-u0018",
-        "p11-u0006",
-        "r-u0004"
+        "p11-u0006"
       ],
       "occurrence_count": 25,
       "relation_degree": 0,
       "parts_present": [
-        "R",
         "P02",
         "P04",
         "P06",
@@ -15057,11 +15057,13 @@
         "p02-u0020",
         "p09-u0018",
         "p09-u0019",
-        "p11-u0015"
+        "p11-u0015",
+        "r-u0004"
       ],
       "occurrence_count": 15,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P01",
         "P02",
         "P09",
@@ -16138,11 +16140,13 @@
         "p11-u0006",
         "p11-u0007",
         "p11-u0012",
-        "p11-u0015"
+        "p11-u0015",
+        "r-u0004"
       ],
       "occurrence_count": 35,
       "relation_degree": 0,
       "parts_present": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -51311,14 +51315,12 @@
         "ann-u0076",
         "p09-u0011",
         "p09-u0013",
-        "p11-u0006",
-        "r-u0004"
+        "p11-u0006"
       ],
       "occurrence_count": 5,
       "relation_degree": 11,
       "owner_chapter": "ch26",
       "parts_present": [
-        "R",
         "P09",
         "P11",
         "ANN"
@@ -52355,12 +52357,14 @@
         "p01-u0024",
         "p02-u0020",
         "p09-u0018",
-        "p09-u0019"
+        "p09-u0019",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 1,
       "owner_chapter": "ch27",
       "parts_present": [
+        "R",
         "P01",
         "P02",
         "P09",
@@ -58420,12 +58424,14 @@
         "p02-u0012",
         "p02-u0019",
         "p11-u0006",
-        "p11-u0007"
+        "p11-u0007",
+        "r-u0004"
       ],
       "occurrence_count": 5,
       "relation_degree": 3,
       "owner_chapter": "ch31",
       "parts_present": [
+        "R",
         "P02",
         "P11",
         "ANN"
@@ -59825,14 +59831,12 @@
         "ann-u0076",
         "p06-u0004",
         "p11-u0012",
-        "p11-u0014",
-        "r-u0004"
+        "p11-u0014"
       ],
       "occurrence_count": 5,
       "relation_degree": 2,
       "owner_chapter": "ch32",
       "parts_present": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -67616,6 +67620,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P08",
         "P09",
@@ -68056,7 +68061,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P06",
         "P11",
@@ -68106,7 +68110,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P09",
         "P11",
@@ -68637,7 +68640,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -72863,7 +72865,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P06",
         "P11",
         "ANN"
@@ -73471,7 +73472,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P03",
         "P09",
@@ -73496,7 +73496,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P08",
         "P09",
         "P11",
@@ -73524,7 +73523,6 @@
       ],
       "weight": 2,
       "parts": [
-        "R",
         "P09",
         "P11",
         "P12",
@@ -73548,7 +73546,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P09",
         "P11",
         "P12",
@@ -73597,7 +73594,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P07",
         "P09",
         "P11",
@@ -73644,7 +73640,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "P02",
         "P08",
         "P09",
@@ -73669,7 +73664,6 @@
       ],
       "weight": 1,
       "parts": [
-        "R",
         "LIM",
         "P09",
         "P11",
@@ -76338,6 +76332,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P10",
         "P11",
@@ -76361,6 +76356,7 @@
       ],
       "weight": 1,
       "parts": [
+        "R",
         "P02",
         "P10",
         "P11",
@@ -86699,7 +86695,7 @@
       ],
       "top_node_ids": [
         "THM_ligne-directrice-amf",
-        "THM_iso-iec-42001-nist"
+        "THM_clauses-reversibilite-cloud-souverain"
       ],
       "sample_identifiers": [
         "2026-PDG-0016",
@@ -87484,8 +87480,8 @@
         "synthese"
       ],
       "top_node_ids": [
-        "THM_gouvernance-duale-ae-as",
-        "THM_gouvernance-raci-modele-en-etoile"
+        "THM_priorites-90-jours-gouvernance",
+        "THM_gouvernance-duale-ae-as"
       ],
       "sample_identifiers": [
         "2027-B001",
@@ -87495,7 +87491,7 @@
         "ADR-015",
         "ADR-025",
         "ADR-029",
-        "C05"
+        "BSIF E-23"
       ]
     },
     {
