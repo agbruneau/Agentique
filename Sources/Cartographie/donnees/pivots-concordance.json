@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "generated_at": "2026-12-09T23:25:24Z",
+  "generated_at": "2026-12-10T12:45:30Z",
   "generator": "Sources/Cartographie/outils/extraire_pivots_compendium.py",
   "freeze_dates": {
     "compendium": "2026-12-02 (parution janvier 2027)",
@@ -13,16 +13,16 @@
     "compendium_pdf_file": "Compendium/Compendium.pdf",
     "compendium_md_file": "Compendium/Compendium.md",
     "compendium_pdf_pages": 879,
-    "compendium_pdf_bytes": 26006612,
-    "compendium_md_bytes": 1970709,
-    "compendium_md_lines": 8751,
-    "compendium_md_words": 253526,
+    "compendium_pdf_bytes": 26086721,
+    "compendium_md_bytes": 1971430,
+    "compendium_md_lines": 8755,
+    "compendium_md_words": 253609,
     "compendium_units": 42,
     "compendium_sections": 15,
-    "compendium_schemas": 139,
+    "compendium_schemas": 140,
     "compendium_schemas_plantuml_svg": 58,
     "compendium_schemas_mermaid_png": 23,
-    "compendium_schemas_custom_svg": 58,
+    "compendium_schemas_custom_svg": 59,
     "glossary_terms": 79,
     "sources_l_plus": 135,
     "statut_f_excluded": 27,
@@ -33,13 +33,13 @@
     "total_markdown_files": 2,
     "total_consolidated_files": 2,
     "total_pdf_pages": 879,
-    "total_pdf_bytes": 26006612,
-    "total_diagrams": 139,
+    "total_pdf_bytes": 26086721,
+    "total_diagrams": 140,
     "historical_tomes_pdf_pages": 4542,
     "historical_tomes_diagrams": 319,
     "diagrams_plantuml_svg": 58,
     "diagrams_mermaid_png": 23,
-    "diagrams_svg": 58,
+    "diagrams_svg": 59,
     "typst_format": "6,14 × 9,21 po",
     "licences": {
       "texte_figures_registres": "CC-BY-4.0",
@@ -112,7 +112,7 @@
           "ch08",
           "ch09"
         ],
-        "line_start": 1288,
+        "line_start": 1292,
         "pdf_page_start": 137,
         "pdf_page_end": 193
       },
@@ -127,7 +127,7 @@
           "ch11",
           "ch12"
         ],
-        "line_start": 1864,
+        "line_start": 1868,
         "pdf_page_start": 195,
         "pdf_page_end": 242
       },
@@ -142,7 +142,7 @@
           "ch14",
           "ch15"
         ],
-        "line_start": 2293,
+        "line_start": 2297,
         "pdf_page_start": 244,
         "pdf_page_end": 298
       },
@@ -157,7 +157,7 @@
           "ch17",
           "ch18"
         ],
-        "line_start": 2789,
+        "line_start": 2793,
         "pdf_page_start": 300,
         "pdf_page_end": 347
       },
@@ -172,7 +172,7 @@
           "ch20",
           "ch21"
         ],
-        "line_start": 3338,
+        "line_start": 3342,
         "pdf_page_start": 349,
         "pdf_page_end": 401
       },
@@ -187,7 +187,7 @@
           "ch23",
           "ch24"
         ],
-        "line_start": 3847,
+        "line_start": 3851,
         "pdf_page_start": 403,
         "pdf_page_end": 456
       },
@@ -202,7 +202,7 @@
           "ch26",
           "ch27"
         ],
-        "line_start": 4360,
+        "line_start": 4364,
         "pdf_page_start": 458,
         "pdf_page_end": 507
       },
@@ -217,7 +217,7 @@
           "ch29",
           "ch30"
         ],
-        "line_start": 4794,
+        "line_start": 4798,
         "pdf_page_start": 509,
         "pdf_page_end": 564
       },
@@ -232,7 +232,7 @@
           "ch32",
           "ch33"
         ],
-        "line_start": 5285,
+        "line_start": 5289,
         "pdf_page_start": 566,
         "pdf_page_end": 616
       },
@@ -247,7 +247,7 @@
           "ch35",
           "ch36"
         ],
-        "line_start": 5729,
+        "line_start": 5733,
         "pdf_page_start": 618,
         "pdf_page_end": 673
       },
@@ -263,7 +263,7 @@
           "annexe-d",
           "annexe-e"
         ],
-        "line_start": 6306,
+        "line_start": 6310,
         "pdf_page_start": 675,
         "pdf_page_end": 879
       }
@@ -418,7 +418,7 @@
       }
     ],
     "source_registry": "Sources/Compendium/ouvrage/registre/concordance-taxonomies.json",
-    "compendium_anchor_line": 7736
+    "compendium_anchor_line": 7740
   },
   "discordances_resolues": {
     "div_02_tome_5": {
@@ -461,7 +461,7 @@
       },
       "compendium_file": "Compendium/Compendium.md",
       "compendium_line_start": 100,
-      "compendium_annexe_c_line": 7736,
+      "compendium_annexe_c_line": 7740,
       "compendium_pdf_page": 11,
       "compendium_annexe_c_pdf_page": 780
     },
@@ -488,7 +488,7 @@
           "rationale": "Empêche la sur-agentification de flux relevant d'une automatisation déterministe classique (règles, BPMN, iPaaS, RPA stable) tout en unifiant les profils Rego (policies_opa via policy_saga/opa_runner.py) à travers le Compendium.",
           "compendium_file": "Compendium/Compendium.md",
           "compendium_line_start": 100,
-          "compendium_annexe_c_line": 7736,
+          "compendium_annexe_c_line": 7740,
           "compendium_pdf_page": 11,
           "compendium_annexe_c_pdf_page": 780
         },
@@ -517,7 +517,7 @@
           "rationale": "Supprime les collisions d'échelles dans le code Rego et JSON Schema tout en préservant une traçabilité exacte vers les critères C05–C06 et les plans pluriannuels antérieurs.",
           "compendium_file": "Compendium/Compendium.md",
           "compendium_line_start": 121,
-          "compendium_annexe_c_line": 7751,
+          "compendium_annexe_c_line": 7755,
           "compendium_pdf_page": 13,
           "compendium_annexe_c_pdf_page": 781
         },
@@ -546,7 +546,7 @@
           "rationale": "Aligne l'homologation exécutable (Partie XII, Ch. 34–36) et l'interface SoA ↔ systèmes d'entreprise (SoR, SoE, OT) sur les 5 emplacements SBB du Cadre de Référence sans briser l'héritage des Tomes 2 à 7.",
           "compendium_file": "Compendium/Compendium.md",
           "compendium_line_start": 122,
-          "compendium_annexe_c_line": 7752,
+          "compendium_annexe_c_line": 7756,
           "compendium_pdf_page": 13,
           "compendium_annexe_c_pdf_page": 781
         },
@@ -570,7 +570,7 @@
           "rationale": "Préserve l'ouverture licence MIT et l'interopérabilité des diagrammes PlantUML/Mermaid exécutables sans dépendance à un modeleur commercial.",
           "compendium_file": "Compendium/Compendium.md",
           "compendium_line_start": 123,
-          "compendium_annexe_c_line": 7753,
+          "compendium_annexe_c_line": 7757,
           "compendium_pdf_page": 13,
           "compendium_annexe_c_pdf_page": 781
         },
@@ -594,7 +594,7 @@
           "rationale": "Élimine toute ambiguïté d'implémentation entre la prose historique de 2025 et les contrôles bloquants EXIG-MCP-03/11/15/16/18/19/20 vérifiés en G0.",
           "compendium_file": "Compendium/Compendium.md",
           "compendium_line_start": 100,
-          "compendium_annexe_c_line": 7736,
+          "compendium_annexe_c_line": 7740,
           "compendium_pdf_page": 11,
           "compendium_annexe_c_pdf_page": 780
         }
@@ -620,7 +620,7 @@
         "commentaire_annexe": "Jalon ANC-120 (Tome 4, code QC-03, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -639,7 +639,7 @@
         "commentaire_annexe": "Jalon ANC-119 (Tome 4, code QC-02, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -670,7 +670,7 @@
           "2026-LOI25-ART12-1"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -689,7 +689,7 @@
         "commentaire_annexe": "Jalon ANC-115 (Tome 4, code QC-CAI-LOI25, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -708,7 +708,7 @@
         "commentaire_annexe": "Jalon ANC-121 (Tome 4, code ACVM-11-348, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -727,7 +727,7 @@
         "commentaire_annexe": "Jalon ANC-117 (Tome 4, code QC-MCN-ENONCE-IA, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -746,7 +746,7 @@
         "commentaire_annexe": "Jalon ANC-101 (Tome 4, code N-06, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -765,7 +765,7 @@
         "commentaire_annexe": "Jalon ANC-116 (Tome 4, code QC-CAI-RAPPORT-2026, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -786,7 +786,7 @@
         "commentaire_annexe": "Vérifié aux art. 50 et 113 du Règlement (UE) 2024/1689 (SRC-060) et aux aménagements du Règlement (UE) 2026/1744 (SRC-061).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -805,7 +805,7 @@
         "commentaire_annexe": "Jalon ANC-118 (Tome 4, code QC-MCN-GUIDE-AGENTIQUE, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -824,7 +824,7 @@
         "commentaire_annexe": "Jalon ANC-001 (Tome 4, code P-02, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -843,7 +843,7 @@
         "commentaire_annexe": "Jalon ANC-002 (Tome 4, code P-07, cible fournisseurs), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -863,7 +863,7 @@
         "commentaire_annexe": "Jalon ANC-022 (Tome 4, code P-13, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -882,7 +882,7 @@
         "commentaire_annexe": "Jalon ANC-031 (Tome 4, code P-25, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -901,7 +901,7 @@
         "commentaire_annexe": "Jalon ANC-045 (Tome 4, code P-29, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -920,7 +920,7 @@
         "commentaire_annexe": "Jalon ANC-102 (Tome 4, code N-07, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -939,7 +939,7 @@
         "commentaire_annexe": "Jalon ANC-003 (Tome 4, code P-08, cible fournisseurs), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -966,7 +966,7 @@
           "2027-03-15-TLS-100J"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -985,7 +985,7 @@
         "commentaire_annexe": "Vérifié dans SEP-3398 (Status: Accepted, SRC-082) : report de la cible de déc. 2026 au dernier mardi de mars 2027 (30 mars 2027).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1004,7 +1004,7 @@
         "commentaire_annexe": "Jalon ANC-024 (Tome 4, code P-16, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1023,7 +1023,7 @@
         "commentaire_annexe": "Jalon ANC-032 (Tome 4, code P-23, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1049,7 +1049,7 @@
           "2027-05-01-BSIF-E23-AMF"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1075,7 +1075,7 @@
           "2027-05-01-BSIF-E23-AMF"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7839,
+        "compendium_line_start": 7843,
         "pdf_page": 792
       },
       {
@@ -1094,7 +1094,7 @@
         "commentaire_annexe": "Jalon ANC-025 (Tome 4, code P-16, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7840,
+        "compendium_line_start": 7844,
         "pdf_page": 792
       },
       {
@@ -1113,7 +1113,7 @@
         "commentaire_annexe": "Vérifié dans SEP-2596 (Status: Final, fenêtre >= 12 mois à compter de la publication de la révision Current 2026-07-28, SRC-081).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7841,
+        "compendium_line_start": 7845,
         "pdf_page": 792
       },
       {
@@ -1132,7 +1132,7 @@
         "commentaire_annexe": "Jalon ANC-004 (Tome 4, code P-01, cible fournisseurs), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7842,
+        "compendium_line_start": 7846,
         "pdf_page": 792
       },
       {
@@ -1151,7 +1151,7 @@
         "commentaire_annexe": "Jalon ANC-026 (Tome 4, code P-11, cible fournisseurs), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7843,
+        "compendium_line_start": 7847,
         "pdf_page": 792
       },
       {
@@ -1170,7 +1170,7 @@
         "commentaire_annexe": "Jalon ANC-005 (Tome 4, code P-02, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7844,
+        "compendium_line_start": 7848,
         "pdf_page": 793
       },
       {
@@ -1189,7 +1189,7 @@
         "commentaire_annexe": "Jalon ANC-113 (Tome 4, code QC-AMF-NOTE-2026, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7845,
+        "compendium_line_start": 7849,
         "pdf_page": 793
       },
       {
@@ -1208,7 +1208,7 @@
         "commentaire_annexe": "Jalon ANC-006 (Tome 4, code P-06, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7846,
+        "compendium_line_start": 7850,
         "pdf_page": 793
       },
       {
@@ -1234,7 +1234,7 @@
           "2027-12-02-EU-AI-ACT-ANNEXE-III"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7847,
+        "compendium_line_start": 7851,
         "pdf_page": 793
       },
       {
@@ -1253,7 +1253,7 @@
         "commentaire_annexe": "Jalon ANC-008 (Tome 4, code P-05, cible fournisseurs), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7848,
+        "compendium_line_start": 7852,
         "pdf_page": 793
       },
       {
@@ -1272,7 +1272,7 @@
         "commentaire_annexe": "Jalon ANC-027 (Tome 4, code P-16, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7849,
+        "compendium_line_start": 7853,
         "pdf_page": 793
       },
       {
@@ -1291,7 +1291,7 @@
         "commentaire_annexe": "Jalon ANC-033 (Tome 4, code N-11, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7850,
+        "compendium_line_start": 7854,
         "pdf_page": 794
       },
       {
@@ -1310,7 +1310,7 @@
         "commentaire_annexe": "Jalon ANC-104 (Tome 4, code T-20, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7851,
+        "compendium_line_start": 7855,
         "pdf_page": 794
       },
       {
@@ -1329,7 +1329,7 @@
         "commentaire_annexe": "Jalon ANC-009 (Tome 4, code P-04, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1348,7 +1348,7 @@
         "commentaire_annexe": "Jalon ANC-028 (Tome 4, code P-16, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1367,7 +1367,7 @@
         "commentaire_annexe": "Jalon ANC-029 (Tome 4, code P-16, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1386,7 +1386,7 @@
         "commentaire_annexe": "Jalon ANC-034 (Tome 4, code P-23, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1412,7 +1412,7 @@
           "2028-08-02-EU-AI-ACT-ANNEXE-I"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1431,7 +1431,7 @@
         "commentaire_annexe": "Jalon ANC-011 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1450,7 +1450,7 @@
         "commentaire_annexe": "Jalon ANC-012 (Tome 4, code P-05, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1475,7 +1475,7 @@
           "2028-10-01-GESTION-PATRIMOINE-RETROFACTURATION"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1501,7 +1501,7 @@
           "2028-12-31-BSIF-B15-PORTEE3"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7860,
+        "compendium_line_start": 7864,
         "pdf_page": 795
       },
       {
@@ -1520,7 +1520,7 @@
         "commentaire_annexe": "Jalon ANC-107 (Tome 4, code N-07, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1547,7 +1547,7 @@
           "2029-03-15-TLS-47J"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1566,7 +1566,7 @@
         "commentaire_annexe": "Jalon ANC-013 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1585,7 +1585,7 @@
         "commentaire_annexe": "Jalon ANC-108 (Tome 4, code N-12, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1604,7 +1604,7 @@
         "commentaire_annexe": "Jalon ANC-035 (Tome 4, code P-21, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1623,7 +1623,7 @@
         "commentaire_annexe": "Jalon ANC-014 (Tome 4, code P-02, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1642,7 +1642,7 @@
         "commentaire_annexe": "Jalon ANC-015 (Tome 4, code P-06, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1661,7 +1661,7 @@
         "commentaire_annexe": "Jalon ANC-016 (Tome 4, code P-07, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1680,7 +1680,7 @@
         "commentaire_annexe": "Jalon ANC-017 (Tome 4, code P-05, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1699,7 +1699,7 @@
         "commentaire_annexe": "Jalon ANC-018 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1718,7 +1718,7 @@
         "commentaire_annexe": "Jalon ANC-036 (Tome 4, code N-11, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1737,7 +1737,7 @@
         "commentaire_annexe": "Jalon ANC-037 (Tome 4, code P-25, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -1756,7 +1756,7 @@
         "commentaire_annexe": "Jalon ANC-019 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7873,
+        "compendium_line_start": 7877,
         "pdf_page": 797
       },
       {
@@ -1775,7 +1775,7 @@
         "commentaire_annexe": "Jalon ANC-038 (Tome 4, code N-11, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7874,
+        "compendium_line_start": 7878,
         "pdf_page": 798
       },
       {
@@ -1794,7 +1794,7 @@
         "commentaire_annexe": "Jalon ANC-039 (Tome 4, code P-23, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7875,
+        "compendium_line_start": 7879,
         "pdf_page": 798
       },
       {
@@ -1813,7 +1813,7 @@
         "commentaire_annexe": "Jalon ANC-020 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7876,
+        "compendium_line_start": 7880,
         "pdf_page": 798
       },
       {
@@ -1833,7 +1833,7 @@
         "commentaire_annexe": "Jalon ANC-040 (Tome 4, code P-24, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7877,
+        "compendium_line_start": 7881,
         "pdf_page": 798
       },
       {
@@ -1858,7 +1858,7 @@
           "2033-06-30-LOIS-FINANCIERES-CANADA"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7878,
+        "compendium_line_start": 7882,
         "pdf_page": 798
       },
       {
@@ -1883,7 +1883,7 @@
           "2033-06-30-LOIS-FINANCIERES-CANADA"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7879,
+        "compendium_line_start": 7883,
         "pdf_page": 798
       },
       {
@@ -1908,7 +1908,7 @@
           "2033-06-30-LOIS-FINANCIERES-CANADA"
         ],
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7880,
+        "compendium_line_start": 7884,
         "pdf_page": 799
       },
       {
@@ -1927,7 +1927,7 @@
         "commentaire_annexe": "Jalon ANC-021 (Tome 4, code P-01, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7881,
+        "compendium_line_start": 7885,
         "pdf_page": 799
       },
       {
@@ -1946,7 +1946,7 @@
         "commentaire_annexe": "Jalon ANC-046 (Tome 4, code P-31, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7882,
+        "compendium_line_start": 7886,
         "pdf_page": 799
       },
       {
@@ -1965,7 +1965,7 @@
         "commentaire_annexe": "Jalon ANC-041 (Tome 4, code P-23, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7883,
+        "compendium_line_start": 7887,
         "pdf_page": 799
       },
       {
@@ -1984,7 +1984,7 @@
         "commentaire_annexe": "Jalon ANC-042 (Tome 4, code P-21, cible administrations), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7884,
+        "compendium_line_start": 7888,
         "pdf_page": 799
       },
       {
@@ -2004,7 +2004,7 @@
         "commentaire_annexe": "Jalon ANC-043 (Tome 4, code P-24, cible institutions), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7885,
+        "compendium_line_start": 7889,
         "pdf_page": 799
       },
       {
@@ -2023,7 +2023,7 @@
         "commentaire_annexe": "Jalon ANC-044 (Tome 4, code P-25, cible tous), réancré L+ pour le Compendium.",
         "origin": "T4",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7886,
+        "compendium_line_start": 7890,
         "pdf_page": 800
       },
       {
@@ -2048,7 +2048,7 @@
         "commentaire_annexe": "Vérifié dans G7-CEG Quantum Transition Roadmap (SRC-052) et NIST IR 8547 (SRC-051).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7887,
+        "compendium_line_start": 7891,
         "pdf_page": 800
       },
       {
@@ -2067,7 +2067,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : Immédiat), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2086,7 +2086,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : 2027), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2105,7 +2105,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : Fin 2027), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2124,7 +2124,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : 2028–2029), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2143,7 +2143,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : 2030–2032), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2162,7 +2162,7 @@
         "commentaire_annexe": "Rampe/Palier DAPP Tome 5 (horizon : 2033–2035), ancré sur Haasnoot et al. (DAPP, SRC-112) et BSIF E-23 (SRC-065).",
         "origin": "T5_DAPP",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       }
     ],
@@ -2206,7 +2206,7 @@
         "stade": "N0–N1 / Stade 1",
         "jalons": "Fondations (N0–N1 / Stade 1) : Inventaire en 5 jours ouvrables, zéro clé fixe, passerelle de modèles, ÉFVP et coupe-circuit.",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       },
@@ -2217,7 +2217,7 @@
         "stade": "Stade 2 partiel",
         "jalons": "Plateforme (Stade 2 partiel) : Passerelle PEP, JCS/CIBA, certificats TLS 100 jours (15 mars 2027, échéance déterminée), BSIF E-23 et AMF IA (1ᵉʳ mai 2027, échéance déterminée), MCP 2026-07-28 (28 juillet 2027, échéance déterminée).",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       },
@@ -2228,7 +2228,7 @@
         "stade": "Niveau 3 Défini / Stade 2",
         "jalons": "Industrialisation (Niveau 3 Défini / Stade 2) : EU AI Act Annexe III (2 décembre 2027, échéance déterminée), sagas compensables et bancs d'évaluation E1–E3.",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       },
@@ -2239,7 +2239,7 @@
         "stade": "Stade 2 : 14 initiatives sans regret et 1 conditionnelle, POR-001–004",
         "jalons": "P1 (Stade 2 : 14 initiatives sans regret et 1 conditionnelle, POR-001–004) : 6 substrats, affichage analytique CPO, fin des rétrofacturations NI 31-103 (1ᵉʳ octobre 2028, échéance déterminée), BSIF B-15 portée 3 (fin 2028, échéance déterminée), TLS 1.3 hybride et TLS 47 jours (15 mars 2029, échéance déterminée).",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       },
@@ -2250,7 +2250,7 @@
         "stade": "Stade 3 : 9 initiatives sans regret et 7 conditionnelles, POR-005–009",
         "jalons": "P2 (Stade 3 : 9 initiatives sans regret et 7 conditionnelles, POR-005–009) : Sémantique, bi-temporalité, repli bimodèle, API ouvertes, refacturation CPO et porte POR-007 (ML-DSA kid, SCITT) sur la fenêtre G7 2030–2032 (horizon attendu).",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       },
@@ -2261,7 +2261,7 @@
         "stade": "Stade 3 / Stade 4 sélectif : 4 initiatives sans regret et 6 conditionnelles, POR-011–014",
         "jalons": "P3 (Stade 3 / Stade 4 sélectif : 4 initiatives sans regret et 6 conditionnelles, POR-011–014) : Post-temporisation des lois financières du Canada (30 juin 2033, échéance déterminée), mandats vLEI (POR-013), cryptographie post-quantique financière G7 2035 (horizon attendu) sous POR-015 (< 60 s) et POR-016.",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785,
         "source_l_plus_id": "SRC-112, SRC-065"
       }
@@ -2286,7 +2286,7 @@
         "commentaire_annexe": "Vérifié aux art. 50 et 113 du Règlement (UE) 2024/1689 (SRC-060) et aux aménagements du Règlement (UE) 2026/1744 (SRC-061).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -2305,7 +2305,7 @@
         "commentaire_annexe": "Vérifié dans SEP-3398 (Status: Accepted, SRC-082) : report de la cible de déc. 2026 au dernier mardi de mars 2027 (30 mars 2027).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2324,7 +2324,7 @@
         "commentaire_annexe": "Vérifié dans SEP-2596 (Status: Final, fenêtre >= 12 mois à compter de la publication de la révision Current 2026-07-28, SRC-081).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7841,
+        "compendium_line_start": 7845,
         "pdf_page": 792
       },
       {
@@ -2349,7 +2349,7 @@
         "commentaire_annexe": "Vérifié dans G7-CEG Quantum Transition Roadmap (SRC-052) et NIST IR 8547 (SRC-051).",
         "origin": "T8",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7887,
+        "compendium_line_start": 7891,
         "pdf_page": 800
       }
     ],
@@ -2368,7 +2368,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-064",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2385,7 +2385,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-064",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2412,7 +2412,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-064",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2429,7 +2429,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-064",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2446,7 +2446,7 @@
         ],
         "source_l_plus_id": "SRC-071, SRC-065",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2463,7 +2463,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-066",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 784
       },
       {
@@ -2480,7 +2480,7 @@
         ],
         "source_l_plus_id": "SRC-111",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -2497,7 +2497,7 @@
         ],
         "source_l_plus_id": "SRC-064",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -2514,7 +2514,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-066",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -2531,7 +2531,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7790,
+        "compendium_line_start": 7794,
         "pdf_page": 785
       },
       {
@@ -2548,7 +2548,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2566,7 +2566,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2583,7 +2583,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2600,7 +2600,7 @@
         ],
         "source_l_plus_id": "SRC-014, SRC-015",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2617,7 +2617,7 @@
         ],
         "source_l_plus_id": "SRC-111",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2634,7 +2634,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2657,7 +2657,7 @@
         ],
         "source_l_plus_id": "SRC-053",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2674,7 +2674,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2691,7 +2691,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2713,7 +2713,7 @@
         ],
         "source_l_plus_id": "SRC-065, SRC-066, SRC-071",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2735,7 +2735,7 @@
         ],
         "source_l_plus_id": "SRC-071, SRC-065",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7839,
+        "compendium_line_start": 7843,
         "pdf_page": 792
       },
       {
@@ -2752,7 +2752,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7840,
+        "compendium_line_start": 7844,
         "pdf_page": 792
       },
       {
@@ -2769,7 +2769,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7842,
+        "compendium_line_start": 7846,
         "pdf_page": 792
       },
       {
@@ -2786,7 +2786,7 @@
         ],
         "source_l_plus_id": "SRC-081, SRC-082",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7843,
+        "compendium_line_start": 7847,
         "pdf_page": 792
       },
       {
@@ -2803,7 +2803,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7844,
+        "compendium_line_start": 7848,
         "pdf_page": 793
       },
       {
@@ -2820,7 +2820,7 @@
         ],
         "source_l_plus_id": "SRC-071, SRC-065",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7845,
+        "compendium_line_start": 7849,
         "pdf_page": 793
       },
       {
@@ -2837,7 +2837,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7846,
+        "compendium_line_start": 7850,
         "pdf_page": 793
       },
       {
@@ -2859,7 +2859,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-067",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7847,
+        "compendium_line_start": 7851,
         "pdf_page": 793
       },
       {
@@ -2876,7 +2876,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7848,
+        "compendium_line_start": 7852,
         "pdf_page": 793
       },
       {
@@ -2893,7 +2893,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7849,
+        "compendium_line_start": 7853,
         "pdf_page": 793
       },
       {
@@ -2910,7 +2910,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7850,
+        "compendium_line_start": 7854,
         "pdf_page": 794
       },
       {
@@ -2927,7 +2927,7 @@
         ],
         "source_l_plus_id": "SRC-070, SRC-114",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7851,
+        "compendium_line_start": 7855,
         "pdf_page": 794
       },
       {
@@ -2944,7 +2944,7 @@
         ],
         "source_l_plus_id": "SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2961,7 +2961,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2978,7 +2978,7 @@
         ],
         "source_l_plus_id": "SRC-133, SRC-041",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -2995,7 +2995,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3017,7 +3017,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3034,7 +3034,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3051,7 +3051,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3072,7 +3072,7 @@
         ],
         "source_l_plus_id": "SRC-111",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3094,7 +3094,7 @@
         ],
         "source_l_plus_id": "SRC-065, SRC-066, SRC-110",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7860,
+        "compendium_line_start": 7864,
         "pdf_page": 795
       },
       {
@@ -3111,7 +3111,7 @@
         ],
         "source_l_plus_id": "SRC-111",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3134,7 +3134,7 @@
         ],
         "source_l_plus_id": "SRC-053",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3151,7 +3151,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3168,7 +3168,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-066",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3185,7 +3185,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3202,7 +3202,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3219,7 +3219,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3236,7 +3236,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3253,7 +3253,7 @@
         ],
         "source_l_plus_id": "SRC-060, SRC-061, SRC-062",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3270,7 +3270,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3287,7 +3287,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3304,7 +3304,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7794,
+        "compendium_line_start": 7798,
         "pdf_page": 785
       },
       {
@@ -3321,7 +3321,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7873,
+        "compendium_line_start": 7877,
         "pdf_page": 797
       },
       {
@@ -3338,7 +3338,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7874,
+        "compendium_line_start": 7878,
         "pdf_page": 798
       },
       {
@@ -3355,7 +3355,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7875,
+        "compendium_line_start": 7879,
         "pdf_page": 798
       },
       {
@@ -3372,7 +3372,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7876,
+        "compendium_line_start": 7880,
         "pdf_page": 798
       },
       {
@@ -3390,7 +3390,7 @@
         ],
         "source_l_plus_id": "SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7877,
+        "compendium_line_start": 7881,
         "pdf_page": 798
       },
       {
@@ -3411,7 +3411,7 @@
         ],
         "source_l_plus_id": "SRC-070, SRC-114",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7878,
+        "compendium_line_start": 7882,
         "pdf_page": 798
       },
       {
@@ -3432,7 +3432,7 @@
         ],
         "source_l_plus_id": "SRC-070, SRC-114",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7879,
+        "compendium_line_start": 7883,
         "pdf_page": 798
       },
       {
@@ -3453,7 +3453,7 @@
         ],
         "source_l_plus_id": "SRC-070, SRC-114",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7880,
+        "compendium_line_start": 7884,
         "pdf_page": 799
       },
       {
@@ -3470,7 +3470,7 @@
         ],
         "source_l_plus_id": "SRC-060",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7881,
+        "compendium_line_start": 7885,
         "pdf_page": 799
       },
       {
@@ -3487,7 +3487,7 @@
         ],
         "source_l_plus_id": "SRC-063, SRC-066",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7882,
+        "compendium_line_start": 7886,
         "pdf_page": 799
       },
       {
@@ -3504,7 +3504,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7883,
+        "compendium_line_start": 7887,
         "pdf_page": 799
       },
       {
@@ -3521,7 +3521,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7884,
+        "compendium_line_start": 7888,
         "pdf_page": 799
       },
       {
@@ -3539,7 +3539,7 @@
         ],
         "source_l_plus_id": "SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7885,
+        "compendium_line_start": 7889,
         "pdf_page": 799
       },
       {
@@ -3556,7 +3556,7 @@
         ],
         "source_l_plus_id": "SRC-051, SRC-052",
         "compendium_file": "Compendium/Compendium.md",
-        "compendium_line_start": 7886,
+        "compendium_line_start": 7890,
         "pdf_page": 800
       }
     ]
@@ -10098,7 +10098,7 @@
         {
           "unit_id": "ch06",
           "journal_file": "Sources/Compendium/ouvrage/ancrage/ch06-ancrage.md",
-          "word_count": 5737,
+          "word_count": 5793,
           "supported_claims": 53,
           "total_claims": 53,
           "strict_passed": true,
@@ -11575,7 +11575,7 @@
         "source_l_plus_id": "SRC-067, SRC-071",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6112,
+        "compendium_md_line": 6116,
         "pdf_page": 652
       },
       {
@@ -11608,7 +11608,7 @@
         "source_l_plus_id": "SRC-057",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1379,
+        "compendium_md_line": 1383,
         "pdf_page": 146
       },
       {
@@ -11619,7 +11619,7 @@
         "source_l_plus_id": "SRC-077",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1383,
+        "compendium_md_line": 1387,
         "pdf_page": 147
       },
       {
@@ -11630,7 +11630,7 @@
         "source_l_plus_id": "SRC-083",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1500,
+        "compendium_md_line": 1504,
         "pdf_page": 156
       },
       {
@@ -11641,7 +11641,7 @@
         "source_l_plus_id": "SRC-046",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2791,
+        "compendium_md_line": 2795,
         "pdf_page": 300
       },
       {
@@ -11652,7 +11652,7 @@
         "source_l_plus_id": "SRC-041",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2957,
+        "compendium_md_line": 2961,
         "pdf_page": 317
       },
       {
@@ -11663,7 +11663,7 @@
         "source_l_plus_id": "SRC-013",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2961,
+        "compendium_md_line": 2965,
         "pdf_page": 318
       },
       {
@@ -11674,7 +11674,7 @@
         "source_l_plus_id": "SRC-045",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2963,
+        "compendium_md_line": 2967,
         "pdf_page": 318
       },
       {
@@ -11685,7 +11685,7 @@
         "source_l_plus_id": "SRC-037, SRC-044",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3857,
+        "compendium_md_line": 3861,
         "pdf_page": 404
       },
       {
@@ -11696,7 +11696,7 @@
         "source_l_plus_id": "SRC-023",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4213,
+        "compendium_md_line": 4217,
         "pdf_page": 440
       },
       {
@@ -11707,7 +11707,7 @@
         "source_l_plus_id": "SRC-087",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3502,
+        "compendium_md_line": 3506,
         "pdf_page": 366
       },
       {
@@ -11718,7 +11718,7 @@
         "source_l_plus_id": "SRC-007",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 367
       },
       {
@@ -11729,7 +11729,7 @@
         "source_l_plus_id": "SRC-088",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -11740,7 +11740,7 @@
         "source_l_plus_id": "SRC-006, SRC-033",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -11751,7 +11751,7 @@
         "source_l_plus_id": "SRC-033",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -11762,7 +11762,7 @@
         "source_l_plus_id": "SRC-034",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2601,
+        "compendium_md_line": 2605,
         "pdf_page": 280
       },
       {
@@ -11784,7 +11784,7 @@
         "source_l_plus_id": "SRC-022",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4048,
+        "compendium_md_line": 4052,
         "pdf_page": 423
       },
       {
@@ -11795,7 +11795,7 @@
         "source_l_plus_id": "SRC-092",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4048,
+        "compendium_md_line": 4052,
         "pdf_page": 423
       },
       {
@@ -11806,7 +11806,7 @@
         "source_l_plus_id": "SRC-125, SRC-065, SRC-067",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5735,
+        "compendium_md_line": 5739,
         "pdf_page": 618
       },
       {
@@ -11916,7 +11916,7 @@
         "source_l_plus_id": "SRC-072, SRC-074",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1294,
+        "compendium_md_line": 1298,
         "pdf_page": 137
       },
       {
@@ -11927,7 +11927,7 @@
         "source_l_plus_id": "SRC-021",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2163,
+        "compendium_md_line": 2167,
         "pdf_page": 227
       },
       {
@@ -11938,7 +11938,7 @@
         "source_l_plus_id": "SRC-021",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1882,
+        "compendium_md_line": 1886,
         "pdf_page": 197
       },
       {
@@ -11949,7 +11949,7 @@
         "source_l_plus_id": "SRC-055",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3340,
+        "compendium_md_line": 3344,
         "pdf_page": 349
       },
       {
@@ -11960,7 +11960,7 @@
         "source_l_plus_id": "SRC-034",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2601,
+        "compendium_md_line": 2605,
         "pdf_page": 280
       },
       {
@@ -11971,7 +11971,7 @@
         "source_l_plus_id": "SRC-036",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -11982,7 +11982,7 @@
         "source_l_plus_id": "SRC-032",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2317,
+        "compendium_md_line": 2321,
         "pdf_page": 247
       },
       {
@@ -11993,7 +11993,7 @@
         "source_l_plus_id": "SRC-041",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2951,
+        "compendium_md_line": 2955,
         "pdf_page": 317
       },
       {
@@ -12004,7 +12004,7 @@
         "source_l_plus_id": "SRC-050, SRC-051",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3185,
+        "compendium_md_line": 3189,
         "pdf_page": 336
       },
       {
@@ -12015,7 +12015,7 @@
         "source_l_plus_id": "SRC-054",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3340,
+        "compendium_md_line": 3344,
         "pdf_page": 349
       },
       {
@@ -12026,7 +12026,7 @@
         "source_l_plus_id": "SRC-007",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -12037,7 +12037,7 @@
         "source_l_plus_id": "SRC-058, SRC-087",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -12048,7 +12048,7 @@
         "source_l_plus_id": "SRC-063",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4370,
+        "compendium_md_line": 4374,
         "pdf_page": 459
       },
       {
@@ -12059,7 +12059,7 @@
         "source_l_plus_id": "SRC-073",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5598,
+        "compendium_md_line": 5602,
         "pdf_page": 602
       },
       {
@@ -12070,7 +12070,7 @@
         "source_l_plus_id": "SRC-112",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5289,
+        "compendium_md_line": 5293,
         "pdf_page": 566
       },
       {
@@ -12114,7 +12114,7 @@
         "source_l_plus_id": "SRC-021, SRC-077",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1870,
+        "compendium_md_line": 1874,
         "pdf_page": 195
       },
       {
@@ -12125,7 +12125,7 @@
         "source_l_plus_id": "SRC-028, SRC-031, SRC-032",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2297,
+        "compendium_md_line": 2301,
         "pdf_page": 244
       },
       {
@@ -12136,7 +12136,7 @@
         "source_l_plus_id": "SRC-058, SRC-068",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2167,
+        "compendium_md_line": 2171,
         "pdf_page": 228
       },
       {
@@ -12169,7 +12169,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-123",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1800,
+        "compendium_md_line": 1804,
         "pdf_page": 188
       },
       {
@@ -12180,7 +12180,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-135",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1681,
+        "compendium_md_line": 1685,
         "pdf_page": 175
       },
       {
@@ -12191,7 +12191,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1866,
+        "compendium_md_line": 1870,
         "pdf_page": 195
       },
       {
@@ -12202,7 +12202,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-026",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2021,
+        "compendium_md_line": 2025,
         "pdf_page": 212
       },
       {
@@ -12213,7 +12213,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-035",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2464,
+        "compendium_md_line": 2468,
         "pdf_page": 264
       },
       {
@@ -12224,7 +12224,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-043",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2959,
+        "compendium_md_line": 2963,
         "pdf_page": 318
       },
       {
@@ -12235,7 +12235,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-050, SRC-012",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3171,
+        "compendium_md_line": 3175,
         "pdf_page": 335
       },
       {
@@ -12246,7 +12246,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3344,
+        "compendium_md_line": 3348,
         "pdf_page": 349
       },
       {
@@ -12257,7 +12257,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3711,
+        "compendium_md_line": 3715,
         "pdf_page": 385
       },
       {
@@ -12268,7 +12268,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3729,
+        "compendium_md_line": 3733,
         "pdf_page": 387
       },
       {
@@ -12279,7 +12279,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-022, SRC-092",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4036,
+        "compendium_md_line": 4040,
         "pdf_page": 422
       },
       {
@@ -12290,7 +12290,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-060, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4539,
+        "compendium_md_line": 4543,
         "pdf_page": 478
       },
       {
@@ -12301,7 +12301,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-060, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4519,
+        "compendium_md_line": 4523,
         "pdf_page": 476
       },
       {
@@ -12312,7 +12312,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-068",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4658,
+        "compendium_md_line": 4662,
         "pdf_page": 492
       },
       {
@@ -12323,7 +12323,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-070",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4884,
+        "compendium_md_line": 4888,
         "pdf_page": 519
       },
       {
@@ -12334,7 +12334,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4954,
+        "compendium_md_line": 4958,
         "pdf_page": 528
       },
       {
@@ -12345,7 +12345,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-086, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4960,
+        "compendium_md_line": 4964,
         "pdf_page": 529
       },
       {
@@ -12356,7 +12356,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-063, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5005,
+        "compendium_md_line": 5009,
         "pdf_page": 533
       },
       {
@@ -12367,7 +12367,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5132,
+        "compendium_md_line": 5136,
         "pdf_page": 547
       },
       {
@@ -12378,7 +12378,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-068",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5446,
+        "compendium_md_line": 5450,
         "pdf_page": 585
       },
       {
@@ -12389,7 +12389,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-125, SRC-065, SRC-067",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5729,
+        "compendium_md_line": 5733,
         "pdf_page": 618
       },
       {
@@ -12400,7 +12400,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-067, SRC-125",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5729,
+        "compendium_md_line": 5733,
         "pdf_page": 618
       },
       {
@@ -12411,7 +12411,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-087, SRC-088",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5938,
+        "compendium_md_line": 5942,
         "pdf_page": 637
       }
     ],
@@ -12446,7 +12446,7 @@
         "source_l_plus_id": "SRC-067, SRC-071",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6112,
+        "compendium_md_line": 6116,
         "pdf_page": 652
       },
       {
@@ -12479,7 +12479,7 @@
         "source_l_plus_id": "SRC-057",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1379,
+        "compendium_md_line": 1383,
         "pdf_page": 146
       },
       {
@@ -12490,7 +12490,7 @@
         "source_l_plus_id": "SRC-077",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1383,
+        "compendium_md_line": 1387,
         "pdf_page": 147
       },
       {
@@ -12501,7 +12501,7 @@
         "source_l_plus_id": "SRC-083",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1500,
+        "compendium_md_line": 1504,
         "pdf_page": 156
       },
       {
@@ -12512,7 +12512,7 @@
         "source_l_plus_id": "SRC-046",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2791,
+        "compendium_md_line": 2795,
         "pdf_page": 300
       },
       {
@@ -12523,7 +12523,7 @@
         "source_l_plus_id": "SRC-041",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2957,
+        "compendium_md_line": 2961,
         "pdf_page": 317
       },
       {
@@ -12534,7 +12534,7 @@
         "source_l_plus_id": "SRC-013",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2961,
+        "compendium_md_line": 2965,
         "pdf_page": 318
       },
       {
@@ -12545,7 +12545,7 @@
         "source_l_plus_id": "SRC-045",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2963,
+        "compendium_md_line": 2967,
         "pdf_page": 318
       },
       {
@@ -12556,7 +12556,7 @@
         "source_l_plus_id": "SRC-037, SRC-044",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3857,
+        "compendium_md_line": 3861,
         "pdf_page": 404
       },
       {
@@ -12567,7 +12567,7 @@
         "source_l_plus_id": "SRC-023",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4213,
+        "compendium_md_line": 4217,
         "pdf_page": 440
       },
       {
@@ -12578,7 +12578,7 @@
         "source_l_plus_id": "SRC-087",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3502,
+        "compendium_md_line": 3506,
         "pdf_page": 366
       },
       {
@@ -12589,7 +12589,7 @@
         "source_l_plus_id": "SRC-007",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 367
       },
       {
@@ -12600,7 +12600,7 @@
         "source_l_plus_id": "SRC-088",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -12611,7 +12611,7 @@
         "source_l_plus_id": "SRC-006, SRC-033",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -12622,7 +12622,7 @@
         "source_l_plus_id": "SRC-033",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -12633,7 +12633,7 @@
         "source_l_plus_id": "SRC-034",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2601,
+        "compendium_md_line": 2605,
         "pdf_page": 280
       },
       {
@@ -12655,7 +12655,7 @@
         "source_l_plus_id": "SRC-022",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4048,
+        "compendium_md_line": 4052,
         "pdf_page": 423
       },
       {
@@ -12666,7 +12666,7 @@
         "source_l_plus_id": "SRC-092",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4048,
+        "compendium_md_line": 4052,
         "pdf_page": 423
       },
       {
@@ -12677,7 +12677,7 @@
         "source_l_plus_id": "SRC-125, SRC-065, SRC-067",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5735,
+        "compendium_md_line": 5739,
         "pdf_page": 618
       },
       {
@@ -12787,7 +12787,7 @@
         "source_l_plus_id": "SRC-072, SRC-074",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1294,
+        "compendium_md_line": 1298,
         "pdf_page": 137
       },
       {
@@ -12798,7 +12798,7 @@
         "source_l_plus_id": "SRC-021",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2163,
+        "compendium_md_line": 2167,
         "pdf_page": 227
       },
       {
@@ -12809,7 +12809,7 @@
         "source_l_plus_id": "SRC-021",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1882,
+        "compendium_md_line": 1886,
         "pdf_page": 197
       },
       {
@@ -12820,7 +12820,7 @@
         "source_l_plus_id": "SRC-055",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3340,
+        "compendium_md_line": 3344,
         "pdf_page": 349
       },
       {
@@ -12831,7 +12831,7 @@
         "source_l_plus_id": "SRC-034",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2601,
+        "compendium_md_line": 2605,
         "pdf_page": 280
       },
       {
@@ -12842,7 +12842,7 @@
         "source_l_plus_id": "SRC-036",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2613,
+        "compendium_md_line": 2617,
         "pdf_page": 281
       },
       {
@@ -12853,7 +12853,7 @@
         "source_l_plus_id": "SRC-032",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2317,
+        "compendium_md_line": 2321,
         "pdf_page": 247
       },
       {
@@ -12864,7 +12864,7 @@
         "source_l_plus_id": "SRC-041",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2951,
+        "compendium_md_line": 2955,
         "pdf_page": 317
       },
       {
@@ -12875,7 +12875,7 @@
         "source_l_plus_id": "SRC-050, SRC-051",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3185,
+        "compendium_md_line": 3189,
         "pdf_page": 336
       },
       {
@@ -12886,7 +12886,7 @@
         "source_l_plus_id": "SRC-054",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3340,
+        "compendium_md_line": 3344,
         "pdf_page": 349
       },
       {
@@ -12897,7 +12897,7 @@
         "source_l_plus_id": "SRC-007",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -12908,7 +12908,7 @@
         "source_l_plus_id": "SRC-058, SRC-087",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3508,
+        "compendium_md_line": 3512,
         "pdf_page": 366
       },
       {
@@ -12919,7 +12919,7 @@
         "source_l_plus_id": "SRC-063",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4370,
+        "compendium_md_line": 4374,
         "pdf_page": 459
       },
       {
@@ -12930,7 +12930,7 @@
         "source_l_plus_id": "SRC-073",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5598,
+        "compendium_md_line": 5602,
         "pdf_page": 602
       },
       {
@@ -12941,7 +12941,7 @@
         "source_l_plus_id": "SRC-112",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5289,
+        "compendium_md_line": 5293,
         "pdf_page": 566
       },
       {
@@ -12985,7 +12985,7 @@
         "source_l_plus_id": "SRC-021, SRC-077",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1870,
+        "compendium_md_line": 1874,
         "pdf_page": 195
       },
       {
@@ -12996,7 +12996,7 @@
         "source_l_plus_id": "SRC-028, SRC-031, SRC-032",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2297,
+        "compendium_md_line": 2301,
         "pdf_page": 244
       },
       {
@@ -13007,7 +13007,7 @@
         "source_l_plus_id": "SRC-058, SRC-068",
         "statut_preuve": "l_plus",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2167,
+        "compendium_md_line": 2171,
         "pdf_page": 228
       },
       {
@@ -13040,7 +13040,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-123",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1800,
+        "compendium_md_line": 1804,
         "pdf_page": 188
       },
       {
@@ -13051,7 +13051,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-135",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1681,
+        "compendium_md_line": 1685,
         "pdf_page": 175
       },
       {
@@ -13062,7 +13062,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1866,
+        "compendium_md_line": 1870,
         "pdf_page": 195
       },
       {
@@ -13073,7 +13073,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-026",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2021,
+        "compendium_md_line": 2025,
         "pdf_page": 212
       },
       {
@@ -13084,7 +13084,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-035",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2464,
+        "compendium_md_line": 2468,
         "pdf_page": 264
       },
       {
@@ -13095,7 +13095,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-043",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2959,
+        "compendium_md_line": 2963,
         "pdf_page": 318
       },
       {
@@ -13106,7 +13106,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-050, SRC-012",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3171,
+        "compendium_md_line": 3175,
         "pdf_page": 335
       },
       {
@@ -13117,7 +13117,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3344,
+        "compendium_md_line": 3348,
         "pdf_page": 349
       },
       {
@@ -13128,7 +13128,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3711,
+        "compendium_md_line": 3715,
         "pdf_page": 385
       },
       {
@@ -13139,7 +13139,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-055, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3729,
+        "compendium_md_line": 3733,
         "pdf_page": 387
       },
       {
@@ -13150,7 +13150,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-022, SRC-092",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4036,
+        "compendium_md_line": 4040,
         "pdf_page": 422
       },
       {
@@ -13161,7 +13161,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-060, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4539,
+        "compendium_md_line": 4543,
         "pdf_page": 478
       },
       {
@@ -13172,7 +13172,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-060, SRC-062",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4519,
+        "compendium_md_line": 4523,
         "pdf_page": 476
       },
       {
@@ -13183,7 +13183,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-068",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4658,
+        "compendium_md_line": 4662,
         "pdf_page": 492
       },
       {
@@ -13194,7 +13194,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-070",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4884,
+        "compendium_md_line": 4888,
         "pdf_page": 519
       },
       {
@@ -13205,7 +13205,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4954,
+        "compendium_md_line": 4958,
         "pdf_page": 528
       },
       {
@@ -13216,7 +13216,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-086, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4960,
+        "compendium_md_line": 4964,
         "pdf_page": 529
       },
       {
@@ -13227,7 +13227,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-063, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5005,
+        "compendium_md_line": 5009,
         "pdf_page": 533
       },
       {
@@ -13238,7 +13238,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-087",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5132,
+        "compendium_md_line": 5136,
         "pdf_page": 547
       },
       {
@@ -13249,7 +13249,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-068",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5446,
+        "compendium_md_line": 5450,
         "pdf_page": 585
       },
       {
@@ -13260,7 +13260,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-125, SRC-065, SRC-067",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5729,
+        "compendium_md_line": 5733,
         "pdf_page": 618
       },
       {
@@ -13271,7 +13271,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-065, SRC-067, SRC-125",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5729,
+        "compendium_md_line": 5733,
         "pdf_page": 618
       },
       {
@@ -13282,7 +13282,7 @@
         "statut_preuve": "l_plus",
         "source_l_plus_id": "SRC-021, SRC-087, SRC-088",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5938,
+        "compendium_md_line": 5942,
         "pdf_page": 637
       }
     ]

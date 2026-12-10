@@ -21,7 +21,7 @@ Répartition `pytest` par module : `tests/test_authz_pqc_audit.py` (23), `tests
 
 ## 2. Clause `non-avis` et régime dual de licences (`CC-BY-4.0` / `MIT`)
 
-Le présent traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* et ses **139 schémas** sont diffusés sous licence **`CC-BY-4.0`**, tandis que l'outillage déterministe d'homologation et la trousse compagnon (`Tome 8`) relèvent de la licence **`MIT`**. Conformément au statut `non-avis` arrêté au 2 décembre 2026, l'ouvrage constitue une référence technique pédagogique couvrant l'ensemble des systèmes d'entreprise (`ERP`, `CRM`, `SIRH`, `ITSM`, `SCM`, cœurs transactionnels et interfaces `IT/OT`) ainsi que l'étalon prudentiel de haute régulation, mais ne tient lieu ni d'avis juridique, ni de certification réglementaire, ni d'homologation sur un système d'enregistrement ou d'exploitation réelle.
+Le présent traité *Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise* et ses **140 schémas** sont diffusés sous licence **`CC-BY-4.0`**, tandis que l'outillage déterministe d'homologation et la trousse compagnon (`Tome 8`) relèvent de la licence **`MIT`**. Conformément au statut `non-avis` arrêté au 2 décembre 2026, l'ouvrage constitue une référence technique pédagogique couvrant l'ensemble des systèmes d'entreprise (`ERP`, `CRM`, `SIRH`, `ITSM`, `SCM`, cœurs transactionnels et interfaces `IT/OT`) ainsi que l'étalon prudentiel de haute régulation, mais ne tient lieu ni d'avis juridique, ni de certification réglementaire, ni d'homologation sur un système d'enregistrement ou d'exploitation réelle.
 
 ## 3. Inventaire des 14 extraits scellés `CA-G0-SYNC` (`CA-20`)
 
@@ -55,11 +55,11 @@ Les **57 spécifications techniques ouvertes `L+`** (inventaire complet en secti
 
 Le portefeuille prospectif `DAPP` (renvoyé depuis le Chapitre 31) est intégralement déplié en section 12 : **43 initiatives `INI-*`**, **15 portes `POR-*`** et **27 signaux `SIG-*`**, accompagnés des **43 rubriques** de la grille unifiée `EXIG / PRR / Portes`.
 
-La Figure 139 illustre la ventilation par préfixe des 305 exigences face aux 24 portes bloquantes et aux 95 contrôles `G0`.
+La Figure 140 illustre la ventilation par préfixe des 305 exigences face aux 24 portes bloquantes et aux 95 contrôles `G0`.
 
 ![Ventilation des 305 exigences CRE-IA, 24 portes bloquantes PRR et 95 liaisons G0](../../schemas/rendus/SCH-AD-01.svg)
 
-*Figure 139 — SCH-AD-01 : Ventilation quantitative des 305 exigences `EXIG-*` sur les seize préfixes normatifs, croisée aux 24 portes bloquantes `PRR-75` (`S/R/O/G/F`) et aux 95 liaisons exécutables de la barrière `G0` (`matrice-exig-prr-c40.json`).*
+*Figure 140 — SCH-AD-01 : Ventilation quantitative des 305 exigences `EXIG-*` sur les seize préfixes normatifs, croisée aux 24 portes bloquantes `PRR-75` (`S/R/O/G/F`) et aux 95 liaisons exécutables de la barrière `G0` (`matrice-exig-prr-c40.json`).*
 
 ## 8. Chaîne d'étanchéité `G0`–`G5`, double recollation `G3` et liaisons d'opérationnalisation
 

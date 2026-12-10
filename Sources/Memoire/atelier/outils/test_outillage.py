@@ -1580,7 +1580,7 @@ def test_manifest_ssot_completeness_and_cli_exit_codes(tmp_path: Path) -> None:
     annexes = [u for u in units if u["kind"] == "annexe"]
     assert len(annexes) == 4
 
-    assert len(manifest["figures"]) == 29
+    assert len(manifest["figures"]) == 30
     body_target = sum(int(u["target_words"]) for u in units if u["unit_id"] != "liminaire")
     total_target = sum(int(u["target_words"]) for u in units)
     assert body_target == 40700

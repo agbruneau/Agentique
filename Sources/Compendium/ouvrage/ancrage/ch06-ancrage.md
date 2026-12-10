@@ -1,6 +1,6 @@
 # Journal d'ancrage atomique Wyvern — Chapitre 06 (`Chapitre 06.md`)
 
-- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 737` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
+- **Unité auditée :** `Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md` (`ch06`, `5 793` mots, plage `[4 950, 5 810]` — *Chapitre 06 — Architecture de référence des écosystèmes d'entreprise, noyau d'interopérabilité possédé (42 CAP sur 52) et maturité patrimoniale*)
 - **Agent auditeur :** `wyvern-b2-1` (auditeur atomique Wyvern neuf, barrière `G2` selon `AO-07`)
 - **Base fermée autorisée :** `Compendium/ouvrage/sources/ch06-sources.md` (`[1]`–`[8]`), textes intégraux `Compendium/ouvrage/recherche/corpus_l_plus/SRC-*.txt`, registres `Compendium/ouvrage/registre/*.json`, exclusions `Compendium/ouvrage/recherche/registre-statut-f.json`, spécifications `Compendium/ouvrage/specs/{manifest.json,protocole-mlr-compendium.json}`, rapport `Compendium/ouvrage/aq/rapports-g0.json`, schéma `Tomes/Tome 8 - Ingénierie exécutable et homologation vérifiable/trousse/schemas/adr_2027_b001.schema.json` et renvois internes vérifiés dans `Corpus/Tome 1..8*.md`
 - **Date de référence et de gel :** `2026-12-02` (`2 décembre 2026`)
@@ -131,8 +131,8 @@
 - **C06-33 (`L115`) :** Affectation de `PC1` (`Loi 25` art. `12.1`), `PC2` (`Z1`), `PC3` (`Z2`), `PC4` (`Z3`, `ACVM 11-348` et `BSIF E-23` `[6]`), `PC5` (`Z5`), couche d'abstraction `Z4`, et matrice `LCIM` retenue sur cinq paliers en pile agentique (`Tome 1, Tableau 7.1` : technique, syntaxique, sémantique, pragmatique et dynamique).
   - Preuve vérifiée : `Corpus/Tome 1 L1757–L1766, L9934–L9944`, `Corpus/Tome 5 L1728`, `SRC-065.txt`.
   - Passe initiale : écart rectifié · Action : corrigé `quatre paliers` vers les `cinq paliers` retenus au `Tableau 7.1` du Tome 1 (ajout du palier `dynamique`) · Verdict : supporté
-- **C06-34 (`L117`) :** Langage commun entre architectes, juristes et exploitation grâce à l'ancrage de chaque point de contrôle à une frontière logicielle précise (`Z1` à `Z5`) sans passeport d'agent propriétaire.
-  - Preuve vérifiée : `Corpus/Tome 1 L9946–L9948`.
+- **C06-34 (`L118–L122`, Figure 29) :** Langage commun entre architectes, juristes et exploitation grâce à l'ancrage de chaque point de contrôle à une frontière logicielle précise (`Z1` à `Z5`) sans passeport d'agent propriétaire, synthétisé par la planche synoptique `SCH-06-05.svg` (six couches horizontales, deux piliers transversaux, socle déterministe `L0` et garde-fous `PC1–PC5`).
+  - Preuve vérifiée : `Corpus/Tome 1 L9946–L9948`, `specs/manifest.json` (`ch06`, `SCH-06-05`), `schemas/SCH-06-05.svg`, `schemas/rendus/SCH-06-05.svg`.
   - Passe initiale : conforme · Action : aucune · Verdict : supporté
 - **C06-35 (`L119`) :** Alignement `PRIN-01..12`, `PRI-001..015` et `10` décisions `CAD26`, vérification trimestrielle `ABB → SBB` (`EXIG-ARC-20`, `EXIG-GOV-18`), refus des promesses verbales d'éditeur et réouverture en comité lors du basculement d'un signal `SIG-*`.
   - Preuve vérifiée : `Corpus/Tome 5 L1838–L1857`, `Corpus/Tome 2 L1327–L1331`.

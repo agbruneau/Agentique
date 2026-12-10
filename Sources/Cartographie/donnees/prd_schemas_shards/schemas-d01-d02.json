@@ -2106,6 +2106,73 @@
           "role_note": "Compare visuellement l'anti-patron Swagger-to-MCP 1:1 à l'architecture ACI consolidée."
         }
       ]
+    },
+    {
+      "schema_id": "SCH-06-05",
+      "chapter_number": 6,
+      "domain_id": "D02",
+      "subdomain_node_id": "SUB_D02_03",
+      "families_covered": [
+        "FAM_D02_03_02"
+      ],
+      "themes_vulgarized": [
+        "architecture-reference-6-couches-2-piliers",
+        "architecture-reference-six-couches-pc1-pc5"
+      ],
+      "title": "Planche synoptique de l'architecture de référence en six couches horizontales, deux piliers transversaux, socle déterministe `L0` et points de contrôle `PC1–PC5`",
+      "insertion_point": "Chapitre 06 (§ 06.2.2 — Six couches, principes d'arbitrage, ergonomie d'outils et maturité patrimoniale N1–N5, après l'ancrage des points de contrôle `PC1` à `PC5`)",
+      "target_audiences": [
+        "Direction / Métier",
+        "Juridique / Conformité",
+        "AE / AS",
+        "Ingénierie / RSSI / SRE"
+      ],
+      "visual_archetype": "Métaphore architecturale en couches",
+      "recommended_notation": "Infographie SVG bilingue métier-tech",
+      "pedagogical_objective": "Cette planche synoptique rassemble en une seule coupe transversale le socle préalable d'automatisation déterministe `L0` (subsidiarité stricte à zéro jeton avant `L1–L4`), les six couches horizontales de l'architecture de référence (`SoE`, `Control Plane 80/20`, `Execution Plane Z4`, contexte `RAG`/`CoALA`, modèles et infrastructure `Zero-Trust`), les deux piliers verticaux (*Gouvernance / DevOps / EvalOps* et *Observabilité / FinOps CPO / Audit*) ainsi que les cinq points de contrôle opposables `PC1` à `PC5` et les garde-fous hors modèle.",
+      "vulgarization_angle": "Offrir un plan directeur cyanotype neutre où le socle déterministe `L0` soutient six strates horizontales encadrées par deux piliers verticaux, tandis que sept garde-fous ambrés signalent visuellement chaque point d'interception non contournable.",
+      "visual_blueprint": {
+        "zones": [
+          {
+            "zone_id": "Z1",
+            "label": "Socle préalable `L0` déterministe (subsidiarité stricte avant `L1–L4`)",
+            "content": "Exécution sans jeton LLM par SQL, DMN, OPA/Rego, BPMN 2.0, iPaaS/EDI et RPA stable, servant à la fois de filtre d'entrée et de voie de repli SOC en moins de 60 s."
+          },
+          {
+            "zone_id": "Z2",
+            "label": "Six strates horizontales unifiées et points de contrôle `PC1–PC5`",
+            "content": "Strate 1 Présentation SoE (`PC1`/`PC3` HITL) → Strate 2 Control Plane 80/20 (`OO3`, `A2A` sous `PRI-003`) → Strate 3 Execution Plane `Z4` (`PEP` hors modèle, `MCP`, idempotence `JCS`) → Strate 4 Contexte et `RAG` filtré (`PC2`, `CoALA`/`ODCS`) → Strate 5 Modèles et évaluation (`PC4`) → Strate 6 Infrastructure `Zero-Trust` (`PC5`, `NHI`/`OBO`/`SPIFFE`, `PKI` 47 j / `PQC`)."
+          },
+          {
+            "zone_id": "Z3",
+            "label": "Deux piliers transversaux de gouvernance, d'évaluation et d'exploitation",
+            "content": "Pilier gauche Gouvernance, DevOps et EvalOps (`CI/CD` Shadow/Canari, registre à 7 états, `pass^k` `E1–E3`) · Pilier droit Observabilité, FinOps `CPO` (`FOCUS v1.4`), audit `OpenTelemetry`/`SCITT` et coupe-circuit `SOC` (< 10 s)."
+          }
+        ],
+        "numbered_flows": [
+          "① Qualifier tout flux par le socle déterministe `L0` afin de ne mobiliser `L1–L4` que sur les 20 % cognitifs justifiés.",
+          "② Encadrer la requête par l'avis `PC1`/approbation `PC3` en strate 1, puis par l'enveloppe durable `OO3` et les harnais en strate 2 (`PRI-003` sur `A2A`).",
+          "③ Intercepter tout appel d'outil `MCP` en strate 3 par la passerelle `PEP` hors modèle, l'idempotence `JCS` et les couches anti-corruption `ACL`.",
+          "④ Cloisonner la récupération `RAG` pré-filtrée (`PC2`), la qualification des modèles (`PC4`) et l'infrastructure `Zero-Trust` (`PC5`) sous supervision continue des deux piliers."
+        ],
+        "color_legend": [
+          {
+            "color_token": "Bleu cyanotype (#0D2B49 / #133B63)",
+            "meaning": "Six strates architecturales horizontales et deux piliers transversaux de gouvernance et d'observabilité"
+          },
+          {
+            "color_token": "Ambre garde-fou (#F59E0B)",
+            "meaning": "Sept verrous critiques hors modèle (HITL PC3, OO3, harnais, PEP OPA, idempotence JCS, RAG RBAC/ABAC, coupe-circuit SOC)"
+          },
+          {
+            "color_token": "Émeraude déterministe (#0B3B3C / #34D399)",
+            "meaning": "Socle préalable L0 sans modèle probabiliste et voie de repli opérationnel garanti"
+          }
+        ],
+        "key_takeaway_box": "La sûreté d'un écosystème d'entreprise repose sur la superposition d'un socle déterministe L0, de six couches aux responsabilités disjointes (MCP vertical distinct d'A2A horizontal) et de garde-fous hors modèle ancrés de PC1 à PC5."
+      },
+      "reuse_status": "creation_originale",
+      "linked_tome_figures": []
     }
   ]
 }

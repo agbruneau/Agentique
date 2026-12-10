@@ -10,12 +10,12 @@ Le mémoire s'appuie exclusivement sur le corpus fondateur tripartite : **Weske 
 
 ## Contenu du répertoire
 
-- **[`PRD.md`](PRD.md)** *(lecture seule)* : cahier des charges de référence spécifiant la problématique centrale (`PC`), les trois sous-questions directrices (`SQD1`–`SQD3`), l'architecture exacte des `7` chapitres (`26` sections `1.1`–`7.3`, `73` sous-sections `1.1.1`–`7.3.3`), les `29` figures (`Fig-1.1` à `Fig-7.3`), les `611` ancrages obligatoires du corpus et les `4` annexes techniques (`Annexe A` à `Annexe D`).
+- **[`PRD.md`](PRD.md)** *(lecture seule)* : cahier des charges de référence spécifiant la problématique centrale (`PC`), les trois sous-questions directrices (`SQD1`–`SQD3`), l'architecture exacte des `7` chapitres (`26` sections `1.1`–`7.3`, `73` sous-sections `1.1.1`–`7.3.3`), les `29` figures initiales (portées à `30` dans `manifest.json` par l'ajout de la planche d'architecture `Fig-3.3`), les `611` ancrages obligatoires du corpus et les `4` annexes techniques (`Annexe A` à `Annexe D`).
 - **[`.gitignore`](.gitignore)** : règles d'exclusion bloquant le suivi Git des fichiers sous droit d'auteur (`atelier/corpus-pdf/`, `atelier/corpus-texte/`), des artefacts de compilation (`atelier/build/`) et des caches Python (`__pycache__/`, `*.py[cod]`, `.pytest_cache/`).
 - **`atelier/`** : atelier complet de spécification, de rédaction, de compilation iconographique et de validation :
-  - `specs/` : manifeste normatif SSOT ([`manifest.json`](atelier/specs/manifest.json) : métadonnées, `13` unités, `29` figures, budgets de mots et de pagination, ancrages PRD et expressions interdites).
+  - `specs/` : manifeste normatif SSOT ([`manifest.json`](atelier/specs/manifest.json) : métadonnées, `13` unités, `30` figures, budgets de mots et de pagination, ancrages PRD et expressions interdites).
   - `manuscrit/` : `13` unités Markdown (`00-liminaire.md`, `ch01-introduction.md` à `ch07-conclusion.md`, `08-bibliographie.md` et `annexe-a-correspondance.md` à `annexe-d-grille-audit.md`).
-  - `figures/` : `29` sources iconographiques (`16` infographies `SVG` natives, `10` diagrammes `PlantUML` `.puml` → `.svg`, `3` diagrammes `Mermaid` `.mmd` → `.png` `300 DPI`) et leurs `29` rendus compilés vérifiés sous `figures/rendus/`.
+  - `figures/` : `30` sources iconographiques (`17` infographies `SVG` natives, `10` diagrammes `PlantUML` `.puml` → `.svg`, `3` diagrammes `Mermaid` `.mmd` → `.png` `300 DPI`) et leurs `30` rendus compilés vérifiés sous `figures/rendus/`.
   - `sources-fiches/` et `index/` : `3` fiches de tables des matières (`.md`), index structurel [`corpus-index.json`](atelier/index/corpus-index.json) (sections `§X.Y`, correspondance pages livre/PDF et empreintes `SHA-256`, sans texte intégral protégé) et [`glossaire-sigles.json`](atelier/index/glossaire-sigles.json).
   - `aq/` : rapports de preuve et d'audit (`rapport-ingestion.json`, `rapport-figures.json`, `echantillon-ca09.json`, `recollation-aveugle.md`, `rapport-visuel-pdf.md` et `rapport-verifie.json` attestant `12/12 PASS` sur `CA-01`–`CA-12`).
   - `outils/` : `7` scripts Python déterministes (`ingere_corpus.py`, `compile_figures.py`, `lot_integrateur.py`, `assemble_memoire.py`, `verifie_memoire.py`, `echantillon_aq.py` et la suite `pytest` `test_outillage.py` totalisant `37` tests).
@@ -28,8 +28,8 @@ Le mémoire s'appuie exclusivement sur le corpus fondateur tripartite : **Weske 
 
 ## Livrables publiés (`../../Compendium/`)
 
-- [`Memoire.pdf`](../../Compendium/Memoire.pdf) : `147` pages physiques (`135` pages numérotées, `Typst 6,14 × 9,21 po`, `4 921 915` octets, `126` signets TOC, `29` figures intégrées, `0` bloc hors cadre).
-- [`Memoire.md`](../../Compendium/Memoire.md) : édition Markdown consolidée (`340 148` octets, `1 061` lignes, `38 635` mots totaux dont `36 186` mots de corps `CA-01`, `13` unités, `893` citations valides `CA-03`, `611/611` ancrages PRD `CA-04`, `29/29` figures liées en relatif vers `../Sources/Memoire/atelier/figures/rendus/`).
+- [`Memoire.pdf`](../../Compendium/Memoire.pdf) : `147` pages physiques (`135` pages numérotées, `Typst 6,14 × 9,21 po`, `4 953 016` octets, `126` signets TOC, `30` figures intégrées, `0` bloc hors cadre).
+- [`Memoire.md`](../../Compendium/Memoire.md) : édition Markdown consolidée (`341 146` octets, `1 066` lignes, `38 745` mots totaux dont `36 278` mots de corps `CA-01`, `13` unités, `901` citations valides `CA-03`, `611/611` ancrages PRD `CA-04`, `30/30` figures liées en relatif vers `../Sources/Memoire/atelier/figures/rendus/`).
 
 ---
 
@@ -41,7 +41,7 @@ Exécuter depuis la racine du dépôt (`Agentique/`, sous Windows PowerShell `5.
 # 1. Vérifier l'ingestion locale du corpus tripartite (sans fuite Git)
 python -B Sources/Memoire/atelier/outils/ingere_corpus.py --verify
 
-# 2. Recompiler (si édition des sources) puis vérifier les 29 figures
+# 2. Recompiler (si édition des sources) puis vérifier les 30 figures
 python -B Sources/Memoire/atelier/outils/compile_figures.py --strict
 python -B Sources/Memoire/atelier/outils/compile_figures.py --strict --check-only
 

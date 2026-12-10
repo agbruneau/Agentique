@@ -49,10 +49,10 @@ def test_manifest_exposes_42_units_180k_71_fam_260_thm_139_schemas() -> None:
     assert len(chapters) == 36
     assert sum(len(u.get("families", [])) for u in chapters) == 71
     assert sum(len(u.get("themes", [])) for u in chapters) == 260
-    assert len(manifest["figures"]) == 139
+    assert len(manifest["figures"]) == 140
     assert sum(1 for f in manifest["figures"] if f["engine"] == "puml") == 58
     assert sum(1 for f in manifest["figures"] if f["engine"] == "mmd") == 23
-    assert sum(1 for f in manifest["figures"] if f["engine"] == "svg") == 58
+    assert sum(1 for f in manifest["figures"] if f["engine"] == "svg") == 59
 
 
 def test_detects_word_budget_drift_and_missing_unit(tmp_path: Path) -> None:
@@ -131,7 +131,7 @@ def test_detects_missing_schema_or_invalid_deliverables(tmp_path: Path) -> None:
     manifest_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     errors = validate_specs(clone)
-    assert any("139" in e for e in errors)
+    assert any("140" in e for e in errors)
     assert any("deliverables" in e for e in errors)
 
 

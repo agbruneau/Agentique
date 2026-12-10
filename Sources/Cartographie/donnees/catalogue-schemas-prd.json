@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "generated_at": "2026-12-09T23:25:24Z",
+  "generated_at": "2026-12-10T12:45:30Z",
   "generator": "Sources/Cartographie/outils/consolider_catalogue_schemas.py",
   "source_shards": [
     "Sources/Cartographie/donnees/prd_schemas_shards/schemas-global-et-annexe-e.json",
@@ -15,20 +15,20 @@
   "source_inventory": "Sources/Cartographie/donnees/inventaire-319-diagrammes.json",
   "source_compendium_inventory": "Sources/Cartographie/donnees/inventaire-139-schemas-compendium.json",
   "compendium_schemas_summary": {
-    "total_compendium_figures": 139,
-    "verified_sources_on_disk": 139,
-    "verified_renders_on_disk": 139,
-    "verified_compendium_lines": 139,
+    "total_compendium_figures": 140,
+    "verified_sources_on_disk": 140,
+    "verified_renders_on_disk": 140,
+    "verified_compendium_lines": 140,
     "by_engine": {
       "mmd": 23,
       "puml": 58,
-      "svg": 58
+      "svg": 59
     },
     "by_part": {
       "ANN": 3,
       "LIM": 5,
       "P01": 12,
-      "P02": 12,
+      "P02": 13,
       "P03": 12,
       "P04": 10,
       "P05": 9,
@@ -3043,9 +3043,88 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-06-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-06-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1248,
+        "compendium_md_line": 1252,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md",
-        "source_file_line": 161
+        "source_file_line": 165
+      }
+    },
+    {
+      "schema_id": "SCH-06-05",
+      "chapter_number": 6,
+      "domain_id": "D02",
+      "subdomain_node_id": "SUB_D02_03",
+      "families_covered": [
+        "FAM_D02_03_02"
+      ],
+      "themes_vulgarized": [
+        "architecture-reference-6-couches-2-piliers",
+        "architecture-reference-six-couches-pc1-pc5"
+      ],
+      "title": "Planche synoptique de l'architecture de référence en six couches horizontales, deux piliers transversaux, socle déterministe `L0` et points de contrôle `PC1–PC5`",
+      "insertion_point": "Chapitre 06 (§ 06.2.2 — Six couches, principes d'arbitrage, ergonomie d'outils et maturité patrimoniale N1–N5, après l'ancrage des points de contrôle `PC1` à `PC5`)",
+      "target_audiences": [
+        "Direction / Métier",
+        "Juridique / Conformité",
+        "AE / AS",
+        "Ingénierie / RSSI / SRE"
+      ],
+      "visual_archetype": "Métaphore architecturale en couches",
+      "recommended_notation": "Infographie SVG bilingue métier-tech",
+      "pedagogical_objective": "Cette planche synoptique rassemble en une seule coupe transversale le socle préalable d'automatisation déterministe `L0` (subsidiarité stricte à zéro jeton avant `L1–L4`), les six couches horizontales de l'architecture de référence (`SoE`, `Control Plane 80/20`, `Execution Plane Z4`, contexte `RAG`/`CoALA`, modèles et infrastructure `Zero-Trust`), les deux piliers verticaux (*Gouvernance / DevOps / EvalOps* et *Observabilité / FinOps CPO / Audit*) ainsi que les cinq points de contrôle opposables `PC1` à `PC5` et les garde-fous hors modèle.",
+      "vulgarization_angle": "Offrir un plan directeur cyanotype neutre où le socle déterministe `L0` soutient six strates horizontales encadrées par deux piliers verticaux, tandis que sept garde-fous ambrés signalent visuellement chaque point d'interception non contournable.",
+      "visual_blueprint": {
+        "zones": [
+          {
+            "zone_id": "Z1",
+            "label": "Socle préalable `L0` déterministe (subsidiarité stricte avant `L1–L4`)",
+            "content": "Exécution sans jeton LLM par SQL, DMN, OPA/Rego, BPMN 2.0, iPaaS/EDI et RPA stable, servant à la fois de filtre d'entrée et de voie de repli SOC en moins de 60 s."
+          },
+          {
+            "zone_id": "Z2",
+            "label": "Six strates horizontales unifiées et points de contrôle `PC1–PC5`",
+            "content": "Strate 1 Présentation SoE (`PC1`/`PC3` HITL) → Strate 2 Control Plane 80/20 (`OO3`, `A2A` sous `PRI-003`) → Strate 3 Execution Plane `Z4` (`PEP` hors modèle, `MCP`, idempotence `JCS`) → Strate 4 Contexte et `RAG` filtré (`PC2`, `CoALA`/`ODCS`) → Strate 5 Modèles et évaluation (`PC4`) → Strate 6 Infrastructure `Zero-Trust` (`PC5`, `NHI`/`OBO`/`SPIFFE`, `PKI` 47 j / `PQC`)."
+          },
+          {
+            "zone_id": "Z3",
+            "label": "Deux piliers transversaux de gouvernance, d'évaluation et d'exploitation",
+            "content": "Pilier gauche Gouvernance, DevOps et EvalOps (`CI/CD` Shadow/Canari, registre à 7 états, `pass^k` `E1–E3`) · Pilier droit Observabilité, FinOps `CPO` (`FOCUS v1.4`), audit `OpenTelemetry`/`SCITT` et coupe-circuit `SOC` (< 10 s)."
+          }
+        ],
+        "numbered_flows": [
+          "① Qualifier tout flux par le socle déterministe `L0` afin de ne mobiliser `L1–L4` que sur les 20 % cognitifs justifiés.",
+          "② Encadrer la requête par l'avis `PC1`/approbation `PC3` en strate 1, puis par l'enveloppe durable `OO3` et les harnais en strate 2 (`PRI-003` sur `A2A`).",
+          "③ Intercepter tout appel d'outil `MCP` en strate 3 par la passerelle `PEP` hors modèle, l'idempotence `JCS` et les couches anti-corruption `ACL`.",
+          "④ Cloisonner la récupération `RAG` pré-filtrée (`PC2`), la qualification des modèles (`PC4`) et l'infrastructure `Zero-Trust` (`PC5`) sous supervision continue des deux piliers."
+        ],
+        "color_legend": [
+          {
+            "color_token": "Bleu cyanotype (#0D2B49 / #133B63)",
+            "meaning": "Six strates architecturales horizontales et deux piliers transversaux de gouvernance et d'observabilité"
+          },
+          {
+            "color_token": "Ambre garde-fou (#F59E0B)",
+            "meaning": "Sept verrous critiques hors modèle (HITL PC3, OO3, harnais, PEP OPA, idempotence JCS, RAG RBAC/ABAC, coupe-circuit SOC)"
+          },
+          {
+            "color_token": "Émeraude déterministe (#0B3B3C / #34D399)",
+            "meaning": "Socle préalable L0 sans modèle probabiliste et voie de repli opérationnel garanti"
+          }
+        ],
+        "key_takeaway_box": "La sûreté d'un écosystème d'entreprise repose sur la superposition d'un socle déterministe L0, de six couches aux responsabilités disjointes (MCP vertical distinct d'A2A horizontal) et de garde-fous hors modèle ancrés de PC1 à PC5."
+      },
+      "reuse_status": "creation_originale",
+      "linked_tome_figures": [],
+      "compendium_figure": {
+        "schema_id": "SCH-06-05",
+        "unit": "ch06",
+        "part_id": "P02",
+        "engine": "svg",
+        "source_path": "Sources/Compendium/ouvrage/schemas/SCH-06-05.svg",
+        "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-06-05.svg",
+        "compendium_md_file": "Compendium/Compendium.md",
+        "compendium_md_line": 1207,
+        "source_file": "Sources/Compendium/ouvrage/manuscrit/02 - Partie II/Chapitre 06.md",
+        "source_file_line": 120
       }
     },
     {
@@ -3167,7 +3246,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-07-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-07-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1347,
+        "compendium_md_line": 1351,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 07.md",
         "source_file_line": 60
       }
@@ -3266,7 +3345,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-07-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-07-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1361,
+        "compendium_md_line": 1365,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 07.md",
         "source_file_line": 74
       }
@@ -3369,7 +3448,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-07-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-07-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1397,
+        "compendium_md_line": 1401,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 07.md",
         "source_file_line": 110
       }
@@ -3455,7 +3534,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-07-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-07-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1321,
+        "compendium_md_line": 1325,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 07.md",
         "source_file_line": 34
       }
@@ -3571,7 +3650,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-08-01.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-08-01.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1526,
+        "compendium_md_line": 1530,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 08.md",
         "source_file_line": 39
       }
@@ -3694,7 +3773,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-08-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-08-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1616,
+        "compendium_md_line": 1620,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 08.md",
         "source_file_line": 129
       }
@@ -3784,7 +3863,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-08-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-08-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1639,
+        "compendium_md_line": 1643,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 08.md",
         "source_file_line": 152
       }
@@ -3884,7 +3963,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-08-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-08-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1536,
+        "compendium_md_line": 1540,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 08.md",
         "source_file_line": 49
       }
@@ -3995,7 +4074,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-09-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-09-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1701,
+        "compendium_md_line": 1705,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 09.md",
         "source_file_line": 21
       }
@@ -4113,7 +4192,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-09-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-09-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1754,
+        "compendium_md_line": 1758,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 09.md",
         "source_file_line": 74
       }
@@ -4225,7 +4304,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-09-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-09-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1782,
+        "compendium_md_line": 1786,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 09.md",
         "source_file_line": 102
       }
@@ -4323,7 +4402,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-09-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-09-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1800,
+        "compendium_md_line": 1804,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/03 - Partie III/Chapitre 09.md",
         "source_file_line": 120
       }
@@ -4430,7 +4509,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-10-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-10-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1898,
+        "compendium_md_line": 1902,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md",
         "source_file_line": 35
       }
@@ -4543,7 +4622,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-10-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-10-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1927,
+        "compendium_md_line": 1931,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md",
         "source_file_line": 64
       }
@@ -4640,7 +4719,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-10-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-10-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1976,
+        "compendium_md_line": 1980,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md",
         "source_file_line": 113
       }
@@ -4713,7 +4792,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-10-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-10-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 1947,
+        "compendium_md_line": 1951,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 10.md",
         "source_file_line": 84
       }
@@ -4829,7 +4908,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-11-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-11-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2062,
+        "compendium_md_line": 2066,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 11.md",
         "source_file_line": 42
       }
@@ -4925,7 +5004,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-11-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-11-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2076,
+        "compendium_md_line": 2080,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 11.md",
         "source_file_line": 56
       }
@@ -5022,7 +5101,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-11-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-11-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2112,
+        "compendium_md_line": 2116,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 11.md",
         "source_file_line": 92
       }
@@ -5134,7 +5213,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-12-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-12-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2204,
+        "compendium_md_line": 2208,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 12.md",
         "source_file_line": 52
       }
@@ -5240,7 +5319,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-12-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-12-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2228,
+        "compendium_md_line": 2232,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 12.md",
         "source_file_line": 76
       }
@@ -5338,7 +5417,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-12-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-12-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2253,
+        "compendium_md_line": 2257,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/04 - Partie IV/Chapitre 12.md",
         "source_file_line": 101
       }
@@ -5458,7 +5537,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-13-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-13-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2341,
+        "compendium_md_line": 2345,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 13.md",
         "source_file_line": 49
       }
@@ -5586,7 +5665,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-13-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-13-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2387,
+        "compendium_md_line": 2391,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 13.md",
         "source_file_line": 95
       }
@@ -5699,7 +5778,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-13-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-13-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2415,
+        "compendium_md_line": 2419,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 13.md",
         "source_file_line": 123
       }
@@ -5801,7 +5880,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-14-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-14-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2502,
+        "compendium_md_line": 2506,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 14.md",
         "source_file_line": 43
       }
@@ -5896,7 +5975,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-14-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-14-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2527,
+        "compendium_md_line": 2531,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 14.md",
         "source_file_line": 68
       }
@@ -5991,7 +6070,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-14-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-14-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2552,
+        "compendium_md_line": 2556,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 14.md",
         "source_file_line": 93
       }
@@ -6102,7 +6181,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-15-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-15-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2642,
+        "compendium_md_line": 2646,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 15.md",
         "source_file_line": 44
       }
@@ -6223,7 +6302,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-15-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-15-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2668,
+        "compendium_md_line": 2672,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 15.md",
         "source_file_line": 70
       }
@@ -6329,7 +6408,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-15-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-15-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2753,
+        "compendium_md_line": 2757,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/05 - Partie V/Chapitre 15.md",
         "source_file_line": 155
       }
@@ -6450,7 +6529,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-16-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-16-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2834,
+        "compendium_md_line": 2838,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 16.md",
         "source_file_line": 46
       }
@@ -6556,7 +6635,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-16-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-16-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2868,
+        "compendium_md_line": 2872,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 16.md",
         "source_file_line": 80
       }
@@ -6668,7 +6747,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-16-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-16-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2907,
+        "compendium_md_line": 2911,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 16.md",
         "source_file_line": 119
       }
@@ -6798,7 +6877,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-17-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-17-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 2992,
+        "compendium_md_line": 2996,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 17.md",
         "source_file_line": 44
       }
@@ -6901,7 +6980,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-17-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-17-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3082,
+        "compendium_md_line": 3086,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 17.md",
         "source_file_line": 134
       }
@@ -7005,7 +7084,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-17-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-17-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3107,
+        "compendium_md_line": 3111,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 17.md",
         "source_file_line": 159
       }
@@ -7099,7 +7178,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-17-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-17-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3048,
+        "compendium_md_line": 3052,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 17.md",
         "source_file_line": 100
       }
@@ -7176,7 +7255,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-18-01.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-18-01.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3199,
+        "compendium_md_line": 3203,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 18.md",
         "source_file_line": 29
       }
@@ -7296,7 +7375,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-18-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-18-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3226,
+        "compendium_md_line": 3230,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 18.md",
         "source_file_line": 56
       }
@@ -7386,7 +7465,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-18-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-18-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3282,
+        "compendium_md_line": 3286,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/06 - Partie VI/Chapitre 18.md",
         "source_file_line": 112
       }
@@ -7498,7 +7577,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-19-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-19-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3374,
+        "compendium_md_line": 3378,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 19.md",
         "source_file_line": 37
       }
@@ -7592,7 +7671,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-19-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-19-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3399,
+        "compendium_md_line": 3403,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 19.md",
         "source_file_line": 62
       }
@@ -7671,7 +7750,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-19-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-19-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3459,
+        "compendium_md_line": 3463,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 19.md",
         "source_file_line": 122
       }
@@ -7786,7 +7865,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-20-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-20-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3540,
+        "compendium_md_line": 3544,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 20.md",
         "source_file_line": 39
       }
@@ -7865,7 +7944,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-20-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-20-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3552,
+        "compendium_md_line": 3556,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 20.md",
         "source_file_line": 51
       }
@@ -7973,7 +8052,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-20-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-20-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3652,
+        "compendium_md_line": 3656,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 20.md",
         "source_file_line": 151
       }
@@ -8079,7 +8158,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-21-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-21-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3747,
+        "compendium_md_line": 3751,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 21.md",
         "source_file_line": 37
       }
@@ -8166,7 +8245,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-21-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-21-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3768,
+        "compendium_md_line": 3772,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 21.md",
         "source_file_line": 58
       }
@@ -8276,7 +8355,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-21-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-21-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3798,
+        "compendium_md_line": 3802,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 21.md",
         "source_file_line": 88
       }
@@ -8352,7 +8431,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-21-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-21-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3810,
+        "compendium_md_line": 3814,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/07 - Partie VII/Chapitre 21.md",
         "source_file_line": 100
       }
@@ -8463,7 +8542,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-22-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-22-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3889,
+        "compendium_md_line": 3893,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 22.md",
         "source_file_line": 43
       }
@@ -8567,7 +8646,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-22-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-22-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 3928,
+        "compendium_md_line": 3932,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 22.md",
         "source_file_line": 82
       }
@@ -8672,7 +8751,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-22-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-22-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4001,
+        "compendium_md_line": 4005,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 22.md",
         "source_file_line": 155
       }
@@ -8777,7 +8856,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-23-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-23-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4070,
+        "compendium_md_line": 4074,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 23.md",
         "source_file_line": 35
       }
@@ -8881,7 +8960,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-23-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-23-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4164,
+        "compendium_md_line": 4168,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 23.md",
         "source_file_line": 129
       }
@@ -8968,7 +9047,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-23-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-23-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4177,
+        "compendium_md_line": 4181,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 23.md",
         "source_file_line": 142
       }
@@ -9088,7 +9167,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-24-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-24-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4264,
+        "compendium_md_line": 4268,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md",
         "source_file_line": 52
       }
@@ -9189,7 +9268,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-24-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-24-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4293,
+        "compendium_md_line": 4297,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md",
         "source_file_line": 81
       }
@@ -9294,7 +9373,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-24-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-24-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4310,
+        "compendium_md_line": 4314,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md",
         "source_file_line": 98
       }
@@ -9373,7 +9452,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-24-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-24-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4325,
+        "compendium_md_line": 4329,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/08 - Partie VIII/Chapitre 24.md",
         "source_file_line": 113
       }
@@ -9470,7 +9549,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-25-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-25-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4433,
+        "compendium_md_line": 4437,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 25.md",
         "source_file_line": 74
       }
@@ -9583,7 +9662,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-25-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-25-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4447,
+        "compendium_md_line": 4451,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 25.md",
         "source_file_line": 88
       }
@@ -9688,7 +9767,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-25-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-25-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4478,
+        "compendium_md_line": 4482,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 25.md",
         "source_file_line": 119
       }
@@ -9792,7 +9871,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-26-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-26-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4579,
+        "compendium_md_line": 4583,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 26.md",
         "source_file_line": 63
       }
@@ -9898,7 +9977,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-26-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-26-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4611,
+        "compendium_md_line": 4615,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 26.md",
         "source_file_line": 95
       }
@@ -9992,7 +10071,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-26-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-26-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4621,
+        "compendium_md_line": 4625,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 26.md",
         "source_file_line": 105
       }
@@ -10070,7 +10149,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-27-01.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-27-01.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4706,
+        "compendium_md_line": 4710,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 27.md",
         "source_file_line": 49
       }
@@ -10149,7 +10228,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-27-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-27-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4735,
+        "compendium_md_line": 4739,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 27.md",
         "source_file_line": 78
       }
@@ -10235,7 +10314,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-27-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-27-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4756,
+        "compendium_md_line": 4760,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/09 - Partie IX/Chapitre 27.md",
         "source_file_line": 99
       }
@@ -10350,7 +10429,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-28-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-28-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4862,
+        "compendium_md_line": 4866,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md",
         "source_file_line": 69
       }
@@ -10455,7 +10534,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-28-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-28-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4893,
+        "compendium_md_line": 4897,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md",
         "source_file_line": 100
       }
@@ -10559,7 +10638,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-28-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-28-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4927,
+        "compendium_md_line": 4931,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md",
         "source_file_line": 134
       }
@@ -10645,7 +10724,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-28-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-28-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4876,
+        "compendium_md_line": 4880,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 28.md",
         "source_file_line": 83
       }
@@ -10766,7 +10845,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-29-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-29-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5031,
+        "compendium_md_line": 5035,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md",
         "source_file_line": 80
       }
@@ -10870,7 +10949,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-29-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-29-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5051,
+        "compendium_md_line": 5055,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md",
         "source_file_line": 100
       }
@@ -10981,7 +11060,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-29-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-29-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5107,
+        "compendium_md_line": 5111,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md",
         "source_file_line": 156
       }
@@ -11066,7 +11145,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-29-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-29-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 4988,
+        "compendium_md_line": 4992,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md",
         "source_file_line": 37
       }
@@ -11143,7 +11222,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-29-05.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-29-05.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5068,
+        "compendium_md_line": 5072,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 29.md",
         "source_file_line": 117
       }
@@ -11272,7 +11351,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-30-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-30-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5180,
+        "compendium_md_line": 5184,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md",
         "source_file_line": 51
       }
@@ -11374,7 +11453,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-30-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-30-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5231,
+        "compendium_md_line": 5235,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md",
         "source_file_line": 102
       }
@@ -11486,7 +11565,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-30-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-30-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5261,
+        "compendium_md_line": 5265,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md",
         "source_file_line": 132
       }
@@ -11573,7 +11652,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-30-04.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-30-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5184,
+        "compendium_md_line": 5188,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/10 - Partie X/Chapitre 30.md",
         "source_file_line": 55
       }
@@ -11678,7 +11757,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-31-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-31-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5350,
+        "compendium_md_line": 5354,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md",
         "source_file_line": 66
       }
@@ -11790,7 +11869,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-31-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-31-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5381,
+        "compendium_md_line": 5385,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md",
         "source_file_line": 97
       }
@@ -11904,7 +11983,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-31-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-31-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5403,
+        "compendium_md_line": 5407,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md",
         "source_file_line": 119
       }
@@ -11980,7 +12059,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-31-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-31-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5326,
+        "compendium_md_line": 5330,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 31.md",
         "source_file_line": 42
       }
@@ -12085,7 +12164,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-32-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-32-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5492,
+        "compendium_md_line": 5496,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 32.md",
         "source_file_line": 47
       }
@@ -12188,7 +12267,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-32-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-32-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5518,
+        "compendium_md_line": 5522,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 32.md",
         "source_file_line": 73
       }
@@ -12283,7 +12362,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-32-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-32-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5550,
+        "compendium_md_line": 5554,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 32.md",
         "source_file_line": 105
       }
@@ -12364,7 +12443,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-33-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-33-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5647,
+        "compendium_md_line": 5651,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md",
         "source_file_line": 52
       }
@@ -12437,7 +12516,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-33-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-33-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5665,
+        "compendium_md_line": 5669,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md",
         "source_file_line": 70
       }
@@ -12506,7 +12585,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-33-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-33-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5679,
+        "compendium_md_line": 5683,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md",
         "source_file_line": 84
       }
@@ -12583,7 +12662,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-33-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-33-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5637,
+        "compendium_md_line": 5641,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/11 - Partie XI/Chapitre 33.md",
         "source_file_line": 42
       }
@@ -12678,7 +12757,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-34-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-34-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5799,
+        "compendium_md_line": 5803,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 34.md",
         "source_file_line": 71
       }
@@ -12775,7 +12854,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-34-02.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-34-02.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5819,
+        "compendium_md_line": 5823,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 34.md",
         "source_file_line": 91
       }
@@ -12862,7 +12941,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-34-03.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-34-03.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5841,
+        "compendium_md_line": 5845,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 34.md",
         "source_file_line": 113
       }
@@ -12949,7 +13028,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-35-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-35-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5957,
+        "compendium_md_line": 5961,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 35.md",
         "source_file_line": 34
       }
@@ -13048,7 +13127,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-35-02.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-35-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 5981,
+        "compendium_md_line": 5985,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 35.md",
         "source_file_line": 58
       }
@@ -13117,7 +13196,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-35-03.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-35-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6062,
+        "compendium_md_line": 6066,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 35.md",
         "source_file_line": 139
       }
@@ -13202,7 +13281,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-35-04.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-35-04.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6068,
+        "compendium_md_line": 6072,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 35.md",
         "source_file_line": 145
       }
@@ -13299,7 +13378,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-01.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6162,
+        "compendium_md_line": 6166,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 55
       }
@@ -13372,7 +13451,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-02.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-02.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6184,
+        "compendium_md_line": 6188,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 77
       }
@@ -13470,7 +13549,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-03.puml",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-03.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6240,
+        "compendium_md_line": 6244,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 133
       }
@@ -13576,7 +13655,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-04.mmd",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-04.png",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6260,
+        "compendium_md_line": 6264,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 153
       }
@@ -13672,7 +13751,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-05.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-05.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6217,
+        "compendium_md_line": 6221,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 110
       }
@@ -13774,7 +13853,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-36-06.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-36-06.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6148,
+        "compendium_md_line": 6152,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/12 - Partie XII/Chapitre 36.md",
         "source_file_line": 41
       }
@@ -13853,7 +13932,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-AB-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-AB-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 6773,
+        "compendium_md_line": 6777,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/13 - Annexes/Annexe B - Cartographie des 616 interrelations et arbitrages.md",
         "source_file_line": 40
       }
@@ -13947,7 +14026,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-AC-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-AC-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 7798,
+        "compendium_md_line": 7802,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/13 - Annexes/Annexe C - Reconciliations inter-tomes et calendrier 2023-2035.md",
         "source_file_line": 63
       }
@@ -14025,7 +14104,7 @@
         "source_path": "Sources/Compendium/ouvrage/schemas/SCH-AD-01.svg",
         "rendered_path": "Sources/Compendium/ouvrage/schemas/rendus/SCH-AD-01.svg",
         "compendium_md_file": "Compendium/Compendium.md",
-        "compendium_md_line": 8102,
+        "compendium_md_line": 8106,
         "source_file": "Sources/Compendium/ouvrage/manuscrit/13 - Annexes/Annexe D - Homologation G0-G5 et matrice EXIG-PRR-C40.md",
         "source_file_line": 60
       }
@@ -14034,8 +14113,8 @@
   "annexe_e": {
     "annexe_code": "E",
     "representative_title": "Plan directeur et catalogue intégral des schémas de vulgarisation à intégrer et correspondance avec les 319 figures du Corpus",
-    "executive_summary": "Cette cinquième annexe établit le plan directeur visuel permettant à chaque lecteur — dirigeant métier, juriste, architecte d'entreprise, architecte de solutions ou ingénieur SRE/RSSI — d'appréhender avec rigueur et immédiateté l'architecture, les risques, les obligations réglementaires et les mécanismes de contrôle du PRD sans devoir parcourir d'emblée l'intégralité du corpus normatif. Elle rassemble les 5 schémas directeurs du Sommaire exécutif global (SCH-00-01 à SCH-00-05), les 131 schémas rattachés aux 36 chapitres (CH-01 à CH-36) et les 3 schémas transversaux des Annexes B–D (SCH-AB-01, SCH-AC-01, SCH-AD-01) — soit 139 schémas au total —, couvrant 100 % des 71 familles thématiques et établissant une table de correspondance bidirectionnelle avec les 319 figures sources vérifiées sur disque dans Sources/Tomes/ (253 PlantUML/SVG et 66 Mermaid/PNG).",
-    "targeted_content_description": "Catalogue intégral généré depuis Sources/Cartographie/donnees/prd_schemas_shards/schemas-*.json et Sources/Cartographie/donnees/inventaire-319-diagrammes.json exposant : (1) le tableau maître des 5 schémas transversaux SCH-00-01 à SCH-00-05, des 131 schémas CH-01 à CH-36 et des 3 schémas d'annexes SCH-AB-01, SCH-AC-01 et SCH-AD-01 (identifiant, chapitre ou annexe, domaine, familles couvertes, archétype visuel, notation recommandée, publics cibles, statut de réutilisation, point d'insertion et fiche pédagogique complète : objectif pédagogique, angle de vulgarisation, maquette par zones, flux numérotés ① ② ③, légende chromatique et synthèse doctrinale), et (2) la matrice d'inventaire et de concordance complète des 319 diagrammes d'origine des Tomes 1 à 8 assortie de liens vérifiés vers les sources .puml/.mmd et les rendus .svg/.png.",
+    "executive_summary": "Cette cinquième annexe établit le plan directeur visuel permettant à chaque lecteur — dirigeant métier, juriste, architecte d'entreprise, architecte de solutions ou ingénieur SRE/RSSI — d'appréhender avec rigueur et immédiateté l'architecture, les risques, les obligations réglementaires et les mécanismes de contrôle du PRD sans devoir parcourir d'emblée l'intégralité du corpus normatif. Elle rassemble les 5 schémas directeurs du Sommaire exécutif global (SCH-00-01 à SCH-00-05), les 132 schémas rattachés aux 36 chapitres (CH-01 à CH-36) et les 3 schémas transversaux des Annexes B–D (SCH-AB-01, SCH-AC-01, SCH-AD-01) — soit 140 schémas au total —, couvrant 100 % des 71 familles thématiques et établissant une table de correspondance bidirectionnelle avec les 319 figures sources vérifiées sur disque dans Sources/Tomes/ (253 PlantUML/SVG et 66 Mermaid/PNG).",
+    "targeted_content_description": "Catalogue intégral généré depuis Sources/Cartographie/donnees/prd_schemas_shards/schemas-*.json et Sources/Cartographie/donnees/inventaire-319-diagrammes.json exposant : (1) le tableau maître des 5 schémas transversaux SCH-00-01 à SCH-00-05, des 132 schémas CH-01 à CH-36 et des 3 schémas d'annexes SCH-AB-01, SCH-AC-01 et SCH-AD-01 (identifiant, chapitre ou annexe, domaine, familles couvertes, archétype visuel, notation recommandée, publics cibles, statut de réutilisation, point d'insertion et fiche pédagogique complète : objectif pédagogique, angle de vulgarisation, maquette par zones, flux numérotés ① ② ③, légende chromatique et synthèse doctrinale), et (2) la matrice d'inventaire et de concordance complète des 319 diagrammes d'origine des Tomes 1 à 8 assortie de liens vérifiés vers les sources .puml/.mmd et les rendus .svg/.png.",
     "editorial_guidelines": [
       "Chaque schéma de vulgarisation vise une saisie rigoureuse et immédiate de l'intention architecturale et des mécanismes de contrôle par un lecteur non technicien.",
       "Tout acronyme ou terme technique spécialisé (MCP, A2A, OBO, OPA, Saga, CPO, Wilson, PRR-75) est systématiquement accompagné de l'explicitation de son rôle métier.",
@@ -14063,9 +14142,9 @@
     ]
   },
   "summary_stats": {
-    "total_schemas": 139,
+    "total_schemas": 140,
     "global_schemas_count": 5,
-    "chapter_schemas_count": 131,
+    "chapter_schemas_count": 132,
     "annex_schemas_count": 3,
     "chapters_covered_count": 36,
     "families_covered_count": 71,
@@ -14075,11 +14154,11 @@
     "by_reuse_status": {
       "reemploi_direct": 24,
       "adaptation_vulgarisee": 92,
-      "creation_originale": 23
+      "creation_originale": 24
     },
     "by_visual_archetype": {
       "Comparatif Avant / Après": 22,
-      "Métaphore architecturale en couches": 21,
+      "Métaphore architecturale en couches": 22,
       "Parcours séquentiel illustré": 26,
       "Arbre de décision opérationnel": 15,
       "Échelle graduée de maturité / autonomie": 8,
@@ -14090,13 +14169,13 @@
     "by_recommended_notation": {
       "Mermaid": 23,
       "PlantUML": 58,
-      "Infographie SVG bilingue métier-tech": 58
+      "Infographie SVG bilingue métier-tech": 59
     },
     "by_target_audience": {
-      "Direction / Métier": 113,
-      "Juridique / Conformité": 79,
-      "AE / AS": 138,
-      "Ingénierie / RSSI / SRE": 109
+      "Direction / Métier": 114,
+      "Juridique / Conformité": 80,
+      "AE / AS": 139,
+      "Ingénierie / RSSI / SRE": 110
     },
     "by_domain": {
       "GLOBAL": {
@@ -14149,7 +14228,7 @@
         ]
       },
       "D02": {
-        "schemas_count": 12,
+        "schemas_count": 13,
         "chapters": [
           4,
           5,
@@ -14168,7 +14247,8 @@
           "SCH-06-01",
           "SCH-06-02",
           "SCH-06-03",
-          "SCH-06-04"
+          "SCH-06-04",
+          "SCH-06-05"
         ]
       },
       "D03": {
@@ -14480,12 +14560,13 @@
         "chapter_code": "CH-06",
         "domain_id": "D02",
         "subdomain_node_id": "SUB_D02_03",
-        "schemas_count": 4,
+        "schemas_count": 5,
         "schema_ids": [
           "SCH-06-01",
           "SCH-06-02",
           "SCH-06-03",
-          "SCH-06-04"
+          "SCH-06-04",
+          "SCH-06-05"
         ],
         "families_covered_count": 2
       },

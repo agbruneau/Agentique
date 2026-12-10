@@ -177,3 +177,17 @@ Reconstruction de `Memoire.pdf` après application des correctifs de `aq/audit-c
   - **`Annexe A` (`p. 140–141 / lbl 128–129`) et page finale (`p. 147 / lbl 135`)** : table de correspondance et synthèse de la couche d'orchestration d'entreprise tenant sur `2` pages exactes avec répétition d'en-tête ; page finale `Annexe D` (`p. 147`) inchangée et équilibrée.
 
 **Verdict post-intégration M1a : `PASS`** — `CA-11` intégralement validé à pagination constante (`135/135` pages numérotées, `0` défaut géométrique ni typographique).
+
+---
+
+## Contrôle visuel post-intégration `Fig-3.3.svg` (Planche d'architecture agentique, `29 → 30` figures — `2026-12-10`)
+
+À la suite de l'ajout de la nouvelle planche d'architecture vectorielle `Sources/Memoire/atelier/figures/Fig-3.3.svg` (`1000 × 520 px`, ratio `1,923 ∈ [0,85 ; 2,20]`, six strates horizontales + deux piliers transverses `L6`/`L5` + garde-fous ambres strictement ancrés dans le corpus tripartite Weske 2024 × Vernadat et al. 2025 × Huang 2025) en fin de `§ 3.2.2` et du décalage propre des figures aval du Chapitre 3 (`3.3 → 3.4`, `3.4 → 3.5`, `3.5 → 3.6`), `Compendium/Memoire.pdf` (`4 953 016` octets) a été réassemblé et soumis à une passe géométrique intégrale `pymupdf` ainsi qu'à une inspection visuelle directe à `250 DPI` (`read_file`, rendus temporaires hors dépôt) :
+
+- **Métriques géométriques intégrales (`147/147` pages via `pymupdf`)** : `147` pages PDF totales (`[115 ; 150]`), dimensions uniformes `442,08 × 663,12 pt` (`6,14 × 9,21 po`), `2` pages liminaires sans numéro + `10` pages TDM romaines (`i–x`) + **`135` pages numérotées (`1–135`, strictement `≤ 135`)**, `126` signets TOC (`N1: 15`, `N2: 34`, `N3: 77`), **`30/30` figures intégrées** (`17` SVG natives + `10` PlantUML SVG + `3` PNG), `0` bloc texte hors `page.rect`, `0` artefact `Syntax Error` / `\(` / `\)`.
+- **Pages inspectées visuellement à `250 DPI` (`read_file`)** :
+  - **`Liste des figures` (`p. 19–20 / lbl 7–8`)** : libellé mis à jour à « trente figures », insertion exacte de `Figure 3.3` (`§3.2.2`) et décalage cohérent de `Figure 3.4` (`§3.2.3`), `Figure 3.5` (`§3.3.3`) et `Figure 3.6` (`§3.4.2`) sans page supplémentaire.
+  - **`ch03` `§3.2.2`–`§3.2.3` (`p. 61 / lbl 49`, `p. 62 / lbl 50`, `p. 63 / lbl 51`)** : `Fig-3.2` et le paragraphe d'appel de `Figure 3.3` tiennent proprement en `p. 61` ; **`Fig-3.3.svg` ouvre `p. 62` (`lbl 50`)** avec une netteté exemplaire (`19–24 px` sur `1000 px`), zéro chevauchement, zéro troncature et légende équilibrée ; `Fig-3.4.svg` (`Pyramide ISA-95`) s'insère immédiatement après `§3.2.3` en `p. 63` (`lbl 51`), suivi de `§3.3`–`§3.3.1` sans vide excessif.
+  - **`ch03` aval (`p. 67 / lbl 55`, `p. 70 / lbl 58`)** : `Fig-3.5.svg` (`4C`) en `p. 67` et `Fig-3.6.svg` (`Persistance hybride` + encadré `SQD1`) en `p. 70` ; le `Chapitre 4` demeure ancré en `p. 71` (`lbl 59`), préservant la pagination aval à l'identique (`135` pages numérotées).
+
+**Verdict post-intégration `Fig-3.3.svg` : `PASS`** — `CA-11` intégralement validé à pagination constante (`135/135` pages numérotées, `30/30` figures, `0` défaut géométrique ni typographique).

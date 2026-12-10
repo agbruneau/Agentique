@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-02T11:11:30Z",
+  "timestamp": "2026-12-10T12:52:51Z",
   "mode": "strict",
   "check_deliverables": true,
   "units_checked": [
@@ -22,10 +22,10 @@
   "exit_code": 0,
   "metrics": {
     "word_counts_by_unit": {
-      "liminaire": 2449,
+      "liminaire": 2467,
       "ch01": 3739,
       "ch02": 4989,
-      "ch03": 4882,
+      "ch03": 4974,
       "ch04": 6144,
       "ch05": 4839,
       "ch06": 4937,
@@ -36,8 +36,8 @@
       "annexe-c": 620,
       "annexe-d": 610
     },
-    "body_words": 36186,
-    "total_words": 38635,
+    "body_words": 36278,
+    "total_words": 38745,
     "pdf_total_pages": 147,
     "pdf_numbered_pages": 135,
     "bullet_ratios": {
@@ -49,7 +49,7 @@
       "ch06": 0.0,
       "ch07": 0.0
     },
-    "citations_total": 893
+    "citations_total": 901
   },
   "checks": {
     "CA-01": {
@@ -65,7 +65,7 @@
     "CA-03": {
       "status": "PASS",
       "errors": [],
-      "summary": "893 citation(s) valide(s), 0 source externe"
+      "summary": "901 citation(s) valide(s), 0 source externe"
     },
     "CA-04": {
       "status": "PASS",
@@ -75,7 +75,7 @@
     "CA-05": {
       "status": "PASS",
       "errors": [],
-      "summary": "29 figure(s) valides, appelées et liées"
+      "summary": "30 figure(s) valides, appelées et liées"
     },
     "CA-06": {
       "status": "PASS",

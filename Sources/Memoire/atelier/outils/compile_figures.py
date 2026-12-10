@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Compilateur et validateur géométrique des 29 figures du mémoire (`Fig-1.1` à `Fig-7.3`).
+"""Compilateur et validateur géométrique des 30 figures du mémoire (`Fig-1.1` à `Fig-7.3`).
 
 Prend en charge les sources `.svg` (natif), `.puml` (PlantUML -> `.svg`) et `.mmd`
 (Mermaid CLI -> `.png` haute résolution), valide la structure XML/PNG, la sécurité
@@ -637,7 +637,7 @@ def run_compile_figures(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Compile et valide géométriquement les 29 figures du mémoire (SVG, PlantUML, Mermaid)."
+        description="Compile et valide géométriquement les 30 figures du mémoire (SVG, PlantUML, Mermaid)."
     )
     parser.add_argument(
         "--units",

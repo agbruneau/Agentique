@@ -3,13 +3,13 @@
   "schema_version": "2.0.0",
   "lang": "fr-CA",
   "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Compendium)",
-  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 139 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (879 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
+  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 140 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (879 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
   "corpus_scope": {
     "compendium_pdf_pages": 879,
-    "compendium_markdown_lines": 8751,
+    "compendium_markdown_lines": 8755,
     "compendium_units": 42,
     "compendium_sections": 15,
-    "compendium_schemas": 139,
+    "compendium_schemas": 140,
     "glossary_terms": 79,
     "sources_l_plus": 135,
     "statut_f_excluded": 27,
@@ -22,7 +22,7 @@
     "total_markdown_files": 2,
     "total_tomes": 8,
     "total_pdf_pages": 879,
-    "total_diagrams": 139,
+    "total_diagrams": 140,
     "files": [
       {
         "tome_id": "R",
@@ -491,7 +491,7 @@
       "depth": 0,
       "node_kind": "root",
       "label": "Racine Compendium",
-      "description": "Nœud racine unique représentant le traité unifié « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (Compendium : 15 sections, 42 unités, 139 schémas compilés) et sa concordance avec les 8 Tomes historiques."
+      "description": "Nœud racine unique représentant le traité unifié « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (Compendium : 15 sections, 42 unités, 140 schémas compilés) et sa concordance avec les 8 Tomes historiques."
     },
     {
       "depth": 1,

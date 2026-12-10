@@ -32,11 +32,11 @@ Sous l'abstraction **`OpenSandbox`** (`AAIF`, *Agentic AI Foundation*, `ADR-020`
 
 Sans `/dev/kvm`, le basculement vers `gVisor` ou `WASI 0.2` maintient intacts les invariants du manifeste vérifiés en `G0` par `schemas/sandbox_manifest.schema.json`, `sandbox_manifest.py` et `sandbox_confinement.rego` (`EXIG-SEC-08` à `EXIG-SEC-17`, sous `default allow := false` et `opa test --coverage` à `100,0 %` [3, 4]).
 
-Cet isolement en caissons éphémères (`Firecracker`/`WASI`) dépourvus de sortie réseau assure l'endiguement matériel de **l'agentivité des systèmes** d'entreprise : même si du code généré ou tiers tente d'exploiter l'environnement (`ASI05`), l'hôte et les locataires adjacents restent inaccessibles [1]. La Figure 77 réunit cette échelle d'isolation et les quatre verrous cumulatifs du caisson.
+Cet isolement en caissons éphémères (`Firecracker`/`WASI`) dépourvus de sortie réseau assure l'endiguement matériel de **l'agentivité des systèmes** d'entreprise : même si du code généré ou tiers tente d'exploiter l'environnement (`ASI05`), l'hôte et les locataires adjacents restent inaccessibles [1]. La Figure 78 réunit cette échelle d'isolation et les quatre verrous cumulatifs du caisson.
 
 ![Du cloisonnement poreux au caisson étanche éphémère : exécution du code généré en microVM Firecracker / WASI sans réseau ni secrets](../../schemas/rendus/SCH-21-01.svg)
 
-*Figure 77 — SCH-21-01 : Échelle des frontières d'isolation proscrivant les conteneurs à noyau partagé (runc) au profit de WASI 0.2, gVisor et des microVM Firecracker (cible < 15 ms sur réserve préchauffée), articulée sur les quatre verrous cumulatifs OpenSandbox / SHADI incluant le mandataire vsock hôte injectant le jeton hors microVM et le journal d'exécution immuable hors bac (EXIG-SEC-14, EXIG-SEC-16).*
+*Figure 78 — SCH-21-01 : Échelle des frontières d'isolation proscrivant les conteneurs à noyau partagé (runc) au profit de WASI 0.2, gVisor et des microVM Firecracker (cible < 15 ms sur réserve préchauffée), articulée sur les quatre verrous cumulatifs OpenSandbox / SHADI incluant le mandataire vsock hôte injectant le jeton hors microVM et le journal d'exécution immuable hors bac (EXIG-SEC-14, EXIG-SEC-16).*
 
 Quel que soit le moteur d'isolation sélectionné, la solidité du caisson repose sur quatre verrous cumulatifs et non négociables (`EXIG-SEC-12` à `EXIG-SEC-16`), doublés d'une porte statique séparant génération et exécution (`EXIG-SEC-17`) :
 
@@ -53,11 +53,11 @@ Au-delà de l'isolation des outils et des scripts, les entreprises réglementée
 
 Dans ce schéma, le routeur géofencé n'oriente une charge sensible vers une enclave distante qu'après vérification cryptographique de son attestation matérielle (registres de configuration de plateforme `PCR`, *Platform Configuration Register*, signés par la racine de confiance du processeur et du `GPU`), transposant par analogie architecturale aux moteurs d'inférence le principe d'admission attestée préalable démontré par Metere sur les serveurs d'outils `MCP` [5]. Les clés de déchiffrement demeurent séquestrées au sein du gestionnaire `KMS`/`HSM` sur site appartenant à l'entreprise, hors de l'infrastructure du fournisseur infonuagique (cible indicative `RTT ≤ 35 ms` issue d'`AWS XKS`, hors `L+`). Cette séparation confère au mandant un pouvoir de **déchiquetage cryptographique instantané** : révoquer la clé `HYOK` rend immédiatement illisibles les charges chiffrées en transit ou au repos, même face à un fournisseur tiers ou à une réquisition étrangère.
 
-Une rigueur probatoire stricte interdit toutefois d'ériger les `TEE` en garantie absolue : l'attaque physique **`TEE.fail`** (hors `L+`) sur bus `DDR5` (`< 1 000 $ US`) montre qu'un accès matériel aux barrettes permet d'extraire des secrets d'une enclave mutualisée. En conséquence, `CAP-033` reste conditionnelle sous veille `SIG-016` sans secrets souverains ultimes sur matériel tiers, et toute classe élevée (`EXIG-CON-01`, Classes d'actes `3–5`) maintient une **continuité cognitive bimodèle (`CAP-031`, `POR-006`)** sur grappe souveraine à poids ouverts, exercée chaque trimestre face aux failles `TEE`, révocations `HYOK` ou ruptures de fournisseur (Figure 78).
+Une rigueur probatoire stricte interdit toutefois d'ériger les `TEE` en garantie absolue : l'attaque physique **`TEE.fail`** (hors `L+`) sur bus `DDR5` (`< 1 000 $ US`) montre qu'un accès matériel aux barrettes permet d'extraire des secrets d'une enclave mutualisée. En conséquence, `CAP-033` reste conditionnelle sous veille `SIG-016` sans secrets souverains ultimes sur matériel tiers, et toute classe élevée (`EXIG-CON-01`, Classes d'actes `3–5`) maintient une **continuité cognitive bimodèle (`CAP-031`, `POR-006`)** sur grappe souveraine à poids ouverts, exercée chaque trimestre face aux failles `TEE`, révocations `HYOK` ou ruptures de fournisseur (Figure 79).
 
 ![Enclaves TEE, clés HYOK et continuité bimodèle : préserver la souveraineté sur GPU partagé malgré TEE.fail](../../schemas/rendus/SCH-21-02.svg)
 
-*Figure 78 — SCH-21-02 : Architecture de souveraineté cognitive associant le séquestre de clés HYOK (RTT ≤ 35 ms) aux enclaves matérielles CPU/GPU attestées (TDX, SEV-SNP, NVIDIA CC), tout en intégrant la limite physique DDR5 TEE.fail par la bascule trimestrielle vers une grappe souveraine à poids ouverts.*
+*Figure 79 — SCH-21-02 : Architecture de souveraineté cognitive associant le séquestre de clés HYOK (RTT ≤ 35 ms) aux enclaves matérielles CPU/GPU attestées (TDX, SEV-SNP, NVIDIA CC), tout en intégrant la limite physique DDR5 TEE.fail par la bascule trimestrielle vers une grappe souveraine à poids ouverts.*
 
 ### 21.2.2 Défense SOC/SOAR, analyse de contrôle STPA et coupe-circuit hiérarchisé
 
@@ -74,7 +74,7 @@ Au cœur de cette boucle interopérable `OTel`/`AISPM` → `SIEM`/`SOAR` (`Senti
 3. **Palier `3` — Blueprint ou classe d'agents** : révocation chirurgicale par `ClusterSPIFFEID` d'un gabarit d'agent compromis ou victime d'un emballement récursif entre plateformes SaaS (→ Chapitre 29).
 4. **Palier `4` — Domaine ou région complète** : bascule d'urgence globale vers le mode fermé (`FORCED_OPEN`) lors d'une compromission transversale ou d'un incident systémique `S1`/`S2`.
 
-La maîtrise des délais d'intervention concilie deux horizons complémentaires (→ Chapitres 34 et 36). Le premier vise la coupure locale au `PEP` exigée par `POR-003` en **moins de `10 s`** (`p50 = 50,00 µs`, `max = 0,050 ms` sur `10` essais en Campagne `1` de `Borealis-Bench`, bail `TTL ≤ 5 s`, en évaluation artificielle sans mesure de production). Le second fixe l'éviction globale au fournisseur d'identité (`IdP`, *Identity Provider*) à **`≤ 15 min`** (`CAD26`). Dès `FORCED_OPEN`, `agentgateway` coupe toute requête avant et les routes `vsock`, tandis que le `SOAR` diffuse la **révocation SSF/CAEP** (`OpenID SSF`/`CAEP`, ← Chapitre 17) et l'éviction `SPIFFE` des documents d'identité vérifiables (`SVID`, *SPIFFE Verifiable Identity Document*) sous `15` minutes et déclenche en **moins de `60 s`** le repli `POR-015` vers le flux déterministe `L0` (`BPMN`/`API`) ou `N2` (Tableau 21.1 et Figure 79).
+La maîtrise des délais d'intervention concilie deux horizons complémentaires (→ Chapitres 34 et 36). Le premier vise la coupure locale au `PEP` exigée par `POR-003` en **moins de `10 s`** (`p50 = 50,00 µs`, `max = 0,050 ms` sur `10` essais en Campagne `1` de `Borealis-Bench`, bail `TTL ≤ 5 s`, en évaluation artificielle sans mesure de production). Le second fixe l'éviction globale au fournisseur d'identité (`IdP`, *Identity Provider*) à **`≤ 15 min`** (`CAD26`). Dès `FORCED_OPEN`, `agentgateway` coupe toute requête avant et les routes `vsock`, tandis que le `SOAR` diffuse la **révocation SSF/CAEP** (`OpenID SSF`/`CAEP`, ← Chapitre 17) et l'éviction `SPIFFE` des documents d'identité vérifiables (`SVID`, *SPIFFE Verifiable Identity Document*) sous `15` minutes et déclenche en **moins de `60 s`** le repli `POR-015` vers le flux déterministe `L0` (`BPMN`/`API`) ou `N2` (Tableau 21.1 et Figure 80).
 
 | Palier / Mécanisme | Portée et déclencheur (`STPA` / `AISPM`) | Délai cible et preuve mesurée | Effet sur la voie avant et les sagas (`EXIG-ORC-28`) |
 |---|---|---|---|
@@ -87,7 +87,7 @@ La maîtrise des délais d'intervention concilie deux horizons complémentaires 
 
 ![Coupe-circuits hiérarchisés (< 10 s / 0,050 ms), révocation SSF/CAEP et repli < 60 s : stopper l'emballement sans briser les sagas](../../schemas/rendus/SCH-21-03.svg)
 
-*Figure 79 — SCH-21-03 : Boucle complète de détection AISPM/AIDR et d'intervention SOAR montrant le passage à l'état FORCED_OPEN (< 10 s au PEP / 0,050 ms local), l'éviction SSF/CAEP (≤ 15 min), le repli vers N2/L0 (< 60 s) et le maintien ouvert du canal de compensation Saga EXIG-ORC-28.*
+*Figure 80 — SCH-21-03 : Boucle complète de détection AISPM/AIDR et d'intervention SOAR montrant le passage à l'état FORCED_OPEN (< 10 s au PEP / 0,050 ms local), l'éviction SSF/CAEP (≤ 15 min), le repli vers N2/L0 (< 60 s) et le maintien ouvert du canal de compensation Saga EXIG-ORC-28.*
 
 Une contrainte d'intégrité transactionnelle domine l'architecture du coupe-circuit : **l'arrêt d'urgence de la voie avant NE DOIT JAMAIS interrompre le canal de compensation isolé `Saga`** (`EXIG-ORC-17`, `EXIG-ORC-28`, ← Chapitre 15). Lorsqu'un agent transactionnel engagé dans une séquence multi-étapes est stoppé à mi-parcours d'une écriture réversible avant le point pivot, couper aveuglément toutes ses permissions laisserait des écritures ou réservations orphelines dans les systèmes d'enregistrement (`ERP`, `CRM`, `WMS`, `ITSM`). En séparant physiquement l'identité et le budget de la voie de compensation (`EXIG-ORC-28`) et en gelant simplement la progression avant de l'automate `Temporal` sans détruire les microVM ni les journaux, l'organisation permet aux opérations inverses idempotentes d'achever proprement l'annulation tout en conservant intactes les preuves numériques pour l'examen post-incident et la notification des incidents majeurs étalonnée sur `DORA` (art. `11–12` et `19`, → Chapitre 26) [6].
 
@@ -95,11 +95,11 @@ Sur le plan opérationnel, le coupe-circuit `SIEM`/`SOAR` à quatre paliers (`< 
 
 Enfin, la fiabilité de ces coupe-circuits et des bascules de souveraineté ne se décrète pas : les exigences `EXIG-SEC-26` et `EXIG-ORC-28` imposent des **exercices trimestriels chronométrés** validant en conditions réelles le respect des seuils `< 10 s` (`POR-003`), `< 60 s` (`POR-015`) et de bascule bimodèle (`POR-006`), complétés par un exercice annuel complet de `Red Team` (`EXIG-SEC-23`) impliquant les équipes de sécurité, d'exploitation `SRE` et de gouvernance des risques.
 
-La Figure 80 réunit ces quatre paliers concentriques et l'automate à cinq états préservant `Saga`.
+La Figure 81 réunit ces quatre paliers concentriques et l'automate à cinq états préservant `Saga`.
 
 ![Quatre paliers de rayon d'impact du coupe-circuit et automate à cinq états](../../schemas/rendus/SCH-21-04.svg)
 
-*Figure 80 — SCH-21-04 : Quatre paliers concentriques (`Z1`), automate complet à cinq états (`CLOSED → OPEN → HALF_OPEN`, `CLOSED ↔ DEGRADED`, bascule `FORCED_OPEN` en `Z2`) et sanctuaire `Saga EXIG-ORC-28` (`Z3`).*
+*Figure 81 — SCH-21-04 : Quatre paliers concentriques (`Z1`), automate complet à cinq états (`CLOSED → OPEN → HALF_OPEN`, `CLOSED ↔ DEGRADED`, bascule `FORCED_OPEN` en `Z2`) et sanctuaire `Saga EXIG-ORC-28` (`Z3`).*
 
 ## 21.3 Synthèse architecturale, livrables et portes de contrôle
 

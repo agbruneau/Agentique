@@ -3,7 +3,7 @@
 """Barrière déterministe G1 du Compendium (`verifie_manuscrit.py`).
 
 Contrôle CA-01..CA-12, CA-17, CA-20 (CA-G0-SYNC), CA-21 (owned_concepts),
-CA-22 (charte fr-CA + 139 schémas) et AO-03.
+CA-22 (charte fr-CA + 140 schémas) et AO-03.
 """
 
 from __future__ import annotations
@@ -1229,7 +1229,7 @@ def _check_ca21_owned_concepts(manifest: dict, unit_texts: dict[str, str], check
 
 
 def _check_ca08_schemas(root: Path, manifest: dict, strict: bool = True) -> list[str]:
-    """Contrôle CA-08 & CA-22 (139/139 schémas sources + rendus valides)."""
+    """Contrôle CA-08 & CA-22 (140/140 schémas sources + rendus valides)."""
     try:
         import compile_schemas_compendium as csc  # type: ignore[import-not-found]
         if hasattr(csc, "compile_schemas"):
@@ -1240,8 +1240,8 @@ def _check_ca08_schemas(root: Path, manifest: dict, strict: bool = True) -> list
 
     errors: list[str] = []
     figures = manifest.get("figures", [])
-    if strict and len(figures) != 139:
-        errors.append(f"[CA-08] [CA-22] Nombre de schémas attendu = 139, trouvé {len(figures)}")
+    if strict and len(figures) != 140:
+        errors.append(f"[CA-08] [CA-22] Nombre de schémas attendu = 140, trouvé {len(figures)}")
 
     sch_dir = root / "schemas"
     rendus_dir = sch_dir / "rendus"

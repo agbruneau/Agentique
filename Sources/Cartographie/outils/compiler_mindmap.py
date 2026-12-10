@@ -936,7 +936,7 @@ def _build_schemas_catalog(
     comp_inv: dict[str, Any] | None,
     cat_schemas: dict[str, Any] | None,
 ) -> list[dict[str, Any]]:
-    """Fusionne l'inventaire vérifié des 139 schémas et les métadonnées pédagogiques."""
+    """Fusionne l'inventaire vérifié des 140 schémas et les métadonnées pédagogiques."""
     if not comp_inv:
         return []
     cat_by_id: dict[str, dict[str, Any]] = {}

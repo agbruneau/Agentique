@@ -6,7 +6,7 @@ Construit ``Sources/Cartographie/donnees/synthese-transversale.json`` à partir 
 - du manifeste ``Sources/Compendium/ouvrage/specs/manifest.json`` (`42` unités)
 - du glossaire ``Sources/Compendium/ouvrage/registre/glossaire-termes.json`` (`56` vedettes dont « Agentivité des systèmes »)
 - de ``Sources/Cartographie/donnees/structure-integrale.json`` (`15` sections, `Compendium.md`)
-- de ``Sources/Cartographie/donnees/inventaire-139-schemas-compendium.json`` (`139` schémas)
+- de ``Sources/Cartographie/donnees/inventaire-139-schemas-compendium.json`` (`140` schémas)
 - de ``Sources/Cartographie/donnees/pivots-concordance.json``
 - de ``Sources/Cartographie/donnees/schema-cartographie.json``
 

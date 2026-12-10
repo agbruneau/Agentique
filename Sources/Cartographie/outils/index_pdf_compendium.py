@@ -3,7 +3,7 @@
 """Indexeur PDF déterministe pour ``Compendium/Compendium.pdf``.
 
 Aligne les `404` titres de ``Compendium/Compendium.md`` sur les `403` signets TOC
-du PDF (plus la Table des matières) et localise la page exacte des `139` figures
+du PDF (plus la Table des matières) et localise la page exacte des `140` figures
 ``SCH-00-01`` à ``SCH-AD-01`` ainsi que toute ligne arbitraire.
 """
 

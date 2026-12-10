@@ -22,7 +22,7 @@ Pour vérifier mécaniquement ces trois architectures avant raccordement aux pro
 
 Dans `evalops_prr/prr_validators.py`, `validate_blueprints_and_c40` vérifie via `REQUIRED_BLUEPRINT_IDS` et `REQUIRED_5_SBB_SLOTS` que chaque blueprint renseigne ces cinq `SBB` et couvre `C01–C40`, tandis que les validateurs voisins contrôlent les schémas JSON `Draft 2020-12` (`prr_24_evidence.schema.json`, `adr_2027_b001.schema.json`, `sandbox_manifest.schema.json` dans `policy_saga/sandbox_manifest.py`). Au gel du 2 décembre 2026, le rapport scellé `G0` atteste 83/83 tests `pytest`, 50/50 vecteurs tiers et 45/45 tests `OPA` couvrant à 100,0 % les trois politiques `Rego` en mode fermé (`default allow := false` [7]).
 
-Le contrôle de cohérence interne (*dossier source Tome 1*, § 45.15, Figure 104) impose en outre la continuité du cycle de vie complet — naissance, vie et mort — sur `C1–C8` : émission de jetons vérifiables dès l'inscription au catalogue, exécution coordonnée de `RFC 8693`, de l'autorisation par arête, d'`OpenTelemetry` et de la rotation post-quantique, puis propagation immédiate des révocations afin que l'archive conserve une imputabilité intacte.
+Le contrôle de cohérence interne (*dossier source Tome 1*, § 45.15, Figure 105) impose en outre la continuité du cycle de vie complet — naissance, vie et mort — sur `C1–C8` : émission de jetons vérifiables dès l'inscription au catalogue, exécution coordonnée de `RFC 8693`, de l'autorisation par arête, d'`OpenTelemetry` et de la rotation post-quantique, puis propagation immédiate des révocations afin que l'archive conserve une imputabilité intacte.
 
 | Emplacement SBB (`Tableau 12`, *Tome 2*) | Plan d'appartenance | Module exécutable (`trousse/`) | Propriété mécanique vérifiée à la porte `G0` |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Le contrôle de cohérence interne (*dossier source Tome 1*, § 45.15, Figure 10
 
 ![Cycle Naissance, Vie et Mort d'un agent sur les strates C1–C8](../../schemas/rendus/SCH-29-04.svg)
 
-*Figure 104 — SCH-29-04 : Continuité du cycle Naissance, Vie et Mort sur les strates `C1–C8` (§ 45.15 du Tome 1).*
+*Figure 105 — SCH-29-04 : Continuité du cycle Naissance, Vie et Mort sur les strates `C1–C8` (§ 45.15 du Tome 1).*
 
 ### 29.1.2 Blueprint 1 : traitement transactionnel réglementé orienté SoR (bp1_assistant_interne)
 
@@ -67,7 +67,7 @@ Ce blueprint superpose deux strates complémentaires. Sur la **strate macro-rég
 
 Sur la **strate intra-domaine chorégraphiée**, un `Event Mesh` (`Solace` à routage dynamique de maillage `DMR` ou `Kafka Cluster Linking`) transporte des enveloppes `CloudEvents` typées sous contrats `AsyncAPI 3.0` avec journal chaîné (`AuditChainLedger` dans `authz_pqc_audit`, ← Chapitre 22 et → Chapitre 35 ; critère `C20`, Annexe D), durée de vie `ce_ttl`, files de reprise et file de lettres mortes (*Dead Letter Queue*, `DLQ`). L'architecte y arbitre explicitement entre réplication synchrone (`RPO = 0`) pour les ordres d'achat ou règlements fermes et réplication asynchrone à décalages préservés pour les flux télémétriques à fort débit. À la frontière, toute carte d'agent (*AgentCard*) ou pièce jointe entrante est traitée comme non fiable, filtrée contre la falsification de requête côté serveur (*Server-Side Request Forgery*, `SSRF` [2]) et les injections indirectes [8] et interrompue via `CancelTask` [2] sur dépassement de délai ou d'enveloppe `FinOps`, tandis que la passerelle pallie les lacunes de `a2a-tck` (`1.0.0.alpha3`, `CARD-SIGN-001` à `004` `NOT_AUTOMATABLE` sans vecteurs `a2a-jcs-v01` [3]).
 
-En synthèse, l'entreprise ventile ses cas sur `bp1` (mutations `SoR`), `bp2` (corpus souverains sans sortie externe *Zero-Egress*) et `bp3` (maillage multi-entités `B2B`) au-dessus d'un socle unique (`SPIFFE`, `OpenTelemetry`, `OPA` [7]), comme le comparent le Tableau 29.2 et la Figure 105.
+En synthèse, l'entreprise ventile ses cas sur `bp1` (mutations `SoR`), `bp2` (corpus souverains sans sortie externe *Zero-Egress*) et `bp3` (maillage multi-entités `B2B`) au-dessus d'un socle unique (`SPIFFE`, `OpenTelemetry`, `OPA` [7]), comme le comparent le Tableau 29.2 et la Figure 106.
 
 | Blueprint (*dossier source Tome 8*) | Concordance (*dossier source Tome 6*) | Systèmes d'entreprise cibles et critères clés | Pile technique et protocolaire principale | Garants de sécurité et de résilience |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ En synthèse, l'entreprise ventile ses cas sur `bp1` (mutations `SoR`), `bp2` (c
 
 ![Anatomie comparée des trois blueprints de référence (bp1 SoR, bp2 enclave RAG ACL, bp3 maillage B2B) sur C1–C8 et C01–C40](../../schemas/rendus/SCH-29-01.svg)
 
-*Figure 105 — SCH-29-01 : Comparaison des blueprints `bp1_assistant_interne` (`Z1`, Tome 6 § 14.1), `bp2_rag_entreprise_acl` (`Z2`, Tome 6 § 14.3) et `bp3_orchestration_multi_agents_b2b` (`Z3`, Tome 6 § 14.2) assemblés sur les strates `C1–C8` (socle d'illustration à 565 contrôles), les 5 `SBB` du `Tableau 12` (Tome 2) et la validation mécanique `C01–C40` en `G0`.*
+*Figure 106 — SCH-29-01 : Comparaison des blueprints `bp1_assistant_interne` (`Z1`, Tome 6 § 14.1), `bp2_rag_entreprise_acl` (`Z2`, Tome 6 § 14.3) et `bp3_orchestration_multi_agents_b2b` (`Z3`, Tome 6 § 14.2) assemblés sur les strates `C1–C8` (socle d'illustration à 565 contrôles), les 5 `SBB` du `Tableau 12` (Tome 2) et la validation mécanique `C01–C40` en `G0`.*
 
 ## 29.2 Fédération multi-SaaS, reprise Cognitive DR et réseau B2B Palier 3
 
@@ -87,7 +87,7 @@ En synthèse, l'entreprise ventile ses cas sur `bp1` (mutations `SoR`), `bp2` (c
 
 Une grande entreprise cohabite simultanément avec cinq suites applicatives majeures : `Salesforce Agentforce` (`CRM`), `ServiceNow` (`ITSM` et gestion des services sur le terrain `FSM`), `SAP Joule` sur `S/4HANA` (`ERP` et grand livre), `Microsoft Copilot Studio` (bureautique) et `Workday` (`SIRH`). Laisser ces « jardins clos » s'appeler latéralement engendre un maillage quadratique ingouvernable et la fuite d'invariants fiscaux ou de confidentialité (tels les dossiers salariaux `Workday` sous la Loi 25 [6]).
 
-La décision `ADR-015` impose la **fédération gouvernée par gravité des données** (`Z1` de la Figure 106), évaluant l'affinité selon la part d'écritures, d'invariants critiques et d'obligations de résidence portés par chaque `SoR` :
+La décision `ADR-015` impose la **fédération gouvernée par gravité des données** (`Z1` de la Figure 107), évaluant l'affinité selon la part d'écritures, d'invariants critiques et d'obligations de résidence portés par chaque `SoR` :
 
 - **Localité intra-domaine (≥ 85 % d'appels locaux)** : Une tâche cantonnée à un seul `SoR` s'exécute localement dans le spécialiste natif de cette suite, préservant permissions fines et crédits unitaires `SaaS`.
 - **Enrichissement ponctuel en lecture** : La lecture d'un statut voisin transite par la passerelle neutre `agentgateway` et un serveur `MCP` en lecture seule, sans transfert d'orchestration.
@@ -99,28 +99,28 @@ Par cette élévation des `< 15 %` de flux trans-plateformes, le noyau posséd�
 
 ![Fédération multi-SaaS par gravité (≥ 85 % local), reprise Cognitive DR (RTO < 15 minutes) et sas B2B Palier 3 (vLEI / Diplomate ↔ Évaluateur)](../../schemas/rendus/SCH-29-02.png)
 
-*Figure 106 — SCH-29-02 : Boucle de stabilité d'un parc fédéré articulant l'ancrage local par gravité des données (`Z1`, `ADR-015`), la bascule souveraine `Cognitive DR` visant un `RTO < 15 min` (`Z2`, `ADR-027`) et les quatre verrous du sas `B2B` au Palier 3 (`Z3`, `POR-013`).*
+*Figure 107 — SCH-29-02 : Boucle de stabilité d'un parc fédéré articulant l'ancrage local par gravité des données (`Z1`, `ADR-015`), la bascule souveraine `Cognitive DR` visant un `RTO < 15 min` (`Z2`, `ADR-027`) et les quatre verrous du sas `B2B` au Palier 3 (`Z3`, `POR-013`).*
 
 ### 29.2.2 Reprise après sinistre cognitif (Cognitive DR, ADR-027)
 
-Basculer à chaud vers un modèle à poids ouverts d'une autre famille lors d'une panne, saturation tarifaire ou dépréciation d'un fournisseur frontière altère la verbosité et brise les schémas `JSON` des appels `MCP`. La décision `ADR-027` (`Cognitive DR`, contrôles `F-07` et `R-11`, *dossier source Tome 3*, § 46.11–46.13) institue donc une continuité cognitive testée par exercice trimestriel (ou au moins annuel), autour d'une cible de conception interne sans source externe d'un objectif de temps de reprise (`RTO`) inférieur à 15 min et d'un `RPO = 0`, soutenue par quatre mécanismes (`Z2` de la Figure 106) :
+Basculer à chaud vers un modèle à poids ouverts d'une autre famille lors d'une panne, saturation tarifaire ou dépréciation d'un fournisseur frontière altère la verbosité et brise les schémas `JSON` des appels `MCP`. La décision `ADR-027` (`Cognitive DR`, contrôles `F-07` et `R-11`, *dossier source Tome 3*, § 46.11–46.13) institue donc une continuité cognitive testée par exercice trimestriel (ou au moins annuel), autour d'une cible de conception interne sans source externe d'un objectif de temps de reprise (`RTO`) inférieur à 15 min et d'un `RPO = 0`, soutenue par quatre mécanismes (`Z2` de la Figure 107) :
 
 1. **Enveloppe `Open Responses` et purge des états opaques** : Aucun code métier n'importe un kit propriétaire ; sur incident, l'adaptateur écarte les blocs de délibération chiffrés du fournisseur défaillant et reconstruit le contexte à partir du journal canonique des événements et réponses d'outils validées.
 2. **Double profil précompilé en CI/CD** : Chaque agent critique maintient un profil nominal et un profil jumeau sur grappe souveraine (`vLLM` ou `SGLang`, décodage contraint `MCP`). Sous `ADR-027` (*dossier source Tome 3*, § 46.11), l'homologation exige `pass^5_DR ≥ 0,94 · pass^5_nominal` ; la bande `[0,90 · pass^5_nominal ; 0,94 · pass^5_nominal[` est recalée en nominal mais admise en secours (`cognitive_dr_switch.py`) sous plafonds d'humain sur la boucle (`HOTL`, `Human-on-the-Loop`) resserrés (−15 % à −25 %, facteur 0,80), tandis que `< 0,90 · pass^5_nominal` dévie vers la file humaine (`SAFE_HOLD_L2_HUMAN_QUEUE`).
 3. **Plongements vectoriels internes ouverts et préchargement `NVMe`** : L'indexation vectorielle utilise dès l'origine un modèle multilingue ouvert interne (couplé à l'algorithme lexical *Best Matching 25*, `BM25`) gardant 100 % des index interrogeables sans réindexation, avec poids de relève préchargés sur `NVMe` sous 180 s.
 4. **Resserrement prudentiel `HOTL`** : Sur la grappe de secours, le moteur de politiques abaisse de 15 à 25 % les plafonds d'engagement autonome sans perte transactionnelle (`RPO = 0`).
 
-Le chronogramme cible `RTO < 15 min` (*dossier source Tome 3*, § 46.11, Figure 107) enchaîne : (1) détection (`cognitive_dr_switch.py` : taux d'erreur ≥ 0,08, `p95_ttft_ms ≥ 12 000` ou ≥ 25 erreurs `429`/`5xx`), quiescence `Temporal` (`RPO = 0`) et purge `Open Responses` (`T + 30 s` en gabarit) ; (2) bascule passerelle et préchargement `NVMe` (≤ 180 s, `T + 3 min`) ; (3) validation *Canary* distinguant `[0,90 · pass^5_nominal ; 0,94 · pass^5_nominal[` (`HOTL` à 0,80) et `< 0,90 · pass^5_nominal` (file humaine, `T + 12 min`). Ce budget cible instrumente la résilience opérationnelle et la maîtrise des tiers attendues par `BSIF E-23` [5] (avec `BSIF B-10`), sans que ni les 15 min ni la cadence d'exercice ne figurent textuellement dans `E-23` [5].
+Le chronogramme cible `RTO < 15 min` (*dossier source Tome 3*, § 46.11, Figure 108) enchaîne : (1) détection (`cognitive_dr_switch.py` : taux d'erreur ≥ 0,08, `p95_ttft_ms ≥ 12 000` ou ≥ 25 erreurs `429`/`5xx`), quiescence `Temporal` (`RPO = 0`) et purge `Open Responses` (`T + 30 s` en gabarit) ; (2) bascule passerelle et préchargement `NVMe` (≤ 180 s, `T + 3 min`) ; (3) validation *Canary* distinguant `[0,90 · pass^5_nominal ; 0,94 · pass^5_nominal[` (`HOTL` à 0,80) et `< 0,90 · pass^5_nominal` (file humaine, `T + 12 min`). Ce budget cible instrumente la résilience opérationnelle et la maîtrise des tiers attendues par `BSIF E-23` [5] (avec `BSIF B-10`), sans que ni les 15 min ni la cadence d'exercice ne figurent textuellement dans `E-23` [5].
 
 Dans un parc multisectoriel d'entreprise, cette bascule `Cognitive DR` protège uniformément la continuité des commandes logistiques sur l'`ERP`, le traitement des incidents critiques dans l'`ITSM` et l'instruction des dossiers financiers ou assurantiels. Plutôt que de figer l'activité métier lorsqu'une région d'inférence externe subit une panne prolongée ou révoque un modèle sous préavis court, le plan de contrôle durable conserve chaque transaction en attente exacte et reprend l'exécution sur la grappe interne avec des contrats `MCP` identiques.
 
 ![Chronogramme Cognitive DR sous RTO < 15 minutes et bandes pass^5_DR](../../schemas/rendus/SCH-29-05.svg)
 
-*Figure 107 — SCH-29-05 : Chronogramme `Cognitive DR` (`T+30 s`, `T+3 min`, `T+12 min`) et trois bandes `pass^5_DR` (`ADR-027`).*
+*Figure 108 — SCH-29-05 : Chronogramme `Cognitive DR` (`T+30 s`, `T+3 min`, `T+12 min`) et trois bandes `pass^5_DR` (`ADR-027`).*
 
 ### 29.2.3 Ouverture conditionnelle aux réseaux B2B fédérés au Palier 3 (POR-013)
 
-L'automatisation inter-organisations entièrement fédérée reste strictement proscrite en conseil, vente et convenance (`D2`, incluant la gestion de patrimoine) et en conformité, lutte antiblanchiment et gestion des risques (`D6`). Ailleurs, son ouverture est différée au **Palier 3 (horizon 2033–2035)** sous la porte `POR-013` et les signaux `SIG-007` et `SIG-110` (`Z3` de la Figure 106). Conformément à `DEC-012` et `INI-046` à `INI-048`, tout échange `B2B` autonome cumule quatre verrous :
+L'automatisation inter-organisations entièrement fédérée reste strictement proscrite en conseil, vente et convenance (`D2`, incluant la gestion de patrimoine) et en conformité, lutte antiblanchiment et gestion des risques (`D6`). Ailleurs, son ouverture est différée au **Palier 3 (horizon 2033–2035)** sous la porte `POR-013` et les signaux `SIG-007` et `SIG-110` (`Z3` de la Figure 107). Conformément à `DEC-012` et `INI-046` à `INI-048`, tout échange `B2B` autonome cumule quatre verrous :
 
 1. **Identité légale vérifiable `GLEIF vLEI` et rôle `OOR` (`CAP-041`)** : Preuve cryptographique ouverte d'existence morale et de rôle organisationnel officiel (*Official Organizational Role*, `OOR`) sous `vLEI` (`ISO 17442-3`, *Key Event Receipt Infrastructure* `KERI` / *Authentic Chained Data Container* `ACDC`) [1], la sous-page institutionnelle de gouvernance en `HTTP 404` demeurant consignée en Statut F (`AO-01`) compensé par les spécifications ouvertes [1].
 2. **Connecteurs `Dataspace` et contrats `ODRL 2.2` (`CAP-027`)** : Exécution déterministe des politiques d'usage, de durée et de finalité en *Open Digital Rights Language* (`ODRL 2.2`).
@@ -141,7 +141,7 @@ Sur le plan architectural, les trois divisions activent symétriquement `bp1`, `
 
 Sur les trois filiales, l'élévation des `< 15 %` de flux trans-plateformes (`ADR-015`) vers la couche d'orchestration d'entreprise empêche tout maillage latéral non gouverné. Chez `BEL` et `BSN` (à titre illustratif sous `DC-P11`/`DC-P12`), elle relie écarts qualité `WMS`/`MES`/`SAP` (`bp3`, en amont de `CAP-028`) et escalades télématiques `ServiceNow`/`Salesforce`, tandis que chez `BCA` elle coordonne souscription, `Core Banking` et avis `Loi 25` [6] sous cloisonnement juridique.
 
-Par hygiène sectorielle et probatoire (`DC-P11`, `DC-P12`, règle documentaire `DC-C27` et `CA-10`, Tableau 29.3 et Figure 108), seules la filiale financière `BCA` et la couche logicielle déterministe relèvent du périmètre démontré (`BEL` et `BSN` demeurant illustratives). **Toutes les métriques narratives fictives** du scénario `Groupe Boréal Inc.` (`6,8 G$ CA` de revenus, 14 500 employés, `41 000 $ CA` d'incident ou bascule simulée en 11 min et 14 s) sont frappées d'**exclusion probante absolue**. Seuls font foi en audit les résultats reproductibles d'évaluation artificielle *Framework for Evaluation in Design Science* (`FEDS`) : les 108/108 blocs syntaxiquement valides de **`Borealis-Bench`** consignés au *dossier source Tome 3* (90 blocs exécutés en CI dont 9 modules Python à assertions comportementales et l'extrait 47.7, et 18 schémas conceptuels). Ces preuves du corpus s'appuient localement sur les 83/83 tests `pytest`, 50/50 vecteurs tiers et 45/45 tests `OPA` (100,0 % sur `default allow := false` [7]) de la trousse du *dossier source Tome 8* (rapport scellé `G0`).
+Par hygiène sectorielle et probatoire (`DC-P11`, `DC-P12`, règle documentaire `DC-C27` et `CA-10`, Tableau 29.3 et Figure 109), seules la filiale financière `BCA` et la couche logicielle déterministe relèvent du périmètre démontré (`BEL` et `BSN` demeurant illustratives). **Toutes les métriques narratives fictives** du scénario `Groupe Boréal Inc.` (`6,8 G$ CA` de revenus, 14 500 employés, `41 000 $ CA` d'incident ou bascule simulée en 11 min et 14 s) sont frappées d'**exclusion probante absolue**. Seuls font foi en audit les résultats reproductibles d'évaluation artificielle *Framework for Evaluation in Design Science* (`FEDS`) : les 108/108 blocs syntaxiquement valides de **`Borealis-Bench`** consignés au *dossier source Tome 3* (90 blocs exécutés en CI dont 9 modules Python à assertions comportementales et l'extrait 47.7, et 18 schémas conceptuels). Ces preuves du corpus s'appuient localement sur les 83/83 tests `pytest`, 50/50 vecteurs tiers et 45/45 tests `OPA` (100,0 % sur `default allow := false` [7]) de la trousse du *dossier source Tome 8* (rapport scellé `G0`).
 
 Enfin, cette architecture tricéphale DOIT demeurer réversible par construction : chaque actif de contrôle (définitions `Temporal`, schémas `MCP`, politiques `Rego` [7], graphes `CoALA` et jeux `EvalOps`) repose sur des formats ouverts couverts par les clauses de sortie réglementaires (`BSIF B-10` et règlement européen sur les données *Data Act*, ← Chapitre 27), et aucune promotion en production n'est permise sans exécution concluante de son contrat de tests automatisés.
 
@@ -155,7 +155,7 @@ Enfin, cette architecture tricéphale DOIT demeurer réversible par construction
 
 ![Du fil rouge illustratif Groupe Boréal Inc. (BEL/BCA/BSN) au banc reproductible Borealis-Bench (108 blocs CI, DC-P11 et DC-P12)](../../schemas/rendus/SCH-29-03.svg)
 
-*Figure 108 — SCH-29-03 : Séparation entre le câblage pédagogique tricéphale `Groupe Boréal Inc.` (`BEL`/`BCA`/`BSN`, `Z1`), le filtre rouge d'exclusion des métriques fictives `DC-P11`/`DC-P12` et de la règle documentaire `DC-C27` (`Z2`) et les 108 blocs CI exécutables de `Borealis-Bench` (`Z3`).*
+*Figure 109 — SCH-29-03 : Séparation entre le câblage pédagogique tricéphale `Groupe Boréal Inc.` (`BEL`/`BCA`/`BSN`, `Z1`), le filtre rouge d'exclusion des métriques fictives `DC-P11`/`DC-P12` et de la règle documentaire `DC-C27` (`Z2`) et les 108 blocs CI exécutables de `Borealis-Bench` (`Z3`).*
 
 Ces trois blueprints d'intégration et les contrats `Borealis-Bench` préparent le Chapitre 30, consacré à l'industrialisation `GitOps` de l'automatisation agentique sur plateforme agentique interne (*Internal Agentic Platform*, `IAP`), à la neutralisation de l'asymétrie des suites d'entreprise, aux douze anti-patrons bloquants et à la sortie programmée de l'automatisation robotisée des processus (*Robotic Process Automation*, `RPA`) fragile.
 

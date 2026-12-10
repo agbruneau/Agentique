@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Inventorie les 139 schémas compilés du Compendium (SCH-00-01 à SCH-AD-01).
+"""Inventorie les 140 schémas compilés du Compendium (SCH-00-01 à SCH-AD-01).
 
 Vérifie :
-- le catalogue des 139 figures dans ``Sources/Compendium/ouvrage/specs/manifest.json``
-- la présence sur disque de 139/139 fichiers sources dans ``Sources/Compendium/ouvrage/schemas/``
-- la présence sur disque de 139/139 rendus dans ``Sources/Compendium/ouvrage/schemas/rendus/``
+- le catalogue des 140 figures dans ``Sources/Compendium/ouvrage/specs/manifest.json``
+- la présence sur disque de 140/140 fichiers sources dans ``Sources/Compendium/ouvrage/schemas/``
+- la présence sur disque de 140/140 rendus dans ``Sources/Compendium/ouvrage/schemas/rendus/``
 - la ligne exacte d'inclusion de chaque figure dans ``Compendium/Compendium.md``
   et dans son unité source ``Sources/Compendium/ouvrage/manuscrit/...``
 
@@ -137,7 +137,7 @@ def _locate_figure_line(
 
 
 def build_compendium_schemas_inventory(repo_root: Path) -> dict[str, Any]:
-    """Construit l'inventaire vérifié des 139 schémas du Compendium."""
+    """Construit l'inventaire vérifié des 140 schémas du Compendium."""
     from index_pdf_compendium import CompendiumPdfIndex  # noqa: E402
 
     ouvrage_dir = repo_root / "Sources" / "Compendium" / "ouvrage"
@@ -157,8 +157,8 @@ def build_compendium_schemas_inventory(repo_root: Path) -> dict[str, Any]:
 
     units_by_id: dict[str, dict[str, Any]] = {u["id"]: u for u in manifest["units"]}
     figures_raw: list[dict[str, Any]] = manifest["figures"]
-    if len(figures_raw) != 139:
-        raise ValueError(f"Nombre de figures attendu = 139, trouvé {len(figures_raw)}")
+    if len(figures_raw) != 140:
+        raise ValueError(f"Nombre de figures attendu = 140, trouvé {len(figures_raw)}")
 
     source_files_on_disk = {
         p.resolve()
@@ -285,7 +285,7 @@ def build_compendium_schemas_inventory(repo_root: Path) -> dict[str, Any]:
 
 def main() -> int:
     """Point d'entrée CLI générant ``Sources/Cartographie/donnees/inventaire-139-schemas-compendium.json``."""
-    parser = argparse.ArgumentParser(description="Inventorie les 139 schémas compilés du Compendium.")
+    parser = argparse.ArgumentParser(description="Inventorie les 140 schémas compilés du Compendium.")
     parser.add_argument(
         "--repo-root",
         type=Path,
@@ -307,8 +307,8 @@ def main() -> int:
     out_path.write_text(serialized, encoding="utf-8", newline="\n")
     t = payload["totals"]
     print(
-        f"Inventaire Compendium -> {out_path} : {t['figures_count']}/139 figures, "
-        f"{t['verified_sources_on_disk']}/139 sources, {t['verified_renders_on_disk']}/139 rendus, "
+        f"Inventaire Compendium -> {out_path} : {t['figures_count']}/140 figures, "
+        f"{t['verified_sources_on_disk']}/140 sources, {t['verified_renders_on_disk']}/140 rendus, "
         f"moteurs={t['by_engine']}"
     )
     return 0

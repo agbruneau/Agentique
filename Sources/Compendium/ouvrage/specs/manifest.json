@@ -314,6 +314,7 @@
         "SCH-06-01",
         "SCH-06-02",
         "SCH-06-03",
+        "SCH-06-05",
         "SCH-06-04"
       ],
       "families": [
@@ -1603,8 +1604,8 @@
       "id": "annexe-e",
       "kind": "annex",
       "generated_from_registry": true,
-      "file": "manuscrit/13 - Annexes/Annexe E - Catalogue des 139 schemas et 319 figures.md",
-      "title": "Annexe E — Plan directeur et catalogue intégral des 139 schémas d'architecture des écosystèmes d'entreprise et correspondance avec les 319 figures du Corpus",
+      "file": "manuscrit/13 - Annexes/Annexe E - Catalogue des 140 schemas et 319 figures.md",
+      "title": "Annexe E — Plan directeur et catalogue intégral des 140 schémas d'architecture des écosystèmes d'entreprise et correspondance avec les 319 figures du Corpus",
       "target_words": 3500,
       "min_words": 3220,
       "max_words": 3780,
@@ -2245,6 +2246,21 @@
         "decisions-architecture-adr-001-031",
         "douze-principes-directeurs-prin",
         "principes-architecture-pri-001-015"
+      ]
+    },
+    {
+      "id": "SCH-06-05",
+      "unit": "ch06",
+      "engine": "svg",
+      "notation": "Infographie SVG bilingue métier-tech",
+      "status": "",
+      "title": "Planche synoptique de l'architecture de référence en six couches horizontales, deux piliers transversaux, socle déterministe L0 et points de contrôle PC1–PC5",
+      "families_covered": [
+        "FAM_D02_03_02"
+      ],
+      "themes_vulgarized": [
+        "architecture-reference-6-couches-2-piliers",
+        "architecture-reference-six-couches-pc1-pc5"
       ]
     },
     {

@@ -9,7 +9,7 @@
 | **Date de publication** | novembre 2026 (gel des faits : 30 novembre 2026) |
 | **Régime de diffusion** | `CC BY 4.0` pour le manuscrit et les figures ; licence `MIT` pour l'outillage éditorial |
 | **Champs disciplinaires** | Gestion des processus d'affaires (`BPM`), architectures d'entreprise et orientées services (`SOA`), interopérabilité des systèmes collaboratifs et automatisés, `Agentic AI`, systèmes multi-agents (`MAS`) et cybersécurité agentique |
-| **Périmètre structurel** | 7 chapitres, 26 sections, 73 sous-sections, 29 figures, bibliographie primaire et 4 annexes techniques (`A` à `D`) |
+| **Périmètre structurel** | 7 chapitres, 26 sections, 73 sous-sections, 30 figures, bibliographie primaire et 4 annexes techniques (`A` à `D`) |
 | **Corpus fondateur exclusif** | Weske, 2024 ; Vernadat et al., 2025 ; Huang, 2025 (notices détaillées et index croisé dans la bibliographie primaire) |
 
 # Résumé
@@ -46,7 +46,7 @@ Le présent document revêt une portée strictement consultative **`non-avis`** 
 
 # Liste des figures
 
-Les vingt-neuf figures du mémoire sont recensées ci-dessous dans l'ordre d'apparition.
+Les trente figures du mémoire sont recensées ci-dessous dans l'ordre d'apparition.
 
 | Figure | Légende exacte | Section |
 | :--- | :--- | :---: |
@@ -59,9 +59,10 @@ Les vingt-neuf figures du mémoire sont recensées ci-dessous dans l'ordre d'app
 | Figure 2.4 | Diagramme de Venn des angles morts d'intersection `BPM` × Interopérabilité × `MAS` | §2.4.3 |
 | Figure 3.1 | Architecture fédérée `Build Time` / `Runtime`, couplage `Case Handling`–mémoire agentique et cycle d'ingénierie unifié | §3.1.3 |
 | Figure 3.2 | Architecture de référence hybride : alignement `Seven-Layer AI Agent Architecture` × `WfMC Reference Architecture` × composition `SOA` | §3.2.2 |
-| Figure 3.3 | Projection verticale sur la pyramide d'automatisation `ISA-95`, les `CPS` et les modules de contrôle robotique hybride | §3.2.3 |
-| Figure 3.4 | Pile protocolaire et fonctionnelle des quatre paliers du modèle `4C` pour l'orchestration multi-agents | §3.3.3 |
-| Figure 3.5 | Architecture hybride de persistance (`Common Data Environment` par opposition à `Blockchain` `Layer 1` / `Layer 2`) et boucle d'incitatifs tokenisés | §3.4.2 |
+| Figure 3.3 | Planche d'architecture agentique de référence (`L1`–`L7` × `WfMC` × `SOA`) : six strates, deux piliers transverses et garde-fous | §3.2.2 |
+| Figure 3.4 | Projection verticale sur la pyramide d'automatisation `ISA-95`, les `CPS` et les modules de contrôle robotique hybride | §3.2.3 |
+| Figure 3.5 | Pile protocolaire et fonctionnelle des quatre paliers du modèle `4C` pour l'orchestration multi-agents | §3.3.3 |
+| Figure 3.6 | Architecture hybride de persistance (`Common Data Environment` par opposition à `Blockchain` `Layer 1` / `Layer 2`) et boucle d'incitatifs tokenisés | §3.4.2 |
 | Figure 4.1 | Orchestration d'instances multiples dynamiques et de synchronisation partielle en `BPMN` et traduction formelle en `Workflow Net` / `YAWL` | §4.1.3 |
 | Figure 4.2 | Architecture de co-modélisation hybride : `Data Object Lifecycles`, `Decision Requirements Diagram (DRD)` `DMN` et garde-fous déclaratifs | §4.2.3 |
 | Figure 4.3 | Chorégraphie multi-agents de négociation et de compétition, et critère de raffinement `Public-to-Private` | §4.3.2 |

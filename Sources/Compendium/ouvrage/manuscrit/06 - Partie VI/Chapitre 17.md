@@ -37,13 +37,13 @@ Les limites d'autorisation granulaires sont exprimées au moyen des requêtes d'
 
 En parallèle, un jeton porteur non lié à son détenteur constitue une vulnérabilité critique illustrée par les vols de jetons `OAuth` (campagne `UNC6395` d'août 2025 sur `Salesloft Drift` et `Salesforce`, repère hors sources `L+` du chapitre à confirmer). En articulation avec le socle `IAM` (← Chapitre 16, § 16.2.1), la meilleure pratique courante `RFC 9700` (`BCP 240`, *Best Current Practice*, janvier 2025) proscrit l'octroi par mot de passe (`MUST NOT`), déconseille l'implicite (`SHOULD NOT`, interdit par `EXIG-IAM-13`), prescrit `PKCE` (*Proof Key for Code Exchange*, généralisé en `PKCE S256`) et recommande des jetons liés à l'expéditeur [13]. Elle s'articule avec `RFC 9207` sur l'identification de l'émetteur (`iss`, prévenant la confusion d'émetteur) et `RFC 9728` sur les métadonnées de ressources protégées adoptées pour `MCP` [12, 13, 14] (Tableau 17.1).
 
-Pour toute opération en palier `P2`, `P3`, `P1` sensible ou risque élevé (`EXIG-IAM-13` à `EXIG-IAM-15`), l'architecture impose soit `mTLS` (`RFC 8705`, `cnf["x5t#S256"]`), soit `DPoP` (`RFC 9449`) [4, 11, 13] (Figure 64). L'en-tête `dpop+jwt` lie l'empreinte de clé `cnf["jkt"]`, la méthode HTTP `htm`, l'URI cible `htu`, le condensat du jeton `ath` et un identifiant unique `jti` anti-rejeu [4]. Dans le sillage de la brièveté prônée par `RFC 9700` [13], le profil `EXIG-IAM-15` / `PRR S-05` plafonne la validité à 15 minutes (`TTL ≤ 15 min`) sans jeton de rafraîchissement silencieux pour les délégations autonomes.
+Pour toute opération en palier `P2`, `P3`, `P1` sensible ou risque élevé (`EXIG-IAM-13` à `EXIG-IAM-15`), l'architecture impose soit `mTLS` (`RFC 8705`, `cnf["x5t#S256"]`), soit `DPoP` (`RFC 9449`) [4, 11, 13] (Figure 65). L'en-tête `dpop+jwt` lie l'empreinte de clé `cnf["jkt"]`, la méthode HTTP `htm`, l'URI cible `htu`, le condensat du jeton `ath` et un identifiant unique `jti` anti-rejeu [4]. Dans le sillage de la brièveté prônée par `RFC 9700` [13], le profil `EXIG-IAM-15` / `PRR S-05` plafonne la validité à 15 minutes (`TTL ≤ 15 min`) sans jeton de rafraîchissement silencieux pour les délégations autonomes.
 
 En marge de ce socle ratifié, le Tome 1 (§ 17.6.2) évalue quatre approches de traçabilité multi-sauts : jetons imbriqués, accréditations vérifiables chaînées, journalisation corrélée et atténuation par *caveats* incluant `Macaroons`, `Biscuit` et `GNAP` (`RFC 9635`). La veille transversale des Tomes y ajoute les assertions `JWT` client (`RFC 7523`, `Tome 2 § 6.3`, `Tome 3 § 10`) ainsi que les pistes émergentes `IETF` `ID-JAG`, `agentproto` et `dawn` (`Tome 3`, `Tome 4 § 2.1.2`, `Tome 5 § 7.2`). Aucune ne remplace en production la combinaison `RFC 8693` + `DPoP`/`mTLS` au gel du 2 décembre 2026 [1, 4, 13].
 
 ![Délégation OBO à deux sauts (RFC 8693), réduction monotone RAR, preuve DPoP/mTLS et profil RFC 9700 (≤ 15 min)](../../schemas/rendus/SCH-17-01.svg)
 
-*Figure 64 — SCH-17-01 : Séquence normative de délégation OBO à deux sauts maximum prohibant le passage de jeton, calculant l'intersection monotone via RAR et vérifiant la preuve cryptographique DPoP/mTLS sous profil RFC 9700 (TTL ≤ 15 min).*
+*Figure 65 — SCH-17-01 : Séquence normative de délégation OBO à deux sauts maximum prohibant le passage de jeton, calculant l'intersection monotone via RAR et vérifiant la preuve cryptographique DPoP/mTLS sous profil RFC 9700 (TTL ≤ 15 min).*
 
 La conformité de cette barrière `OBO` et `DPoP` est vérifiée de façon déterministe à la porte `G0` par `obo_dpop.py` (couvert par `test_authz_pqc_audit.py` au sein des 23 tests d'`authz_pqc_audit` et des 83/83 tests `pytest` de la trousse). L'extrait synchronisé `G0-EX-CH02-01` (identifiant `CA-G0-SYNC` issu du Tome 8, Annexe D) montre `validate_obo_delegation` rejetant tout passage de jeton (`TOKEN_PASSTHROUGH_AUD_MISMATCH`), toute absence d'identité `NHI` (`MISSING_NHI_ACTOR`), tout dépassement de deux sauts (`MAX_HOPS_EXCEEDED`), toute prolongation illicite (`EXP_EXTENSION_FORBIDDEN`) ainsi que toute anomalie ou rejeu `DPoP` [1, 2, 4].
 
@@ -95,11 +95,11 @@ Une frontière stricte sépare toutefois ce socle vérifié en `G0` de la prescr
 
 *Tableau 17.1 — Articulation normative des standards OAuth 2.0 (BCP 240 / RFC 9700, préparant OAuth 2.1) et du brouillon Txn-Token dans la délégation OBO à deux sauts.*
 
-La Figure 65 (`SCH-17-04`, insérée en complément direct de `SCH-17-01`) illustre la rupture au deuxième saut et la complémentarité entre `OBO`/`RAR` et le jeton de transaction `O(1)`.
+La Figure 66 (`SCH-17-04`, insérée en complément direct de `SCH-17-01`) illustre la rupture au deuxième saut et la complémentarité entre `OBO`/`RAR` et le jeton de transaction `O(1)`.
 
 ![Rupture au deuxième saut RFC 8693, intersection monotone RAR et Jeton de transaction O(1)](../../schemas/rendus/SCH-17-04.svg)
 
-*Figure 65 — SCH-17-04 : Angle mort au deuxième saut RFC 8693 (Z1), réduction RAR à hops ≤ 2 (Z2) et Jeton de transaction O(1) (brouillon IETF -11, Z3).*
+*Figure 66 — SCH-17-04 : Angle mort au deuxième saut RFC 8693 (Z1), réduction RAR à hops ≤ 2 (Z2) et Jeton de transaction O(1) (brouillon IETF -11, Z3).*
 
 ### 17.2.2 Approbation CIBA, KYA et révocation SSF/CAEP
 
@@ -107,7 +107,7 @@ Même bornée par `RFC 8693` et `DPoP`, la délégation autonome s'arrête devan
 
 Pour sceller l'acte soumis à visa humain, la passerelle `PEP` met en œuvre `OpenID Connect` **CIBA** (*Core 1.0*) [5], qui dissocie dispositif de consommation et dispositif d'authentification sans redirection par navigateur. L'architecture (`EXIG-AUT-09`, `EXIG-AUT-14`) lui associe une authentification biométrique `FIDO2`/`WebAuthn` sur un appareil distinct du canal de l'agent. Sur appel hors seuil, la passerelle intercepte l'appel, suspend le flux durable à coût `CPU` nul (`awakeable` `Temporal`, ← Chapitre 15) et passe en état `TASK_STATE_AUTH_REQUIRED`.
 
-La sécurité du scellement repose sur la **preuve d'action C.6** (`h = SHA-256(JCS(...))`, Figure 66). Le filtrage `I-JSON` strict (`RFC 7493`, mars 2015 : `UTF-8` sans paires isolées, clés uniques, entiers dans `[-(2^53 - 1), +(2^53 - 1)]` [6]) est durci par `validate_ijson_strict` (`ciba_approval.py`), qui rejette tout flottant (`float`), `NaN` et `Infinity` au profit d'entiers exacts. L'objet canonisé selon `JCS` (`RFC 8785`, → Chapitre 22) assemble six champs immuables (outil, version, `definition_digest` du ← Chapitre 07, identifiant `NHI` d'agent, identifiant de tâche et arguments validés), et le condensat `h` s'affiche lisiblement sur le dispositif `FIDO2` hors bande [5, 6].
+La sécurité du scellement repose sur la **preuve d'action C.6** (`h = SHA-256(JCS(...))`, Figure 67). Le filtrage `I-JSON` strict (`RFC 7493`, mars 2015 : `UTF-8` sans paires isolées, clés uniques, entiers dans `[-(2^53 - 1), +(2^53 - 1)]` [6]) est durci par `validate_ijson_strict` (`ciba_approval.py`), qui rejette tout flottant (`float`), `NaN` et `Infinity` au profit d'entiers exacts. L'objet canonisé selon `JCS` (`RFC 8785`, → Chapitre 22) assemble six champs immuables (outil, version, `definition_digest` du ← Chapitre 07, identifiant `NHI` d'agent, identifiant de tâche et arguments validés), et le condensat `h` s'affiche lisiblement sur le dispositif `FIDO2` hors bande [5, 6].
 
 L'extrait synchronisé `G0-EX-CH02-02` (scellage `CA-G0-SYNC`, Annexe D) issu du module `ciba_approval.py` de la trousse Tome 8 (`SBB-SIGNED-HUMAN-APPROVAL`, → Chapitre 35) réalise ce verrouillage préalable [5, 6] :
 
@@ -133,7 +133,7 @@ Avant de relâcher l'appel vers le système cible, le `PEP` vérifie la signatur
 
 ![Approbation humaine hors bande CIBA + FIDO2 liée à l'empreinte JCS (h) : scellement cryptographique de l'acte](../../schemas/rendus/SCH-17-02.svg)
 
-*Figure 66 — SCH-17-02 : Séquence d'approbation hors bande OpenID Connect CIBA + FIDO2 imposant le filtre I-JSON (RFC 7493), le calcul du condensat h = SHA-256(JCS(...)), le contrôle de séparation des tâches et la rétention du jeton au PEP hors du modèle.*
+*Figure 67 — SCH-17-02 : Séquence d'approbation hors bande OpenID Connect CIBA + FIDO2 imposant le filtre I-JSON (RFC 7493), le calcul du condensat h = SHA-256(JCS(...)), le contrôle de séparation des tâches et la rétention du jeton au PEP hors du modèle.*
 
 Si `OBO` et `CIBA` sécurisent les exécutions internes, l'admission d'agents tiers inter-entreprises (*Know Your Agent*, **KYA**) accuse un déficit normatif critique. Neuf chantiers ont été recensés dans six organismes internationaux (relevé du traité, Tome 1 § 18.1) :
 
@@ -154,11 +154,11 @@ En attendant des fédérations accréditées inspirées d'`eIDAS 2.0` (audits to
 2. **L'interdiction sans moyen de vérification**, telle l'obligation `MUST NOT` d'`A2A` sans point de statut, `RFC 7009` (`SHOULD` facultatif) et `RFC 8693` (sécurité des jetons hors périmètre [1]) face à l'introspection `RFC 7662`.
 3. **L'état déclaré sans budget de fraîcheur**, observé dans les brouillons de registres (`CSA`, *Cloud Security Alliance*, et `AGNTCY ADS`, *Agent Directory Service*) ou dans les mandats `AP2` (← Chapitre 08).
 
-Le précédent des infrastructures à clés publiques (`PKI`, Tome 1 § 20.5) confirme cette difficulté : latence de publication des listes de révocation (`CRL`, `RFC 5280`), état ponctuel des répondeurs en ligne (`OCSP`, `RFC 6960`) et abandon annoncé d'`OCSP` par *Let's Encrypt* le 6 août 2025 au profit de certificats courts (repère hors `L+` à confirmer). De plus, aucun standard agentique ratifié n'offre de **révocation en cascade** multi-sauts [1, 8] (Figure 67) : `draft-chen-oauth-agent-revocation-01` (30 octobre 2026) demeure une soumission individuelle non adoptée au 2 décembre 2026 [8].
+Le précédent des infrastructures à clés publiques (`PKI`, Tome 1 § 20.5) confirme cette difficulté : latence de publication des listes de révocation (`CRL`, `RFC 5280`), état ponctuel des répondeurs en ligne (`OCSP`, `RFC 6960`) et abandon annoncé d'`OCSP` par *Let's Encrypt* le 6 août 2025 au profit de certificats courts (repère hors `L+` à confirmer). De plus, aucun standard agentique ratifié n'offre de **révocation en cascade** multi-sauts [1, 8] (Figure 68) : `draft-chen-oauth-agent-revocation-01` (30 octobre 2026) demeure une soumission individuelle non adoptée au 2 décembre 2026 [8].
 
 ![Angles morts B2B : 0/9 norme KYA ratifiée et asymétrie émission/révocation compensée par SSF/CAEP](../../schemas/rendus/SCH-17-03.svg)
 
-*Figure 67 — SCH-17-03 : Matrice des angles morts B2B (zéro norme KYA ratifiée sur neuf chantiers, asymétrie sur dix mécanismes de révocation) et parades immédiates par contrats Q-A..Q-E, TTL ≤ 15 min et automate SSF/CAEP.*
+*Figure 68 — SCH-17-03 : Matrice des angles morts B2B (zéro norme KYA ratifiée sur neuf chantiers, asymétrie sur dix mécanismes de révocation) et parades immédiates par contrats Q-A..Q-E, TTL ≤ 15 min et automate SSF/CAEP.*
 
 L'architecture compense cette asymétrie par deux mécanismes éprouvés (Tableau 17.2). D'une part, la durée courte (`TTL ≤ 15 min` en `P2`/`P3`, `EXIG-IAM-15`) borne l'exposition résiduelle en cohérence avec le raccourcissement programmé des cycles `TLS` (*Transport Layer Security* : 100 jours à compter du 15 mars 2027, `ANC-023`, puis 47 jours à compter du 15 mars 2029, `ANC-030`) et la transition post-quantique 2030–2035 (`2030-2035-G7-PQC-FINANCE`, → Chapitre 18). D'autre part, un automate se branche sur les standards finalisés le 29 août 2025 **OpenID Shared Signals Framework (SSF 1.0)** et **Continuous Access Evaluation Profile (CAEP 1.0)** pour diffuser en temps réel des événements de sécurité (`SET`) vers chaque passerelle [9, 10].
 
@@ -179,7 +179,7 @@ Enfin, raccourcir un justificatif `SPIFFE` à 24 heures — tel *Google Cloud Ag
 
 ## 17.3 Synthèse des schémas, livrables, exigences probatoires et trois invariants exécutables
 
-Les quatre figures structurent la chaîne de délégation : Figures 64 (`SCH-17-01`) et 65 (`SCH-17-04`, `OBO`, `RAR`, `Txn-Token O(1)`, `DPoP`/`mTLS`, § 17.2.1), puis Figures 66 (`SCH-17-02`, `CIBA` + `FIDO2` au `PEP`) et 67 (`SCH-17-03`, `KYA` 0/9 et `SSF`/`CAEP`, § 17.2.2).
+Les quatre figures structurent la chaîne de délégation : Figures 65 (`SCH-17-01`) et 66 (`SCH-17-04`, `OBO`, `RAR`, `Txn-Token O(1)`, `DPoP`/`mTLS`, § 17.2.1), puis Figures 67 (`SCH-17-02`, `CIBA` + `FIDO2` au `PEP`) et 68 (`SCH-17-03`, `KYA` 0/9 et `SSF`/`CAEP`, § 17.2.2).
 
 En entrée, ce dispositif consomme `SPIFFE`/`SVID` et `Q-A`..`Q-E` (← Chapitre 16), l'ergonomie anti-complaisance (← Chapitre 05), `AP2`/`A2A` (← Chapitre 08) et la passerelle `PEP` (← Chapitre 09). Il reprend aussi l'héritage `ACL` des contrats `ODCS` (*Open Data Contract Standard*, ← Chapitre 10) et la veille `awakeable` durable (← Chapitre 15), en coordination avec `eIDAS 2.0` (→ Chapitre 26) et les blocs `SBB` exécutables (→ Chapitre 35).
 

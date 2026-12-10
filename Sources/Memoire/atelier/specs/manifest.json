@@ -954,7 +954,8 @@
         "Fig-3.2",
         "Fig-3.3",
         "Fig-3.4",
-        "Fig-3.5"
+        "Fig-3.5",
+        "Fig-3.6"
       ],
       "h1_title": "Chapitre 3 — Cadre conceptuel et architecture de référence hybride et fédérée",
       "h1_title_prd": "Chapitre 3 — Cadre conceptuel et architecture de référence hybride et fédérée",
@@ -1219,6 +1220,10 @@
             },
             {
               "id": "Fig-3.3",
+              "subsection": "3.2.2"
+            },
+            {
+              "id": "Fig-3.4",
               "subsection": "3.2.3"
             }
           ]
@@ -1341,7 +1346,7 @@
           },
           "required_figures": [
             {
-              "id": "Fig-3.4",
+              "id": "Fig-3.5",
               "subsection": "3.3.3"
             }
           ]
@@ -1424,7 +1429,7 @@
           },
           "required_figures": [
             {
-              "id": "Fig-3.5",
+              "id": "Fig-3.6",
               "subsection": "3.4.2"
             }
           ]
@@ -3428,9 +3433,9 @@
       "label": "Figure 3.3",
       "unit_id": "ch03",
       "milestone": "M2",
-      "call_section": "3.2.3",
-      "title": "Projection verticale sur la pyramide d'automatisation ISA-95, les CPS et les modules de contrôle robotique hybride",
-      "title_prd": "Projection verticale sur la pyramide d'automatisation `ISA-95`, les `CPS` et les modules de contrôle robotique hybride",
+      "call_section": "3.2.2",
+      "title": "Planche d'architecture agentique de référence (L1–L7 × WfMC × SOA) : six strates, deux piliers transverses et garde-fous",
+      "title_prd": "Planche d'architecture agentique de référence (`L1`–`L7` × `WfMC` × `SOA`) : six strates, deux piliers transverses et garde-fous",
       "source_ext": ".svg",
       "render_ext": ".svg",
       "source_path": "Memoire/atelier/figures/Fig-3.3.svg",
@@ -3446,12 +3451,12 @@
       "label": "Figure 3.4",
       "unit_id": "ch03",
       "milestone": "M2",
-      "call_section": "3.3.3",
-      "title": "Pile protocolaire et fonctionnelle des quatre paliers du modèle 4C pour l'orchestration multi-agents",
-      "title_prd": "Pile protocolaire et fonctionnelle des quatre paliers du modèle `4C` pour l'orchestration multi-agents",
-      "source_ext": ".puml",
+      "call_section": "3.2.3",
+      "title": "Projection verticale sur la pyramide d'automatisation ISA-95, les CPS et les modules de contrôle robotique hybride",
+      "title_prd": "Projection verticale sur la pyramide d'automatisation `ISA-95`, les `CPS` et les modules de contrôle robotique hybride",
+      "source_ext": ".svg",
       "render_ext": ".svg",
-      "source_path": "Memoire/atelier/figures/Fig-3.4.puml",
+      "source_path": "Memoire/atelier/figures/Fig-3.4.svg",
       "render_path": "Memoire/atelier/figures/rendus/Fig-3.4.svg",
       "ratio_bounds": [
         0.85,
@@ -3464,13 +3469,31 @@
       "label": "Figure 3.5",
       "unit_id": "ch03",
       "milestone": "M2",
+      "call_section": "3.3.3",
+      "title": "Pile protocolaire et fonctionnelle des quatre paliers du modèle 4C pour l'orchestration multi-agents",
+      "title_prd": "Pile protocolaire et fonctionnelle des quatre paliers du modèle `4C` pour l'orchestration multi-agents",
+      "source_ext": ".puml",
+      "render_ext": ".svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.5.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.5.svg",
+      "ratio_bounds": [
+        0.85,
+        2.2
+      ],
+      "min_font_pt_at_4_46in": 7.5
+    },
+    {
+      "id": "Fig-3.6",
+      "label": "Figure 3.6",
+      "unit_id": "ch03",
+      "milestone": "M2",
       "call_section": "3.4.2",
       "title": "Architecture hybride de persistance (Common Data Environment par opposition à Blockchain Layer 1 / Layer 2) et boucle d'incitatifs tokenisés",
       "title_prd": "Architecture hybride de persistance (`Common Data Environment` par opposition à `Blockchain` `Layer 1` / `Layer 2`) et boucle d'incitatifs tokenisés",
       "source_ext": ".puml",
       "render_ext": ".svg",
-      "source_path": "Memoire/atelier/figures/Fig-3.5.puml",
-      "render_path": "Memoire/atelier/figures/rendus/Fig-3.5.svg",
+      "source_path": "Memoire/atelier/figures/Fig-3.6.puml",
+      "render_path": "Memoire/atelier/figures/rendus/Fig-3.6.svg",
       "ratio_bounds": [
         0.85,
         2.2

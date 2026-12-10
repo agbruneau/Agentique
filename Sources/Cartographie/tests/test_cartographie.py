@@ -4,7 +4,7 @@
 Couvre :
 - l'extraction structurelle CommonMark stricte des 15 sections du Compendium (`R`, `LIM`, `P01`–`P12`, `ANN`, 42 unités, titres et lignes lus dynamiquement sur `Compendium/Compendium.md`) ;
 - l'absence de faux positifs dans les blocs de code clôturés et la couverture des identifiants `SCH-*`, `SRC-*`, `POR-*`, `SIG-*`, `INI-*` ;
-- la complétude des 139 schémas compilés du Compendium (`58` PlantUML, `23` Mermaid, `58` SVG) ;
+- la complétude des 140 schémas compilés du Compendium (`58` PlantUML, `23` Mermaid, `59` SVG) ;
 - l'intégrité du graphe transversal (`380` nœuds dont `260` thèmes, `616` relations, `180` cellules de matrice, `79` vedettes glossaire, `135` `L+`, `27` `Statut F`, `14` `CA-G0-SYNC`, `37/37` `G2`, pages PDF mesurées dynamiquement sur `Compendium/Compendium.pdf`) ;
 - la suppression définitive de l'ancienne carte `MindMap - Cartographie thématique du Corpus.html` et de `donnees/shards/` ;
 - l'échappement sûr du JSON embarqué dans `<script>` et l'autonomie `file://` stricte (`0` CDN / requête réseau) ;
@@ -207,16 +207,16 @@ def test_inventaire_139_schemas_compendium_complete() -> None:
     assert inv_path.is_file()
     inv = json.loads(inv_path.read_text(encoding="utf-8"))
     totals = inv["totals"]
-    assert totals["figures_count"] == 139
-    assert totals["verified_sources_on_disk"] == 139
-    assert totals["verified_renders_on_disk"] == 139
-    assert totals["verified_compendium_lines"] == 139
-    assert totals["verified_source_file_lines"] == 139
-    assert totals["verified_pdf_pages"] == 139
-    assert totals["by_engine"] == {"mmd": 23, "puml": 58, "svg": 58}
+    assert totals["figures_count"] == 140
+    assert totals["verified_sources_on_disk"] == 140
+    assert totals["verified_renders_on_disk"] == 140
+    assert totals["verified_compendium_lines"] == 140
+    assert totals["verified_source_file_lines"] == 140
+    assert totals["verified_pdf_pages"] == 140
+    assert totals["by_engine"] == {"mmd": 23, "puml": 58, "svg": 59}
 
     figs = inv["figures"]
-    assert len(figs) == 139
+    assert len(figs) == 140
     comp_line_count = len((REPO_ROOT / "Compendium" / "Compendium.md").read_text(encoding="utf-8").splitlines())
     actual_pdf_pages = _actual_compendium_pdf_pages()
     for fg in figs:
@@ -251,9 +251,9 @@ def test_bundle_graph_referential_and_coverage_integrity() -> None:
     scope = schema["corpus_scope"]
     assert scope["compendium_pdf_pages"] == actual_pdf_pages
     assert scope["compendium_markdown_lines"] == actual_md_lines
-    assert scope["compendium_schemas"] == 139
+    assert scope["compendium_schemas"] == 140
     assert scope["total_pdf_pages"] == actual_pdf_pages
-    assert scope["total_diagrams"] == 139
+    assert scope["total_diagrams"] == 140
     nodes = bundle["nodes"]
     relations = bundle["relations"]
     chapters = bundle["chapters"]
@@ -322,9 +322,9 @@ def test_bundle_graph_referential_and_coverage_integrity() -> None:
             assert n.get("primary_struct_unit_id"), f"primary_struct_unit_id manquant sur {n['node_id']}"
             assert 1 <= int(n.get("pdf_page_start") or 0) <= actual_pdf_pages
 
-    # 139 schémas intégrés + 5 parcours de lecture guidés
+    # 140 schémas intégrés + 5 parcours de lecture guidés
     schemas_cat = bundle.get("schemas") or []
-    assert len(schemas_cat) == 139
+    assert len(schemas_cat) == 140
     for sc in schemas_cat:
         assert 1 <= int(sc.get("pdf_page") or 0) <= actual_pdf_pages
         assert (REPO_ROOT / sc["rendered_path"]).is_file()
@@ -457,7 +457,7 @@ def test_html_standalone_no_external_cdn_and_safe_json() -> None:
         assert f'data-view="{v_name}"' in html
     parsed = json.loads(embedded_raw)
     assert parsed["totals"]["files"] == 15
-    assert parsed["schema"]["corpus_scope"]["compendium_schemas"] == 139
+    assert parsed["schema"]["corpus_scope"]["compendium_schemas"] == 140
 
     html_without_json = html[: json_match.start(1)] + html[json_match.end(1) :]
     assert not re.search(r"<script[^>]+src\s*=", html_without_json, re.IGNORECASE)
@@ -986,7 +986,7 @@ def test_nodejs_all_four_views_dom_smoke() -> None:
       throw new Error("La navigation explicite vers THM_loi-de-lusser n'a pas levé les filtres bloquants: " + JSON.stringify(app.getState().filters));
     }
 
-    // Nouvelles capacités P1-P5 : nœuds macro (Niv. 2-4), galerie 139 schémas, modale, parcours guidé et suivi localStorage
+    // Nouvelles capacités P1-P5 : nœuds macro (Niv. 2-4), galerie 140 schémas, modale, parcours guidé et suivi localStorage
     app.switchView("mindmap");
     app.selectThemeNode("DOM_D01", false);
     const macroInsp = byId["inspector-body"].innerHTML;

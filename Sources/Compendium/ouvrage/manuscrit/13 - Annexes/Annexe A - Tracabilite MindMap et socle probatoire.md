@@ -19,7 +19,7 @@ Le *Tableau A.1* dresse la correspondance complète entre les 36 chapitres, leur
 | `ch03` | `D01` | `SUB_D01_03` | 2/8 | 43 | T1, T3, T4, T5, T6, T7 | SCH-03-04, SCH-03-01, SCH-03-02, SCH-03-03 |
 | `ch04` | `D02` | `SUB_D02_01` | 2/7 | 45 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-04-01, SCH-04-04, SCH-04-02, SCH-04-03 |
 | `ch05` | `D02` | `SUB_D02_02` | 2/4 | 70 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-05-04, SCH-05-01, SCH-05-02, SCH-05-03 |
-| `ch06` | `D02` | `SUB_D02_03` | 2/12 | 59 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-06-01, SCH-06-02, SCH-06-03, SCH-06-04 |
+| `ch06` | `D02` | `SUB_D02_03` | 2/12 | 59 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-06-01, SCH-06-02, SCH-06-03, SCH-06-05, SCH-06-04 |
 | `ch07` | `D03` | `SUB_D03_01` | 2/6 | 55 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-07-04, SCH-07-01, SCH-07-02, SCH-07-03 |
 | `ch08` | `D03` | `SUB_D03_02` | 2/8 | 77 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-08-01, SCH-08-04, SCH-08-02, SCH-08-03 |
 | `ch09` | `D03` | `SUB_D03_03` | 2/11 | 106 | T1, T2, T3, T4, T5, T6, T7, T8 | SCH-09-01, SCH-09-02, SCH-09-03, SCH-09-04 |
@@ -51,7 +51,7 @@ Le *Tableau A.1* dresse la correspondance complète entre les 36 chapitres, leur
 | `ch35` | `D12` | `SUB_D12_02` | 2/5 | 15 | R, T2, T4, T5, T8 | SCH-35-01, SCH-35-02, SCH-35-03, SCH-35-04 |
 | `ch36` | `D12` | `SUB_D12_03` | 2/14 | 77 | R, T1, T2, T3, T4, T5, T6, T7, T8 | SCH-36-06, SCH-36-01, SCH-36-02, SCH-36-05, SCH-36-03, SCH-36-04 |
 
-*Tableau A.1 — Table maîtresse de traçabilité des 36 chapitres, sous-domaines `SUB_Dxx_yy`, 71 familles, 260 thèmes et 131 schémas de chapitres.*
+*Tableau A.1 — Table maîtresse de traçabilité des 36 chapitres, sous-domaines `SUB_Dxx_yy`, 71 familles, 260 thèmes et 132 schémas de chapitres.*
 
 Dans le Tableau A.1, `R` désigne le fichier sommaire `Tomes/README.md` (rattaché aux chapitres `ch35` et `ch36`), et la colonne `Occ.` mesure le total des occurrences thématiques par sous-domaine dans le graphe MindMap (1 931 au total, soit 1 926 occurrences sur `T1`–`T8` présentées en Annexe B et 5 occurrences sur `R` `Tomes/README.md`).
 
@@ -65,7 +65,7 @@ Couvre `ch01` à `ch03` (3 ch., **6 fam.**, **20 thm.**, **12 schémas**, **35 `
 
 ### D02 — Architecture d'entreprise, partition 80/20 et échelle d'autonomie (L0–L4)
 
-Couvre `ch04` à `ch06` (3 ch., **6 fam.**, **23 thm.**, **12 schémas**, **19 `L+`**). Séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), échelle L0–L4 et règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais déterministe à 8 étapes sous JSON Schema strict, modélisation TOGAF/ArchiMate, 4 plans, 6 couches et DIV-02, noyau de contrôle possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage entre achat, assemblage et construction. Familles : `FAM_D02_01_01` (Partition 80/20 et séparation déterministe), `FAM_D02_01_02` (Harnais déterministe à 8 étapes), `FAM_D02_02_01` (Échelle L0–L4 et règle du maillon), `FAM_D02_02_02` (Supervision HITL / HOTL et abstention), `FAM_D02_03_01` (Noyau de contrôle possédé (42 CAP invariantes / 52) et 31 ADR), `FAM_D02_03_02` (Cadres TOGAF / ArchiMate et 6 couches).
+Couvre `ch04` à `ch06` (3 ch., **6 fam.**, **23 thm.**, **13 schémas**, **19 `L+`**). Séparation entre exosquelette déterministe (80 %) et nœuds cognitifs (20 %), échelle L0–L4 et règle du maillon le plus élevé, supervision HITL/HOTL et abstention, harnais déterministe à 8 étapes sous JSON Schema strict, modélisation TOGAF/ArchiMate, 4 plans, 6 couches et DIV-02, noyau de contrôle possédé (42 CAP invariantes et 10 conditionnelles) et arbitrage entre achat, assemblage et construction. Familles : `FAM_D02_01_01` (Partition 80/20 et séparation déterministe), `FAM_D02_01_02` (Harnais déterministe à 8 étapes), `FAM_D02_02_01` (Échelle L0–L4 et règle du maillon), `FAM_D02_02_02` (Supervision HITL / HOTL et abstention), `FAM_D02_03_01` (Noyau de contrôle possédé (42 CAP invariantes / 52) et 31 ADR), `FAM_D02_03_02` (Cadres TOGAF / ArchiMate et 6 couches).
 
 ### D03 — Interopérabilité protocolaire, découverte et passerelles (MCP, A2A, AGNTCY, AP2)
 

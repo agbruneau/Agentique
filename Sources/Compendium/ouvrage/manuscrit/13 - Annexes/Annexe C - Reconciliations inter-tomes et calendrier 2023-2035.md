@@ -58,11 +58,11 @@ Tout jalon daté de manière ISO antérieure ou égale au 2 décembre 2026 est t
 
 **Horizon 2026** (3 jalons) : `ANC-002` (2026-12-09), `ANC-022` (2026-12-31), `ANC-031` (2026-12-31). **Horizon 2027** (21 jalons) : `ANC-045` (2027-01-01), `ANC-102` (2027-01-01), `ANC-003` (2027-01-12), `ANC-023` (2027-03-15), `2027-03-30-MCP-SEP-3398` (2027-03-30), `ANC-024` (2027-03-31), `ANC-032` (2027-04-01), `ANC-103` (2027-05-01) et 13 autres jalons détaillés en section 7. **Horizon 2028** (9 jalons) : `ANC-009` (2028-01-17), `ANC-028` (2028-01-31), `ANC-029` (2028-03-31), `ANC-034` (2028-04-01), `ANC-010` (2028-08-02), `ANC-011` (2028-08-02), `ANC-012` (2028-09-11), `ANC-105` (2028-10-01) et 1 autre jalon détaillé en section 7. **Horizon 2029** (4 jalons) : `ANC-107` (2029-01-01), `ANC-030` (2029-03-15), `ANC-013` (2029-08-02), `ANC-108` (2029-12-31). **Horizon 2030–2035** (23 jalons) : `ANC-035` (2030-01-02), `ANC-014` (2030-08-02), `ANC-015` (2030-10-17), `ANC-016` (2030-12-09), `ANC-017` (2030-12-11), `ANC-018` (2030-12-31), `ANC-036` (2030-12-31), `ANC-037` (2030-12-31) et 15 autres jalons détaillés en section 7. **Horizon Trajectoire adaptative DAPP (J1–J3, P1–P3)** (6 jalons) : `DAPP-T5-01` (90 jours — J1 : Fondations), `DAPP-T5-02` (9 mois — J2 : Plateforme), `DAPP-T5-03` (18 mois — J3 : Industrialisation), `DAPP-T5-04` (Palier 1 : P1), `DAPP-T5-05` (Palier 2 : P2), `DAPP-T5-06` (Palier 3 : P3).
 
-La Figure 138 réunit ces cinq couloirs juridictionnels de part et d'autre de la date de gel.
+La Figure 139 réunit ces cinq couloirs juridictionnels de part et d'autre de la date de gel.
 
 ![Frise maîtresse des 77 jalons 2018–2035 en cinq couloirs juridictionnels](../../schemas/rendus/SCH-AC-01.svg)
 
-*Figure 138 — SCH-AC-01 : Frise comparée des 77 entrées de jalons (`2018–2035`) réparties en cinq couloirs juridictionnels, avec ligne de gel au 2 décembre 2026 séparant les 11 jalons acquis des 60 échéances datées post-gel et 6 jalons relatifs `DAPP` (`ancres-chronologiques.json`).*
+*Figure 139 — SCH-AC-01 : Frise comparée des 77 entrées de jalons (`2018–2035`) réparties en cinq couloirs juridictionnels, avec ligne de gel au 2 décembre 2026 séparant les 11 jalons acquis des 60 échéances datées post-gel et 6 jalons relatifs `DAPP` (`ancres-chronologiques.json`).*
 
 ## 6. Grandeurs empiriques ancrées (16), projections temporelles (52) et matrice inter-tomes
 

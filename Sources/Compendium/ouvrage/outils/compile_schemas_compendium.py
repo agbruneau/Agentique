@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Validation et compilation stricte des 139 schémas du Compendium (CA-08 / CA-22)."""
+"""Validation et compilation stricte des 140 schémas du Compendium (CA-08 / CA-22)."""
 
 from __future__ import annotations
 
@@ -15,10 +15,10 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-EXPECTED_TOTAL_SCHEMAS = 139
+EXPECTED_TOTAL_SCHEMAS = 140
 EXPECTED_PUML_COUNT = 58
 EXPECTED_MMD_COUNT = 23
-EXPECTED_SVG_COUNT = 58
+EXPECTED_SVG_COUNT = 59
 EXPECTED_FAMILIES_COUNT = 71
 
 MIN_NODES_PER_SCHEMA = 4
@@ -481,7 +481,7 @@ def count_schema_elements(source_path: Path, notation: str) -> int:
 
 
 def load_catalog(catalog_path: Path | None = None) -> list[dict]:
-    """Charge la liste ordonnée des 139 schémas depuis `catalogue-schemas-prd.json`."""
+    """Charge la liste ordonnée des 140 schémas depuis `catalogue-schemas-prd.json`."""
     path = catalog_path or _default_catalog_path()
     data = json.loads(path.read_text(encoding="utf-8"))
     return (
@@ -891,8 +891,8 @@ def compile_schemas(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Valide et compile les 139 schémas du Compendium (58 PlantUML .svg, "
-            "23 Mermaid .png 300 DPI et 58 infographies SVG bilingues métier-tech)."
+            "Valide et compile les 140 schémas du Compendium (58 PlantUML .svg, "
+            "23 Mermaid .png 300 DPI et 59 infographies SVG bilingues métier-tech)."
         )
     )
     parser.add_argument(
@@ -913,7 +913,7 @@ def main(argv: list[str] | None = None) -> int:
         "--strict",
         action="store_true",
         default=True,
-        help="Active la validation stricte (139/139 schémas, 4..14 nœuds, 71/71 familles, rendus propres)",
+        help="Active la validation stricte (140/140 schémas, 4..14 nœuds, 71/71 familles, rendus propres)",
     )
     parser.add_argument(
         "--no-strict",

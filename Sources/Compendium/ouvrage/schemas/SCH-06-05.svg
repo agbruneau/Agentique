@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs>
+  <pattern id="bp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#18436D" stroke-width="0.7"/>
+  </pattern>
+  <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7DD3FC"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/>
+  </marker>
+</defs>
+<rect id="bg-canvas" x="0" y="0" width="1200" height="860" fill="#FFFFFF"/>
+<rect id="header-bg" x="0" y="0" width="1200" height="90" fill="#0F2942"/>
+<rect x="24" y="11" width="110" height="23" rx="5" fill="#1D4ED8"/>
+<text x="79" y="27" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">SCH-06-05</text>
+<rect x="144" y="11" width="430" height="23" rx="5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/>
+<text x="359" y="27" text-anchor="middle" font-size="12.2" fill="#E2E8F0">Blueprint synoptique · 6 strates, 2 piliers &amp; socle L0</text>
+<text x="1176" y="27" text-anchor="end" font-size="12.2" fill="#93C5FD">Écosystèmes d&#39;entreprise · fr-CA (non-avis)</text>
+<text x="24" y="55" font-size="18" font-weight="bold" fill="#FFFFFF">Architecture de référence : 6 strates horizontales, 2 piliers et socle déterministe L0</text>
+<text x="24" y="77" font-size="13.4" fill="#CBD5E1">Encapsulation 80/20 (OO3), passerelles PEP hors modèle, non-substituabilité MCP / A2A (PRI-003) et jalons PC1–PC5</text>
+<g id="zone-blueprint">
+  <rect x="14" y="96" width="1172" height="710" rx="10" fill="#0D2B49" stroke="#1E4E79" stroke-width="2"/>
+  <rect x="16" y="98" width="1168" height="706" rx="9" fill="url(#bp-grid)"/>
+</g>
+<g id="node-pillar-left" data-node="true">
+  <rect x="24" y="106" width="192" height="614" rx="8" fill="#12385E" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="25" y="107" width="190" height="54" rx="7" fill="#184A7A"/>
+  <text x="120" y="129" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Gouvernance,</text>
+  <text x="120" y="150" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#BAE6FD">DevOps &amp; EvalOps</text>
+    <rect x="33.0" y="172.0" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="33.0" y="176.0" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="44.0" y="196.0" font-size="13.8" font-weight="bold" fill="#F8FAFC">CI/CD progressif</text>
+    <line x1="44.0" y1="207.0" x2="197.0" y2="207.0" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="44.0" y="228.0" font-size="12.8" fill="#CBD5E1">Shadow, Canari</text>
+    <text x="44.0" y="248.0" font-size="12.8" fill="#CBD5E1">&amp; Rollback contrôlé</text>
+    <rect x="33.0" y="307.5" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="33.0" y="311.5" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="44.0" y="331.5" font-size="13.8" font-weight="bold" fill="#F8FAFC">Registre d&#x27;agents</text>
+    <line x1="44.0" y1="342.5" x2="197.0" y2="342.5" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="44.0" y="363.5" font-size="12.8" fill="#CBD5E1">Cycle à 7 états,</text>
+    <text x="44.0" y="383.5" font-size="12.8" fill="#CBD5E1">compétences &amp; SBB</text>
+    <rect x="33.0" y="443.0" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="33.0" y="447.0" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="44.0" y="467.0" font-size="13.8" font-weight="bold" fill="#F8FAFC">Bancs EvalOps</text>
+    <line x1="44.0" y1="478.0" x2="197.0" y2="478.0" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="44.0" y="499.0" font-size="12.8" fill="#CBD5E1">Constance pass^k</text>
+    <text x="44.0" y="519.0" font-size="12.8" fill="#CBD5E1">Suites E1–E3 (Git)</text>
+    <rect x="33.0" y="578.5" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="33.0" y="582.5" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="44.0" y="602.5" font-size="13.8" font-weight="bold" fill="#F8FAFC">Versionnement</text>
+    <line x1="44.0" y1="613.5" x2="197.0" y2="613.5" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="44.0" y="634.5" font-size="12.8" fill="#CBD5E1">Prompts, politiques</text>
+    <text x="44.0" y="654.5" font-size="12.8" fill="#CBD5E1">OPA &amp; schémas</text>
+</g>
+<g id="node-layer-1" data-node="true">
+  <rect x="238" y="106" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="107" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="125.5" font-size="18" font-weight="bold" fill="#FFFFFF">1 · Présentation &amp; Canaux (SoE)</text>
+    <rect x="247.0" y="138.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="247.0" y="142.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="257.0" y="158.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Portails &amp; mobiles</text>
+    <text x="257.0" y="179.0" font-size="12.6" fill="#CBD5E1">Canaux SoE &amp; avis PC1</text>
+    <rect x="484.0" y="138.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="484.0" y="142.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="494.0" y="158.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Copilotes &amp; BFF</text>
+    <text x="494.0" y="179.0" font-size="12.6" fill="#CBD5E1">Routage &amp; session auth.</text>
+    <rect x="721.0" y="138.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="721.0" y="142.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="731.0" y="158.5" font-size="13.4" font-weight="bold" fill="#FEF3C7">Garde-fou HITL (PC3)</text>
+    <text x="731.0" y="179.0" font-size="12.6" fill="#FDE68A">Loi 25 art. 12.1 · Visa L3+</text>
+</g>
+<g id="node-layer-2" data-node="true">
+  <rect x="238" y="210" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="211" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="229.5" font-size="18" font-weight="bold" fill="#FFFFFF">2 · Orchestration — Control Plane 80/20</text>
+    <rect x="247.0" y="242.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="247.0" y="246.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="257.0" y="262.5" font-size="13.4" font-weight="bold" fill="#FEF3C7">Enveloppe OO3 &amp; État</text>
+    <text x="257.0" y="283.0" font-size="12.6" fill="#FDE68A">BPMN durable &amp; Checkpoints</text>
+    <rect x="484.0" y="242.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="484.0" y="246.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="494.0" y="262.5" font-size="13.0" font-weight="bold" fill="#FEF3C7">Agent Harness &amp; Watchdogs</text>
+    <text x="494.0" y="283.0" font-size="12.6" fill="#FDE68A">Anti-boucle, pas &amp; budgets</text>
+    <rect x="721.0" y="242.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="721.0" y="246.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="731.0" y="262.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">A2A &amp; Model Gateway</text>
+    <text x="731.0" y="283.0" font-size="12.6" fill="#CBD5E1">Pairs (PRI-003) &amp; routage</text>
+</g>
+<g id="node-layer-3" data-node="true">
+  <rect x="238" y="314" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="315" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="333.5" font-size="18" font-weight="bold" fill="#FFFFFF">3 · Passerelle d&#x27;Outils — Execution Plane (Z4)</text>
+    <rect x="247.0" y="346.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="247.0" y="350.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="257.0" y="366.5" font-size="13.0" font-weight="bold" fill="#FEF3C7">Passerelle PEP hors modèle</text>
+    <text x="257.0" y="387.0" font-size="12.6" fill="#FDE68A">OPA/Cedar · Règle de deux</text>
+    <rect x="484.0" y="346.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="484.0" y="350.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="494.0" y="366.5" font-size="13.0" font-weight="bold" fill="#FEF3C7">Idempotence JCS (RFC 8785)</text>
+    <text x="494.0" y="387.0" font-size="12.6" fill="#FDE68A">Circuit Breakers &amp; timeouts</text>
+    <rect x="721.0" y="346.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="721.0" y="350.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="731.0" y="366.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">MCP, ACL &amp; Event Mesh</text>
+    <text x="731.0" y="387.0" font-size="12.2" fill="#CBD5E1">PRI-003 · ERP/CRM/ITSM/OT · DLQ</text>
+</g>
+<g id="node-layer-4" data-node="true">
+  <rect x="238" y="418" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="419" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="437.5" font-size="18" font-weight="bold" fill="#FFFFFF">4 · Contexte, Données &amp; RAG (PC2)</text>
+    <rect x="247.0" y="450.0" width="230.0" height="55.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="247.0" y="454.0" width="4" height="47.0" rx="2" fill="#F59E0B"/>
+    <text x="257.0" y="470.5" font-size="13.4" font-weight="bold" fill="#FEF3C7">RAG filtré RBAC/ABAC</text>
+    <text x="257.0" y="491.0" font-size="12.6" fill="#FDE68A">Pré-extraction &amp; min. PII</text>
+    <rect x="484.0" y="450.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="484.0" y="454.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="494.0" y="470.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Mémoire CoALA &amp; ODCS</text>
+    <text x="494.0" y="491.0" font-size="12.6" fill="#CBD5E1">Index hybride &amp; sessions</text>
+    <rect x="721.0" y="450.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="721.0" y="454.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="731.0" y="470.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">MDM / SoR &amp; citations</text>
+    <text x="731.0" y="491.0" font-size="12.6" fill="#CBD5E1">Provenance &amp; trace PC2</text>
+</g>
+<g id="node-layer-5" data-node="true">
+  <rect x="238" y="522" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="523" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="541.5" font-size="18" font-weight="bold" fill="#FFFFFF">5 · Modèles de Fondation &amp; Évaluation (PC4)</text>
+    <rect x="247.0" y="554.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="247.0" y="558.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="257.0" y="574.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Modèles gérés / ouverts</text>
+    <text x="257.0" y="595.0" font-size="12.6" fill="#CBD5E1">Auto-hébergés &amp; bascule</text>
+    <rect x="484.0" y="554.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="484.0" y="558.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="494.0" y="574.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Registre de prompts</text>
+    <text x="494.0" y="595.0" font-size="12.6" fill="#CBD5E1">Gabarits versionnés Git</text>
+    <rect x="721.0" y="554.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="721.0" y="558.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="731.0" y="574.5" font-size="13.0" font-weight="bold" fill="#F8FAFC">Evaluator-Optimizer (PC4)</text>
+    <text x="731.0" y="595.0" font-size="12.6" fill="#CBD5E1">Critique, alignement &amp; gel</text>
+</g>
+<g id="node-layer-6" data-node="true">
+  <rect x="238" y="626" width="724" height="94" rx="8" fill="#133B63" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="239" y="627" width="722" height="27" rx="7" fill="#194B7C"/>
+  <text x="252" y="645.5" font-size="18" font-weight="bold" fill="#FFFFFF">6 · Infrastructure &amp; Confinement Zero-Trust (PC5)</text>
+    <rect x="247.0" y="658.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="247.0" y="662.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="257.0" y="678.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Conteneurs &amp; GPU (PC5)</text>
+    <text x="257.0" y="699.0" font-size="12.6" fill="#CBD5E1">MicroVM &amp; calcul élastique</text>
+    <rect x="484.0" y="658.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="484.0" y="662.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="494.0" y="678.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">Identités NHI / OBO</text>
+    <text x="494.0" y="699.0" font-size="12.2" fill="#CBD5E1">SPIFFE · CIBA · jetons courts</text>
+    <rect x="721.0" y="658.0" width="230.0" height="55.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="721.0" y="662.0" width="4" height="47.0" rx="2" fill="#38BDF8"/>
+    <text x="731.0" y="678.5" font-size="13.4" font-weight="bold" fill="#F8FAFC">KMS/HSM &amp; réseau isolé</text>
+    <text x="731.0" y="699.0" font-size="12.6" fill="#CBD5E1">mTLS, PKI 47 j / PQC</text>
+</g>
+<g id="node-pillar-right" data-node="true">
+  <rect x="984" y="106" width="192" height="614" rx="8" fill="#12385E" stroke="#60A5FA" stroke-width="1.8"/>
+  <rect x="985" y="107" width="190" height="54" rx="7" fill="#184A7A"/>
+  <text x="1080" y="129" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">Observabilité,</text>
+  <text x="1080" y="150" text-anchor="middle" font-size="15.8" font-weight="bold" fill="#BAE6FD">FinOps CPO &amp; Audit</text>
+    <rect x="993.0" y="172.0" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="993.0" y="176.0" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="1004.0" y="196.0" font-size="13.8" font-weight="bold" fill="#F8FAFC">Double couloir</text>
+    <line x1="1004.0" y1="207.0" x2="1157.0" y2="207.0" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="1004.0" y="228.0" font-size="12.8" fill="#CBD5E1">OpenTelemetry sans PII</text>
+    <text x="1004.0" y="248.0" font-size="12.8" fill="#CBD5E1">&amp; voûte scellée SCITT</text>
+    <rect x="993.0" y="307.5" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="993.0" y="311.5" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="1004.0" y="331.5" font-size="13.8" font-weight="bold" fill="#F8FAFC">FinOps CPO</text>
+    <line x1="1004.0" y1="342.5" x2="1157.0" y2="342.5" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="1004.0" y="363.5" font-size="12.8" fill="#CBD5E1">Schéma FOCUS v1.4</text>
+    <text x="1004.0" y="383.5" font-size="12.8" fill="#CBD5E1">Coût conforme vs L0</text>
+    <rect x="993.0" y="443.0" width="174.0" height="119.0" rx="6" fill="#0E3152" stroke="#60A5FA" stroke-width="1.4"/>
+    <rect x="993.0" y="447.0" width="4" height="111.0" rx="2" fill="#38BDF8"/>
+    <text x="1004.0" y="467.0" font-size="13.8" font-weight="bold" fill="#F8FAFC">SLI / SLO &amp; QoS</text>
+    <line x1="1004.0" y1="478.0" x2="1157.0" y2="478.0" stroke="#60A5FA" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="1004.0" y="499.0" font-size="12.8" fill="#CBD5E1">Latence p99, quotas</text>
+    <text x="1004.0" y="519.0" font-size="12.8" fill="#CBD5E1">&amp; détection de dérive</text>
+    <rect x="993.0" y="578.5" width="174.0" height="119.0" rx="6" fill="#3A2D20" stroke="#F59E0B" stroke-width="2.1"/>
+    <rect x="993.0" y="582.5" width="4" height="111.0" rx="2" fill="#F59E0B"/>
+    <text x="1004.0" y="602.5" font-size="13.8" font-weight="bold" fill="#FEF3C7">Coupe-circuit SOC</text>
+    <line x1="1004.0" y1="613.5" x2="1157.0" y2="613.5" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="1004.0" y="634.5" font-size="12.8" fill="#FDE68A">PEP abaissée &lt; 10 s</text>
+    <text x="1004.0" y="654.5" font-size="12.8" fill="#FDE68A">Repli vers L0 &lt; 60 s</text>
+</g>
+<g id="node-socle-l0" data-node="true">
+  <rect x="24" y="732" width="1152" height="64" rx="8" fill="#0B3B3C" stroke="#34D399" stroke-width="2.2"/>
+  <rect x="24" y="736" width="8" height="56" rx="3" fill="#10B981"/>
+  <text x="44" y="757" font-size="18" font-weight="bold" fill="#ECFDF5">Socle préalable L0 déterministe — Subsidiarité stricte (0 jeton LLM avant L1–L4)</text>
+  <text x="44" y="782" font-size="13.4" fill="#A7F3D0">Contraintes SQL · Tables DMN · Politiques OPA/Rego · Enveloppes BPMN 2.0 · Flux iPaaS / EDI &amp; RPA stable  ▸  Voie de repli SOC (&lt; 60 s)</text>
+</g>
+<g id="arrows-flows">
+  <line x1="219" y1="153" x2="235" y2="153" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="153" x2="981" y2="153" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="219" y1="257" x2="235" y2="257" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="257" x2="981" y2="257" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="219" y1="361" x2="235" y2="361" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="361" x2="981" y2="361" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="219" y1="465" x2="235" y2="465" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="465" x2="981" y2="465" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="219" y1="569" x2="235" y2="569" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="569" x2="981" y2="569" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="219" y1="673" x2="235" y2="673" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="965" y1="673" x2="981" y2="673" stroke="#7DD3FC" stroke-width="1.6" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="599" y1="202" x2="599" y2="208" stroke="#7DD3FC" stroke-width="1.7" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+  <line x1="836" y1="202" x2="836" y2="208" stroke="#FBBF24" stroke-width="1.9" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <line x1="600" y1="305" x2="600" y2="312" stroke="#7DD3FC" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+  <line x1="600" y1="409" x2="600" y2="416" stroke="#7DD3FC" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+  <line x1="600" y1="513" x2="600" y2="520" stroke="#7DD3FC" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+  <line x1="600" y1="617" x2="600" y2="624" stroke="#7DD3FC" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+  <line x1="1080" y1="721" x2="1080" y2="730" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+</g>
+<g id="legend-box">
+  <rect x="14" y="814" width="1172" height="36" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="28" y="824" width="18" height="16" rx="3" fill="#0E3152" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="53" y="837" font-size="12.8" fill="#1E293B">Brique architecturale neutre (SBB substituable)</text>
+  <rect x="392" y="824" width="18" height="16" rx="3" fill="#3A2D20" stroke="#F59E0B" stroke-width="2"/>
+  <text x="417" y="837" font-size="12.8" fill="#1E293B">Garde-fou critique (HITL, OO3, PEP, JCS, RBAC, SOC)</text>
+  <rect x="812" y="824" width="18" height="16" rx="3" fill="#0B3B3C" stroke="#34D399" stroke-width="2"/>
+  <text x="837" y="837" font-size="12.8" fill="#1E293B">Socle L0 déterministe (0 jeton LLM &amp; repli &lt; 60 s)</text>
+</g>
+</svg>
