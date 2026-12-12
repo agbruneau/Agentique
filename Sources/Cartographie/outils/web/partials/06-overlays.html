@@ -1,0 +1,77 @@
+      </main>
+
+      <!-- Inspecteur latéral -->
+      <div id="inspector-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+      <aside id="inspector" class="inspector" aria-label="Inspecteur détaillé">
+        <div class="inspector-header">
+          <span id="inspector-title" class="inspector-title">Inspecteur</span>
+          <button id="inspector-toggle-btn" type="button" class="btn btn-sm" aria-expanded="true" title="Replier/Déplier l'inspecteur (I)">⇄</button>
+        </div>
+        <div class="inspector-collapsed-label" aria-hidden="true"><span class="inspector-dot"></span><span>Inspecteur</span></div>
+        <div id="inspector-body" class="inspector-body">
+          <div class="empty-state">
+            <strong>Guide rapide</strong><br />
+            Cliquez sur un nœud ou une relation pour inspecter ses détails et ancrages Compendium.<br />
+            Double-cliquez sur un nœud pour déplier ou replier ses branches.<br />
+            Utilisez <span class="mono">Ctrl+K</span> pour rechercher, la molette pour zoomer, <span class="mono">0</span> pour cadrer et <span class="mono">?</span> pour les raccourcis.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="canvas-tooltip" class="canvas-tooltip" role="tooltip"></div>
+
+  <!-- Visionneuse modale des 140 schémas -->
+  <dialog id="schema-modal-backdrop" class="schema-modal-backdrop app-dialog hidden" closedby="any" aria-labelledby="schema-modal-title">
+    <div class="schema-modal">
+      <div class="schema-modal-head">
+        <div class="schema-modal-heading">
+          <h2 id="schema-modal-title">Schéma</h2>
+          <span id="schema-modal-sub" class="schema-modal-sub"></span>
+        </div>
+        <div class="schema-modal-nav" aria-label="Contrôles de la visionneuse">
+          <button id="schema-modal-prev-btn" type="button" class="btn btn-sm" title="Schéma précédent (←)" aria-label="Schéma précédent">←</button>
+          <span id="schema-modal-counter" class="mono schema-modal-counter">0 / 0</span>
+          <button id="schema-modal-next-btn" type="button" class="btn btn-sm" title="Schéma suivant (→)" aria-label="Schéma suivant">→</button>
+          <div id="schema-modal-zoom-group" class="seg-group" aria-label="Zoom de la visionneuse">
+            <button type="button" class="seg-btn active" data-schema-zoom="fit">Ajuster</button>
+            <button type="button" class="seg-btn" data-schema-zoom="100">100%</button>
+            <button type="button" class="seg-btn" data-schema-zoom="150">150%</button>
+          </div>
+          <button id="schema-modal-surface-btn" type="button" class="btn btn-sm" title="Basculer le fond de la planche (Papier mat / Blanc pur)">Papier mat</button>
+          <button id="schema-modal-close-btn" type="button" class="btn btn-sm btn-ghost" autofocus aria-label="Fermer la visionneuse">Fermer ✕</button>
+        </div>
+      </div>
+      <div id="schema-modal-body" class="schema-modal-body">
+        <div id="schema-modal-img-wrap" class="schema-modal-frame surface-mat"></div>
+        <div id="schema-modal-meta" class="schema-modal-meta"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modale d'aide raccourcis clavier -->
+  <dialog id="shortcuts-modal" class="app-dialog shortcuts-dialog hidden" closedby="any" aria-labelledby="shortcuts-modal-title">
+    <div class="shortcuts-modal-card">
+      <div class="shortcuts-modal-head">
+        <h2 id="shortcuts-modal-title">Raccourcis clavier</h2>
+        <button id="shortcuts-modal-close-btn" type="button" class="btn btn-sm btn-ghost" autofocus aria-label="Fermer les raccourcis">Fermer ✕</button>
+      </div>
+      <div class="shortcuts-modal-body">
+        <table class="shortcuts-table">
+          <tbody>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Ouvrir la recherche plein-texte (6 catégories)</td></tr>
+            <tr><td><kbd>1</kbd> – <kbd>4</kbd></td><td>Basculer entre les 4 vues principales</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Afficher ou masquer la barre de filtres multi-facettes</td></tr>
+            <tr><td><kbd>I</kbd></td><td>Déplier ou replier l'inspecteur latéral</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Afficher ou fermer ce panneau d'aide</td></tr>
+            <tr><td><kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Zoomer, dézoomer ou ajuster la scène SVG active</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Déplacer la scène SVG (ou naviguer entre schémas dans la visionneuse)</td></tr>
+            <tr><td><kbd>Échap</kbd></td><td>Fermer la visionneuse, la recherche, l'aide ou un tiroir</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="sr-live-region" role="status" aria-live="polite" class="visually-hidden"></div>

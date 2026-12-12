@@ -6,7 +6,7 @@ Fusionne :
 - ``Sources/Cartographie/donnees/structure-integrale.json``
 - ``Sources/Cartographie/donnees/pivots-concordance.json``
 - ``Sources/Cartographie/donnees/synthese-transversale.json``
-- ``Sources/Cartographie/outils/template_mindmap.html``
+- ``Sources/Cartographie/outils/template_mindmap.html`` + ``Sources/Cartographie/outils/web/`` (assemblés par ``web_assembler.py``)
 
 Produit :
 - ``Sources/Cartographie/donnees/corpus-mindmap-data.json``
@@ -27,6 +27,8 @@ from typing import Any, Callable
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
+
+import web_assembler  # noqa: E402
 
 PAGE_TITLE = "MindMap — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Compendium)"
 TOME_ORDER: dict[str, int] = {
@@ -1170,7 +1172,7 @@ def compile_mindmap(repo_root: Path) -> tuple[Path, Path, dict[str, Any]]:
         else None
     )
 
-    template_html = (outils_dir / "template_mindmap.html").read_text(encoding="utf-8")
+    template_html = web_assembler.assemble_template(outils_dir)
 
     bundle = build_mindmap_bundle(
         schema,

@@ -1,0 +1,84 @@
+  <a class="skip-link" href="#mm-stage">Aller au contenu principal</a>
+  <div class="app-shell">
+    <!-- En-tête compact 2 niveaux & navigation -->
+    <header class="topbar">
+      <div class="topbar-row topbar-primary">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CA</span>
+          <h1 class="brand-title">Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise</h1>
+        </div>
+        <div class="kpi-strip" id="kpi-strip" aria-label="Indicateurs clés du Compendium"></div>
+        <div class="topbar-actions">
+          <a id="top-compendium-md-link" class="btn btn-sm btn-ghost" href="../../Compendium/Compendium.md" target="_blank" rel="noopener" title="Ouvrir Compendium.md">Compendium.md ↗</a>
+          <a id="top-compendium-pdf-link" class="btn btn-sm btn-ghost" href="../../Compendium/Compendium.pdf" target="_blank" rel="noopener" title="Ouvrir Compendium.pdf">Compendium.pdf ↗</a>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <button id="export-svg-btn" type="button" class="btn btn-sm btn-ghost" title="Exporter la vue graphique courante en SVG">Export SVG</button>
+          <button id="export-json-btn" type="button" class="btn btn-sm btn-ghost" title="Exporter le sous-ensemble filtré en JSON">Export JSON</button>
+          <button id="print-btn" type="button" class="btn btn-sm btn-ghost" title="Imprimer la vue courante">Imprimer</button>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <button id="theme-toggle-btn" type="button" class="btn btn-sm btn-ghost" title="Basculer thème Cerise / Clair / Auto">Thème : Cerise</button>
+          <button id="shortcuts-btn" type="button" class="btn btn-sm btn-ghost mono" title="Raccourcis clavier (?)" aria-label="Afficher les raccourcis clavier" aria-haspopup="dialog">?</button>
+        </div>
+      </div>
+
+      <div class="topbar-row topbar-nav">
+        <nav class="view-tabs" role="tablist" aria-label="Vues de la cartographie">
+          <button type="button" class="view-tab active" role="tab" tabindex="0" data-view="mindmap" aria-selected="true" aria-controls="view-mindmap">1 · MindMap Thématique</button>
+          <button type="button" class="view-tab" role="tab" tabindex="-1" data-view="structure" aria-selected="false" aria-controls="view-structure">2 · Structure Intégrale</button>
+          <button type="button" class="view-tab" role="tab" tabindex="-1" data-view="synaptic" aria-selected="false" aria-controls="view-synaptic">3 · Graphe Synaptique &amp; Chemins</button>
+          <button type="button" class="view-tab" role="tab" tabindex="-1" data-view="concordance" aria-selected="false" aria-controls="view-concordance">4 · Concordance, Glossaire &amp; Preuves</button>
+        </nav>
+        <div class="topbar-nav-tools">
+          <search class="search-wrap">
+            <label for="global-search" class="visually-hidden">Recherche plein-texte</label>
+            <input id="global-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-dropdown" placeholder="Rechercher thème, glossaire, SCH-*, EXIG, CAP, jalon…" autocomplete="off" aria-label="Recherche plein-texte" />
+            <span class="search-kbd" aria-hidden="true">Ctrl+K</span>
+            <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Résultats de recherche"></div>
+          </search>
+          <select id="reading-path-select" class="filter-select" aria-label="Parcours de lecture guidé" title="Choisir un parcours de lecture guidé">
+            <option value="">Parcours…</option>
+          </select>
+          <button id="filters-toggle-btn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="filter-bar" title="Afficher ou masquer les filtres multi-facettes (F)">Filtres</button>
+          <button id="inspector-topbar-btn" class="btn btn-sm mobile-only-btn" type="button" aria-expanded="false" aria-controls="inspector" title="Afficher ou masquer l'inspecteur (I)">Inspecteur</button>
+        </div>
+      </div>
+
+      <div id="active-filters-strip" class="active-filters-strip hidden" aria-label="Filtres actifs"></div>
+
+      <!-- Barre de filtres multi-facettes -->
+      <div id="filter-bar" class="filter-bar collapsed" aria-label="Filtres multi-facettes">
+        <div class="filter-group">
+          <label for="f-tome">Section</label>
+          <select id="f-tome" class="filter-select" data-filter="section"><option value="">Toutes (R, LIM, P01–P12, ANN)</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="f-domain">Domaine</label>
+          <select id="f-domain" class="filter-select"><option value="">Tous (D01–D12)</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="f-autonomy">Autonomie</label>
+          <select id="f-autonomy" class="filter-select"><option value="">Tous (L0–L4)</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="f-role">Rôle</label>
+          <select id="f-role" class="filter-select"><option value="">Tous</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="f-horizon">Horizon</label>
+          <select id="f-horizon" class="filter-select"><option value="">Tous</option></select>
+        </div>
+        <div class="filter-group">
+          <label for="f-rel">Relation</label>
+          <select id="f-rel" class="filter-select"><option value="">Toutes (8 types)</option></select>
+        </div>
+        <div class="filter-status">
+          <span id="filter-summary">Tous les nœuds actifs</span>
+          <button id="reset-filters-btn" type="button" class="btn btn-sm">Réinitialiser</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Espace de travail principal -->
+    <div class="workspace">
+      <main class="stage-container">
+        <div id="reading-path-banner" class="reading-path-bar hidden" aria-label="Parcours de lecture actif"></div>

@@ -1,0 +1,42 @@
+        <!-- VUE 3 : Graphe Synaptique & Explorateur de Chemins -->
+        <section id="view-synaptic" class="view-panel" aria-label="Graphe Synaptique et Chemins">
+          <div class="canvas-toolbar">
+            <div class="seg-group" aria-label="Disposition du graphe">
+              <button type="button" class="seg-btn active" data-sy-layout="circular">Circulaire par domaine</button>
+              <button type="button" class="seg-btn" data-sy-layout="force">Force-directed</button>
+            </div>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <div class="seg-group" aria-label="Profondeur d'ego-réseau">
+              <button type="button" class="seg-btn" data-sy-ego="1">1 saut</button>
+              <button type="button" class="seg-btn" data-sy-ego="2">2 sauts</button>
+              <button type="button" class="seg-btn active" data-sy-ego="all">Complet</button>
+            </div>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <button id="sy-reheat-btn" type="button" class="btn btn-sm">Recalculer disposition</button>
+            <span id="sy-stats-pill" class="kpi-pill toolbar-stats" style="margin-inline-start:auto;"></span>
+          </div>
+          <div class="path-bar">
+            <strong class="path-bar-label">Chemin (A → B) :</strong>
+            <select id="path-start" class="filter-select path-select" aria-label="Thème de départ A"><option value="">Thème A (départ)…</option></select>
+            <span aria-hidden="true">→</span>
+            <select id="path-end" class="filter-select path-select" aria-label="Thème d'arrivée B"><option value="">Thème B (arrivée)…</option></select>
+            <button id="path-find-btn" type="button" class="btn btn-sm primary">Calculer</button>
+            <button id="path-swap-btn" type="button" class="btn btn-sm" title="Inverser A et B">A ↔ B</button>
+            <button id="path-clear-btn" type="button" class="btn btn-sm">Effacer</button>
+            <label for="path-directed" class="path-directed-label" title="Respecter le sens des flèches">
+              <input id="path-directed" type="checkbox" aria-label="Respecter le sens des flèches" />
+              <span>Sens des flèches</span>
+            </label>
+          </div>
+          <div id="sy-stage" class="svg-stage" tabindex="0">
+            <svg id="sy-svg"></svg>
+            <div class="zoom-hud" aria-label="Contrôles de zoom Graphe Synaptique">
+              <button type="button" class="btn btn-sm" data-zoom="sy" data-action="in" title="Zoomer (+)" aria-label="Zoomer">+</button>
+              <button type="button" class="btn btn-sm" data-zoom="sy" data-action="out" title="Dézoomer (−)" aria-label="Dézoomer">−</button>
+              <span id="sy-zoom-label" class="zoom-readout">100%</span>
+              <button type="button" class="btn btn-sm" data-zoom="sy" data-action="fit" title="Ajuster à la fenêtre (0)">Ajuster</button>
+              <button type="button" class="btn btn-sm" data-zoom="sy" data-action="center" title="Centrer sur la sélection">Centrer</button>
+            </div>
+          </div>
+          <div id="path-results" class="path-results"></div>
+        </section>

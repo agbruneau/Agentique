@@ -1,0 +1,309 @@
+@layer reset {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+    margin-block: 0;
+  }
+
+  :where(button, input, select, textarea) {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :where(img, svg) {
+    max-inline-size: 100%;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    font-family: var(--font-sans);
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-size: var(--text-base);
+    line-height: 1.48;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    accent-color: var(--accent-bright);
+  }
+
+  h1,
+  h2,
+  h3,
+  th {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent-deep);
+    color: var(--accent-on);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  :where(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+
+  :where(input, select, textarea):user-invalid {
+    border-color: var(--danger);
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    padding-block: 0.06rem;
+    padding-inline: 0.3rem;
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    background: var(--bg-surface-2);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-block-end-width: 2px;
+    border-radius: var(--radius-xs);
+    padding-block: 0.1rem;
+    padding-inline: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-inline-start: var(--space-3);
+    inset-block-start: -8rem;
+    z-index: var(--z-skip);
+    background: var(--bg-elevated);
+    color: var(--accent-text);
+    border: 2px solid var(--accent-bright);
+    border-radius: var(--radius-sm);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-3);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /* Scrollbars modernes (sans animer scrollbar-color) */
+  .inspector-body,
+  .struct-list-pane,
+  .matrix-view,
+  .search-dropdown,
+  .path-results,
+  .table-wrap,
+  .table-wrapper,
+  .schema-modal-body,
+  .schema-modal-frame {
+    overscroll-behavior: contain;
+    scrollbar-color: var(--sb-thumb) var(--sb-track);
+    scrollbar-gutter: stable;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .inspector-body,
+    .struct-list-pane,
+    .matrix-view,
+    .search-dropdown,
+    .path-results,
+    .table-wrap,
+    .table-wrapper,
+    .schema-modal-body,
+    .schema-modal-frame {
+      scrollbar-width: auto;
+    }
+
+    .inspector-body::-webkit-scrollbar,
+    .struct-list-pane::-webkit-scrollbar,
+    .matrix-view::-webkit-scrollbar,
+    .search-dropdown::-webkit-scrollbar,
+    .path-results::-webkit-scrollbar,
+    .table-wrap::-webkit-scrollbar,
+    .table-wrapper::-webkit-scrollbar,
+    .schema-modal-body::-webkit-scrollbar,
+    .schema-modal-frame::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    .inspector-body::-webkit-scrollbar-thumb,
+    .struct-list-pane::-webkit-scrollbar-thumb,
+    .matrix-view::-webkit-scrollbar-thumb,
+    .search-dropdown::-webkit-scrollbar-thumb,
+    .path-results::-webkit-scrollbar-thumb,
+    .table-wrap::-webkit-scrollbar-thumb,
+    .table-wrapper::-webkit-scrollbar-thumb,
+    .schema-modal-body::-webkit-scrollbar-thumb,
+    .schema-modal-frame::-webkit-scrollbar-thumb {
+      background: var(--sb-thumb);
+      border-radius: 999px;
+    }
+
+    .inspector-body::-webkit-scrollbar-track,
+    .struct-list-pane::-webkit-scrollbar-track,
+    .matrix-view::-webkit-scrollbar-track,
+    .search-dropdown::-webkit-scrollbar-track,
+    .path-results::-webkit-scrollbar-track,
+    .table-wrap::-webkit-scrollbar-track,
+    .table-wrapper::-webkit-scrollbar-track,
+    .schema-modal-body::-webkit-scrollbar-track,
+    .schema-modal-frame::-webkit-scrollbar-track {
+      background: var(--sb-track);
+    }
+
+    .view-tabs::-webkit-scrollbar,
+    .subtabs::-webkit-scrollbar,
+    .kpi-strip::-webkit-scrollbar,
+    .topbar-actions::-webkit-scrollbar,
+    .canvas-toolbar::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Accessibilité : mouvement réduit */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .skip-link,
+    .view-tab,
+    .btn,
+    .inspector,
+    .legend-chevron,
+    .mm-branch,
+    .mm-edge,
+    .mm-node,
+    .mm-node-box,
+    .heat-cell,
+    .read-progress-fill,
+    dialog.app-dialog {
+      transition: none;
+      animation: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+
+  /* Accessibilité : contraste accru */
+  @media (prefers-contrast: more) {
+    :root {
+      --border-hairline: #7A3B54;
+      --border-subtle: #6E3249;
+      --border: #9E4A6B;
+      --border-strong: #FF7597;
+      --sb-thumb: #D6284F;
+    }
+
+    :where(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+      outline-width: 3px;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Accessibilité : Windows High Contrast / Forced Colors */
+  @media (forced-colors: active) {
+    .btn,
+    .view-tab,
+    .seg-group,
+    .card,
+    .occ-card,
+    .rel-card,
+    .schema-gallery-card,
+    .zoom-hud,
+    .legend-hud,
+    .mm-legend,
+    .canvas-tooltip,
+    #tooltip,
+    .schema-modal,
+    .search-dropdown {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .view-tab.active,
+    .subtabs .btn.active,
+    .seg-btn.active,
+    .btn.primary,
+    .btn-cherry {
+      border: 2px solid Highlight;
+      forced-color-adjust: auto;
+    }
+
+    :where(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+
+  /* Cibles tactiles confortables sur écrans tactiles */
+  @media (pointer: coarse) {
+    .btn,
+    .view-tab,
+    .seg-btn,
+    .filter-select,
+    .search-input,
+    .chip-link {
+      min-block-size: 2.5rem;
+    }
+  }
+}

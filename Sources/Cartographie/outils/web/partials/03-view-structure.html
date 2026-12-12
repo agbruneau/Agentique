@@ -1,0 +1,49 @@
+        <!-- VUE 2 : MindMap Structurelle Intégrale -->
+        <section id="view-structure" class="view-panel" aria-label="MindMap Structurelle Intégrale">
+          <div class="canvas-toolbar">
+            <button id="st-toggle-list-btn" type="button" class="btn btn-sm active" aria-expanded="true" aria-controls="st-sidebar">Panneau Arbre H1–H6</button>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <button id="st-expand-chapters-btn" type="button" class="btn btn-sm">Déplier jusqu'aux chapitres</button>
+            <button id="st-collapse-tomes-btn" type="button" class="btn btn-sm">Replier aux 15 sections</button>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <div class="filter-group">
+              <label for="st-file-select">Section</label>
+              <select id="st-file-select" class="filter-select"><option value="">Toutes (15 sections)</option></select>
+            </div>
+            <span id="st-stats-pill" class="kpi-pill toolbar-stats" style="margin-inline-start:auto;"></span>
+          </div>
+          <div class="struct-body">
+            <div id="st-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+            <aside id="st-sidebar" class="struct-sidebar" aria-label="Arbre structurel H1–H6">
+              <div class="struct-sidebar-head">
+                <span>Arbre H1–H6</span>
+                <button id="st-close-btn" type="button" class="btn btn-sm mobile-only-btn" aria-label="Fermer le panneau Arbre H1–H6">✕</button>
+              </div>
+              <div class="struct-sidebar-filter">
+                <input id="st-tree-filter" class="search-input" type="search" placeholder="Filtrer les titres H1–H6…" autocomplete="off" aria-label="Filtrer les titres H1–H6" />
+                <div class="st-filter-pills">
+                  <div id="st-read-filter" class="seg-group" aria-label="Filtrer par état de lecture">
+                    <button type="button" class="seg-btn active" data-st-read-filter="all">Toutes</button>
+                    <button type="button" class="seg-btn" data-st-read-filter="unread">À lire</button>
+                    <button type="button" class="seg-btn" data-st-read-filter="read">Lues</button>
+                  </div>
+                  <span id="st-read-progress" class="kpi-pill">0 / 42 lues</span>
+                </div>
+                <div class="read-progress-track" aria-hidden="true">
+                  <div id="st-read-bar" class="read-progress-fill" style="width:0%"></div>
+                </div>
+              </div>
+              <div id="st-list-pane" class="struct-list-pane"></div>
+            </aside>
+            <div id="st-stage" class="svg-stage" tabindex="0">
+              <svg id="st-svg"></svg>
+              <div class="zoom-hud" aria-label="Contrôles de zoom Structure">
+                <button type="button" class="btn btn-sm" data-zoom="st" data-action="in" title="Zoomer (+)" aria-label="Zoomer">+</button>
+                <button type="button" class="btn btn-sm" data-zoom="st" data-action="out" title="Dézoomer (−)" aria-label="Dézoomer">−</button>
+                <span id="st-zoom-label" class="zoom-readout">100%</span>
+                <button type="button" class="btn btn-sm" data-zoom="st" data-action="fit" title="Ajuster à la fenêtre (0)">Ajuster</button>
+                <button type="button" class="btn btn-sm" data-zoom="st" data-action="center" title="Centrer sur la sélection">Centrer</button>
+              </div>
+            </div>
+          </div>
+        </section>

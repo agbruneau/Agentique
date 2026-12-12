@@ -1,0 +1,107 @@
+    @media print {
+      :root,
+      html,
+      html[data-theme],
+      body {
+        color-scheme: light !important;
+        --bg-app: #ffffff !important;
+        --bg-canvas: #ffffff !important;
+        --bg-surface: #ffffff !important;
+        --bg-elevated: #ffffff !important;
+        --bg-surface-2: #f8f4f6 !important;
+        --bg-surface-3: #ece4e8 !important;
+        --text-main: #000000 !important;
+        --text-muted: #261820 !important;
+        --text-subtle: #47333e !important;
+        --border: #cbd5e1 !important;
+        --border-subtle: #cbd5e1 !important;
+        --border-strong: #64748b !important;
+        --accent-deep: #8f0f2b !important;
+        --accent: #8f0f2b !important;
+        --accent-bright: #8f0f2b !important;
+        --accent-text: #8f0f2b !important;
+        --accent-soft: #fce7ed !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .topbar,
+      .inspector,
+      #inspector,
+      .canvas-tooltip,
+      #tooltip,
+      .canvas-toolbar,
+      .zoom-hud,
+      .legend-hud,
+      .mm-legend,
+      .path-bar,
+      .path-results,
+      .subtabs,
+      .drawer-backdrop,
+      .struct-sidebar,
+      #st-sidebar,
+      .struct-list-pane,
+      .skip-link,
+      .reading-path-bar,
+      #reading-path-banner,
+      dialog.app-dialog {
+        display: none !important;
+      }
+
+      .app-shell,
+      .workspace,
+      .stage-container,
+      .view-panel.active,
+      .struct-body,
+      .matrix-view {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        position: static !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .table-wrap,
+      .table-wrapper {
+        overflow: visible !important;
+        max-height: none !important;
+      }
+
+      .svg-stage {
+        display: block !important;
+        height: 85vh !important;
+        min-height: 620px !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+      }
+
+      .svg-stage svg {
+        width: 100% !important;
+        height: 620px !important;
+      }
+
+      .card,
+      .schema-gallery-card {
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+        content-visibility: visible !important;
+        break-inside: avoid;
+      }
+
+      .occ-card,
+      .rel-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+      }
+    }

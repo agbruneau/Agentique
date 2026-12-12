@@ -29,16 +29,18 @@ Application HTML autonome hors ligne (`file://`, sans CDN ni requête réseau ex
 
 | Fichier | Rôle |
 |---|---|
-| [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) | Application interactive autonome hors ligne (`file://`, `4` vues, `4 330 389` octets) |
+| [`MindMap - Cartographie thématique du Compendium.html`](MindMap%20-%20Cartographie%20th%C3%A9matique%20du%20Compendium.html) | Application interactive autonome hors ligne (`file://`, `4` vues, thème Black Dark Rouge cerise foncé / mode clair optionnel, `4 467 765` octets) |
 | [`outils/index_pdf_compendium.py`](outils/index_pdf_compendium.py) | Indexeur PDF `pymupdf` alignant les titres hors TDM et les `140` schémas sur les signets et pages de `Compendium/Compendium.pdf` |
 | [`outils/extraire_structure.py`](outils/extraire_structure.py) | Parseur CommonMark strict de `Compendium/README.md` et `Compendium/Compendium.md` (`15` sections, `42` unités) → `structure-integrale.json` |
 | [`outils/inventorier_schemas_compendium.py`](outils/inventorier_schemas_compendium.py) | Inventorie et vérifie sur disque les `140` schémas du Compendium (`58` PlantUML, `23` Mermaid, `59` SVG) → `inventaire-139-schemas-compendium.json` |
 | [`outils/extraire_pivots_compendium.py`](outils/extraire_pivots_compendium.py) | Extrait glossaire (`79` vedettes sur `37/37` unités), `135` `L+`, `57` specs `L+`, `27` `Statut F`, `14` `CA-G0-SYNC`, `37/37` `G2`, `74` jalons distincts / `77` entrées et matrice → `pivots-concordance.json` |
 | [`outils/consolider_catalogue_schemas.py`](outils/consolider_catalogue_schemas.py) | Valide les `7` shards PRD de schémas et produit `catalogue-schemas-prd.json` (`140` schémas + concordance `319` figures pour l'Annexe E) |
 | [`outils/synthetiser_graphe.py`](outils/synthetiser_graphe.py) | Assemble le graphe transversal du Compendium (`380` nœuds, `616` relations, `180` cellules) → `synthese-transversale.json` |
-| [`outils/compiler_mindmap.py`](outils/compiler_mindmap.py) | Assemble `corpus-mindmap-data.json`, construit les `5` parcours guidés et compile `template_mindmap.html` → MindMap HTML |
+| [`outils/compiler_mindmap.py`](outils/compiler_mindmap.py) | Assemble `corpus-mindmap-data.json`, construit les `5` parcours guidés et compile le gabarit assemblé par `web_assembler.py` → MindMap HTML |
+| [`outils/web_assembler.py`](outils/web_assembler.py) | Assembleur déterministe des sources modulaires `outils/web/` (`@layer` CSS, partiels HTML, unique IIFE JS) dans `template_mindmap.html` (UTF-8 sans BOM, LF, zéro `http(s)://`) |
 | [`outils/inventorier_diagrammes_tomes.py`](outils/inventorier_diagrammes_tomes.py) | Utilitaire d'inventaire historique des `319` diagrammes des Tomes `1` à `8` (`inventaire-319-diagrammes.json`, gelé en lecture seule) |
-| [`outils/template_mindmap.html`](outils/template_mindmap.html) | Gabarit HTML/CSS/JS autonome `4` vues (`light-dark`, SVG, testable sous Node.js) |
+| [`outils/template_mindmap.html`](outils/template_mindmap.html) | Squelette HTML léger (`data-theme="dark"`, `color-scheme`) portant les marqueurs d'assemblage `__APP_CSS__`, `__APP_BODY__`, `__APP_JS__` et `__CORPUS_DATA_JSON__` |
+| [`outils/web/`](outils/web/) | Sources Web modulaires : [`styles/`](outils/web/styles/) (`6` feuilles CSS `@layer` Black Dark Rouge cerise foncé), [`partials/`](outils/web/partials/) (`6` partiels HTML), [`js/`](outils/web/js/) (`12` modules JS du moteur pur et des `4` vues) |
 | [`donnees/schema-cartographie.json`](donnees/schema-cartographie.json) | Schéma formel des `12` domaines, `15` sections, `8` types de relations et invariants JSON |
 | [`donnees/schema-prd-vulgarisation.json`](donnees/schema-prd-vulgarisation.json) | Schéma JSON Schema 2020-12 des `7` shards de schémas (`prd_schemas_shards/`) |
 | [`donnees/prd_schemas_shards/`](donnees/prd_schemas_shards/) | `7` shards JSON des `140` schémas (`schemas-global-et-annexe-e.json`, `schemas-d01-d02.json`..`schemas-d11-d12.json`) |

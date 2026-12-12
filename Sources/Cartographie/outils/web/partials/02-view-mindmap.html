@@ -1,0 +1,41 @@
+        <!-- VUE 1 : MindMap Thématique & Interrelations -->
+        <section id="view-mindmap" class="view-panel active" aria-label="MindMap Thématique">
+          <div class="canvas-toolbar">
+            <div class="seg-group" aria-label="Disposition MindMap">
+              <button type="button" class="seg-btn active" data-mm-layout="horizontal">Horizontale (G→D)</button>
+              <button type="button" class="seg-btn" data-mm-layout="radial">Radiale (360°)</button>
+            </div>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <div class="seg-group" aria-label="Profondeur affichée">
+              <button type="button" class="seg-btn" data-mm-depth="1" title="Niveau 1 : Racine uniquement (1 nœud)">Niv. 1</button>
+              <button type="button" class="seg-btn active" data-mm-depth="2" title="Niveau 2 : 12 Domaines (13 nœuds)">Niv. 2</button>
+              <button type="button" class="seg-btn" data-mm-depth="3" title="Niveau 3 : 36 Sous-domaines (49 nœuds)">Niv. 3</button>
+              <button type="button" class="seg-btn" data-mm-depth="4" title="Niveau 4 : 71 Familles (120 nœuds)">Niv. 4</button>
+              <button type="button" class="seg-btn" data-mm-depth="5" title="Niveau 5 : 260 Thèmes — arbre complet (380 nœuds)">Niv. 5</button>
+            </div>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <button id="mm-expand-all-btn" type="button" class="btn btn-sm">Tout déplier</button>
+            <button id="mm-collapse-all-btn" type="button" class="btn btn-sm">Tout replier</button>
+            <button id="mm-toggle-edges-btn" type="button" class="btn btn-sm active" aria-pressed="true">Interrelations : ON</button>
+            <button id="mm-expand-linked-btn" type="button" class="btn btn-sm" disabled title="Déplie les ancêtres de tous les nœuds reliés au nœud sélectionné">Déplier les cibles liées</button>
+            <span id="mm-stats-pill" class="kpi-pill toolbar-stats" style="margin-inline-start:auto;"></span>
+          </div>
+
+          <div id="mm-stage" class="svg-stage" tabindex="0">
+            <svg id="mm-svg"></svg>
+            <div class="zoom-hud" aria-label="Contrôles de zoom MindMap">
+              <button type="button" class="btn btn-sm" data-zoom="mm" data-action="in" title="Zoomer (+)" aria-label="Zoomer">+</button>
+              <button type="button" class="btn btn-sm" data-zoom="mm" data-action="out" title="Dézoomer (−)" aria-label="Dézoomer">−</button>
+              <span id="mm-zoom-label" class="zoom-readout">100%</span>
+              <button type="button" class="btn btn-sm" data-zoom="mm" data-action="fit" title="Ajuster à la fenêtre (0)">Ajuster</button>
+              <button type="button" class="btn btn-sm" data-zoom="mm" data-action="center" title="Centrer sur la sélection">Centrer</button>
+            </div>
+            <div class="legend-hud collapsed" id="mm-legend">
+              <button type="button" class="legend-title" id="mm-legend-toggle" aria-expanded="false" aria-controls="mm-legend-grid">
+                <span>Légende (8)</span>
+                <span class="mono legend-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="legend-grid" id="mm-legend-grid" style="display:none;"></div>
+            </div>
+          </div>
+        </section>
