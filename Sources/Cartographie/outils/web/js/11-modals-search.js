@@ -149,12 +149,16 @@
         var body = dom.byId("schema-modal-body");
         if (!sc || !bd || !ttl || !body) return;
 
+        var isMem = isMemoireWork(sc);
+        var unitKey = sc.unit || sc.chapter_unit_id || "";
+        var notationLabel = sc.notation || sc.kind || sc.engine || "";
+
         state.activeSchemaId = schemaId;
         ttl.textContent = sc.schema_id + " — " + sc.title;
 
         var subEl = dom.byId("schema-modal-sub");
         if (subEl) {
-          subEl.textContent = [sc.domain_id, sc.unit, sc.notation].filter(Boolean).join(" · ");
+          subEl.textContent = [isMem ? "Mémoire professionnel" : "Compendium", sc.domain_id, unitKey, notationLabel].filter(Boolean).join(" · ");
         }
 
         var list = getNavigableSchemaList(schemaId);
@@ -168,18 +172,24 @@
         if (prevBtn) prevBtn.disabled = list.length <= 1;
         if (nextBtn) nextBtn.disabled = list.length <= 1;
 
-        var chMeta = idx.chapterByCompendiumUnitId[sc.unit];
-        var pdfUrl = safeHref(compendiumPdfHref(sc.pdf_page));
-        var mdUrl = safeHref(corpusHref(sc.compendium_md_file, sc.compendium_md_line));
+        var chMeta = unitKey ? idx.chapterByCompendiumUnitId[unitKey] : null;
+        var stUnitMeta = unitKey ? idx.structUnitByCompendiumUnitId[unitKey] : null;
+        var targetStructUnitId = (chMeta && chMeta.unit_id) || (stUnitMeta && stUnitMeta.unit_id) || "";
+        var pdfUrl = safeHref(workPdfHref(sc, sc.pdf_page));
+        var mdFile = sc.md_file || sc.compendium_md_file || (isMem ? "Compendium/Memoire.md" : "Compendium/Compendium.md");
+        var mdLine = sc.md_line || sc.compendium_md_line || 1;
+        var mdUrl = safeHref(corpusHref(mdFile, mdLine));
+        var mdLabel = (isMem ? "Memoire.md" : "Compendium.md") + " #L" + mdLine;
         var imgUrl = safeHref(tomeAssetHref(sc.rendered_path));
         var surfaceCls = state.schemaModalSurface === "white" ? "surface-white" : "surface-mat";
         var zoomCls = state.schemaModalZoom === "150" ? " zoom-150" : (state.schemaModalZoom === "100" ? " zoom-100" : "");
 
         body.innerHTML = [
           '<div class="chip-row">',
+            (isMem ? '<span class="work-badge work-badge-memoire">Mémoire</span>' : '<span class="work-badge work-badge-compendium">Compendium</span>'),
             '<span class="chip mono">' + escapeHtml(sc.schema_id) + "</span>",
-            '<span class="chip">' + escapeHtml(sc.domain_id) + " · " + escapeHtml(sc.unit) + "</span>",
-            '<span class="chip">' + escapeHtml(sc.notation) + "</span>",
+            '<span class="chip">' + escapeHtml([sc.domain_id, unitKey].filter(Boolean).join(" · ")) + "</span>",
+            (notationLabel ? '<span class="chip">' + escapeHtml(notationLabel) + "</span>" : ""),
             (sc.pdf_page ? '<span class="chip mono">PDF p. ' + sc.pdf_page + "</span>" : ""),
             (sc.target_audiences || []).map(function (a) { return '<span class="chip">' + escapeHtml(a) + "</span>"; }).join(""),
           "</div>",
@@ -190,9 +200,9 @@
             (sc.pedagogical_objective ? '<p class="schema-meta-line"><strong>Objectif pédagogique :</strong> ' + prdInlineHtml(sc.pedagogical_objective) + "</p>" : ""),
             (sc.vulgarization_angle ? '<p class="schema-meta-line muted"><strong>Angle de vulgarisation :</strong> ' + prdInlineHtml(sc.vulgarization_angle) + "</p>" : ""),
             '<div class="chip-row">',
-              '<a class="btn btn-sm primary" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">Lire dans le PDF (p. ' + (sc.pdf_page || 1) + ") ↗</a>",
-              '<a class="btn btn-sm chip-link" href="' + escapeHtml(mdUrl) + '" target="_blank" rel="noopener">Compendium.md #L' + sc.compendium_md_line + "</a>",
-              (chMeta && chMeta.unit_id ? '<button type="button" class="btn btn-sm" id="modal-goto-struct" data-unit-id="' + escapeHtml(chMeta.unit_id) + '">Situer dans le plan (Vue 2)</button>' : ""),
+              '<a class="btn btn-sm primary" href="' + escapeHtml(pdfUrl) + '" target="_blank" rel="noopener">Lire dans le ' + (isMem ? "Mémoire PDF" : "PDF") + " (p. " + (sc.pdf_page || 1) + ") ↗</a>",
+              '<a class="btn btn-sm chip-link" href="' + escapeHtml(mdUrl) + '" target="_blank" rel="noopener">' + escapeHtml(mdLabel) + "</a>",
+              (targetStructUnitId ? '<button type="button" class="btn btn-sm" id="modal-goto-struct" data-unit-id="' + escapeHtml(targetStructUnitId) + '">Situer dans le plan (Vue 2)</button>' : ""),
             "</div>",
           "</div>"
         ].join("");
@@ -274,6 +284,7 @@
         schema: "Schéma",
         traceability: "Matrice",
         timeline: "Jalon",
+        relation: "Relation",
         structure: "Structure"
       };
 
@@ -334,14 +345,22 @@
           return;
         }
         searchDropdown.innerHTML = headerHtml + results.map(function (r, i) {
-          var icon = r.kind === "theme" ? "◆" : (r.kind === "schema" ? "▣" : (r.kind === "traceability" ? "✓" : (r.kind === "timeline" ? "◷" : "§")));
+          var icon = r.kind === "theme" ? "◆"
+            : (r.kind === "schema" ? "▣"
+            : (r.kind === "traceability" ? "✓"
+            : (r.kind === "timeline" ? "◷"
+            : (r.kind === "relation" ? "⇄" : "§"))));
           var catLabel = SEARCH_CATEGORY_LABELS[r.kind] || "Structure";
+          var workBadgeHtml = r.ouvrage === "memoire"
+            ? '<span class="work-badge work-badge-memoire">Mémoire</span>'
+            : "";
           var optId = "search-opt-" + i;
           return (
-            '<div id="' + optId + '" class="search-item' + (i === 0 ? " active" : "") + '" role="option" aria-selected="' + (i === 0 ? "true" : "false") + '" tabindex="-1" data-res-kind="' + escapeHtml(r.kind) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-q="' + escapeHtml(r.query || r.id) + '">' +
+            '<div id="' + optId + '" class="search-item' + (i === 0 ? " active" : "") + '" role="option" aria-selected="' + (i === 0 ? "true" : "false") + '" tabindex="-1" data-res-kind="' + escapeHtml(r.kind) + '" data-res-id="' + escapeHtml(r.id) + '" data-res-q="' + escapeHtml(r.query || r.id) + '" data-res-ouvrage="' + escapeHtml(r.ouvrage || "compendium") + '">' +
               '<div class="search-item-head">' +
                 '<span aria-hidden="true">' + escapeHtml(icon) + "</span>" +
                 '<span class="search-cat-badge search-cat-' + escapeHtml(r.kind) + '">' + escapeHtml(catLabel) + "</span>" +
+                workBadgeHtml +
                 "<span>" + prdInlineHtml(r.title) + "</span>" +
               "</div>" +
               '<div class="search-item-meta">' + prdInlineHtml(r.subtitle) + "</div>" +
@@ -363,25 +382,37 @@
               ctx.switchView("mindmap");
               var selTheme = getSelectThemeFn();
               if (selTheme) selTheme(rid, true);
+            } else if (kind === "relation") {
+              var relObj = idx.relationById && idx.relationById[rid];
+              if (relObj) {
+                ctx.switchView("mindmap");
+                if (ctx.ui && typeof ctx.ui.selectRelation === "function") {
+                  ctx.ui.selectRelation(relObj);
+                }
+              }
             } else if (kind === "schema") {
               state.c4Tab = "schemas_gallery";
               state.c4SchemaQuery = rid;
+              state.c4SchemaOuvrage = "";
               syncC4TabButtons("schemas_gallery");
               ctx.switchView("concordance");
               openSchemaModal(rid);
             } else if (kind === "traceability") {
               state.c4Tab = "traceability";
               state.c4TraceQuery = rid;
+              state.c4TraceOuvrage = "";
               syncC4TabButtons("traceability");
               ctx.switchView("concordance");
             } else if (kind === "timeline") {
               state.c4Tab = "timeline";
               state.c4TimelineQuery = rq;
+              state.c4TimelineOuvrage = "";
               syncC4TabButtons("timeline");
               ctx.switchView("concordance");
             } else if (kind === "glossary") {
               state.c4Tab = "glossary_evidence";
               state.c4GlossaryQuery = rid;
+              state.c4GlossaryOuvrage = "";
               syncC4TabButtons("glossary_evidence");
               ctx.switchView("concordance");
             } else {
@@ -426,7 +457,7 @@
       }
 
       // -----------------------------------------------------------------------
-      // Parcours guidés (5 parcours + pastilles d'étapes directes)
+      // Parcours guidés (6 parcours Compendium & Mémoire + pastilles d'étapes)
       // -----------------------------------------------------------------------
       function renderReadingPathBanner() {
         var banner = dom.byId("reading-path-banner");
@@ -448,14 +479,20 @@
         var stepIdx = Math.max(0, Math.min(steps.length - 1, Number(state.activeTourStep) || 0));
         state.activeTourStep = stepIdx;
         var stp = steps[stepIdx];
+        var stpUnitId = stp.compendium_unit_id || stp.unit_key || "";
+        var rpIsMem = isMemoireWork(rp) || isMemoireWork(stp);
         var pgLbl = stp.pdf_page_start
           ? ("p. " + stp.pdf_page_start + (stp.pdf_page_end && stp.pdf_page_end !== stp.pdf_page_start ? "–" + stp.pdf_page_end : ""))
           : "";
-        var stpRead = ctx.isUnitRead(stp.compendium_unit_id);
+        var stpRead = ctx.isUnitRead(stpUnitId);
+        var tourPdfHref = stp.pdf_page_start
+          ? safeHref(workPdfHref(stp.ouvrage || rp.ouvrage || stp, stp.pdf_page_start))
+          : "";
 
         var dotsHtml = '<div class="tour-steps-dots" role="group" aria-label="Étapes du parcours">' +
           steps.map(function (s, i) {
-            var cls = "tour-step-dot" + (i === stepIdx ? " active" : "") + (ctx.isUnitRead(s.compendium_unit_id) ? " is-read" : "");
+            var sUid = s.compendium_unit_id || s.unit_key || "";
+            var cls = "tour-step-dot" + (i === stepIdx ? " active" : "") + (ctx.isUnitRead(sUid) ? " is-read" : "");
             return '<button type="button" class="' + cls + '" data-tour-step="' + i + '" title="Étape ' + (i + 1) + " : " + escapeHtml(s.title) + '"' +
               (i === stepIdx ? ' aria-current="step"' : "") + ">" + (i + 1) + "</button>";
           }).join("") +
@@ -463,14 +500,15 @@
 
         banner.innerHTML =
           '<div class="reading-path-meta">' +
+            (rpIsMem ? '<span class="work-badge work-badge-memoire">Mémoire</span>' : "") +
             '<span class="chip mono"><strong>' + escapeHtml(rp.audience) + "</strong></span>" +
             "<span><strong>Étape " + (stepIdx + 1) + " / " + steps.length + " :</strong> " + prdInlineHtml(stp.title) + "</span>" +
-            '<span class="chip mono">' + escapeHtml([pgLbl, "~" + stp.reading_minutes + " min (total ~" + rp.total_minutes + " min)"].filter(Boolean).join(" · ")) + "</span>" +
+            '<span class="chip mono">' + escapeHtml([pgLbl, stp.reading_minutes ? ("~" + stp.reading_minutes + " min (total ~" + rp.total_minutes + " min)") : ""].filter(Boolean).join(" · ")) + "</span>" +
             (stp.objective ? '<span class="reading-path-objective">— ' + prdInlineHtml(truncate(stp.objective, 110)) + "</span>" : "") +
           "</div>" +
           dotsHtml +
           '<div class="reading-path-actions">' +
-            (stp.pdf_page_start ? '<a class="btn btn-sm primary" href="' + escapeHtml(safeHref(compendiumPdfHref(stp.pdf_page_start))) + '" target="_blank" rel="noopener">PDF p. ' + stp.pdf_page_start + " ↗</a>" : "") +
+            (tourPdfHref ? '<a class="btn btn-sm primary" href="' + escapeHtml(tourPdfHref) + '" target="_blank" rel="noopener">' + (rpIsMem ? "Mémoire PDF p. " : "PDF p. ") + stp.pdf_page_start + " ↗</a>" : "") +
             '<button type="button" class="btn btn-sm" id="tour-goto-plan">Plan (Vue 2)</button>' +
             '<button type="button" class="btn btn-sm read-badge-btn' + (stpRead ? " is-read" : "") + '" id="tour-toggle-read">' + (stpRead ? "✓ Lu" : "★ Marquer lu") + "</button>" +
             '<button type="button" class="btn btn-sm" id="tour-prev-btn"' + (stepIdx === 0 ? " disabled" : "") + ">◀ Précédent</button>" +
@@ -493,7 +531,7 @@
         var closeB = dom.byId("tour-close-btn");
         if (closeB) closeB.addEventListener("click", clearReadingPath);
         var readB = dom.byId("tour-toggle-read");
-        if (readB) readB.addEventListener("click", function () { ctx.toggleUnitRead(stp.compendium_unit_id); });
+        if (readB) readB.addEventListener("click", function () { ctx.toggleUnitRead(stpUnitId); });
         var planB = dom.byId("tour-goto-plan");
         if (planB) {
           planB.addEventListener("click", function () {
@@ -503,7 +541,7 @@
               if (selStruct) selStruct(stp.struct_unit_id, true);
             } else {
               var selComp = getSelectCompendiumUnitFn();
-              if (selComp) selComp(stp.compendium_unit_id);
+              if (selComp) selComp(stpUnitId);
             }
           });
         }

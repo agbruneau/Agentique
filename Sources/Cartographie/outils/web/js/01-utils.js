@@ -35,6 +35,49 @@
       return num < 10 ? "0" + String(num) : String(num);
     }
 
+    function _formatInlineLatexMath(expr) {
+      return String(expr || "")
+        .replace(/\\xrightarrow\{([^}]+)\}/g, "—$1→")
+        .replace(/\\text\{([^}]+)\}/g, "$1")
+        .replace(/\\mathcal\{([A-Za-z]+)\}/g, "$1")
+        .replace(/\\mathbb\{N\}/g, "ℕ")
+        .replace(/\\mathbb\{R\}/g, "ℝ")
+        .replace(/\\mathbb\{Z\}/g, "ℤ")
+        .replace(/\\mathbb\{([A-Za-z]+)\}/g, "$1")
+        .replace(/\\\{/g, "{")
+        .replace(/\\\}/g, "}")
+        .replace(/\\_/g, "_")
+        .replace(/\\(?:;|,|:|!|quad|qquad)/g, " ")
+        .replace(/\\subseteq\b/g, "⊆")
+        .replace(/\\subset\b/g, "⊂")
+        .replace(/\\times\b/g, "×")
+        .replace(/\\sqcup\b/g, "⊔")
+        .replace(/\\cup\b/g, "∪")
+        .replace(/\\cap\b/g, "∩")
+        .replace(/\\emptyset\b/g, "∅")
+        .replace(/\\iff\b/g, "⇔")
+        .replace(/\\(?:implies|Rightarrow)\b/g, "⇒")
+        .replace(/\\(?:to|rightarrow)\b/g, "→")
+        .replace(/\\forall\b/g, "∀")
+        .replace(/\\exists\b/g, "∃")
+        .replace(/\\notin\b/g, "∉")
+        .replace(/\\in\b/g, "∈")
+        .replace(/\\(?:ge|geq)\b/g, "≥")
+        .replace(/\\(?:le|leq)\b/g, "≤")
+        .replace(/\\(?:ne|neq)\b/g, "≠")
+        .replace(/\\bullet\b/g, "•")
+        .replace(/\\(?:dots|ldots)\b/g, "…")
+        .replace(/\\Sigma\b/g, "Σ")
+        .replace(/\\sigma\b/g, "σ")
+        .replace(/\\omega\b/g, "ω")
+        .replace(/\\alpha\b/g, "α")
+        .replace(/\\beta\b/g, "β")
+        .replace(/\\lambda\b/g, "λ")
+        .replace(/\\delta\b/g, "δ")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
     function prdInlineHtml(text) {
       const raw = String(text == null ? "" : text);
       const codeTokens = [];
@@ -43,6 +86,16 @@
         codeTokens.push('<code class="mono">' + escapeHtml(inner) + "</code>");
         return "\uE000CODE" + cidx + "\uE001";
       });
+      withPlaceholders = withPlaceholders.replace(
+        /(^|[^0-9A-Za-z$\\])\$([^\s$](?:[^$\r\n]{0,120}[^\s$\\])?)\$(?![0-9A-Za-z$])/g,
+        function (full, pre, inner) {
+          if (/^\d[\d\s,.]*[kKmMgGbB]?$/.test(inner)) return full;
+          if (/^\d/.test(inner) && !/[\\^_=<>+*/×÷−-]/.test(inner)) return full;
+          const cidx = codeTokens.length;
+          codeTokens.push('<code class="mono">' + escapeHtml(_formatInlineLatexMath(inner)) + "</code>");
+          return pre + "\uE000CODE" + cidx + "\uE001";
+        }
+      );
       withPlaceholders = withPlaceholders
         .replace(/\\\$/g, "$")
         .replace(/<->/g, "↔")
@@ -86,6 +139,79 @@
     function compendiumPdfHref(pageNo) {
       const base = "../../Compendium/Compendium.pdf";
       return pageNo != null && Number(pageNo) > 0 ? base + "#page=" + Number(pageNo) : base;
+    }
+
+    function memoirePdfHref(pageNo) {
+      const base = "../../Compendium/Memoire.pdf";
+      return pageNo != null && Number(pageNo) > 0 ? base + "#page=" + Number(pageNo) : base;
+    }
+
+    function _isMemoireToken(val) {
+      if (val == null) return false;
+      const s = String(val).trim();
+      if (!s) return false;
+      const low = s.toLowerCase();
+      if (low === "memoire") return true;
+      if (low.indexOf("memoire") !== -1) return true;
+      if (
+        low.indexOf("mem-") === 0 ||
+        low.indexOf("m-") === 0 ||
+        low.indexOf("fig-mem-") === 0 ||
+        low.indexOf("thm_mem-") === 0 ||
+        low.indexOf("rel_mem_") === 0 ||
+        low.indexOf("mem_") === 0 ||
+        low.indexOf("struct_file_m-") === 0
+      ) {
+        return true;
+      }
+      return false;
+    }
+
+    function isMemoireWork(objOrStr) {
+      if (objOrStr == null) return false;
+      if (typeof objOrStr === "string") {
+        return _isMemoireToken(objOrStr);
+      }
+      if (typeof objOrStr !== "object") return false;
+      if (objOrStr.ouvrage != null && String(objOrStr.ouvrage).trim() !== "") {
+        return String(objOrStr.ouvrage).trim().toLowerCase() === "memoire";
+      }
+      if (objOrStr.ouvrage_origin != null && String(objOrStr.ouvrage_origin).trim() !== "") {
+        return String(objOrStr.ouvrage_origin).trim().toLowerCase() === "memoire";
+      }
+      const fields = [
+        objOrStr.file,
+        objOrStr.pdf_file,
+        objOrStr.md_file,
+        objOrStr.compendium_md_file,
+        objOrStr.source_file,
+        objOrStr.rendered_path,
+        objOrStr.unit_id,
+        objOrStr.compendium_unit_id,
+        objOrStr.unit_key,
+        objOrStr.chapter_unit_id,
+        objOrStr.unit,
+        objOrStr.tome_id,
+        objOrStr.section_id,
+        objOrStr.part_id,
+        objOrStr.schema_id,
+        objOrStr.node_id,
+        objOrStr.path_id,
+        objOrStr.id
+      ];
+      for (let i = 0; i < fields.length; i++) {
+        if (_isMemoireToken(fields[i])) return true;
+      }
+      return false;
+    }
+
+    function workPdfHref(ouvrageOrObj, pageNo) {
+      const pg = pageNo != null
+        ? pageNo
+        : (ouvrageOrObj && typeof ouvrageOrObj === "object"
+            ? (ouvrageOrObj.pdf_page || ouvrageOrObj.pdf_page_start || null)
+            : null);
+      return isMemoireWork(ouvrageOrObj) ? memoirePdfHref(pg) : compendiumPdfHref(pg);
     }
 
     function tomeAssetHref(relPath) {
@@ -160,6 +286,10 @@
       if (st.activeTourId) {
         parts.push("tour=" + encodeURIComponent(st.activeTourId));
         parts.push("step=" + encodeURIComponent(String(st.activeTourStep || 0)));
+      }
+      const workVal = (st.filters && st.filters.ouvrage) || st.work || "";
+      if (workVal === "compendium" || workVal === "memoire") {
+        parts.push("work=" + encodeURIComponent(workVal));
       }
       return "#" + parts.join("&");
     }

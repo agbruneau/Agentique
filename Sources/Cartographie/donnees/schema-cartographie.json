@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_version": "2.0.0",
   "lang": "fr-CA",
-  "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Compendium)",
-  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (380 nœuds, 616 relations), des 15 sections structurelles du Compendium (R, LIM, P01–P12, ANN), des 42 unités éditoriales, des 140 schémas compilés et de la matrice de concordance pour le traité « Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise » (879 pages PDF, 79 vedettes glossaire, 135 sources L+, gel du 2 décembre 2026).",
+  "title": "Schéma formel de la cartographie thématique et structurelle — Interopérabilité, Orchestration formelle et Automatisation Agentique (Compendium & Mémoire professionnel)",
+  "description": "Définition canonique des 12 domaines (D01–D12), des 8 types d'interrelations, de la hiérarchie MindMap à 5 niveaux (392 nœuds dont 380 Compendium et 12 thèmes dédiés Mémoire, 640 relations), des 25 sections structurelles (15 Compendium : R, LIM, P01–P12, ANN ; 10 Mémoire professionnel : M-LIM, M-C01–M-C07, M-BIB, M-ANN), des 55 unités éditoriales (42 Compendium + 13 Mémoire), des 170 schémas et figures compilés (140 + 30) et de la matrice de concordance unifiée (1 026 pages PDF : 879 Compendium au gel du 2 décembre 2026 + 147 Mémoire au gel du 30 novembre 2026 ; 414 vedettes glossaire : 79 + 335).",
   "corpus_scope": {
     "compendium_pdf_pages": 879,
     "compendium_markdown_lines": 8755,
@@ -16,10 +16,24 @@
     "ca_g0_sync_excerpts": 14,
     "wyvern_g2_units": 37,
     "freeze_date": "2026-12-02",
+    "memoire_pdf_pages": 147,
+    "memoire_markdown_lines": 1066,
+    "memoire_units": 13,
+    "memoire_sections": 10,
+    "memoire_figures": 30,
+    "memoire_glossary_terms": 335,
+    "memoire_corpus_books": 3,
+    "memoire_aq_controls": 12,
+    "memoire_freeze_date": "2026-11-30",
+    "combined_pdf_pages": 1026,
+    "combined_units": 55,
+    "combined_sections": 25,
+    "combined_schemas": 170,
+    "combined_glossary_terms": 414,
     "historical_tomes": 8,
     "historical_pdf_pages": 4542,
     "historical_tome_diagrams": 319,
-    "total_markdown_files": 2,
+    "total_markdown_files": 3,
     "total_tomes": 8,
     "total_pdf_pages": 879,
     "total_diagrams": 140,
@@ -27,6 +41,7 @@
       {
         "tome_id": "R",
         "section_id": "R",
+        "ouvrage": "compendium",
         "file": "Compendium/README.md",
         "title": "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (Index éditorial)",
         "role_default": "synthese"
@@ -34,6 +49,7 @@
       {
         "tome_id": "LIM",
         "section_id": "LIM",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Liminaire — Sommaire exécutif : interopérabilité, automatisation agentique au sein des écosystèmes d'entreprise, doctrine 80/20 et Panorama directeur",
         "role_default": "synthese"
@@ -41,6 +57,7 @@
       {
         "tome_id": "P01",
         "section_id": "P01",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie I — D01 : Fondements de l'automatisation agentique, fiabilité probabiliste et économie de l'interopérabilité d'entreprise",
         "role_default": "fondation"
@@ -48,6 +65,7 @@
       {
         "tome_id": "P02",
         "section_id": "P02",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie II — D02 : Architecture hybride 80/20 des écosystèmes d'entreprise, continuum d'automatisation L0–L4 et noyau d'interopérabilité possédé",
         "role_default": "architecture"
@@ -55,6 +73,7 @@
       {
         "tome_id": "P03",
         "section_id": "P03",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie III — D03 : Interopérabilité protocolaire verticale et horizontale (MCP, A2A), passerelles d'entreprise PEP et anti-verrouillage SaaS",
         "role_default": "etat_de_l_art"
@@ -62,6 +81,7 @@
       {
         "tome_id": "P04",
         "section_id": "P04",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie IV — D04 : Interopérabilité sémantique canonique, mémoire CoALA à quatre tiroirs et intégration patrimoniale (SoR, ERP, ACL, OT)",
         "role_default": "etat_de_l_art"
@@ -69,6 +89,7 @@
       {
         "tome_id": "P05",
         "section_id": "P05",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie V — D05 : Automatisation agentique sobre (L0–L4 et autorité OO1–OO4), interopérabilité événementielle et exécution durable Saga inter-systèmes",
         "role_default": "patron"
@@ -76,6 +97,7 @@
       {
         "tome_id": "P06",
         "section_id": "P06",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie VI — D06 : Identités non humaines (NHI) fédérées aux IdP/SIRH, délégation OBO inter-systèmes, automatisation PKI 47 jours et post-quantique",
         "role_default": "norme"
@@ -83,6 +105,7 @@
       {
         "tome_id": "P07",
         "section_id": "P07",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie VII — D07 : Sécurité hors modèle des connecteurs d'entreprise, politiques interopérables OPA/Cedar, Règle de deux et coupe-circuit SOAR",
         "role_default": "gouvernance"
@@ -90,6 +113,7 @@
       {
         "tome_id": "P08",
         "section_id": "P08",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie VIII — D08 : Interopérabilité télémétrique OpenTelemetry/SCITT, qualification EvalOps CI/CD et pilotage SRE/FinOps au résultat conforme",
         "role_default": "gouvernance"
@@ -97,6 +121,7 @@
       {
         "tome_id": "P09",
         "section_id": "P09",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie IX — D09 : Conformité multi-juridictions des décisions automatisées (QC, CA, UE, int.), portabilité et réversibilité contractuelle",
         "role_default": "norme"
@@ -104,6 +129,7 @@
       {
         "tome_id": "P10",
         "section_id": "P10",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie X — D10 : Profils sectoriels des écosystèmes d'entreprise, trois blueprints d'intégration C01–C40 et industrialisation GitOps",
         "role_default": "patron"
@@ -111,6 +137,7 @@
       {
         "tome_id": "P11",
         "section_id": "P11",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie XI — D11 : Trajectoires d'interopérabilité et d'automatisation 2028–2035 (DAPP), gouvernance d'entreprise AE/AS et repli humain",
         "role_default": "prospective"
@@ -118,6 +145,7 @@
       {
         "tome_id": "P12",
         "section_id": "P12",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Partie XII — D12 : Homologation vérifiable des écosystèmes d'entreprise (CRE-IA / PRR-75), trousse exécutable du Tome 8 et chaîne Wyvern G0–G5",
         "role_default": "executable"
@@ -125,15 +153,142 @@
       {
         "tome_id": "ANN",
         "section_id": "ANN",
+        "ouvrage": "compendium",
         "file": "Compendium/Compendium.md",
         "title": "Annexes — Instruments de référence (Annexes A à E)",
         "role_default": "synthese"
+      },
+      {
+        "tome_id": "M-LIM",
+        "section_id": "M-LIM",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Liminaire — Fiche signalétique, résumés, avant-propos, liste des figures et sigles",
+        "role_default": "synthese",
+        "units": ["mem-00-liminaire"],
+        "line_range": "L1–L282",
+        "pdf_pages": "3–23"
+      },
+      {
+        "tome_id": "M-C01",
+        "section_id": "M-C01",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 1 — Introduction générale : genèse agentique, mutation des processus interopérables et problématique d'ingénierie",
+        "role_default": "fondation",
+        "units": ["mem-ch01"],
+        "line_range": "L283–L364",
+        "pdf_pages": "24–36"
+      },
+      {
+        "tome_id": "M-C02",
+        "section_id": "M-C02",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 2 — État de l'art critique sur les trois piliers fondateurs (BPM, Interopérabilité, MAS)",
+        "role_default": "etat_de_l_art",
+        "units": ["mem-ch02"],
+        "line_range": "L365–L467",
+        "pdf_pages": "37–53"
+      },
+      {
+        "tome_id": "M-C03",
+        "section_id": "M-C03",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 3 — Cadre conceptuel et architecture de référence hybride et fédérée (Seven-Layer × WfMC/SOA × ISA-95 × 4C)",
+        "role_default": "architecture",
+        "units": ["mem-ch03"],
+        "line_range": "L468–L581",
+        "pdf_pages": "54–70"
+      },
+      {
+        "tome_id": "M-C04",
+        "section_id": "M-C04",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 4 — Modélisation formelle, chorégraphies, interopérabilité sémantique et vérification (Soundness, DFGs)",
+        "role_default": "patron",
+        "units": ["mem-ch04"],
+        "line_range": "L582–L703",
+        "pdf_pages": "71–91"
+      },
+      {
+        "tome_id": "M-C05",
+        "section_id": "M-C05",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 5 — Cybersécurité agentique, alignement, sûreté incarnée, supervision humaine et gouvernance légale",
+        "role_default": "gouvernance",
+        "units": ["mem-ch05"],
+        "line_range": "L704–L793",
+        "pdf_pages": "92–107"
+      },
+      {
+        "tome_id": "M-C06",
+        "section_id": "M-C06",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 6 — Méthodologie d'évaluation et études de cas industrielles (PLM–ERP–MES) et sectorielles réglementées",
+        "role_default": "patron",
+        "units": ["mem-ch06"],
+        "line_range": "L794–L877",
+        "pdf_pages": "108–123"
+      },
+      {
+        "tome_id": "M-C07",
+        "section_id": "M-C07",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Chapitre 7 — Conclusion générale, limites méthodologiques et perspectives d'évolution",
+        "role_default": "prospective",
+        "units": ["mem-ch07"],
+        "line_range": "L878–L942",
+        "pdf_pages": "124–134"
+      },
+      {
+        "tome_id": "M-BIB",
+        "section_id": "M-BIB",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Références du corpus tripartite fondateur (Weske, Vernadat et al., Huang) et index croisé",
+        "role_default": "norme",
+        "units": ["mem-08-bibliographie"],
+        "line_range": "L943–L995",
+        "pdf_pages": "135–138"
+      },
+      {
+        "tome_id": "M-ANN",
+        "section_id": "M-ANN",
+        "ouvrage": "memoire",
+        "file": "Compendium/Memoire.md",
+        "pdf_file": "Compendium/Memoire.pdf",
+        "title": "Mémoire · Annexes techniques (Annexe A à Annexe D : correspondance 7 couches, patrons/Soundness, normes, grille d'audit LCIM)",
+        "role_default": "executable",
+        "units": ["mem-annexe-a", "mem-annexe-b", "mem-annexe-c", "mem-annexe-d"],
+        "line_range": "L996–L1066",
+        "pdf_pages": "139–147"
       }
     ]
   },
   "enums": {
     "domain_ids": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12"],
+    "ouvrages": ["compendium", "memoire"],
     "compendium_parts": ["R", "LIM", "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "ANN"],
+    "memoire_sections": ["M-LIM", "M-C01", "M-C02", "M-C03", "M-C04", "M-C05", "M-C06", "M-C07", "M-BIB", "M-ANN"],
+    "all_sections": [
+      "R", "LIM", "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "ANN",
+      "M-LIM", "M-C01", "M-C02", "M-C03", "M-C04", "M-C05", "M-C06", "M-C07", "M-BIB", "M-ANN"
+    ],
     "relation_types": [
       "attenuation_risque",
       "dependance_technique",
@@ -630,7 +785,9 @@
         "occurrences": {"type": "array"},
         "chapter_unit_ids": {"type": "array", "items": {"type": "string"}},
         "occurrence_count": {"type": "integer", "minimum": 0},
-        "relation_degree": {"type": "integer", "minimum": 0}
+        "relation_degree": {"type": "integer", "minimum": 0},
+        "ouvrage_origin": {"type": "string", "enum": ["compendium", "memoire"]},
+        "ouvrages_present": {"type": "array", "items": {"type": "string", "enum": ["compendium", "memoire"]}}
       }
     },
     "synthesized_relation": {
@@ -647,6 +804,7 @@
         "justification": {"type": "string"},
         "tomes": {"type": "array", "items": {"type": "string"}},
         "parts": {"type": "array", "items": {"type": "string"}},
+        "ouvrages": {"type": "array", "items": {"type": "string", "enum": ["compendium", "memoire"]}},
         "source_shards": {"type": "array", "items": {"type": "string"}},
         "weight": {"type": "integer", "minimum": 1}
       }
@@ -659,6 +817,7 @@
         "subdomain": {"type": ["string", "null"]},
         "tome_id": {"type": "string"},
         "part_id": {"type": "string"},
+        "ouvrage": {"type": "string", "enum": ["compendium", "memoire"]},
         "file": {"type": "string"},
         "node_count": {"type": "integer", "minimum": 0},
         "occurrence_count": {"type": "integer", "minimum": 0},
@@ -670,11 +829,11 @@
     }
   },
   "validation_invariants": [
-    "Couverture à 100 % des 15 sections du Compendium (R dans Compendium/README.md ; LIM, P01..P12, ANN dans Compendium/Compendium.md) et des 42 unités éditoriales (00-liminaire, ch01..ch36, annexe-a..annexe-e).",
-    "Couverture des 12 domaines canoniques D01 à D12, 36 sous-domaines, 71 familles et 260 thèmes (380 nœuds exacts dont NODE_ROOT).",
-    "Intégrité référentielle à 100 % des 616 arêtes (REL_0001..REL_0616) : chaque source et chaque target existe dans les nœuds synthétisés, sans auto-boucle (source != target).",
+    "Couverture à 100 % des 25 sections unifiées : 15 sections Compendium (R dans Compendium/README.md ; LIM, P01..P12, ANN dans Compendium/Compendium.md) et 10 sections Mémoire professionnel (M-LIM, M-C01..M-C07, M-BIB, M-ANN dans Compendium/Memoire.md), et des 55 unités éditoriales (42 Compendium + 13 Mémoire préfixées mem-*).",
+    "Couverture des 12 domaines canoniques D01 à D12, 36 sous-domaines, 71 familles et 272 thèmes (260 Compendium + 12 dédiés Mémoire THM_mem-*, soit 392 nœuds exacts dont NODE_ROOT).",
+    "Intégrité référentielle à 100 % des 640 arêtes (REL_0001..REL_0616 Compendium + REL_MEM_001..REL_MEM_024 Mémoire) : chaque source et chaque target existe dans les nœuds synthétisés, sans auto-boucle (source != target).",
     "Chaque arête porte un type appartenant aux 8 types canoniques et une justification non vide.",
-    "Zéro unité éditoriale (00-liminaire, ch01..ch36, annexe-a..annexe-e) orpheline : chaque unité du Compendium est reliée à des nœuds thématiques existants et à des occurrences vérifiées dans Compendium/Compendium.md.",
-    "Hiérarchie MindMap complète à 5 niveaux (profondeurs 0 à 4) sans cycle ni nœud détaché, avec intégration explicite de l'interopérabilité des écosystèmes d'entreprise, du continuum d'automatisation L0–L4 et de l'agentivité des systèmes (system agency) dans D01."
+    "Zéro unité éditoriale (42 Compendium + 13 Mémoire) orpheline : chaque unité est reliée à des nœuds thématiques existants et à des occurrences vérifiées dans Compendium/Compendium.md ou Compendium/Memoire.md.",
+    "Hiérarchie MindMap complète à 5 niveaux (profondeurs 0 à 4) sans cycle ni nœud détaché, avec intégration explicite de l'interopérabilité des écosystèmes d'entreprise, du continuum d'automatisation L0–L4, de l'agentivité des systèmes (system agency) dans D01 et du corpus tripartite du Mémoire (Weske 2024, Vernadat et al. 2025, Huang 2025)."
   ]
 }

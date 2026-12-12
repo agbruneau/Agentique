@@ -4,11 +4,11 @@
             <button id="st-toggle-list-btn" type="button" class="btn btn-sm active" aria-expanded="true" aria-controls="st-sidebar">Panneau Arbre H1–H6</button>
             <span class="toolbar-sep" aria-hidden="true"></span>
             <button id="st-expand-chapters-btn" type="button" class="btn btn-sm">Déplier jusqu'aux chapitres</button>
-            <button id="st-collapse-tomes-btn" type="button" class="btn btn-sm">Replier aux 15 sections</button>
+            <button id="st-collapse-tomes-btn" type="button" class="btn btn-sm">Replier aux 25 sections</button>
             <span class="toolbar-sep" aria-hidden="true"></span>
             <div class="filter-group">
               <label for="st-file-select">Section</label>
-              <select id="st-file-select" class="filter-select"><option value="">Toutes (15 sections)</option></select>
+              <select id="st-file-select" class="filter-select"><option value="">Toutes (25 sections)</option></select>
             </div>
             <span id="st-stats-pill" class="kpi-pill toolbar-stats" style="margin-inline-start:auto;"></span>
           </div>
@@ -21,13 +21,20 @@
               </div>
               <div class="struct-sidebar-filter">
                 <input id="st-tree-filter" class="search-input" type="search" placeholder="Filtrer les titres H1–H6…" autocomplete="off" aria-label="Filtrer les titres H1–H6" />
+                <div class="st-ouvrage-row">
+                  <div id="st-ouvrage-filter" class="seg-group" role="group" aria-label="Filtrer par ouvrage">
+                    <button type="button" class="seg-btn active" data-st-ouvrage="all" aria-pressed="true">Tous</button>
+                    <button type="button" class="seg-btn" data-st-ouvrage="compendium" aria-pressed="false">Compendium</button>
+                    <button type="button" class="seg-btn" data-st-ouvrage="memoire" aria-pressed="false">Mémoire</button>
+                  </div>
+                </div>
                 <div class="st-filter-pills">
                   <div id="st-read-filter" class="seg-group" aria-label="Filtrer par état de lecture">
                     <button type="button" class="seg-btn active" data-st-read-filter="all">Toutes</button>
                     <button type="button" class="seg-btn" data-st-read-filter="unread">À lire</button>
                     <button type="button" class="seg-btn" data-st-read-filter="read">Lues</button>
                   </div>
-                  <span id="st-read-progress" class="kpi-pill">0 / 42 lues</span>
+                  <span id="st-read-progress" class="kpi-pill">0 / 55 lues</span>
                 </div>
                 <div class="read-progress-track" aria-hidden="true">
                   <div id="st-read-bar" class="read-progress-fill" style="width:0%"></div>

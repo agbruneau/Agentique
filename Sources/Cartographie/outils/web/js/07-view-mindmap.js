@@ -410,8 +410,10 @@ function initMindMapView(ctx) {
       var isMatched = !filtered.active || filtered.visibleBranchIds.has(nid) || depth === 0;
       var isSelected = state.selectedKind === "theme" && state.selectedId === nid;
 
+      var isMemoireNode = Boolean(depth > 0 && isMemoireWork(n));
       var cls = "mm-node";
       if (isSelected) cls += " selected";
+      if (isMemoireNode) cls += " mm-node-memoire";
       if (filtered.active && filtered.matchingNodeIds.has(nid)) cls += " matched";
       if (filtered.active && !isMatched) cls += " dimmed";
 
@@ -419,10 +421,11 @@ function initMindMapView(ctx) {
         class: cls,
         "data-node-id": nid,
         "data-depth": String(depth),
+        "data-ouvrage": isMemoireNode ? "memoire" : "compendium",
         "data-filter-dim": (filtered.active && !isMatched) ? "1" : "0",
         role: "button",
         tabindex: "0",
-        "aria-label": (n.domain_id && depth === 1 ? n.domain_id + " · " : "") + n.title,
+        "aria-label": (isMemoireNode ? "[Mémoire] " : "") + (n.domain_id && depth === 1 ? n.domain_id + " · " : "") + n.title,
         transform: "translate(" + (pos.x - NODE_W / 2).toFixed(1) + "," + (pos.y - NODE_H / 2).toFixed(1) + ")"
       });
 
@@ -454,7 +457,7 @@ function initMindMapView(ctx) {
         fill: depth === 0 ? accentBright : domainColor
       }));
 
-      // Pastille ID domaine contrastée pour depth === 1 (D01..D12)
+      // Pastille ID domaine contrastée pour depth === 1 (D01..D12) ou repère cerise [M] pour Mémoire
       var titleX = 13;
       var maxTitleChars = state.mmLayout === "radial" ? 23 : 33;
       if (depth === 1 && n.domain_id) {
@@ -480,6 +483,31 @@ function initMindMapView(ctx) {
         }, n.domain_id));
         titleX = 46;
         maxTitleChars = state.mmLayout === "radial" ? 18 : 27;
+      } else if (isMemoireNode) {
+        var memPillW = 24;
+        g.appendChild(createSvgEl("rect", {
+          class: "mm-memoire-pill",
+          x: "10",
+          y: "7",
+          width: String(memPillW),
+          height: "15",
+          rx: "4",
+          fill: rootFill,
+          stroke: accentBright,
+          "stroke-width": "1"
+        }));
+        g.appendChild(createSvgEl("text", {
+          class: "mm-memoire-pill-text",
+          x: String(10 + memPillW / 2),
+          y: "14.8",
+          fill: isDark ? "#FF7597" : "#8F0F2B",
+          "font-size": "8.5",
+          "font-weight": "700",
+          "text-anchor": "middle",
+          "dominant-baseline": "central"
+        }, "[M]"));
+        titleX = 38;
+        maxTitleChars = state.mmLayout === "radial" ? 19 : 28;
       }
 
       g.appendChild(createSvgEl("text", {
@@ -564,7 +592,11 @@ function initMindMapView(ctx) {
       g.addEventListener("mouseenter", function (ev) {
         state.hoveredNodeId = nid;
         syncMindMapHoverHighlight();
-        showTip(ev, "<strong>" + prdInlineHtml(n.title) + "</strong><br/><span style='color:var(--text-muted);'>" + prdInlineHtml(truncate(n.summary, 150)) + "</span>");
+        var hasMemOcc = Array.isArray(n.ouvrages_present) && n.ouvrages_present.indexOf("memoire") !== -1;
+        var tipBadge = isMemoireNode
+          ? '<span class="work-badge work-badge-memoire">Mémoire</span> '
+          : (hasMemOcc && depth > 0 ? '<span class="work-badge work-badge-memoire">+ Mémoire</span> ' : "");
+        showTip(ev, tipBadge + "<strong>" + prdInlineHtml(n.title) + "</strong><br/><span style='color:var(--text-muted);'>" + prdInlineHtml(truncate(n.summary, 150)) + "</span>");
       });
       g.addEventListener("mouseleave", function () {
         state.hoveredNodeId = null;

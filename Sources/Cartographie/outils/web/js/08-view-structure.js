@@ -1,5 +1,5 @@
 // =========================================================================
-// VUE 2 : MindMap Structurelle Intégrale (15 sections Compendium · H1–H6)
+// VUE 2 : MindMap Structurelle Intégrale (25 sections Compendium + Mémoire · H1–H6)
 // =========================================================================
 
 function initStructureView(ctx) {
@@ -69,41 +69,104 @@ function initStructureView(ctx) {
     var nodesMap = Object.create(null);
     var childrenMap = Object.create(null);
 
+    var allFiles = idx.structFiles || [];
+    var totalCompSec = (idx.sectionsCompendium && idx.sectionsCompendium.length) ||
+      allFiles.filter(function (f) { return !isMemoireWork(f); }).length;
+    var totalMemSec = (idx.sectionsMemoire && idx.sectionsMemoire.length) ||
+      allFiles.filter(function (f) { return isMemoireWork(f); }).length;
+    var hasMemoire = totalMemSec > 0;
+
+    var chaptersAll = idx.chapters || [];
+    var compUnitsCount = chaptersAll.filter(function (c) { return !isMemoireWork(c); }).length || 42;
+    var memUnitsCount = chaptersAll.filter(function (c) { return isMemoireWork(c); }).length || (hasMemoire ? 13 : 0);
+    var totalSecCount = totalCompSec + totalMemSec;
+    var totalUnitsCount = compUnitsCount + memUnitsCount;
+
     nodesMap["STRUCT_ROOT"] = {
       id: "STRUCT_ROOT",
-      title: "Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (15 sections · 42 unités)",
-      sub: (idx.structFlat.length || 0) + " sections H1–H6",
+      title: hasMemoire
+        ? ("Corpus unifié : Compendium & Mémoire (" + totalSecCount + " sections · " + totalUnitsCount + " unités)")
+        : ("Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise (" + totalSecCount + " sections · " + totalUnitsCount + " unités)"),
+      sub: (idx.structFlat.length || 0) + " titres H1–H6",
       color: getStructNodeColor("root"),
       level: 0,
       kind: "root"
     };
 
-    var filesToShow = state.stFileFilter
-      ? idx.structFiles.filter(function (f) { return (f.section_id || f.tome_id) === state.stFileFilter; })
-      : idx.structFiles;
-
-    childrenMap["STRUCT_ROOT"] = filesToShow.map(function (f) {
-      return "STRUCT_FILE_" + (f.section_id || f.tome_id);
+    var ouvScope = state.stOuvrageFilter || "all";
+    var filesToShow = allFiles.filter(function (f) {
+      var isMem = isMemoireWork(f);
+      if (ouvScope === "compendium" && isMem) return false;
+      if (ouvScope === "memoire" && !isMem) return false;
+      if (state.stFileFilter && (f.section_id || f.tome_id) !== state.stFileFilter) return false;
+      return true;
     });
+
+    if (hasMemoire) {
+      var compFiles = filesToShow.filter(function (f) { return !isMemoireWork(f); });
+      var memFiles = filesToShow.filter(function (f) { return isMemoireWork(f); });
+      var rootKids = [];
+
+      if (compFiles.length > 0) {
+        rootKids.push("STRUCT_WORK_COMPENDIUM");
+        nodesMap["STRUCT_WORK_COMPENDIUM"] = {
+          id: "STRUCT_WORK_COMPENDIUM",
+          title: "Compendium Agentique",
+          sub: compFiles.length + " sections · " + compUnitsCount + " unités",
+          color: getStructNodeColor("work_compendium"),
+          level: 1,
+          kind: "work_compendium",
+          ouvrage: "compendium"
+        };
+        childrenMap["STRUCT_WORK_COMPENDIUM"] = compFiles.map(function (f) {
+          return "STRUCT_FILE_" + (f.section_id || f.tome_id);
+        });
+      }
+
+      if (memFiles.length > 0) {
+        rootKids.push("STRUCT_WORK_MEMOIRE");
+        nodesMap["STRUCT_WORK_MEMOIRE"] = {
+          id: "STRUCT_WORK_MEMOIRE",
+          title: "Mémoire professionnel",
+          sub: memFiles.length + " sections · " + memUnitsCount + " unités",
+          color: getStructNodeColor("work_memoire"),
+          level: 1,
+          kind: "work_memoire",
+          ouvrage: "memoire"
+        };
+        childrenMap["STRUCT_WORK_MEMOIRE"] = memFiles.map(function (f) {
+          return "STRUCT_FILE_" + (f.section_id || f.tome_id);
+        });
+      }
+
+      childrenMap["STRUCT_ROOT"] = rootKids;
+    } else {
+      childrenMap["STRUCT_ROOT"] = filesToShow.map(function (f) {
+        return "STRUCT_FILE_" + (f.section_id || f.tome_id);
+      });
+    }
 
     filesToShow.forEach(function (f) {
       var sid = f.section_id || f.tome_id;
       var fid = "STRUCT_FILE_" + sid;
+      var fIsMem = isMemoireWork(f);
       nodesMap[fid] = {
         id: fid,
-        title: sid + " · " + truncate(f.title || f.filename.replace(/\.md$/, ""), 36),
+        title: sid + " · " + truncate(f.title || (f.filename || "").replace(/\.md$/, ""), 36),
         sub: f.line_count + " l. · " + f.heading_count + " titres",
-        color: getStructNodeColor("section"),
-        level: 1,
+        color: fIsMem ? getStructNodeColor("work_memoire") : getStructNodeColor("section"),
+        level: hasMemoire ? 2 : 1,
         kind: "section",
         file: f.file,
-        section_id: sid
+        section_id: sid,
+        ouvrage: fIsMem ? "memoire" : "compendium"
       };
       childrenMap[fid] = (f.tree || []).map(function (u) { return u.unit_id; });
     });
 
     idx.structFlat.forEach(function (u) {
       var kind = u.kind || "other";
+      var uIsMem = isMemoireWork(u);
       nodesMap[u.unit_id] = {
         id: u.unit_id,
         title: u.title,
@@ -111,6 +174,7 @@ function initStructureView(ctx) {
         color: getStructNodeColor(kind),
         level: u.level,
         kind: kind,
+        ouvrage: uIsMem ? "memoire" : "compendium",
         unit: u
       };
       childrenMap[u.unit_id] = (u.children || []).map(function (c) { return c.unit_id; });
@@ -128,7 +192,8 @@ function initStructureView(ctx) {
 
   function focusStructureUnit(unitId, centerCanvas) {
     if (!unitId) return;
-    if (idx.structUnitById && idx.structUnitById[unitId]) {
+    var isWorkGroup = unitId === "STRUCT_WORK_COMPENDIUM" || unitId === "STRUCT_WORK_MEMOIRE";
+    if (isWorkGroup || (idx.structUnitById && idx.structUnitById[unitId])) {
       if (typeof ctx.isDrawerViewport === "function" && ctx.isDrawerViewport()) {
         state.stShowList = false;
       }
@@ -196,18 +261,30 @@ function initStructureView(ctx) {
       var indent = depth * 12;
       var themesCount = item.unit ? (idx.themesByStructUnit[item.unit.unit_id] || []).length : 0;
       var stLevel = item.unit ? item.unit.level : (item.level != null ? item.level : depth);
-      var stPg = item.unit && item.unit.pdf_page_start
-        ? ("p. " + item.unit.pdf_page_start + (item.unit.pdf_page_end && item.unit.pdf_page_end !== item.unit.pdf_page_start ? "–" + item.unit.pdf_page_end : ""))
+      var stPg = item.unit && (item.unit.pdf_page_start || item.unit.pdf_page)
+        ? ("p. " + (item.unit.pdf_page_start || item.unit.pdf_page) + (item.unit.pdf_page_end && item.unit.pdf_page_end !== (item.unit.pdf_page_start || item.unit.pdf_page) ? "–" + item.unit.pdf_page_end : ""))
         : "";
-      var stCid = item.unit ? item.unit.compendium_unit_id : null;
-      var isUnitHead = Boolean(item.unit && (item.unit.kind === "chapter" || item.unit.kind === "liminaire" || item.unit.kind === "annex"));
+      var stCid = item.unit ? (item.unit.compendium_unit_id || item.unit.unit_key || null) : null;
+      var headEntry = (stCid && idx.structUnitByCompendiumUnitId) ? idx.structUnitByCompendiumUnitId[stCid] : null;
+      var isUnitHead = Boolean(
+        item.unit && stCid && (
+          (headEntry && headEntry.unit_id === item.unit.unit_id) ||
+          (!headEntry && (item.unit.kind === "chapter" || item.unit.kind === "liminaire" || item.unit.kind === "annex" || item.unit.kind === "bibliography"))
+        )
+      );
       var unitIsRead = Boolean(isUnitHead && stCid && isRead(stCid));
+      var itemIsMem = Boolean(item.ouvrage === "memoire" || item.kind === "work_memoire" || (item.unit && isMemoireWork(item.unit)));
 
-      // Badge typographique H1–H6 / SEC / DOC
-      var lvlTag = item.unit && item.unit.level ? ("H" + item.unit.level) : (item.kind === "section" ? "SEC" : "DOC");
+      // Badge typographique H1–H6 / SEC / COMP / MÉM / DOC
+      var lvlTag = item.unit && item.unit.level
+        ? ("H" + item.unit.level)
+        : (item.kind === "work_memoire" ? "MÉM" : (item.kind === "work_compendium" ? "COMP" : (item.kind === "section" ? "SEC" : "DOC")));
       var lvlBadge = '<span class="st-level-badge h-badge mono" data-level="' + escapeHtml(lvlTag) + '">' + escapeHtml(lvlTag) + '</span>';
+      var workBadge = (itemIsMem && (item.kind === "work_memoire" || item.kind === "section" || isUnitHead))
+        ? ' <span class="work-badge work-badge-memoire">Mémoire</span>'
+        : "";
 
-      // Bouton rapide lu / non-lu pour les 42 unités principales
+      // Bouton rapide lu / non-lu pour les 55 unités principales (42 Compendium + 13 Mémoire)
       var readControl = "";
       if (isUnitHead && stCid) {
         readControl =
@@ -216,17 +293,19 @@ function initStructureView(ctx) {
           '</button>';
       }
 
-      // Accès direct PDF / MD propres pour chaque unité structurelle
+      // Accès direct PDF / MD propres pour chaque unité structurelle (Compendium ou Mémoire via workPdfHref)
       var quickLinks = "";
       if (item.unit) {
         var mdHref = item.unit.file ? corpusHref(item.unit.file, item.unit.line_start) : "";
-        var pdfHref = item.unit.pdf_page_start ? compendiumPdfHref(item.unit.pdf_page_start) : "";
+        var pdfPageNum = item.unit.pdf_page_start || item.unit.pdf_page || null;
+        var pdfHref = pdfPageNum ? workPdfHref(item.unit, pdfPageNum) : "";
+        var workLabel = itemIsMem ? "Mémoire" : "Compendium";
         var linkParts = [];
         if (pdfHref && isSafeRelativeHref(pdfHref)) {
-          linkParts.push('<a class="chip-link mono" data-st-ext-link="1" href="' + escapeHtml(pdfHref) + '" target="_blank" rel="noopener" title="Ouvrir le Compendium PDF à la page ' + escapeHtml(item.unit.pdf_page_start) + '">PDF</a>');
+          linkParts.push('<a class="chip-link mono" data-st-ext-link="1" href="' + escapeHtml(pdfHref) + '" target="_blank" rel="noopener" title="Ouvrir le ' + escapeHtml(workLabel) + ' PDF à la page ' + escapeHtml(pdfPageNum) + '">PDF</a>');
         }
         if (mdHref && isSafeRelativeHref(mdHref)) {
-          linkParts.push('<a class="chip-link mono" data-st-ext-link="1" href="' + escapeHtml(mdHref) + '" target="_blank" rel="noopener" title="Ouvrir le Compendium Markdown à la ligne ' + escapeHtml(item.unit.line_start || 1) + '">MD</a>');
+          linkParts.push('<a class="chip-link mono" data-st-ext-link="1" href="' + escapeHtml(mdHref) + '" target="_blank" rel="noopener" title="Ouvrir le ' + escapeHtml(workLabel) + ' Markdown à la ligne ' + escapeHtml(item.unit.line_start || 1) + '">MD</a>');
         }
         if (linkParts.length) {
           quickLinks = '<span class="struct-quick-links">' + linkParts.join("") + '</span>';
@@ -234,12 +313,12 @@ function initStructureView(ctx) {
       }
 
       rows.push(
-        '<div class="struct-tree-row' + (isSel ? " selected" : "") + (unitIsRead ? " is-read" : "") + '" role="button" tabindex="0" data-st-id="' + escapeHtml(id) + '" data-st-level="' + escapeHtml(stLevel) + '" style="padding-left:' + (6 + indent) + 'px;">' +
+        '<div class="struct-tree-row' + (isSel ? " selected" : "") + (unitIsRead ? " is-read" : "") + '" role="button" tabindex="0" data-st-id="' + escapeHtml(id) + '" data-st-level="' + escapeHtml(stLevel) + '" data-ouvrage="' + (itemIsMem ? "memoire" : "compendium") + '" style="padding-left:' + (6 + indent) + 'px;">' +
           (kids.length > 0
             ? '<button type="button" class="struct-expander" data-st-toggle="' + escapeHtml(id) + '" aria-expanded="' + (isExp ? "true" : "false") + '" aria-label="' + (isExp ? "Replier " : "Déplier ") + escapeHtml(item.title) + '">' + (isExp ? "−" : "+") + '</button>'
             : '<span style="width:18px;display:inline-block;flex-shrink:0;" aria-hidden="true"></span>') +
           '<div style="flex:1;min-width:0;">' +
-            '<div class="struct-row-title" style="word-break:break-word;">' + lvlBadge + ' ' + prdInlineHtml(item.title) + ' ' + readControl + '</div>' +
+            '<div class="struct-row-title" style="word-break:break-word;">' + lvlBadge + workBadge + ' ' + prdInlineHtml(item.title) + ' ' + readControl + '</div>' +
             '<div class="struct-row-meta">' +
               (stPg ? '<span class="mono">' + escapeHtml(stPg) + '</span>' : '') +
               '<span class="mono">' + escapeHtml(item.sub) + '</span>' +
@@ -363,14 +442,27 @@ function initStructureView(ctx) {
       var kids = vTree.childrenMap[nid] || [];
       var isExp = state.stExpanded.has(nid);
       var isSel = state.selectedKind === "structure" && state.selectedId === nid;
-      var depth = item.kind === "root" ? 0 : (item.kind === "section" ? 1 : (item.level != null ? item.level : 2));
-      var cid = item.unit ? item.unit.compendium_unit_id : null;
-      var unitIsRead = Boolean(cid && isRead(cid) && (item.kind === "chapter" || item.kind === "liminaire" || item.kind === "annex"));
+      var depth = item.kind === "root"
+        ? 0
+        : (item.kind === "work_compendium" || item.kind === "work_memoire"
+          ? 1
+          : (item.kind === "section" ? (item.level != null ? item.level : 1) : (item.level != null ? item.level : 2)));
+      var cid = item.unit ? (item.unit.compendium_unit_id || item.unit.unit_key || null) : null;
+      var headSvg = (cid && idx.structUnitByCompendiumUnitId) ? idx.structUnitByCompendiumUnitId[cid] : null;
+      var isSvgUnitHead = Boolean(
+        item.unit && cid && (
+          (headSvg && headSvg.unit_id === item.unit.unit_id) ||
+          (!headSvg && (item.kind === "chapter" || item.kind === "liminaire" || item.kind === "annex" || item.kind === "bibliography"))
+        )
+      );
+      var unitIsRead = Boolean(cid && isRead(cid) && isSvgUnitHead);
+      var svgItemMem = Boolean(item.ouvrage === "memoire" || item.kind === "work_memoire" || (item.unit && isMemoireWork(item.unit)));
 
       var g = createSvgEl("g", {
-        class: "mm-node" + (isSel ? " selected" : "") + (unitIsRead ? " is-read" : ""),
+        class: "mm-node" + (isSel ? " selected" : "") + (unitIsRead ? " is-read" : "") + (svgItemMem ? " mm-node-memoire" : ""),
         "data-depth": String(depth),
         "data-kind": item.kind || "other",
+        "data-ouvrage": svgItemMem ? "memoire" : "compendium",
         role: "button",
         tabindex: "0",
         "aria-label": item.title,
@@ -404,7 +496,7 @@ function initStructureView(ctx) {
         fill: depth === 0 ? accentBright : item.color
       }));
 
-      var prefix = unitIsRead ? "✓ " : "";
+      var prefix = (unitIsRead ? "✓ " : "") + (svgItemMem && item.kind !== "work_memoire" ? "[M] " : "");
       g.appendChild(createSvgEl("text", {
         class: "mm-node-title",
         x: "12",
@@ -463,6 +555,12 @@ function initStructureView(ctx) {
           } else if (ctx.ui && typeof ctx.ui.selectStructureNode === "function") {
             ctx.ui.selectStructureNode(item.unit.unit_id, false);
           }
+        } else if (nid === "STRUCT_WORK_COMPENDIUM" || nid === "STRUCT_WORK_MEMOIRE") {
+          if (ctx.ui && typeof ctx.ui.selectStructUnit === "function") {
+            ctx.ui.selectStructUnit(nid, false);
+          } else {
+            toggleStructNode(nid, false);
+          }
         } else {
           toggleStructNode(nid, false);
         }
@@ -474,6 +572,8 @@ function initStructureView(ctx) {
           if (ev.stopPropagation) ev.stopPropagation();
           if (item.unit && ctx.ui && typeof ctx.ui.selectStructUnit === "function") {
             ctx.ui.selectStructUnit(item.unit.unit_id, false);
+          } else if ((nid === "STRUCT_WORK_COMPENDIUM" || nid === "STRUCT_WORK_MEMOIRE") && ctx.ui && typeof ctx.ui.selectStructUnit === "function") {
+            ctx.ui.selectStructUnit(nid, false);
           } else {
             toggleStructNode(nid, false);
           }

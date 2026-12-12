@@ -158,8 +158,8 @@
     border: 1px solid transparent;
     background: transparent;
     color: var(--text-muted);
-    min-block-size: 1.75rem;
-    padding-block: 0.22rem;
+    min-block-size: 1.65rem;
+    padding-block: 0.18rem;
     padding-inline: 0.65rem;
     border-radius: 0.42rem;
     font-weight: 600;
@@ -297,6 +297,37 @@
     border: 1px solid var(--border);
     color: var(--accent-text);
     flex-shrink: 0;
+  }
+
+  /* Badges d'ouvrage (Compendium / Mémoire professionnel) */
+  .work-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    padding-block: 0.06rem;
+    padding-inline: 0.42rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+  }
+
+  .work-badge-memoire {
+    background: var(--accent-soft);
+    border-color: var(--accent-bright);
+    color: var(--accent-text);
+  }
+
+  .work-badge-compendium {
+    background: var(--bg-surface-2);
+    border-color: var(--border);
+    color: var(--text-muted);
   }
 
   .search-item {

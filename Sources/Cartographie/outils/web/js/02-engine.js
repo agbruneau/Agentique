@@ -59,10 +59,12 @@
       // Adjacence des relations
       const outRelations = Object.create(null);
       const inRelations = Object.create(null);
+      const relationById = Object.create(null);
       const validRelations = [];
       relations.forEach(function (r) {
         if (!nodeById[r.source] || !nodeById[r.target] || r.source === r.target) return;
         validRelations.push(r);
+        if (r.relation_id) relationById[r.relation_id] = r;
         if (!outRelations[r.source]) outRelations[r.source] = [];
         if (!inRelations[r.target]) inRelations[r.target] = [];
         outRelations[r.source].push(r);
@@ -79,19 +81,35 @@
       chapters.forEach(function (c) {
         if (c.unit_id) chapterByUnitId[c.unit_id] = c;
         if (c.compendium_unit_id) chapterByCompendiumUnitId[c.compendium_unit_id] = c;
+        if (c.unit_key && !chapterByCompendiumUnitId[c.unit_key]) chapterByCompendiumUnitId[c.unit_key] = c;
       });
 
+      const structFiles = Array.isArray(structure.files) ? structure.files : [];
+      const sectionsCompendium = structFiles.filter(function (f) { return !isMemoireWork(f); });
+      const sectionsMemoire = structFiles.filter(function (f) { return isMemoireWork(f); });
+      const hasMemoireSections = sectionsMemoire.length > 0;
+      if (hasMemoireSections) {
+        structParentById["STRUCT_WORK_COMPENDIUM"] = "STRUCT_ROOT";
+        structParentById["STRUCT_WORK_MEMOIRE"] = "STRUCT_ROOT";
+      }
+
       function walkStruct(unit, parentId, fileMeta) {
+        const unitOuv = unit.ouvrage || fileMeta.ouvrage || (isMemoireWork(unit) || isMemoireWork(fileMeta) ? "memoire" : "compendium");
         const entry = Object.assign({}, unit, {
           file: unit.file || fileMeta.file,
           filename: fileMeta.filename,
           tome_id: unit.tome_id || fileMeta.tome_id,
+          section_id: unit.section_id || fileMeta.section_id || unit.tome_id || fileMeta.tome_id,
+          ouvrage: unitOuv,
           parent_id: parentId
         });
         structUnitById[unit.unit_id] = entry;
         structParentById[unit.unit_id] = parentId;
         if (entry.compendium_unit_id && !structUnitByCompendiumUnitId[entry.compendium_unit_id]) {
           structUnitByCompendiumUnitId[entry.compendium_unit_id] = entry;
+        }
+        if (entry.unit_key && !structUnitByCompendiumUnitId[entry.unit_key]) {
+          structUnitByCompendiumUnitId[entry.unit_key] = entry;
         }
         structFlat.push(entry);
         const kids = Array.isArray(unit.children) ? unit.children : [];
@@ -100,11 +118,16 @@
         }
       }
 
-      const structFiles = Array.isArray(structure.files) ? structure.files : [];
       structFiles.forEach(function (f) {
+        const sid = f.section_id || f.tome_id;
+        const fileNodeId = "STRUCT_FILE_" + sid;
+        const workParent = hasMemoireSections
+          ? (isMemoireWork(f) ? "STRUCT_WORK_MEMOIRE" : "STRUCT_WORK_COMPENDIUM")
+          : "STRUCT_ROOT";
+        structParentById[fileNodeId] = workParent;
         const roots = Array.isArray(f.tree) ? f.tree : [];
         roots.forEach(function (u) {
-          walkStruct(u, "STRUCT_FILE_" + f.tome_id, f);
+          walkStruct(u, fileNodeId, f);
         });
       });
 
@@ -145,9 +168,11 @@
         });
       });
 
-      // Index de recherche pré-normalisé (6 catégories)
+      // Index de recherche pré-normalisé (Compendium + Mémoire)
       const searchDocs = [];
       nodes.forEach(function (n) {
+        const nodeIsMem = isMemoireWork(n);
+        const nodeOuv = nodeIsMem ? "memoire" : "compendium";
         const hay = [
           n.title,
           n.canonical_slug,
@@ -155,6 +180,8 @@
           n.domain_id,
           n.subdomain,
           n.family,
+          n.ouvrage_origin || "",
+          (n.ouvrages_present || []).join(" "),
           (n.tags || []).join(" "),
           (n.identifiers || []).join(" ")
         ].join(" ");
@@ -164,93 +191,163 @@
         searchDocs.push({
           kind: "theme",
           id: n.node_id,
+          ouvrage: nodeOuv,
           title: n.title,
-          subtitle: (n.domain_id || "") + " · " + (n.node_kind || "") + " · " + (nodeSecs.join(", ") || "Compendium"),
+          subtitle: (n.domain_id || "") + " · " + (n.node_kind || "") + " · " + (nodeSecs.join(", ") || (nodeIsMem ? "Mémoire" : "Compendium")),
           domain_id: n.domain_id,
           norm: normalizeText(hay)
         });
       });
       structFlat.forEach(function (u) {
-        const hay = [u.title, u.tome_id, u.part_title, (u.identifiers || []).join(" ")].join(" ");
+        const uIsMem = isMemoireWork(u);
+        const hay = [
+          u.title,
+          u.tome_id,
+          u.section_id || "",
+          u.compendium_unit_id || "",
+          u.part_title,
+          u.ouvrage || "",
+          (u.identifiers || []).join(" ")
+        ].join(" ");
         searchDocs.push({
           kind: "structure",
           id: u.unit_id,
+          ouvrage: uIsMem ? "memoire" : "compendium",
           title: u.title,
-          subtitle: u.tome_id + " · H" + u.level + " · L" + u.line_start + "–L" + u.line_end,
+          subtitle: u.tome_id + " · H" + u.level + " · L" + u.line_start + "–L" + u.line_end + (u.pdf_page_start ? " · p. " + u.pdf_page_start : ""),
           tome_id: u.tome_id,
           norm: normalizeText(hay)
         });
       });
 
-      // Index glossaire Compendium (79 vedettes dont Agentivité des systèmes)
-      const glossaryTerms = (pivots.glossaire_pivot && pivots.glossaire_pivot.glossaire_compendium_56) ||
-        (pivots.glossaire_pivot && pivots.glossaire_pivot.vedettes_t8) || [];
+      // Index glossaire unifié (Compendium 79 + Mémoire 335 = 414, avec fallback propre si ancien JSON)
+      const glossPivot = pivots.glossaire_pivot || {};
+      const glossaryCompendium = Array.isArray(glossPivot.glossaire_compendium_56)
+        ? glossPivot.glossaire_compendium_56
+        : (Array.isArray(glossPivot.vedettes_t8) ? glossPivot.vedettes_t8 : []);
+      const glossaryMemoire = Array.isArray(glossPivot.glossaire_memoire)
+        ? glossPivot.glossaire_memoire
+        : [];
+      const glossaryTerms = (Array.isArray(glossPivot.glossaire_unifie) && glossPivot.glossaire_unifie.length > 0)
+        ? glossPivot.glossaire_unifie
+        : glossaryCompendium.concat(glossaryMemoire);
       const glossaryByFr = Object.create(null);
-      glossaryTerms.forEach(function (gt) {
+      glossaryCompendium.forEach(function (gt) {
         const gfr = gt.fr || "";
-        const gen = gt.en || "";
         if (gfr) glossaryByFr[normalizeText(gfr)] = gt;
-        const hayG = [gfr, gen, gt.definition, gt.chapitre_proprietaire, gt.source_l_plus_id].join(" ");
+      });
+      glossaryTerms.forEach(function (gt) {
+        const gIsMem = isMemoireWork(gt);
+        const gfr = gt.fr || gt.sigle || gt.symbol || gt.term || "";
+        const gen = gt.en || gt.expansion_en || "";
+        const gdef = gt.definition || gt.expansion_fr || gt.meaning || "";
+        const keyNorm = gfr ? normalizeText(gfr) : "";
+        if (keyNorm && !glossaryByFr[keyNorm]) glossaryByFr[keyNorm] = gt;
+        const hayG = [
+          gfr,
+          gen,
+          gt.sigle || "",
+          gt.expansion_fr || "",
+          gt.expansion_en || "",
+          gdef,
+          gt.domain || "",
+          gt.entry_kind || "",
+          gt.chapitre_proprietaire || "",
+          gt.source_l_plus_id || "",
+          gIsMem ? "memoire" : "compendium"
+        ].join(" ");
+        const gLine = gt.md_line || gt.compendium_md_line || 1;
+        const gSubOrigin = gIsMem ? "Glossaire Mémoire" : "Glossaire Compendium";
+        const gSubExtra = gIsMem
+          ? (gt.entry_kind || gt.domain || "Mémoire")
+          : (gt.source_l_plus_id || "L+");
         searchDocs.push({
           kind: "glossary",
           id: gfr,
+          ouvrage: gIsMem ? "memoire" : "compendium",
           chapter_id: gt.chapitre_proprietaire || "",
-          line_start: gt.compendium_md_line || 1,
+          line_start: gLine,
           pdf_page: gt.pdf_page || null,
           title: gfr + (gen ? " (" + gen + ")" : ""),
-          subtitle: "Glossaire Compendium · " + (gt.chapitre_proprietaire || "") +
-            (gt.pdf_page ? " · p. " + gt.pdf_page : "") + " · " + (gt.source_l_plus_id || "L+"),
+          subtitle: gSubOrigin +
+            (gt.chapitre_proprietaire ? " · " + gt.chapitre_proprietaire : "") +
+            (gt.pdf_page ? " · p. " + gt.pdf_page : "") +
+            (gSubExtra ? " · " + gSubExtra : ""),
           norm: normalizeText(hayG)
         });
       });
 
-      // Index des 140 schémas de vulgarisation
+      // Index des schémas & figures (140 Compendium + 30 Mémoire = 170)
       const schemasList = Array.isArray(data.schemas) ? data.schemas : [];
+      const schemasCompendium = schemasList.filter(function (sc) { return !isMemoireWork(sc); });
+      const schemasMemoire = schemasList.filter(function (sc) { return isMemoireWork(sc); });
       const schemaById = Object.create(null);
       const schemasByUnit = Object.create(null);
       const schemasBySlug = Object.create(null);
       schemasList.forEach(function (sc) {
+        const scIsMem = isMemoireWork(sc);
         schemaById[sc.schema_id] = sc;
-        if (sc.unit) {
-          if (!schemasByUnit[sc.unit]) schemasByUnit[sc.unit] = [];
-          schemasByUnit[sc.unit].push(sc.schema_id);
+        const scUnit = sc.unit || sc.chapter_unit_id || "";
+        if (scUnit) {
+          if (!schemasByUnit[scUnit]) schemasByUnit[scUnit] = [];
+          if (schemasByUnit[scUnit].indexOf(sc.schema_id) === -1) schemasByUnit[scUnit].push(sc.schema_id);
+        }
+        if (sc.chapter_unit_id && sc.chapter_unit_id !== scUnit) {
+          if (!schemasByUnit[sc.chapter_unit_id]) schemasByUnit[sc.chapter_unit_id] = [];
+          if (schemasByUnit[sc.chapter_unit_id].indexOf(sc.schema_id) === -1) schemasByUnit[sc.chapter_unit_id].push(sc.schema_id);
         }
         (sc.themes_vulgarized || []).forEach(function (sl) {
           if (!schemasBySlug[sl]) schemasBySlug[sl] = [];
-          schemasBySlug[sl].push(sc.schema_id);
+          if (schemasBySlug[sl].indexOf(sc.schema_id) === -1) schemasBySlug[sl].push(sc.schema_id);
         });
         const hayS = [
           sc.schema_id,
+          sc.original_id || "",
+          sc.label || "",
           sc.title,
-          sc.notation,
-          sc.unit,
-          sc.domain_id,
-          sc.pedagogical_objective,
+          sc.notation || sc.kind || sc.engine || "",
+          scUnit,
+          sc.section_id || "",
+          sc.domain_id || "",
+          sc.pedagogical_objective || "",
+          scIsMem ? "memoire" : "compendium",
           (sc.themes_vulgarized || []).join(" "),
           (sc.target_audiences || []).join(" ")
         ].join(" ");
         searchDocs.push({
           kind: "schema",
           id: sc.schema_id,
-          unit: sc.unit || "",
+          ouvrage: scIsMem ? "memoire" : "compendium",
+          unit: scUnit,
           pdf_page: sc.pdf_page || null,
           title: sc.schema_id + " · " + sc.title,
-          subtitle: "Schéma " + (sc.notation || sc.engine) + " · " + (sc.unit || "") +
+          subtitle: (scIsMem ? "Figure Mémoire " : "Schéma ") + (sc.notation || sc.kind || sc.engine || "") +
+            (scUnit ? " · " + scUnit : "") +
             (sc.pdf_page ? " · p. " + sc.pdf_page : ""),
           norm: normalizeText(hayS)
         });
       });
 
-      // Index matrice EXIG / CAP / PRR / C01–C40 / SBB (237) et chronologie (77)
+      // Index matrice de traçabilité (237 Compendium + 28 Mémoire = 265) et chronologie
       const traceMatrix = Array.isArray(pivots.traceability_matrix) ? pivots.traceability_matrix : [];
       const traceById = Object.create(null);
       traceMatrix.forEach(function (m) {
         if (!m || !m.id) return;
+        const mIsMem = isMemoireWork(m);
         traceById[m.id] = m;
-        const hayM = [m.id, m.family, m.title, m.module, m.anchor, m.compendium_unit_id].join(" ");
+        const hayM = [
+          m.id,
+          m.family,
+          m.title,
+          m.module,
+          m.anchor,
+          m.compendium_unit_id,
+          mIsMem ? "memoire" : "compendium"
+        ].join(" ");
         searchDocs.push({
           kind: "traceability",
           id: m.id,
+          ouvrage: mIsMem ? "memoire" : "compendium",
           pdf_page: m.pdf_page || null,
           title: m.id + (m.title ? " · " + truncate(m.title, 62) : ""),
           subtitle: "Matrice · " + (m.family || "") +
@@ -262,18 +359,63 @@
 
       const timelineItems = Array.isArray(pivots.timeline) ? pivots.timeline : [];
       timelineItems.forEach(function (ev, tlIdx) {
-        const hayT = [ev.date, ev.cadre, ev.impact, (ev.tomes || []).join(" "), ev.source_group].join(" ");
+        const tlIsMem = isMemoireWork(ev);
+        const hayT = [
+          ev.date,
+          ev.cadre,
+          ev.impact,
+          (ev.tomes || []).join(" "),
+          ev.source_group,
+          tlIsMem ? "memoire" : "compendium"
+        ].join(" ");
         searchDocs.push({
           kind: "timeline",
           id: ev.cadre || String(tlIdx),
+          ouvrage: tlIsMem ? "memoire" : "compendium",
           query: ev.date || ev.cadre || "",
           pdf_page: ev.pdf_page || null,
           title: (ev.date || "") + " — " + truncate(ev.cadre || "", 58),
-          subtitle: "Jalon 2018–2035 · " + truncate(ev.impact || "", 62) +
+          subtitle: "Jalon · " + truncate(ev.impact || "", 62) +
             (ev.pdf_page ? " · p. " + ev.pdf_page : ""),
           norm: normalizeText(hayT)
         });
       });
+
+      // Index des relations (616 Compendium + 24 passerelles Mémoire = 640)
+      validRelations.forEach(function (r) {
+        const relOuvs = Array.isArray(r.ouvrages) ? r.ouvrages : [];
+        const rIsMem = Boolean(
+          relOuvs.indexOf("memoire") !== -1 ||
+          isMemoireWork(r) ||
+          isMemoireWork(r.source) ||
+          isMemoireWork(r.target)
+        );
+        const srcN = nodeById[r.source];
+        const tgtN = nodeById[r.target];
+        const rtObj = relTypeById[r.type] || { label: r.type };
+        const hayR = [
+          r.relation_id || "",
+          r.type || "",
+          rtObj.label || "",
+          r.label || "",
+          r.justification || "",
+          srcN ? srcN.title : r.source,
+          tgtN ? tgtN.title : r.target,
+          (r.parts || r.tomes || []).join(" "),
+          rIsMem ? "memoire" : "compendium"
+        ].join(" ");
+        searchDocs.push({
+          kind: "relation",
+          id: r.relation_id || (r.source + "->" + r.target),
+          ouvrage: rIsMem ? "memoire" : "compendium",
+          title: (r.relation_id ? r.relation_id + " · " : "") + truncate(r.label || rtObj.label || "", 58),
+          subtitle: "Relation · " + (rtObj.label || r.type) + " · " +
+            truncate((srcN ? srcN.title : r.source) + " → " + (tgtN ? tgtN.title : r.target), 64),
+          norm: normalizeText(hayR)
+        });
+      });
+
+      const memoireEvidence = pivots.memoire_evidence || null;
 
       const readingPaths = Array.isArray(data.reading_paths) ? data.reading_paths : [];
       const readingPathById = Object.create(null);
@@ -313,9 +455,12 @@
         descendantCount: descendantCount,
         rootNode: rootNode,
         relations: validRelations,
+        relationById: relationById,
         outRelations: outRelations,
         inRelations: inRelations,
         structFiles: structFiles,
+        sectionsCompendium: sectionsCompendium,
+        sectionsMemoire: sectionsMemoire,
         structUnitById: structUnitById,
         structParentById: structParentById,
         structUnitByCompendiumUnitId: structUnitByCompendiumUnitId,
@@ -324,12 +469,17 @@
         chapterByCompendiumUnitId: chapterByCompendiumUnitId,
         themesByStructUnit: themesByStructUnit,
         searchDocs: searchDocs,
+        glossaryCompendium: glossaryCompendium,
+        glossaryMemoire: glossaryMemoire,
         glossaryTerms: glossaryTerms,
         glossaryByFr: glossaryByFr,
         schemas: schemasList,
+        schemasCompendium: schemasCompendium,
+        schemasMemoire: schemasMemoire,
         schemaById: schemaById,
         schemasByUnit: schemasByUnit,
         schemasBySlug: schemasBySlug,
+        memoireEvidence: memoireEvidence,
         traceMatrix: traceMatrix,
         traceById: traceById,
         readingPaths: readingPaths,
@@ -366,7 +516,8 @@
           : (doc.kind === "glossary" ? 19
           : (doc.kind === "schema" ? 18
           : (doc.kind === "traceability" ? 15
-          : (doc.kind === "timeline" ? 12 : 5))));
+          : (doc.kind === "timeline" ? 12
+          : (doc.kind === "relation" ? 8 : 5)))));
         if (idNorm === q) score += 60;
         if (titleNorm.indexOf(q) !== -1) score += 40;
         if (titleNorm.indexOf(terms[0]) === 0) score += 15;
@@ -379,6 +530,7 @@
     function isAnyFilterActive(filters) {
       const f = filters || {};
       return Boolean(
+        f.ouvrage ||
         f.tome ||
         f.section ||
         f.domain ||
@@ -389,14 +541,52 @@
       );
     }
 
+    function _nodeMatchesOuvrage(n, ouvFilter) {
+      if (!ouvFilter) return true;
+      const target = String(ouvFilter).toLowerCase();
+      if (Array.isArray(n.ouvrages_present) && n.ouvrages_present.length > 0) {
+        if (n.ouvrages_present.indexOf(target) !== -1) return true;
+      }
+      if (n.ouvrage_origin && String(n.ouvrage_origin).toLowerCase() === target) {
+        return true;
+      }
+      if (n.ouvrage && String(n.ouvrage).toLowerCase() === target) {
+        return true;
+      }
+      if (Array.isArray(n.occurrences) && n.occurrences.length > 0) {
+        for (let i = 0; i < n.occurrences.length; i++) {
+          const occIsMem = isMemoireWork(n.occurrences[i]);
+          if ((target === "memoire" && occIsMem) || (target === "compendium" && !occIsMem)) {
+            return true;
+          }
+        }
+      }
+      if (target === "memoire") {
+        return isMemoireWork(n);
+      }
+      if (target === "compendium") {
+        const hasOuvMeta = Boolean(
+          (Array.isArray(n.ouvrages_present) && n.ouvrages_present.length > 0) ||
+          n.ouvrage_origin ||
+          n.ouvrage ||
+          (Array.isArray(n.occurrences) && n.occurrences.length > 0)
+        );
+        if (!hasOuvMeta && !isMemoireWork(n)) return true;
+      }
+      return false;
+    }
+
     function filterNodesAndRelations(indexes, filters) {
       const f = filters || {};
+      const ouvFilter = (f.ouvrage === "compendium" || f.ouvrage === "memoire") ? f.ouvrage : "";
       const secFilter = f.section || f.tome || "";
-      const hasNodeFilter = Boolean(secFilter || f.domain || f.autonomy || f.role || f.horizon);
+      const hasOtherNodeFilter = Boolean(secFilter || f.domain || f.autonomy || f.role || f.horizon);
+      const hasNodeFilter = Boolean(ouvFilter || hasOtherNodeFilter);
       let matchingNodeIds = new Set();
 
       indexes.nodes.forEach(function (n) {
         if (n.depth === 0) return;
+        if (ouvFilter && !_nodeMatchesOuvrage(n, ouvFilter)) return;
         if (f.domain && n.domain_id !== f.domain) return;
         if (secFilter) {
           const nodeParts = (Array.isArray(n.parts_present) && n.parts_present.length)
@@ -421,7 +611,13 @@
           if (relParts.length > 0 && relParts.indexOf(secFilter) === -1) return false;
         }
         if (hasNodeFilter) {
-          return matchingNodeIds.has(r.source) && matchingNodeIds.has(r.target);
+          const bothActive = matchingNodeIds.has(r.source) && matchingNodeIds.has(r.target);
+          if (bothActive) return true;
+          if (ouvFilter === "memoire" && !hasOtherNodeFilter) {
+            const relOuvs = Array.isArray(r.ouvrages) ? r.ouvrages : [];
+            if (relOuvs.indexOf("memoire") !== -1 || isMemoireWork(r)) return true;
+          }
+          return false;
         }
         return true;
       });
@@ -562,21 +758,60 @@
       return { found: true, hops: hops, nodes: pathNodes, edges: edges };
     }
 
-    function computeConcordanceMatrix(indexes, groupBy, allowedNodeIds) {
-      const enumParts = (indexes.schema && indexes.schema.enums && indexes.schema.enums.compendium_parts) || null;
-      const files = (indexes.schema && indexes.schema.corpus_scope && indexes.schema.corpus_scope.files) || [];
-      const tomeIds = (enumParts && enumParts.length)
-        ? enumParts.slice()
-        : (files.length
-            ? files.map(function (f) { return f.section_id || f.tome_id; })
-            : ["R", "LIM", "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "ANN"]);
+    function computeConcordanceMatrix(indexes, groupBy, allowedNodeIds, ouvrageFilter) {
+      const structFiles = Array.isArray(indexes.structFiles) ? indexes.structFiles : [];
+      const schemaFiles = (indexes.schema && indexes.schema.corpus_scope && Array.isArray(indexes.schema.corpus_scope.files))
+        ? indexes.schema.corpus_scope.files
+        : [];
+      const enumAll = (indexes.schema && indexes.schema.enums && Array.isArray(indexes.schema.enums.all_sections))
+        ? indexes.schema.enums.all_sections
+        : [];
+      const enumParts = (indexes.schema && indexes.schema.enums && Array.isArray(indexes.schema.enums.compendium_parts))
+        ? indexes.schema.enums.compendium_parts
+        : [];
+      const enumMem = (indexes.schema && indexes.schema.enums && Array.isArray(indexes.schema.enums.memoire_sections))
+        ? indexes.schema.enums.memoire_sections
+        : [];
+
+      let sectionMetaList = [];
+      if (structFiles.length > 0) {
+        sectionMetaList = structFiles.map(function (f) {
+          const sid = f.section_id || f.tome_id;
+          return { id: sid, ouvrage: f.ouvrage || (isMemoireWork(f) ? "memoire" : "compendium") };
+        });
+      } else if (schemaFiles.length > 0) {
+        sectionMetaList = schemaFiles.map(function (f) {
+          const sid = f.section_id || f.tome_id;
+          return { id: sid, ouvrage: f.ouvrage || (isMemoireWork(f) ? "memoire" : "compendium") };
+        });
+      } else if (enumAll.length > 0) {
+        sectionMetaList = enumAll.map(function (sid) {
+          return { id: sid, ouvrage: isMemoireWork(sid) ? "memoire" : "compendium" };
+        });
+      } else if (enumParts.length > 0) {
+        sectionMetaList = enumParts.concat(enumMem).map(function (sid) {
+          return { id: sid, ouvrage: isMemoireWork(sid) ? "memoire" : "compendium" };
+        });
+      } else {
+        sectionMetaList = ["R", "LIM", "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "ANN"].map(function (sid) {
+          return { id: sid, ouvrage: "compendium" };
+        });
+      }
+
+      const ouvF = (ouvrageFilter === "compendium" || ouvrageFilter === "memoire") ? ouvrageFilter : "";
+      if (ouvF) {
+        sectionMetaList = sectionMetaList.filter(function (s) { return s.ouvrage === ouvF; });
+      }
+      const tomeIds = sectionMetaList.map(function (s) { return s.id; });
+      const compendiumIds = sectionMetaList.filter(function (s) { return s.ouvrage === "compendium"; }).map(function (s) { return s.id; });
+      const memoireIds = sectionMetaList.filter(function (s) { return s.ouvrage === "memoire"; }).map(function (s) { return s.id; });
       const rows = [];
 
       function accumulateThemeIntoRow(row, n) {
         if (allowedNodeIds && !allowedNodeIds.has(n.node_id)) return;
         const seenParts = new Set();
         (n.occurrences || []).forEach(function (occ) {
-          const pid = occ.part_id || occ.tome_id;
+          const pid = occ.part_id || occ.section_id || occ.tome_id;
           if (!row.cells[pid]) return;
           row.cells[pid].occurrences += 1;
           seenParts.add(pid);
@@ -644,7 +879,12 @@
         });
       }
 
-      return { tomeIds: tomeIds, rows: rows };
+      return {
+        tomeIds: tomeIds,
+        compendiumIds: compendiumIds,
+        memoireIds: memoireIds,
+        rows: rows
+      };
     }
 
     // =========================================================================
@@ -903,13 +1143,16 @@
     }
 
     // =========================================================================
-    // 4. Exposition globale pour tests & audit Node.js (19 fonctions exactes)
+    // 4. Exposition globale pour tests & audit Node.js (22 fonctions)
     // =========================================================================
     const CartographieEngine = {
       normalizeText: normalizeText,
       normalizeHorizon: normalizeHorizon,
       corpusHref: corpusHref,
       compendiumPdfHref: compendiumPdfHref,
+      memoirePdfHref: memoirePdfHref,
+      isMemoireWork: isMemoireWork,
+      workPdfHref: workPdfHref,
       tomeAssetHref: tomeAssetHref,
       prdInlineHtml: prdInlineHtml,
       parseLocationHash: parseLocationHash,

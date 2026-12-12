@@ -61,6 +61,7 @@
         filtersOpen: false,
         inspectorManualOpen: null,
         filters: {
+          ouvrage: "",
           section: "",
           tome: "",
           domain: "",
@@ -85,6 +86,7 @@
         mmHasFitted: false,
         // Vue 2 : Structure Intégrale
         stShowList: !isInitialDrawer,
+        stOuvrageFilter: "all",
         stFileFilter: "",
         stTreeFilter: "",
         stReadFilter: "all",
@@ -105,10 +107,15 @@
         c4GroupBy: "domain",
         c4Metric: "occurrences",
         c4SelectedCell: null,
+        c4HeatmapOuvrage: "",
         c4TimelineQuery: "",
+        c4TimelineOuvrage: "",
         c4TraceQuery: "",
+        c4TraceOuvrage: "",
         c4GlossaryQuery: "",
+        c4GlossaryOuvrage: "",
         c4SchemaQuery: "",
+        c4SchemaOuvrage: "",
         c4SchemaDomain: "",
         c4SchemaAudience: "",
         c4FilteredSchemaIds: [],
@@ -161,12 +168,44 @@
         return Boolean(compUnitId && state.readUnits.has(compUnitId));
       };
 
-      ctx.getReadProgress = function () {
-        var total = (idx.chapters && idx.chapters.length) ||
-          (rawData && Array.isArray(rawData.chapters) && rawData.chapters.length) || 42;
-        var read = state.readUnits.size;
+      ctx.getReadProgress = function (ouvrageScope) {
+        var scope = ouvrageScope != null ? ouvrageScope : (state.stOuvrageFilter || "all");
+        var chapters = (idx.chapters && idx.chapters.length)
+          ? idx.chapters
+          : ((rawData && Array.isArray(rawData.chapters)) ? rawData.chapters : []);
+        var scopedChapters = chapters;
+        if (scope === "compendium") {
+          scopedChapters = chapters.filter(function (c) { return !isMemoireWork(c); });
+        } else if (scope === "memoire") {
+          scopedChapters = chapters.filter(function (c) { return isMemoireWork(c); });
+        }
+        var hasMemoire = Boolean(idx.sectionsMemoire && idx.sectionsMemoire.length > 0);
+        var total = scopedChapters.length;
+        if (total === 0) {
+          if (scope === "memoire") total = hasMemoire ? 13 : 0;
+          else if (scope === "compendium") total = 42;
+          else total = hasMemoire ? 55 : 42;
+        }
+        var read = 0;
+        if (scopedChapters.length > 0) {
+          var allowedIds = new Set();
+          scopedChapters.forEach(function (c) {
+            var key = c.compendium_unit_id || c.unit_key || c.unit_id;
+            if (key) allowedIds.add(key);
+          });
+          state.readUnits.forEach(function (uid) {
+            if (allowedIds.has(uid)) read++;
+          });
+        } else {
+          state.readUnits.forEach(function (uid) {
+            var uidMem = isMemoireWork(uid);
+            if (scope === "all" || (scope === "memoire" && uidMem) || (scope === "compendium" && !uidMem)) {
+              read++;
+            }
+          });
+        }
         var pct = total > 0 ? Math.min(100, Math.round((read / total) * 100)) : 0;
-        return { read: read, total: total, pct: pct };
+        return { read: read, total: total, pct: pct, scope: scope };
       };
 
       ctx.updateReadProgressUI = function () {
@@ -221,6 +260,7 @@
 
       ctx.countActiveFilters = function () {
         var c = 0;
+        if (state.filters.ouvrage) c++;
         if (state.filters.tome || state.filters.section) c++;
         if (state.filters.domain) c++;
         if (state.filters.autonomy) c++;
@@ -264,6 +304,7 @@
             : "Filtres";
         }
         [
+          { id: "f-ouvrage", val: state.filters.ouvrage },
           { id: "f-tome", val: secVal },
           { id: "f-domain", val: state.filters.domain },
           { id: "f-autonomy", val: state.filters.autonomy },
@@ -287,6 +328,7 @@
           if (activeCount >= 1 && !state.filtersOpen) {
             var chips = [];
             var defs = [
+              { key: "ouvrage", selId: "f-ouvrage", label: "Ouvrage", val: state.filters.ouvrage },
               { key: "tome", selId: "f-tome", label: "Section", val: secVal },
               { key: "domain", selId: "f-domain", label: "Domaine", val: state.filters.domain },
               { key: "autonomy", selId: "f-autonomy", label: "Autonomie", val: state.filters.autonomy },
@@ -297,7 +339,8 @@
             defs.forEach(function (d) {
               if (!d.val) return;
               var txt = d.val;
-              if (d.key === "relationType" && idx.relTypeById[d.val]) txt = idx.relTypeById[d.val].label;
+              if (d.key === "ouvrage") txt = d.val === "memoire" ? "Mémoire" : "Compendium";
+              else if (d.key === "relationType" && idx.relTypeById[d.val]) txt = idx.relTypeById[d.val].label;
               chips.push(
                 '<button type="button" class="active-filter-chip" data-clear-filter-id="' + escapeHtml(d.selId) + '">' +
                   "<span>" + escapeHtml(d.label + " : " + txt) + "</span>" +
@@ -448,6 +491,10 @@
 
       ctx.initStructExpansion = function (upToChapters) {
         state.stExpanded = new Set(["STRUCT_ROOT"]);
+        if (idx.sectionsMemoire && idx.sectionsMemoire.length > 0) {
+          state.stExpanded.add("STRUCT_WORK_COMPENDIUM");
+          state.stExpanded.add("STRUCT_WORK_MEMOIRE");
+        }
         if (!upToChapters) return;
         idx.structFiles.forEach(function (f) {
           var sid = f.section_id || f.tome_id;
@@ -460,33 +507,49 @@
         });
       };
 
+      ctx.syncStructOuvrageUI = function () {
+        var cur = state.stOuvrageFilter || "all";
+        dom.qsa("[data-st-ouvrage]").forEach(function (b) {
+          var isA = b.getAttribute("data-st-ouvrage") === cur;
+          b.classList.toggle("active", isA);
+          b.setAttribute("aria-pressed", isA ? "true" : "false");
+        });
+        ctx.updateReadProgressUI();
+      };
+
       ctx.ensureThemeNodeVisibleUnderFilters = function (nodeId) {
         if (!nodeId || !idx.nodeById[nodeId] || !isAnyFilterActive(state.filters)) return;
         var filt = filterNodesAndRelations(idx, state.filters);
         var checkIds = [nodeId].concat(collectDescendantThemeIds(idx, nodeId));
         var anyVisible = checkIds.some(function (cid) { return filt.matchingNodeIds.has(cid); });
         if (!anyVisible) {
-          ["f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (fid) {
+          ["f-ouvrage", "f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (fid) {
             var el = dom.byId(fid);
             if (el) el.value = "";
           });
-          state.filters = { section: "", tome: "", domain: "", autonomy: "", role: "", horizon: "", relationType: "" };
+          state.filters = { ouvrage: "", section: "", tome: "", domain: "", autonomy: "", role: "", horizon: "", relationType: "" };
+          state.stOuvrageFilter = "all";
           state.stFileFilter = "";
           var stSel = dom.byId("st-file-select");
           if (stSel) stSel.value = "";
           state.syPositions = null;
+          ctx.syncStructOuvrageUI();
           ctx.syncFiltersToggleUI();
         }
       };
 
       ctx.applyFiltersAndRefresh = function () {
+        var fOuv = dom.byId("f-ouvrage");
         var fTome = dom.byId("f-tome");
         var fDom = dom.byId("f-domain");
         var fAut = dom.byId("f-autonomy");
         var fRole = dom.byId("f-role");
         var fHor = dom.byId("f-horizon");
         var fRel = dom.byId("f-rel");
+        var prevOuv = state.filters.ouvrage || "";
+        var ouvVal = fOuv ? fOuv.value : "";
         var tomeVal = fTome ? fTome.value : "";
+        state.filters.ouvrage = ouvVal;
         state.filters.tome = tomeVal;
         state.filters.section = tomeVal;
         state.filters.domain = fDom ? fDom.value : "";
@@ -496,16 +559,31 @@
         state.filters.relationType = fRel ? fRel.value : "";
         state.syPositions = null;
 
+        if (ouvVal !== prevOuv) {
+          state.stOuvrageFilter = ouvVal || "all";
+          if (ouvVal === "compendium") state.stExpanded.add("STRUCT_WORK_COMPENDIUM");
+          else if (ouvVal === "memoire") state.stExpanded.add("STRUCT_WORK_MEMOIRE");
+          ctx.syncStructOuvrageUI();
+        }
+
         var stSelSync = dom.byId("st-file-select");
         if (stSelSync && state.stFileFilter !== state.filters.tome) {
           state.stFileFilter = state.filters.tome || "";
           stSelSync.value = state.stFileFilter;
-          if (state.stFileFilter) state.stExpanded.add("STRUCT_FILE_" + state.stFileFilter);
+          if (state.stFileFilter) {
+            state.stExpanded.add("STRUCT_FILE_" + state.stFileFilter);
+            if (idx.sectionsMemoire && idx.sectionsMemoire.length > 0) {
+              state.stExpanded.add(isMemoireWork(state.stFileFilter) ? "STRUCT_WORK_MEMOIRE" : "STRUCT_WORK_COMPENDIUM");
+            }
+          }
         }
 
         var filtered = filterNodesAndRelations(idx, state.filters);
         ctx.syncFiltersToggleUI();
         ctx.updateFilterStatus(filtered);
+        if (ouvVal !== prevOuv || ouvVal) {
+          ctx.syncLocationHash(true);
+        }
         if (filtered.active && filtered.matchingNodeIds.size <= 90) {
           filtered.matchingNodeIds.forEach(function (nid) { ctx.revealThemeNode(nid); });
         }
@@ -515,10 +593,12 @@
       };
 
       ctx.resetAllFilters = function () {
-        ["f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (id) {
+        ["f-ouvrage", "f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (id) {
           var el = dom.byId(id);
           if (el) el.value = "";
         });
+        state.stOuvrageFilter = "all";
+        ctx.syncStructOuvrageUI();
         ctx.applyFiltersAndRefresh();
         ctx.announceSr("Filtres réinitialisés.");
       };

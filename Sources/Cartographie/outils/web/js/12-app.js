@@ -80,17 +80,61 @@
         var cmeta = (idx.pivots && idx.pivots.collection_metrics) || {};
         var scopeFallback = (idx.schema && idx.schema.corpus_scope) || {};
         var structTotals = (rawData && rawData.totals) || {};
-        var totalPages = Number(cmeta.pdf_pages || cmeta.compendium_pdf_pages || scopeFallback.compendium_pdf_pages || 0);
-        var totalUnits = Number(cmeta.editorial_units || cmeta.compendium_units || scopeFallback.compendium_units || 42);
-        var totalSchemas = Number(cmeta.compiled_schemas || cmeta.compendium_schemas || scopeFallback.compendium_schemas || 140);
-        var totalTerms = Number(cmeta.glossary_terms_count || cmeta.glossary_terms || (idx.glossaryTerms && idx.glossaryTerms.length) || 79);
-        var totalWords = Number(cmeta.words || cmeta.compendium_md_words || structTotals.words || 0);
+        var hasMemoire = Boolean(
+          (idx.sectionsMemoire && idx.sectionsMemoire.length > 0) ||
+          cmeta.combined_pdf_pages ||
+          cmeta.memoire_pdf_pages
+        );
+        var totalPages = Number(
+          cmeta.combined_pdf_pages ||
+          ((Number(cmeta.compendium_pdf_pages || 0) + Number(cmeta.memoire_pdf_pages || 0)) || 0) ||
+          cmeta.pdf_pages ||
+          scopeFallback.combined_pdf_pages ||
+          scopeFallback.compendium_pdf_pages ||
+          0
+        );
+        var totalUnits = Number(
+          cmeta.combined_units ||
+          ((idx.chapters && idx.chapters.length) || 0) ||
+          cmeta.editorial_units ||
+          cmeta.compendium_units ||
+          scopeFallback.compendium_units ||
+          42
+        );
+        var totalSchemas = Number(
+          cmeta.combined_schemas ||
+          ((idx.schemas && idx.schemas.length) || 0) ||
+          cmeta.compiled_schemas ||
+          cmeta.compendium_schemas ||
+          scopeFallback.compendium_schemas ||
+          140
+        );
+        var totalTerms = Number(
+          (idx.glossaryTerms && idx.glossaryTerms.length) ||
+          cmeta.glossary_terms_count ||
+          cmeta.glossary_terms ||
+          79
+        );
+        var totalWords = Number(
+          cmeta.combined_md_words ||
+          ((Number(cmeta.compendium_md_words || cmeta.words || 0) + Number(cmeta.memoire_md_words || 0)) || 0) ||
+          structTotals.words ||
+          0
+        );
+        var figLabel = hasMemoire ? "fig." : "schémas";
         strip.innerHTML = [
           '<span class="kpi-pill" title="' + escapeHtml(totalWords.toLocaleString("fr-CA") + " mots") + '"><strong>' + totalPages.toLocaleString("fr-CA") + "</strong> p. · <strong>" + totalUnits + "</strong> u.</span>",
           '<span class="kpi-pill"><strong>' + themeCount + "</strong> thèmes (" + idx.nodes.length + ")</span>",
           '<span class="kpi-pill"><strong>' + idx.relations.length + "</strong> rel.</span>",
-          '<span class="kpi-pill"><strong>' + totalSchemas + "</strong> schémas · <strong>" + totalTerms + "</strong> gloss.</span>"
+          '<span class="kpi-pill"><strong>' + totalSchemas + "</strong> " + figLabel + " · <strong>" + totalTerms + "</strong> gloss.</span>"
         ].join("");
+
+        if (typeof document.querySelector === "function") {
+          var depth5Btn = document.querySelector('[data-mm-depth="5"]');
+          if (depth5Btn) {
+            depth5Btn.setAttribute("title", "Niveau 5 : " + themeCount + " Thèmes — arbre complet (" + idx.nodes.length + " nœuds)");
+          }
+        }
       }
 
       function populateLegendFallback() {
@@ -121,14 +165,55 @@
       function populateFilters() {
         var fTome = dom.byId("f-tome");
         var stFileSel = dom.byId("st-file-select");
-        idx.structFiles.forEach(function (f) {
-          var sid = f.section_id || f.tome_id;
-          var opt = document.createElement("option");
-          opt.value = sid;
-          opt.textContent = sid + " · " + truncate(f.title || (f.filename || "").replace(/\.md$/, ""), 34);
-          if (fTome) fTome.appendChild(opt);
-          if (stFileSel) stFileSel.appendChild(opt.cloneNode(true));
-        });
+        var compSecs = (idx.sectionsCompendium && idx.sectionsCompendium.length)
+          ? idx.sectionsCompendium
+          : idx.structFiles.filter(function (f) { return !isMemoireWork(f); });
+        var memSecs = (idx.sectionsMemoire && idx.sectionsMemoire.length)
+          ? idx.sectionsMemoire
+          : idx.structFiles.filter(function (f) { return isMemoireWork(f); });
+
+        function appendSectionGroups(selEl) {
+          if (!selEl) return;
+          if (memSecs.length > 0) {
+            var gComp = document.createElement("optgroup");
+            gComp.setAttribute("label", "Compendium (" + compSecs.length + ")");
+            compSecs.forEach(function (f) {
+              var sid = f.section_id || f.tome_id;
+              var opt = document.createElement("option");
+              opt.value = sid;
+              opt.textContent = sid + " · " + truncate(f.title || (f.filename || "").replace(/\.md$/, ""), 34);
+              gComp.appendChild(opt);
+            });
+            selEl.appendChild(gComp);
+
+            var gMem = document.createElement("optgroup");
+            gMem.setAttribute("label", "Mémoire (" + memSecs.length + ")");
+            memSecs.forEach(function (f) {
+              var sid = f.section_id || f.tome_id;
+              var opt = document.createElement("option");
+              opt.value = sid;
+              opt.textContent = sid + " · " + truncate(f.title || (f.filename || "").replace(/\.md$/, ""), 34);
+              gMem.appendChild(opt);
+            });
+            selEl.appendChild(gMem);
+          } else {
+            compSecs.forEach(function (f) {
+              var sid = f.section_id || f.tome_id;
+              var opt = document.createElement("option");
+              opt.value = sid;
+              opt.textContent = sid + " · " + truncate(f.title || (f.filename || "").replace(/\.md$/, ""), 34);
+              selEl.appendChild(opt);
+            });
+          }
+        }
+
+        appendSectionGroups(fTome);
+        appendSectionGroups(stFileSel);
+
+        var stCollapseBtn = dom.byId("st-collapse-tomes-btn");
+        if (stCollapseBtn && idx.structFiles.length > 0) {
+          stCollapseBtn.textContent = "Replier aux " + idx.structFiles.length + " sections";
+        }
 
         var fDom = dom.byId("f-domain");
         idx.domains.forEach(function (d) {
@@ -186,7 +271,7 @@
           themes.forEach(function (n) {
             var o1 = document.createElement("option");
             o1.value = n.node_id;
-            o1.textContent = (n.domain_id || "") + " · " + truncate(n.title, 44);
+            o1.textContent = (isMemoireWork(n) ? "[M] " : "") + (n.domain_id || "") + " · " + truncate(n.title, 42);
             if (pStart) pStart.appendChild(o1);
             if (pEnd) pEnd.appendChild(o1.cloneNode(true));
           });
@@ -197,7 +282,8 @@
           idx.readingPaths.forEach(function (rp) {
             var opt = document.createElement("option");
             opt.value = rp.path_id;
-            opt.textContent = truncate(rp.title, 36) + " (" + rp.steps_count + " ét. · ~" + rp.total_minutes + " min)";
+            var rpPrefix = isMemoireWork(rp) ? "[Mémoire] " : "";
+            opt.textContent = rpPrefix + truncate(rp.title, 34) + " (" + rp.steps_count + " ét. · ~" + rp.total_minutes + " min)";
             rpSel.appendChild(opt);
           });
         }
@@ -362,7 +448,7 @@
       }
 
       // Filtres multi-facettes
-      ["f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (id) {
+      ["f-ouvrage", "f-tome", "f-domain", "f-autonomy", "f-role", "f-horizon", "f-rel"].forEach(function (id) {
         var el = dom.byId(id);
         if (el) el.addEventListener("change", ctx.applyFiltersAndRefresh);
       });
@@ -489,10 +575,41 @@
             ctx.applyFiltersAndRefresh();
             return;
           }
-          if (state.stFileFilter) state.stExpanded.add("STRUCT_FILE_" + state.stFileFilter);
+          if (state.stFileFilter) {
+            state.stExpanded.add("STRUCT_FILE_" + state.stFileFilter);
+            if (idx.sectionsMemoire && idx.sectionsMemoire.length > 0) {
+              state.stExpanded.add(isMemoireWork(state.stFileFilter) ? "STRUCT_WORK_MEMOIRE" : "STRUCT_WORK_COMPENDIUM");
+            }
+          }
           callRenderStructure(true);
         });
       }
+      dom.qsa("[data-st-ouvrage]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextOuv = btn.getAttribute("data-st-ouvrage") || "all";
+          state.stOuvrageFilter = nextOuv;
+          if (nextOuv === "compendium") {
+            state.stExpanded.add("STRUCT_WORK_COMPENDIUM");
+            if (state.stFileFilter && isMemoireWork(state.stFileFilter)) {
+              state.stFileFilter = "";
+              var stSelC = dom.byId("st-file-select");
+              if (stSelC) stSelC.value = "";
+            }
+          } else if (nextOuv === "memoire") {
+            state.stExpanded.add("STRUCT_WORK_MEMOIRE");
+            if (state.stFileFilter && !isMemoireWork(state.stFileFilter)) {
+              state.stFileFilter = "";
+              var stSelM = dom.byId("st-file-select");
+              if (stSelM) stSelM.value = "";
+            }
+          } else {
+            state.stExpanded.add("STRUCT_WORK_COMPENDIUM");
+            state.stExpanded.add("STRUCT_WORK_MEMOIRE");
+          }
+          if (typeof ctx.syncStructOuvrageUI === "function") ctx.syncStructOuvrageUI();
+          callRenderStructure(true);
+        });
+      });
       var stTreeFilterEl = dom.byId("st-tree-filter");
       if (stTreeFilterEl) {
         stTreeFilterEl.addEventListener("input", function (e) {
@@ -829,6 +946,18 @@
         if (!p || Object.keys(p).length === 0) return false;
         ctx.suppressHashSync = true;
         try {
+          if (p.work === "compendium" || p.work === "memoire") {
+            state.filters.ouvrage = p.work;
+            state.stOuvrageFilter = p.work;
+            var fOuvHash = dom.byId("f-ouvrage");
+            if (fOuvHash) fOuvHash.value = p.work;
+            if (p.work === "compendium") state.stExpanded.add("STRUCT_WORK_COMPENDIUM");
+            else state.stExpanded.add("STRUCT_WORK_MEMOIRE");
+            state.syPositions = null;
+            if (typeof ctx.syncStructOuvrageUI === "function") ctx.syncStructOuvrageUI();
+            ctx.syncFiltersToggleUI();
+            ctx.updateFilterStatus();
+          }
           if (p.tour && idx.readingPathById[p.tour]) {
             state.activeTourId = p.tour;
             state.activeTourStep = Math.max(0, Number(p.step || 0) || 0);
@@ -891,6 +1020,10 @@
           }
           if (p.tour && idx.readingPathById[p.tour]) {
             ctx.ui.activateReadingPath(p.tour, state.activeTourStep);
+            return true;
+          }
+          if (p.work === "compendium" || p.work === "memoire") {
+            callRenderMindMap(true);
             return true;
           }
           return false;

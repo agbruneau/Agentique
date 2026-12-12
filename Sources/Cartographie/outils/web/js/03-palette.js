@@ -55,6 +55,8 @@
 
     const STRUCT_PALETTE_DARK = Object.freeze({
       root: "#D6284F",
+      work_compendium: "#38BDF8",
+      work_memoire: "#D6284F",
       section: "#2DD4BF",
       part: "#34D399",
       chapter: "#818CF8",
@@ -65,6 +67,8 @@
 
     const STRUCT_PALETTE_LIGHT = Object.freeze({
       root: "#8F0F2B",
+      work_compendium: "#0284C7",
+      work_memoire: "#8F0F2B",
       section: "#0D9488",
       part: "#059669",
       chapter: "#4F46E5",

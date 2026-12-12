@@ -5,12 +5,14 @@
       <div class="topbar-row topbar-primary">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">CA</span>
-          <h1 class="brand-title">Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise</h1>
+          <h1 class="brand-title" title="Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise">Interopérabilité et Automatisation Agentique au sein des écosystèmes d'entreprise</h1>
         </div>
-        <div class="kpi-strip" id="kpi-strip" aria-label="Indicateurs clés du Compendium"></div>
+        <div class="kpi-strip" id="kpi-strip" aria-label="Indicateurs clés du Compendium et du Mémoire"></div>
         <div class="topbar-actions">
           <a id="top-compendium-md-link" class="btn btn-sm btn-ghost" href="../../Compendium/Compendium.md" target="_blank" rel="noopener" title="Ouvrir Compendium.md">Compendium.md ↗</a>
           <a id="top-compendium-pdf-link" class="btn btn-sm btn-ghost" href="../../Compendium/Compendium.pdf" target="_blank" rel="noopener" title="Ouvrir Compendium.pdf">Compendium.pdf ↗</a>
+          <a id="top-memoire-md-link" class="btn btn-sm btn-ghost" href="../../Compendium/Memoire.md" target="_blank" rel="noopener" title="Ouvrir Memoire.md">Mémoire.md ↗</a>
+          <a id="top-memoire-pdf-link" class="btn btn-sm btn-ghost" href="../../Compendium/Memoire.pdf" target="_blank" rel="noopener" title="Ouvrir Memoire.pdf">Mémoire.pdf ↗</a>
           <span class="topbar-sep" aria-hidden="true"></span>
           <button id="export-svg-btn" type="button" class="btn btn-sm btn-ghost" title="Exporter la vue graphique courante en SVG">Export SVG</button>
           <button id="export-json-btn" type="button" class="btn btn-sm btn-ghost" title="Exporter le sous-ensemble filtré en JSON">Export JSON</button>
@@ -31,7 +33,7 @@
         <div class="topbar-nav-tools">
           <search class="search-wrap">
             <label for="global-search" class="visually-hidden">Recherche plein-texte</label>
-            <input id="global-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-dropdown" placeholder="Rechercher thème, glossaire, SCH-*, EXIG, CAP, jalon…" autocomplete="off" aria-label="Recherche plein-texte" />
+            <input id="global-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-dropdown" placeholder="Rechercher thème, glossaire, SCH-*, FIG-MEM-*, EXIG, CAP, jalon…" autocomplete="off" aria-label="Recherche plein-texte" />
             <span class="search-kbd" aria-hidden="true">Ctrl+K</span>
             <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Résultats de recherche"></div>
           </search>
@@ -48,8 +50,16 @@
       <!-- Barre de filtres multi-facettes -->
       <div id="filter-bar" class="filter-bar collapsed" aria-label="Filtres multi-facettes">
         <div class="filter-group">
+          <label for="f-ouvrage">Ouvrage</label>
+          <select id="f-ouvrage" class="filter-select" data-filter="ouvrage">
+            <option value="">Tous les ouvrages</option>
+            <option value="compendium">Compendium</option>
+            <option value="memoire">Mémoire professionnel</option>
+          </select>
+        </div>
+        <div class="filter-group">
           <label for="f-tome">Section</label>
-          <select id="f-tome" class="filter-select" data-filter="section"><option value="">Toutes (R, LIM, P01–P12, ANN)</option></select>
+          <select id="f-tome" class="filter-select" data-filter="section"><option value="">Toutes (25 sections)</option></select>
         </div>
         <div class="filter-group">
           <label for="f-domain">Domaine</label>

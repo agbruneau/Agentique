@@ -47,7 +47,8 @@ function initSynapticView(ctx) {
       .toSorted(function (a, b) { return (a.title || "").localeCompare(b.title || ""); });
 
     themes.forEach(function (n) {
-      var label = (n.domain_id || "") + " · " + truncate(n.title, 44);
+      var memPrefix = isMemoireWork(n) ? "[M] " : "";
+      var label = memPrefix + (n.domain_id || "") + " · " + truncate(n.title, 42);
       var o1 = document.createElement("option");
       o1.value = n.node_id;
       o1.textContent = label;
@@ -412,13 +413,15 @@ function initSynapticView(ctx) {
       var rad = Math.max(7, Math.min(20, 6 + Math.sqrt(deg) * 2.2));
       var isPath = pathNodeSet.has(n.node_id);
       var isSel = state.selectedKind === "theme" && seedSet.has(n.node_id);
+      var isMemTheme = isMemoireWork(n);
 
       var g = createSvgEl("g", {
-        class: "mm-node" + (isPath ? " sy-path-node" : "") + (isSel ? " selected" : "") + (pathNodeSet.size > 0 && !isPath ? " dimmed" : ""),
+        class: "mm-node" + (isPath ? " sy-path-node" : "") + (isSel ? " selected" : "") + (isMemTheme ? " mm-node-memoire" : "") + (pathNodeSet.size > 0 && !isPath ? " dimmed" : ""),
         "data-node-id": n.node_id,
+        "data-ouvrage": isMemTheme ? "memoire" : "compendium",
         role: "button",
         tabindex: "0",
-        "aria-label": (n.domain_id ? n.domain_id + " · " : "") + n.title,
+        "aria-label": (isMemTheme ? "[Mémoire] " : "") + (n.domain_id ? n.domain_id + " · " : "") + n.title,
         transform: "translate(" + pos.x.toFixed(1) + "," + pos.y.toFixed(1) + ")"
       });
 
@@ -428,6 +431,15 @@ function initSynapticView(ctx) {
           r: String(rad + 8),
           fill: pathGoldGlow,
           stroke: "none",
+          "pointer-events": "none"
+        }));
+      } else if (isMemTheme) {
+        g.appendChild(createSvgEl("circle", {
+          class: "sy-memoire-ring",
+          r: String(rad + 3.2),
+          fill: "none",
+          stroke: selCherry,
+          "stroke-width": "1.8",
           "pointer-events": "none"
         }));
       }
@@ -488,7 +500,8 @@ function initSynapticView(ctx) {
       g.addEventListener("mouseenter", function (ev) {
         applySynapticHover(n.node_id);
         var sySecs = (Array.isArray(n.parts_present) && n.parts_present.length) ? n.parts_present : (n.tomes_present || []);
-        showTip(ev, "<strong>" + prdInlineHtml(n.domain_id + " · " + n.title) + "</strong><br/><span>" + deg + " interrelations · " + escapeHtml(sySecs.join(", ")) + "</span>");
+        var memTipBadge = isMemTheme ? '<span class="work-badge work-badge-memoire">Mémoire</span> ' : "";
+        showTip(ev, memTipBadge + "<strong>" + prdInlineHtml(n.domain_id + " · " + n.title) + "</strong><br/><span>" + deg + " interrelations · " + escapeHtml(sySecs.join(", ")) + "</span>");
       });
       g.addEventListener("mouseleave", function () {
         applySynapticHover(null);
@@ -806,11 +819,13 @@ function initSynapticView(ctx) {
         var relColor = getRelColor(h.relation.type);
         var arrow = h.dir === "out" ? "→" : "← (inversée)";
         var hopSecs = (Array.isArray(h.relation.parts) && h.relation.parts.length) ? h.relation.parts : (h.relation.tomes || []);
+        var hopIsMem = Boolean((n1 && isMemoireWork(n1)) || (n2 && isMemoireWork(n2)) || isMemoireWork(h.relation));
+        var hopMemBadge = hopIsMem ? '<span class="work-badge work-badge-memoire">Mémoire</span> ' : "";
         items.push(
           '<div class="path-hop" role="button" tabindex="0" data-path-node="' + escapeHtml(h.to) + '" style="border-left-color:' + escapeHtml(relColor) + ';" title="Cliquer pour centrer le graphe sur ' + escapeHtml(n2 ? n2.title : h.to) + '">' +
             '<span class="chip mono">' + (i + 1) + '</span>' +
             '<div style="flex:1;">' +
-              '<div><strong>' + prdInlineHtml(n1 ? n1.title : h.from) + '</strong> ' + arrow + ' <span style="color:' + escapeHtml(relColor) + ';font-weight:700;">[' + escapeHtml(rt.label) + ']</span> → <strong>' + prdInlineHtml(n2 ? n2.title : h.to) + '</strong></div>' +
+              '<div>' + hopMemBadge + '<strong>' + prdInlineHtml(n1 ? n1.title : h.from) + '</strong> ' + arrow + ' <span style="color:' + escapeHtml(relColor) + ';font-weight:700;">[' + escapeHtml(rt.label) + ']</span> → <strong>' + prdInlineHtml(n2 ? n2.title : h.to) + '</strong></div>' +
               '<div style="color:var(--text-muted);font-size:0.74rem;">' + prdInlineHtml(h.relation.label) + ' — ' + prdInlineHtml(h.relation.justification) + ' <span class="mono">(' + escapeHtml(hopSecs.join(", ")) + ')</span></div>' +
             '</div>' +
           '</div>'
